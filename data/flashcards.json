@@ -1,0 +1,3131 @@
+{
+  "total": 120,
+  "cards": [
+    {
+      "id": "fc_001",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "01",
+      "front": "<b>[是非高频坑 | 互斥 vs 独立]</b><br>设 $P(A)>0,\\ P(B)>0$。若事件 $A$ 与 $B$ 互不相容（互斥），它们能否相互独立？反之，若 $A$ 与 $B$ 相互独立，它们能否互不相容？",
+      "back": "<b>均不能！正概率下互斥与独立水火不容：</b><br>1. 互不相容 $\\Rightarrow AB=\\varnothing \\Rightarrow P(AB)=0 \\ne P(A)P(B)>0$，故<b>必不独立</b>；<br>2. 相互独立 $\\Rightarrow P(AB)=P(A)P(B)>0 \\Rightarrow AB\\ne\\varnothing$，故<b>必不互斥</b>。<br><i>注：互斥是集合运算关系（无交集），独立是概率乘积关系（无影响）。</i>",
+      "tags": [
+        "Ch1",
+        "互斥vs独立",
+        "是非高频"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 36,
+        "printed_page": 21,
+        "label": "浙大 P.21 · §1.6 独立性"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 1,
+        "label": "复习提纲 · P.1 互斥与独立辨析"
+      }
+    },
+    {
+      "id": "fc_002",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "01",
+      "front": "<b>[概念辨析 | 对立 vs 互不相容]</b><br>事件 $A$ 与 $B$ 互为对立事件与互不相容（互斥）之间有什么区别与联系？",
+      "back": "<b>对立必互斥，互斥未必对立：</b><br>1. <b>互不相容</b>：仅要求 $AB=\\varnothing$（不能同时发生，但可以同时不发生）；<br>2. <b>互为对立</b>：要求 $AB=\\varnothing$ <b>且</b> $A\\cup B=\\Omega$（必有且仅有一个发生，即 $B=\\bar{A}$）。<br><i>推论：互斥满足 $P(A)+P(B)\\le 1$；对立满足 $P(A)+P(B)=1$。</i>",
+      "tags": [
+        "Ch1",
+        "对立事件",
+        "互斥"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 18,
+        "printed_page": 3,
+        "label": "浙大 P.3 · §1.2 事件的关系与运算"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 1,
+        "label": "复习提纲 · P.1 事件关系与运算"
+      }
+    },
+    {
+      "id": "fc_003",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "01",
+      "front": "<b>[是非高频坑 | 零概率事件]</b><br>判断正误：<br>① 若 $P(A)=0$，则 $A$ 一定是不可能事件 $\\varnothing$；<br>② 若 $P(A)=1$，则 $A$ 一定是必然事件 $\\Omega$。",
+      "back": "<b>两句均错误！</b><br>1. 不可能事件必有 $P(\\varnothing)=0$，但 $P(A)=0$ <b>推不出</b> $A=\\varnothing$（如连续型随机变量取单点 $\\{X=c\\}$ 概率为 $0$，但并非不可能）；<br>2. 必然事件必有 $P(\\Omega)=1$，但 $P(A)=1$ <b>推不出</b> $A=\\Omega$（如 $P(X\\ne c)=1$）。",
+      "tags": [
+        "Ch1",
+        "零概率事件",
+        "是非高频"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 21,
+        "printed_page": 6,
+        "label": "浙大 P.6 · §1.3 概率的性质"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 1,
+        "label": "复习提纲 · P.1 概率基本性质"
+      }
+    },
+    {
+      "id": "fc_004",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "01",
+      "front": "<b>[概念辨析 | 极端概率事件的独立性]</b><br>若 $P(A)=0$ 或 $P(A)=1$，事件 $A$ 与任意事件 $B$ 是否相互独立？",
+      "back": "<b>一定相互独立！</b><br>1. 当 $P(A)=0$ 时，因 $AB\\subset A$，有 $0\\le P(AB)\\le P(A)=0$，故 $P(AB)=0=P(A)P(B)$；<br>2. 当 $P(A)=1$ 时，$P(\\bar{A})=0$，由上条 $\\bar{A}$ 与 $B$ 独立，从而 $A$ 与 $B$ 独立。<br><i>特别注意：正概率下互斥必不独立，但若允许 $P(A)=0$，则 $\\varnothing$ 与任意 $B$ 既互斥又独立！</i>",
+      "tags": [
+        "Ch1",
+        "零概率事件",
+        "独立性"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 36,
+        "printed_page": 21,
+        "label": "浙大 P.21 · §1.6 独立性"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 1,
+        "label": "复习提纲 · P.1 独立性判定"
+      }
+    },
+    {
+      "id": "fc_005",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "01",
+      "front": "<b>[是非高频坑 | 两两独立 vs 相互独立]</b><br>三个事件 $A,B,C$ 满足两两独立，能否推出它们相互独立？反之呢？",
+      "back": "<b>相互独立 $\\Rightarrow$ 两两独立，但两两独立 $\\not\\Rightarrow$ 相互独立！</b><br>三事件相互独立需同时满足 <b>4 个等式</b>：三个两两独立等式 + $P(ABC)=P(A)P(B)P(C)$。<br><b>经典反例</b>：抛两枚均匀硬币，$A=\\{\\text{第1枚正}\\}$，$B=\\{\\text{第2枚正}\\}$，$C=\\{\\text{两枚同面}\\}$，则两两独立（交概率均为 $1/4$），但 $P(ABC)=1/4 \\ne 1/8=P(A)P(B)P(C)$。",
+      "tags": [
+        "Ch1",
+        "相互独立",
+        "反例"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 37,
+        "printed_page": 22,
+        "label": "浙大 P.22 · §1.6 多事件独立性"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 1,
+        "label": "复习提纲 · P.1 独立性"
+      }
+    },
+    {
+      "id": "fc_006",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "01",
+      "front": "<b>[定理辨析 | 独立性的等价转换]</b><br>若事件 $A$ 与 $B$ 相互独立，则 $(A,\\bar{B})$、$(\\bar{A},B)$、$(\\bar{A},\\bar{B})$ 是否也都相互独立？此外，$A$ 与 $B$ 独立是否等价于 $P(B\\mid A)=P(B)$？",
+      "back": "1. <b>四组独立性完全等价</b>：$A,B$ 独立 $\\iff A,\\bar{B}$ 独立 $\\iff \\bar{A},B$ 独立 $\\iff \\bar{A},\\bar{B}$ 独立；<br>2. 仅当 $P(A)>0$ 时，$A,B$ 独立才等价于 $P(B\\mid A)=P(B)$（若 $P(A)=0$，条件概率无定义，必须用乘积定义 $P(AB)=P(A)P(B)$）。",
+      "tags": [
+        "Ch1",
+        "独立性",
+        "条件概率"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 36,
+        "printed_page": 21,
+        "label": "浙大 P.21 · §1.6 独立性定理"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 1,
+        "label": "复习提纲 · P.1 条件概率与独立性"
+      }
+    },
+    {
+      "id": "fc_007",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "01",
+      "front": "<b>[易混概念 | 条件概率的本质与方向]</b><br>$P(A\\mid B)$ 与 $P(B\\mid A)$ 有何本质区别？条件概率 $P(\\cdot\\mid B)$ 是否满足概率的三条公理及加法、减法公式？",
+      "back": "1. <b>竖线右边永远是已知条件（缩小的样本空间）</b>：$P(A\\mid B)=\\dfrac{P(AB)}{P(B)}$ 是在 $B$ 发生前提下 $A$ 的概率，与 $P(B\\mid A)$ 一般不等；<br>2. <b>完全满足概率公理</b>：例如 $P(\\bar{A}\\mid B)=1-P(A\\mid B)$，$P(A_1\\cup A_2\\mid B)=P(A_1\\mid B)+P(A_2\\mid B)-P(A_1A_2\\mid B)$（注意条件 $B$ 始终固定在竖线右侧）。",
+      "tags": [
+        "Ch1",
+        "条件概率",
+        "易错点"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 30,
+        "printed_page": 15,
+        "label": "浙大 P.15 · §1.5 条件概率"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 1,
+        "label": "复习提纲 · P.1 条件概率"
+      }
+    },
+    {
+      "id": "fc_008",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "01",
+      "front": "<b>[易错公式辨析 | 减法公式]</b><br>等式 $P(A-B)=P(A)-P(B)$ 在什么条件下才成立？一般情况应怎么写？",
+      "back": "<b>一般情况绝不能直接相减！</b><br>1. <b>通用公式</b>：$P(A-B)=P(A\\bar{B})=P(A)-P(AB)$；<br>2. <b>仅当 $B\\subset A$ 时</b>，才有 $AB=B$，此时才成立 $P(A-B)=P(A)-P(B)$。",
+      "tags": [
+        "Ch1",
+        "减法公式",
+        "是非高频"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 21,
+        "printed_page": 6,
+        "label": "浙大 P.6 · §1.3 概率的性质"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 1,
+        "label": "复习提纲 · P.1 概率六条性质"
+      }
+    },
+    {
+      "id": "fc_009",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "01",
+      "front": "<b>[事件表达辨析 | 德摩根律与语义翻译]</b><br>用事件 $A,B,C$ 表示：① 都不发生；② 至少发生一个；③ 至多发生一个；④ 恰发生一个。",
+      "back": "1. <b>都不发生</b>：$\\bar{A}\\bar{B}\\bar{C}=\\overline{A\\cup B\\cup C}$；<br>2. <b>至少发生一个</b>：$A\\cup B\\cup C = \\Omega - \\bar{A}\\bar{B}\\bar{C}$（求概率常用 $1-P(\\bar{A}\\bar{B}\\bar{C})$）；<br>3. <b>至多发生一个</b>：$\\bar{A}\\bar{B}\\cup \\bar{A}\\bar{C}\\cup \\bar{B}\\bar{C}$（即“至少两个不发生”）；<br>4. <b>恰发生一个</b>：$A\\bar{B}\\bar{C}\\cup \\bar{A}B\\bar{C}\\cup \\bar{A}\\bar{B}C$（三者互斥，概率可直接相加）。",
+      "tags": [
+        "Ch1",
+        "德摩根律",
+        "事件运算"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 19,
+        "printed_page": 4,
+        "label": "浙大 P.4 · §1.2 事件运算律"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 1,
+        "label": "复习提纲 · P.1 事件关系与运算"
+      }
+    },
+    {
+      "id": "fc_010",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "01",
+      "front": "<b>[建模辨析 | 全概率公式 vs 贝叶斯公式]</b><br>使用全概率公式与贝叶斯公式的前提是什么？审题时如何一秒区分两者？",
+      "back": "<b>前提</b>：$B_1,B_2,\\dots,B_n$ 构成样本空间 $\\Omega$ 的一个<b>划分（完备事件组）</b>，即两两互不相容且 $\\bigcup_{i=1}^n B_i=\\Omega$，$P(B_i)>0$。<br><b>一秒区分</b>：<br>• <b>由因推果</b>（求最终结果 $A$ 的总概率）$\\rightarrow$ <b>全概率公式</b>；<br>• <b>由果溯因</b>（已知结果 $A$ 已发生，反推来自原因 $B_k$ 的后验概率 $P(B_k\\mid A)$）$\\rightarrow$ <b>贝叶斯公式</b>。",
+      "tags": [
+        "Ch1",
+        "全概率公式",
+        "贝叶斯公式"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 33,
+        "printed_page": 18,
+        "label": "浙大 P.18 · §1.5 全概率与贝叶斯公式"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 1,
+        "label": "复习提纲 · P.1 全概率与Bayes公式"
+      }
+    },
+    {
+      "id": "fc_011",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "02",
+      "front": "<b>[是非高频坑 | 分布函数的充要条件]</b><br>函数 $F(x)$ 成为某个随机变量的分布函数，必须满足哪 3 条充要条件？特别注意它是左连续还是右连续？",
+      "back": "<b>充要条件（缺一不可）：</b><br>1. <b>单调不减</b>：对 $x_1<x_2$，有 $F(x_1)\\le F(x_2)$；<br>2. <b>规范极限</b>：$F(-\\infty)=\\lim_{x\\to-\\infty}F(x)=0$，$F(+\\infty)=\\lim_{x\\to+\\infty}F(x)=1$；<br>3. <b>右连续</b>：$\\lim_{x\\to x_0^+}F(x)=F(x_0)$（因定义 $F(x)=P(X\\le x)$ 含右端点，<b>不是左连续</b>！）。",
+      "tags": [
+        "Ch2",
+        "分布函数",
+        "是非高频"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 54,
+        "printed_page": 39,
+        "label": "浙大 P.39 · §2.3 分布函数性质"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 1,
+        "label": "复习提纲 · P.1 分布函数定义及性质"
+      }
+    },
+    {
+      "id": "fc_012",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "02",
+      "front": "<b>[概念辨析 | 分布函数跳跃点与单点概率]</b><br>无论随机变量 $X$ 是离散型、连续型还是混合型，单点概率 $P(X=c)$ 如何用分布函数 $F(x)$ 统一表示？",
+      "back": "<b>统一公式：</b>$P(X=c)=F(c)-F(c^-)$，其中 $F(c^-)=\\lim_{x\\to c^-}F(x)$ 为左极限。<br>• 若 $F(x)$ 在 $c$ 处连续，则 $F(c)=F(c^-) \\Rightarrow P(X=c)=0$；<br>• 若 $F(x)$ 在 $c$ 处有跳跃间断点，则跳跃高度即为 $P(X=c)>0$。",
+      "tags": [
+        "Ch2",
+        "跳跃点",
+        "分布函数"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 55,
+        "printed_page": 40,
+        "label": "浙大 P.40 · §2.3 分布函数与概率"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 2,
+        "label": "复习提纲 · P.2 跳跃点与概率计算"
+      }
+    },
+    {
+      "id": "fc_013",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "02",
+      "front": "<b>[是非高频坑 | 区间端点开闭性]</b><br>公式 $P(a<X\\le b)=F(b)-F(a)$ 对一切随机变量都成立吗？若把不等号改为 $P(a\\le X\\le b)$ 或 $P(a<X<b)$，对离散型和连续型有何不同？",
+      "back": "1. <b>左开右闭</b> $P(a<X\\le b)=F(b)-F(a)$ 对<b>一切</b>随机变量恒成立；<br>2. <b>连续型</b>因单点概率为 $0$，端点开闭不影响结果，四种区间概率均等于 $F(b)-F(a)$；<br>3. <b>离散型/混合型</b>对端点敏感：<br>• $P(a\\le X\\le b)=F(b)-F(a^-)$；<br>• $P(a<X<b)=F(b^-)-F(a)$；<br>• $P(a\\le X<b)=F(b^-)-F(a^-)$。",
+      "tags": [
+        "Ch2",
+        "区间概率",
+        "是非高频"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 55,
+        "printed_page": 40,
+        "label": "浙大 P.40 · §2.3 分布函数"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 2,
+        "label": "复习提纲 · P.2 概率计算"
+      }
+    },
+    {
+      "id": "fc_014",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "02",
+      "front": "<b>[是非高频坑 | 概率密度 $f(x)$ 的取值范围]</b><br>判断正误：<br>① 概率密度函数必须满足 $0\\le f(x)\\le 1$；<br>② $f(x_0)$ 表示随机变量 $X$ 取值 $x_0$ 的概率。",
+      "back": "<b>两句均错误！</b><br>1. 概率密度只需满足 $f(x)\\ge 0$ 与 $\\int_{-\\infty}^{+\\infty}f(x)\\,dx=1$，<b>完全可以大于 1</b>（例如 $U(0,0.5)$ 的密度为 $f(x)=2$）；<br>2. $f(x_0)$ 是概率的“线密度”而非概率本身，连续型单点概率恒为 $P(X=x_0)=0$；$f(x_0)\\,dx \\approx P(x_0<X\\le x_0+dx)$。",
+      "tags": [
+        "Ch2",
+        "概率密度",
+        "是非高频"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 57,
+        "printed_page": 42,
+        "label": "浙大 P.42 · §2.4 连续型随机变量"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 2,
+        "label": "复习提纲 · P.2 密度函数性质"
+      }
+    },
+    {
+      "id": "fc_015",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "02",
+      "front": "<b>[概念辨析 | 概率密度的唯一性]</b><br>改变连续型随机变量概率密度 $f(x)$ 在有限个点（甚至可列个点）处的函数值，是否会改变该随机变量的分布函数与概率？",
+      "back": "<b>不会改变！</b><br>因为分布函数 $F(x)=\\int_{-\\infty}^x f(t)\\,dt$ 由积分决定，修改有限个点（零测集）上的密度值不影响任何区间积分值。因此同一连续型随机变量的概率密度并不唯一（仅在连续点处唯一满足 $f(x)=F'(x)$）。",
+      "tags": [
+        "Ch2",
+        "概率密度",
+        "分布函数"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 58,
+        "printed_page": 43,
+        "label": "浙大 P.43 · §2.4 概率密度性质"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 2,
+        "label": "复习提纲 · P.2 分布函数与密度关系"
+      }
+    },
+    {
+      "id": "fc_016",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "02",
+      "front": "<b>[概念辨析 | 混合型随机变量]</b><br>一个随机变量是否“非离散即连续”？如何从分布函数 $F(x)$ 识别混合型随机变量？",
+      "back": "<b>不是“非离散即连续”！还存在混合型随机变量。</b><br>识别特征：其分布函数 $F(x)$ <b>既有光滑递增的连续段，又有跳跃间断点</b>（非纯阶梯函数，也非处处连续函数）。例如 $X=\\max(Y,0)$（其中 $Y\\sim N(0,1)$）在 $x=0$ 处有跳跃高度 $0.5$，在 $x>0$ 处连续。",
+      "tags": [
+        "Ch2",
+        "混合型随机变量",
+        "分布函数"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 56,
+        "printed_page": 41,
+        "label": "浙大 P.41 · §2.3 分布函数"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 1,
+        "label": "复习提纲 · P.1 随机变量分类"
+      }
+    },
+    {
+      "id": "fc_017",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "02",
+      "front": "<b>[高频考题坑 | 分布函数/密度的线性组合]</b><br>设 $F_1(x),F_2(x)$ 是两个分布函数，$f_1(x),f_2(x)$ 是两个概率密度，则 $aF_1(x)+bF_2(x)$ 仍是分布函数（或 $af_1+bf_2$ 仍是密度）的充要条件是什么？$F_1(x)F_2(x)$ 呢？",
+      "back": "1. <b>线性组合</b> $aF_1(x)+bF_2(x)$ 为分布函数（凸组合）的充分条件是 $a\\ge 0,\\ b\\ge 0$ 且 $a+b=1$（同理 $af_1+bf_2$ 需 $a,b\\ge 0,\\ a+b=1$）；<br>2. <b>乘积</b> $F_1(x)F_2(x)$ <b>必为分布函数</b>（即独立随机变量 $\\max(X_1,X_2)$ 的分布函数），但 $f_1(x)f_2(x)$ 一般<b>不是</b>一维概率密度（积分未必为 $1$）。",
+      "tags": [
+        "Ch2",
+        "分布函数",
+        "凸组合"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 55,
+        "printed_page": 40,
+        "label": "浙大 P.40 · §2.3 分布函数性质"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 2,
+        "label": "复习提纲 · P.2 分布函数与密度"
+      }
+    },
+    {
+      "id": "fc_018",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "02",
+      "front": "<b>[特征辨析 | 无记忆性]</b><br>哪些常见分布具有“无记忆性”？写出无记忆性的数学表达式，并说明它在寿命/排队题中的直观含义。",
+      "back": "<b>仅有两种常见分布具有无记忆性：</b><br>1. <b>连续型：指数分布 $E(\\lambda)$</b>：$P(X>s+t\\mid X>s)=P(X>t)\\ (s,t>0)$；<br>2. <b>离散型：几何分布 $Ge(p)$</b>：$P(X>m+n\\mid X>m)=P(X>n)\\ (m,n\\in\\mathbb{N}^+)$。<br><i>直观含义：元件已正常工作 $s$ 小时后，再继续工作超过 $t$ 小时的概率与全新元件完全相同（“不老化”）。</i>",
+      "tags": [
+        "Ch2",
+        "无记忆性",
+        "指数分布",
+        "几何分布"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 60,
+        "printed_page": 45,
+        "label": "浙大 P.45 · §2.4 指数分布无记忆性"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 2,
+        "label": "复习提纲 · P.2 常用分布性质"
+      }
+    },
+    {
+      "id": "fc_019",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "02",
+      "front": "<b>[定理辨析 | 泊松定理（泊松逼近）]</b><br>二项分布 $B(n,p)$ 何时可以用泊松分布 $P(\\lambda)$ 近似计算？参数 $\\lambda$ 如何取值？",
+      "back": "<b>适用条件</b>：当试验次数 $n$ 很大（一般 $n\\ge 20$）、单次成功概率 $p$ 很小（一般 $p\\le 0.05$）且乘积 $np=\\lambda$ 大小适中时，有：<br>$$C_n^k p^k (1-p)^{n-k} \\approx \\frac{\\lambda^k e^{-\\lambda}}{k!},\\quad \\lambda = np$$<br><i>典型场景：大批量产品中的极低次品率抽检、大量用户同时并发请求等。</i>",
+      "tags": [
+        "Ch2",
+        "泊松定理",
+        "二项分布"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 51,
+        "printed_page": 36,
+        "label": "浙大 P.36 · §2.2 泊松定理"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 2,
+        "label": "复习提纲 · P.2 常用分布相互关系"
+      }
+    },
+    {
+      "id": "fc_020",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "02",
+      "front": "<b>[方法辨析 | 函数分布 $Y=g(X)$ 的公式法陷阱]</b><br>求连续型随机变量函数 $Y=g(X)$ 的密度时，直接套用公式 $f_Y(y)=f_X(h(y))|h'(y)|$ 需要满足什么前提？对 $Y=X^2$ 能否直接套用？",
+      "back": "<b>公式法前提</b>：$g(x)$ 在 $X$ 的取值区间上必须<b>严格单调</b>且具有连续导数 $g'(x)\\ne 0$（存在唯一反函数 $x=h(y)$）。<br><b>对 $Y=X^2$ 不能直接套单调公式</b>（除非 $X\\ge 0$）：当 $X$ 可取正负值时，必须用<b>分布函数法</b>先写 $F_Y(y)=P(-\\sqrt{y}\\le X\\le \\sqrt{y})=F_X(\\sqrt{y})-F_X(-\\sqrt{y})\\ (y>0)$，再求导得 $f_Y(y)=\\frac{1}{2\\sqrt{y}}[f_X(\\sqrt{y})+f_X(-\\sqrt{y})]$。",
+      "tags": [
+        "Ch2",
+        "函数分布",
+        "分布函数法"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 67,
+        "printed_page": 52,
+        "label": "浙大 P.52 · §2.5 随机变量函数的分布"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 2,
+        "label": "复习提纲 · P.2 函数分布定理1"
+      }
+    },
+    {
+      "id": "fc_021",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "03",
+      "front": "<b>[是非高频坑 | 二维分布函数的矩形非负性]</b><br>一个二元函数 $F(x,y)$ 满足关于 $x,y$ 均单调不减、右连续，且满足边界极限 $0$ 和 $1$，它就一定是二维分布函数吗？",
+      "back": "<b>不一定！还必须满足第 4 条：矩形非负性！</b><br>对任意 $x_1<x_2,\\ y_1<y_2$，必须有：<br>$$P(x_1<X\\le x_2,\\ y_1<Y\\le y_2)=F(x_2,y_2)-F(x_2,y_1)-F(x_1,y_2)+F(x_1,y_1)\\ge 0$$<br><i>经典反例：阶跃面 $F(x,y)=1\\ (x+y\\ge 0)$，其它为 $0$，在矩形 $[-1,1]\\times[-1,1]$ 上该式等于 $1-1-1+0=-1<0$，不是分布函数！</i>",
+      "tags": [
+        "Ch3",
+        "二维分布函数",
+        "是非高频"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 77,
+        "printed_page": 62,
+        "label": "浙大 P.62 · §3.1 二维分布函数性质"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 4,
+        "label": "复习提纲 · P.4 二维分布函数性质"
+      }
+    },
+    {
+      "id": "fc_022",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "03",
+      "front": "<b>[概念辨析 | 联合分布与边缘分布的决定关系]</b><br>联合分布是否唯一决定边缘分布？反过来，已知两个边缘分布 $F_X(x)$ 和 $F_Y(y)$，能否唯一确定联合分布 $F(x,y)$？",
+      "back": "1. <b>联合 $\\Rightarrow$ 边缘：唯一确定</b>（离散求和、连续积分）；<br>2. <b>边缘 $\\not\\Rightarrow$ 联合：不能唯一确定</b>（除非额外已知 $X$ 与 $Y$ <b>相互独立</b>，此时 $F(x,y)=F_X(x)F_Y(y)$）。<br><i>例：两个边缘均为 $N(0,1)$ 的二维正态分布，相关系数 $\\rho\\in(-1,1)$ 不同则联合分布完全不同。</i>",
+      "tags": [
+        "Ch3",
+        "边缘分布",
+        "联合分布"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 81,
+        "printed_page": 66,
+        "label": "浙大 P.66 · §3.2 边缘分布"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 4,
+        "label": "复习提纲 · P.4 联合与边缘关系"
+      }
+    },
+    {
+      "id": "fc_023",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "03",
+      "front": "<b>[速判技巧 | 二维连续型独立性一眼识别]</b><br>给定二维联合密度 $f(x,y)$ 在区域 $D$ 上非零，如何快速判断 $X$ 与 $Y$ 是否相互独立？",
+      "back": "<b>两步必查（缺一不可）：</b><br>1. <b>看支撑域 $D$</b>：若 $D$ 不是坐标轴平行的矩形（或直积 $A\\times B$），如三角形 $0<x<y<1$ 或圆域 $x^2+y^2\\le 1$，则<b>必不独立</b>！<br>2. <b>看表达式能否因子分解</b>：在矩形域上，当且仅当 $f(x,y)=g(x)h(y)$（变量可分离）时相互独立。<br><i>例：$f(x,y)=x+y\\ (0<x,y<1)$ 虽是矩形域，但 $x+y$ 不可分解，故不独立。</i>",
+      "tags": [
+        "Ch3",
+        "独立性",
+        "支撑域"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 89,
+        "printed_page": 74,
+        "label": "浙大 P.74 · §3.4 相互独立的随机变量"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 5,
+        "label": "复习提纲 · P.5 独立性验证"
+      }
+    },
+    {
+      "id": "fc_024",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "03",
+      "front": "<b>[概念辨析 | 连续型条件分布的意义]</b><br>对连续型随机变量，$P(X=x)=0$，为什么仍可定义条件概率密度 $f_{Y\\mid X}(y\\mid x)=\\dfrac{f(x,y)}{f_X(x)}$？使用该公式有何前提？",
+      "back": "<b>前提</b>：必须在使边缘密度 $f_X(x)>0$ 的 $x$ 处定义。<br><b>本质</b>：它是通过极限 $P(Y\\le y\\mid x<X\\le x+\\Delta x)$ 当 $\\Delta x\\to 0^+$ 导出的；固定 $x$ 后，$f_{Y\\mid X}(y\\mid x)$ 作为 $y$ 的函数是一个标准的一维概率密度（对 $y$ 积分恒为 $1$）。",
+      "tags": [
+        "Ch3",
+        "条件密度",
+        "连续型"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 86,
+        "printed_page": 71,
+        "label": "浙大 P.71 · §3.3 条件分布"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 5,
+        "label": "复习提纲 · P.5 条件密度计算"
+      }
+    },
+    {
+      "id": "fc_025",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "03",
+      "front": "<b>[是非高频坑 | 边缘正态 vs 联合正态]</b><br>判断正误：<br>① 若 $(X,Y)$ 服从二维正态分布，则 $X$ 与 $Y$ 的边缘分布必为一维正态分布；<br>② 若 $X$ 与 $Y$ 的边缘分布均为一维正态分布，则 $(X,Y)$ 必服从二维正态分布。",
+      "back": "<b>① 正确，② 错误！</b><br>1. 二维正态的边缘分布必为 $N(\\mu_1,\\sigma_1^2)$ 和 $N(\\mu_2,\\sigma_2^2)$（与 $\\rho$ 无关）；<br>2. <b>边缘正态 $\\not\\Rightarrow$ 联合正态</b>（除非已知 $X$ 与 $Y$ 相互独立，独立正态必联合正态）。",
+      "tags": [
+        "Ch3",
+        "二维正态",
+        "是非高频"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 83,
+        "printed_page": 68,
+        "label": "浙大 P.68 · §3.2 二维正态边缘分布"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 5,
+        "label": "复习提纲 · P.5 二维正态性质"
+      }
+    },
+    {
+      "id": "fc_026",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "03",
+      "front": "<b>[是非高频坑 | 二维正态的独立与不相关]</b><br>在二维正态分布 $N(\\mu_1,\\mu_2,\\sigma_1^2,\\sigma_2^2,\\rho)$ 中，“$X$ 与 $Y$ 相互独立”与“$X$ 与 $Y$ 不相关（$\\rho=0$）”是什么关系？一般二维分布呢？",
+      "back": "1. <b>二维正态分布</b>：<b>相互独立 $\\iff$ 不相关（$\\rho=0$）</b>（充要条件，考场第一高频考点！）；<br>2. <b>一般二维分布</b>：相互独立 $\\Rightarrow$ 不相关，但<b>不相关 $\\not\\Rightarrow$ 相互独立</b>。",
+      "tags": [
+        "Ch3",
+        "二维正态",
+        "独立与不相关"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 90,
+        "printed_page": 75,
+        "label": "浙大 P.75 · §3.4 二维正态独立性"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 5,
+        "label": "复习提纲 · P.5 二维正态性质"
+      }
+    },
+    {
+      "id": "fc_027",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "03",
+      "front": "<b>[概念对比 | 独立随机变量的可加性]</b><br>若 $X$ 与 $Y$ 相互独立，哪些常见分布满足“同族可加性”（$X+Y$ 仍属于同族分布）？哪些<b>不满足</b>？",
+      "back": "<b>满足同族可加性：</b><br>• 二项分布（<b>必须同 $p$</b>）：$B(n_1,p)+B(n_2,p)\\sim B(n_1+n_2,p)$；<br>• 泊松分布：$P(\\lambda_1)+P(\\lambda_2)\\sim P(\\lambda_1+\\lambda_2)$；<br>• 正态分布：$N(\\mu_1,\\sigma_1^2)+N(\\mu_2,\\sigma_2^2)\\sim N(\\mu_1+\\mu_2,\\sigma_1^2+\\sigma_2^2)$；<br>• 卡方分布：$\\chi^2(n_1)+\\chi^2(n_2)\\sim \\chi^2(n_1+n_2)$。<br><b>不满足：</b>均匀分布（和为三角/梯形分布）、指数分布（同参数和为 Gamma/Erlang 分布）、$t$ 分布、$F$ 分布。",
+      "tags": [
+        "Ch3",
+        "可加性",
+        "常用分布"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 94,
+        "printed_page": 79,
+        "label": "浙大 P.79 · §3.5 正态与泊松可加性"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 5,
+        "label": "复习提纲 · P.5 泊松与正态可加性"
+      }
+    },
+    {
+      "id": "fc_028",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "03",
+      "front": "<b>[定理辨析 | 二维正态的线性变换]</b><br>若 $(X,Y)\\sim N(\\mu_1,\\mu_2,\\sigma_1^2,\\sigma_2^2,\\rho)$ 且 $X,Y$ <b>不独立</b>（$\\rho\\ne 0$），线性组合 $Z=aX+bY$（$a,b$ 不全为 $0$）是否仍服从正态分布？",
+      "back": "<b>仍然服从正态分布！不需要独立前提！</b><br>这是二维正态分布的核心性质：$Z=aX+bY \\sim N(a\\mu_1+b\\mu_2,\\ a^2\\sigma_1^2+b^2\\sigma_2^2+2ab\\rho\\sigma_1\\sigma_2)$。<br><i>注意：若仅知 $X,Y$ 各自正态但不知是否联合正态且不独立，则 $aX+bY$ 未必正态。</i>",
+      "tags": [
+        "Ch3",
+        "二维正态",
+        "线性变换"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 94,
+        "printed_page": 79,
+        "label": "浙大 P.79 · §3.5 正态线性组合"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 5,
+        "label": "复习提纲 · P.5 二维正态线性变换"
+      }
+    },
+    {
+      "id": "fc_029",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "03",
+      "front": "<b>[方法避坑 | 卷积公式的适用前提与定界]</b><br>用卷积公式 $f_{X+Y}(z)=\\int_{-\\infty}^{+\\infty} f_X(x)f_Y(z-x)\\,dx$ 求 $Z=X+Y$ 密度时，哪两个坑最容易失分？",
+      "back": "1. <b>独立性前提</b>：卷积公式仅适用于 $X$ 与 $Y$ <b>相互独立</b>的情形；若不独立，必须用通用积分 $\\int_{-\\infty}^{+\\infty} f(x,z-x)\\,dx$；<br>2. <b>积分上下限分段</b>：必须同时满足 $x\\in\\text{supp}(f_X)$ <b>且</b> $z-x\\in\\text{supp}(f_Y)$，求交集定出 $x$ 的上下限，并按 $z$ 的不同区间分段写出结果！",
+      "tags": [
+        "Ch3",
+        "卷积公式",
+        "定界"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 93,
+        "printed_page": 78,
+        "label": "浙大 P.78 · §3.5 卷积公式"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 5,
+        "label": "复习提纲 · P.5 X+Y卷积计算"
+      }
+    },
+    {
+      "id": "fc_030",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "04",
+      "front": "<b>[概念辨析 | 数学期望存在的充要条件]</b><br>所有随机变量都有数学期望吗？连续型随机变量期望 $E(X)$ 存在的充要条件是什么？举一个经典反例。",
+      "back": "<b>并非所有随机变量都有数学期望！</b><br>充要条件：积分 $\\int_{-\\infty}^{+\\infty} |x|f(x)\\,dx < +\\infty$（离散型要求级数 $\\sum |x_i|p_i$ <b>绝对收敛</b>）。<br><b>经典反例</b>：柯西（Cauchy）分布 $f(x)=\\dfrac{1}{\\pi(1+x^2)}$，因 $\\int_{-\\infty}^{+\\infty}\\frac{|x|}{1+x^2}\\,dx=+\\infty$，故<b>期望与方差均不存在</b>（切勿由对称性误答 $E(X)=0$！）。",
+      "tags": [
+        "Ch4",
+        "数学期望",
+        "柯西分布"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 107,
+        "printed_page": 92,
+        "label": "浙大 P.92 · §4.1 数学期望定义"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 6,
+        "label": "复习提纲 · P.6 数字特征"
+      }
+    },
+    {
+      "id": "fc_031",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "04",
+      "front": "<b>[是非第一坑 | 独立 vs 不相关]</b><br>如何反驳命题“若 $\\mathrm{Cov}(X,Y)=0$（不相关），则 $X$ 与 $Y$ 相互独立”？请给出两个最经典的考试反例。",
+      "back": "<b>不相关只表示无“线性”相关，但可以有强非线性关系！</b><br><b>反例 1</b>：$X\\sim N(0,1)$，$Y=X^2$。因 $E(X)=E(X^3)=0$，故 $\\mathrm{Cov}(X,Y)=E(X^3)-E(X)E(X^2)=0$，但 $Y$ 完全由 $X$ 决定，强烈不独立；<br><b>反例 2</b>：$(X,Y)$ 在单位圆 $x^2+y^2\\le 1$ 上服从均匀分布。由对称性 $\\mathrm{Cov}(X,Y)=0$，但支撑域非矩形，不独立。",
+      "tags": [
+        "Ch4",
+        "不相关vs独立",
+        "反例",
+        "是非高频"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 125,
+        "printed_page": 110,
+        "label": "浙大 P.110 · §4.3 相关系数与独立性"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 1,
+        "label": "复习提纲 · P.1 不相关与独立辨析"
+      }
+    },
+    {
+      "id": "fc_032",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "04",
+      "front": "<b>[定理辨析 | $|\\rho_{XY}|=1$ 的充要条件]</b><br>相关系数 $\\rho_{XY}$ 的取值范围是什么？$|\\rho_{XY}|=1$ 的充要条件是什么？",
+      "back": "1. <b>取值范围</b>：$-1\\le \\rho_{XY}\\le 1$（由 Cauchy–Schwarz 不等式保证）；<br>2. <b>充要条件</b>：$|\\rho_{XY}|=1 \\iff$ 存在常数 $a,b\\ (b\\ne 0)$，使得 $P(Y=a+bX)=1$（以概率 $1$ 呈线性关系）。<br>• $\\rho_{XY}=1$ 时 $b>0$（完全正线性相关）；$\\rho_{XY}=-1$ 时 $b<0$（完全负线性相关）。",
+      "tags": [
+        "Ch4",
+        "相关系数",
+        "是非高频"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 125,
+        "printed_page": 110,
+        "label": "浙大 P.110 · §4.3 相关系数性质"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 7,
+        "label": "复习提纲 · P.7 相关系数性质"
+      }
+    },
+    {
+      "id": "fc_033",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "04",
+      "front": "<b>[是非高频坑 | 期望乘积与方差可加的等价条件]</b><br>判断：等式 $E(XY)=E(X)E(Y)$ 和 $D(X+Y)=D(X)+D(Y)$ 成立，是否就能推出 $X$ 与 $Y$ 相互独立？",
+      "back": "<b>不能推出独立！它们仅等价于“不相关”！</b><br>以下 <b>5 条命题两两等价</b>（当方差有限且非零时）：<br>① $\\rho_{XY}=0$；② $\\mathrm{Cov}(X,Y)=0$；③ $E(XY)=E(X)E(Y)$；④ $D(X+Y)=D(X)+D(Y)$；⑤ $D(X-Y)=D(X)+D(Y)$。<br><i>独立是它们的充分条件，而非必要条件（二维正态除外）。</i>",
+      "tags": [
+        "Ch4",
+        "不相关等价条件",
+        "是非高频"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 125,
+        "printed_page": 110,
+        "label": "浙大 P.110 · §4.3 不相关等价定理"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 7,
+        "label": "复习提纲 · P.7 协方差与相关系数"
+      }
+    },
+    {
+      "id": "fc_034",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "04",
+      "front": "<b>[概念辨析 | $D(X)=0$ 的充要条件]</b><br>若随机变量 $X$ 满足 $D(X)=0$，能否说明 $X$ 一定是常数？准确表述是什么？",
+      "back": "<b>准确表述</b>：$D(X)=0 \\iff$ 存在常数 $C$（即 $C=E(X)$），使得 $P(X=C)=1$（称 $X$ <b>几乎处处为常数</b>）。<br><i>注意：允许在零概率事件上 $X\\ne C$，但概率意义下可视为常数。</i>",
+      "tags": [
+        "Ch4",
+        "方差性质",
+        "是非高频"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 118,
+        "printed_page": 103,
+        "label": "浙大 P.103 · §4.2 方差性质"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 7,
+        "label": "复习提纲 · P.7 方差性质"
+      }
+    },
+    {
+      "id": "fc_035",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "04",
+      "front": "<b>[计算高频坑 | $D(X-Y)$ 与 $D(aX+b)$ 的符号]</b><br>若 $X$ 与 $Y$ 相互独立，则 $D(X-Y)$ 等于 $D(X)-D(Y)$ 还是 $D(X)+D(Y)$？为什么？",
+      "back": "<b>等于 $D(X)+D(Y)$（绝不是相减）！</b><br>由 $D(aX+bY)=a^2D(X)+b^2D(Y)+2ab\\mathrm{Cov}(X,Y)$，取 $a=1, b=-1$ 且独立时 $\\mathrm{Cov}(X,Y)=0$，得：<br>$$D(X-Y)=1^2D(X)+(-1)^2D(Y)=D(X)+D(Y)$$<br><i>直观理解：两个独立随机量的差，不确定性（波动）会叠加而非抵消。</i>",
+      "tags": [
+        "Ch4",
+        "方差计算",
+        "易错点"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 118,
+        "printed_page": 103,
+        "label": "浙大 P.103 · §4.2 方差性质"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 7,
+        "label": "复习提纲 · P.7 方差性质"
+      }
+    },
+    {
+      "id": "fc_036",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "04",
+      "front": "<b>[是非高频坑 | $E(g(X))$ 与 $g(E(X))$]</b><br>一般而言，$E(X^2)$ 是否等于 $(E(X))^2$？$E(1/X)$ 是否等于 $1/E(X)$？",
+      "back": "<b>一般均不相等！只有线性函数才满足 $E(aX+b)=aE(X)+b$。</b><br>• 由 $D(X)=E(X^2)-(E(X))^2 \\ge 0$，恒有 $E(X^2)\\ge (E(X))^2$，等号仅当 $D(X)=0$ 时成立；<br>• 一般非线性函数应按 $E(g(X))=\\int g(x)f(x)\\,dx$（或求和）直接计算，切勿把 $E$ 随意移入非线性函数内部！",
+      "tags": [
+        "Ch4",
+        "数学期望",
+        "是非高频"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 110,
+        "printed_page": 95,
+        "label": "浙大 P.95 · §4.1 随机变量函数的期望"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 6,
+        "label": "复习提纲 · P.6 E(g(X))计算"
+      }
+    },
+    {
+      "id": "fc_037",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "04",
+      "front": "<b>[定理辨析 | 独立随机变量函数的独立性]</b><br>若 $X$ 与 $Y$ 相互独立，$g(\\cdot)$ 与 $h(\\cdot)$ 为连续函数，则 $g(X)$ 与 $h(Y)$ 是否一定相互独立？",
+      "back": "<b>一定相互独立！</b><br>由此立得常用推论：若 $X,Y$ 独立，则 $E[g(X)h(Y)]=E[g(X)]\\cdot E[h(Y)]$（如 $E(X^2 Y^3)=E(X^2)E(Y^3)$，$E(e^{t(X+Y)})=E(e^{tX})E(e^{tY})$）。",
+      "tags": [
+        "Ch4",
+        "独立性",
+        "期望乘法"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 113,
+        "printed_page": 98,
+        "label": "浙大 P.98 · §4.1 期望性质"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 7,
+        "label": "复习提纲 · P.7 期望性质"
+      }
+    },
+    {
+      "id": "fc_038",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "04",
+      "front": "<b>[概念辨析 | 标准化随机变量的分布]</b><br>对任意具有有限期望 $\\mu$ 和正方差 $\\sigma^2$ 的随机变量 $X$，作标准化 $X^*=\\dfrac{X-\\mu}{\\sigma}$，则 $X^*$ 一定服从标准正态分布 $N(0,1)$ 吗？",
+      "back": "<b>不一定！</b><br>标准化只能保证 $E(X^*)=0$ 且 $D(X^*)=1$，<b>不改变原分布的形状</b>：<br>• 仅当 $X$ 本身服从正态分布 $N(\\mu,\\sigma^2)$ 时，$X^*$ 才精确服从 $N(0,1)$；<br>• 若 $X$ 为均匀分布或指数分布，标准化后仍为均匀分布或平移缩放后的指数分布。",
+      "tags": [
+        "Ch4",
+        "标准化",
+        "正态分布"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 119,
+        "printed_page": 104,
+        "label": "浙大 P.104 · §4.2 标准化随机变量"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 7,
+        "label": "复习提纲 · P.7 方差性质"
+      }
+    },
+    {
+      "id": "fc_039",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "05",
+      "front": "<b>[概念辨析 | 切比雪夫不等式的适用条件与特点]</b><br>切比雪夫（Chebyshev）不等式对随机变量的分布类型有要求吗？它给出的概率界精确吗？",
+      "back": "1. <b>适用条件极宽</b>：<b>无需知道具体分布</b>，只要随机变量 $X$ 具有有限的期望 $E(X)$ 和方差 $D(X)$ 即可使用；<br>2. <b>特点</b>：给出的界（上界 $\\frac{D(X)}{\\varepsilon^2}$ 或下界 $1-\\frac{D(X)}{\\varepsilon^2}$）是<b>保守估计</b>（往往不如中心极限定理精确），但绝对严格成立。",
+      "tags": [
+        "Ch5",
+        "切比雪夫不等式",
+        "适用条件"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 136,
+        "printed_page": 121,
+        "label": "浙大 P.121 · §5.1 切比雪夫不等式"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 7,
+        "label": "复习提纲 · P.7 Chebyshev不等式"
+      }
+    },
+    {
+      "id": "fc_040",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "05",
+      "front": "<b>[概念辨析 | 依概率收敛与大数定律的本质]</b><br>大数定律说 $\\bar{X}_n \\xrightarrow{P} \\mu$，这是否意味着只要 $n$ 足够大，样本均值 $\\bar{X}_n$ 就一定严格等于 $\\mu$？",
+      "back": "<b>不是！依概率收敛的准确含义是：</b><br>对任意 $\\varepsilon>0$，$\\lim_{n\\to\\infty}P(|\\bar{X}_n-\\mu|<\\varepsilon)=1$（或 $P(|\\bar{X}_n-\\mu|\\ge\\varepsilon)\\to 0$）。<br>它允许个别样本轨迹出现偏差，但偏差超过 $\\varepsilon$ 的<b>概率</b>随 $n\\to\\infty$ 趋于 $0$。",
+      "tags": [
+        "Ch5",
+        "大数定律",
+        "依概率收敛"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 136,
+        "printed_page": 121,
+        "label": "浙大 P.121 · §5.1 大数定律"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 7,
+        "label": "复习提纲 · P.7 大数定律"
+      }
+    },
+    {
+      "id": "fc_041",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "05",
+      "front": "<b>[定理对比 | 辛钦大数定律 vs 切比雪夫大数定律]</b><br>辛钦（Khinchin）大数定律与切比雪夫大数定律的条件有何核心区别？",
+      "back": "1. <b>切比雪夫大数定律</b>：不要求同分布，但要求独立、方差存在且<b>一致有界</b>（$D(X_i)\\le C$）；<br>2. <b>辛钦大数定律</b>：要求<b>独立同分布（i.i.d.）</b>，且<b>只需数学期望 $E(X_i)=\\mu$ 存在即可，不要求方差存在</b>！<br><i>伯努利大数定律（频率依概率收敛于概率 $p$）是它们的特例。</i>",
+      "tags": [
+        "Ch5",
+        "辛钦大数定律",
+        "条件对比"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 137,
+        "printed_page": 122,
+        "label": "浙大 P.122 · §5.1 辛钦大数定律"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 7,
+        "label": "复习提纲 · P.7 大数定律"
+      }
+    },
+    {
+      "id": "fc_042",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "05",
+      "front": "<b>[定理辨析 | 中心极限定理的适用条件]</b><br>独立同分布中心极限定理（Lévy–Lindeberg CLT）要求总体服从正态分布吗？需要什么条件？",
+      "back": "<b>完全不要求总体正态！</b><br>只需满足：① $X_1,X_2,\\dots,X_n$ <b>独立同分布</b>；② 具有有限的数学期望 $\\mu$ 与<b>有限且非零的方差 $\\sigma^2>0$</b>。<br>当 $n$ 充分大时，$\\sum X_i$ 与 $\\bar{X}$ 均近似服从正态分布（<b>依分布收敛</b>）。",
+      "tags": [
+        "Ch5",
+        "中心极限定理",
+        "适用条件"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 139,
+        "printed_page": 124,
+        "label": "浙大 P.124 · §5.2 独立同分布CLT"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 7,
+        "label": "复习提纲 · P.7 中心极限定理"
+      }
+    },
+    {
+      "id": "fc_043",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "05",
+      "front": "<b>[题型分工 | 切比雪夫 vs CLT 估样本量]</b><br>如复习提纲例 6：已知 $E(X_i)=1, D(X_i)=2$，求使 $P(|\\bar{X}_n-1|\\le 0.1)\\ge 0.9$ 的最小样本量 $n$，用切比雪夫不等式和用 CLT 算出的 $n$ 哪个更小、更实用？",
+      "back": "<b>CLT 算出的 $n$ 远小于切比雪夫！</b><br>• 切比雪夫：$1-\\frac{2/n}{0.01}\\ge 0.9 \\Rightarrow n\\ge 2000$（过于保守）；<br>• 中心极限定理：$2\\Phi(\\frac{0.1\\sqrt{n}}{\\sqrt{2}})-1\\ge 0.9 \\Rightarrow \\frac{0.1\\sqrt{n}}{\\sqrt{2}}\\ge 1.645 \\Rightarrow n\\ge 542$。<br><i>审题注意看清题目指定用哪种方法！</i>",
+      "tags": [
+        "Ch5",
+        "提纲例6",
+        "切比雪夫vsCLT"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 141,
+        "printed_page": 126,
+        "label": "浙大 P.126 · §5.2 中心极限定理应用"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 7,
+        "label": "复习提纲 · P.7 例6 最小样本量"
+      }
+    },
+    {
+      "id": "fc_044",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "06",
+      "front": "<b>[概念辨析 | 简单随机样本]</b><br>数理统计中“来自总体 $X$ 的简单随机样本 $X_1,X_2,\\dots,X_n$”必须满足哪两条性质？",
+      "back": "<b>独立同分布（i.i.d.）：</b><br>1. <b>独立性</b>：$X_1,\\dots,X_n$ 相互独立；<br>2. <b>代表性（同分布）</b>：每个 $X_i$ 都与总体 $X$ 具有完全相同的分布。<br><i>推论：样本的联合密度（分布律）等于总体密度（分布律）的连乘积 $\\prod_{i=1}^n f(x_i)$。</i>",
+      "tags": [
+        "Ch6",
+        "简单随机样本",
+        "基本概念"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 147,
+        "printed_page": 132,
+        "label": "浙大 P.132 · §6.1 随机样本"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 7,
+        "label": "复习提纲 · P.7 统计量与样本"
+      }
+    },
+    {
+      "id": "fc_045",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "06",
+      "front": "<b>[是非高频坑 | 统计量的硬性红线]</b><br>设 $X_1,\\dots,X_n$ 来自 $N(\\mu,\\sigma^2)$。若 $\\mu$ 已知、$\\sigma^2$ 未知，判断下列哪些是统计量：<br>① $\\bar{X}-\\mu$；② $\\dfrac{\\bar{X}-\\mu}{\\sigma}$；③ $\\sum_{i=1}^n (X_i-\\mu)^2$；④ $S^2$。",
+      "back": "<b>铁律：统计量是样本的函数，且绝不能含有任何“未知参数”！</b><br>• ① $\\bar{X}-\\mu$：<b>是</b>（$\\mu$ 已知）；<br>• ② $\\dfrac{\\bar{X}-\\mu}{\\sigma}$：<b>不是</b>（含未知参数 $\\sigma$）；<br>• ③ $\\sum(X_i-\\mu)^2$：<b>是</b>（$\\mu$ 已知）；<br>• ④ $S^2$：<b>是</b>（仅含样本）。",
+      "tags": [
+        "Ch6",
+        "统计量",
+        "是非高频"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 154,
+        "printed_page": 139,
+        "label": "浙大 P.139 · §6.3 统计量定义"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 7,
+        "label": "复习提纲 · P.7 统计量定义"
+      }
+    },
+    {
+      "id": "fc_046",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "06",
+      "front": "<b>[概念辨析 | 修正样本方差为何除以 $n-1$]</b><br>样本方差 $S^2=\\dfrac{1}{n-1}\\sum_{i=1}^n (X_i-\\bar{X})^2$ 为什么分母是 $n-1$ 而不是 $n$？",
+      "back": "1. <b>无偏性</b>：因 $\\sum(X_i-\\bar{X})=0$ 存在 $1$ 个线性约束，自由度损失 $1$，计算得 $E\\left[\\sum(X_i-\\bar{X})^2\\right]=(n-1)\\sigma^2$，故除以 $n-1$ 才能使 $E(S^2)=\\sigma^2$（无偏）；<br>2. 若除以 $n$ 得样本二阶中心矩 $B_2=\\frac{n-1}{n}S^2$，则 $E(B_2)=\\frac{n-1}{n}\\sigma^2 < \\sigma^2$，是<b>有偏</b>的（但渐近无偏）。",
+      "tags": [
+        "Ch6",
+        "样本方差",
+        "自由度"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 155,
+        "printed_page": 140,
+        "label": "浙大 P.140 · §6.3 常用统计量"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 8,
+        "label": "复习提纲 · P.8 抽样分布"
+      }
+    },
+    {
+      "id": "fc_047",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "06",
+      "front": "<b>[是非高频坑 | Fisher 定理的适用范围]</b><br>判断正误：“对任意总体 $X$，样本均值 $\\bar{X}$ 与样本方差 $S^2$ 总是相互独立的。”",
+      "back": "<b>错误！</b><br><b>$\\bar{X}$ 与 $S^2$ 相互独立是正态总体的特征性质</b>（Fisher 定理：当且仅当总体服从正态分布时，$\\bar{X}$ 与 $S^2$ 相互独立）。非正态总体下两者一般不独立！",
+      "tags": [
+        "Ch6",
+        "Fisher定理",
+        "是非高频"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 160,
+        "printed_page": 145,
+        "label": "浙大 P.145 · §6.3 正态总体抽样分布"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 8,
+        "label": "复习提纲 · P.8 正态总体抽样分布"
+      }
+    },
+    {
+      "id": "fc_048",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "06",
+      "front": "<b>[查表避坑 | 上 $\\alpha$ 分位点的定义方向]</b><br>浙大五版教材与上海大学试卷中，记号 $z_\\alpha,\\ t_\\alpha(n),\\ \\chi^2_\\alpha(n),\\ F_\\alpha(m,n)$ 表示左尾面积为 $\\alpha$ 还是右尾面积为 $\\alpha$？",
+      "back": "<b>全部统一为“上 $\\alpha$ 分位点”（右尾面积为 $\\alpha$）！</b><br>即满足 $P(X > x_\\alpha) = \\alpha$（等价于 $F(x_\\alpha)=1-\\alpha$）。<br><i>例：$z_{0.05}=1.645$ 意味着 $\\Phi(1.645)=0.95$；双侧置信区间 $1-\\alpha$ 查的是 $\\alpha/2$ 分位点。</i>",
+      "tags": [
+        "Ch6",
+        "上α分位点",
+        "查表"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 156,
+        "printed_page": 141,
+        "label": "浙大 P.141 · §6.3 上α分位点"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 8,
+        "label": "复习提纲 · P.8 分位点查表"
+      }
+    },
+    {
+      "id": "fc_049",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "06",
+      "front": "<b>[形态对比 | $t(n)$ 分布 vs 标准正态 $N(0,1)$]</b><br>$t(n)$ 分布与标准正态分布 $N(0,1)$ 在图形和分位点上有什么异同？",
+      "back": "1. <b>相同点</b>：密度曲线均关于 $y$ 轴对称（单峰钟形，$t_{1-\\alpha}(n)=-t_\\alpha(n)$）；<br>2. <b>不同点</b>：$t(n)$ 比 $N(0,1)$ <b>峰更低、尾部更厚</b>，因此在同一 $\\alpha<0.5$ 下有 $t_\\alpha(n) > z_\\alpha$；<br>3. <b>极限关系</b>：当自由度 $n\\to\\infty$ 时（实际 $n>45$），$t(n)$ 近似等于 $N(0,1)$。",
+      "tags": [
+        "Ch6",
+        "t分布",
+        "标准正态"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 157,
+        "printed_page": 142,
+        "label": "浙大 P.142 · §6.3 t分布性质"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 8,
+        "label": "复习提纲 · P.8 t分布性质"
+      }
+    },
+    {
+      "id": "fc_050",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "07",
+      "front": "<b>[概念辨析 | 估计量 vs 估计值]</b><br>点估计中，“估计量 $\\hat{\\theta}(X_1,\\dots,X_n)$”与“估计值 $\\hat{\\theta}(x_1,\\dots,x_n)$”有什么本质区别？写答题结果时应写大写 $X_i$ 还是小写 $x_i$？",
+      "back": "1. <b>估计量</b> $\\hat{\\theta}(X_1,\\dots,X_n)$ 是统计量，本质是<b>随机变量</b>（有期望和方差）；<br>2. <b>估计值</b> $\\hat{\\theta}(x_1,\\dots,x_n)$ 是代入具体样本观测值算出的<b>实数</b>。<br><i>书写规范：题目问“求估计量”必须写大写 $\\bar{X}, X_{(n)}$；问“求估计值”写小写或具体数字！</i>",
+      "tags": [
+        "Ch7",
+        "点估计",
+        "书写规范"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 166,
+        "printed_page": 151,
+        "label": "浙大 P.151 · §7.1 点估计"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 8,
+        "label": "复习提纲 · P.8 参数点估计"
+      }
+    },
+    {
+      "id": "fc_051",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "07",
+      "front": "<b>[是非高频坑 | $S^2$ 无偏 vs $S$ 有偏]</b><br>已知修正样本方差 $S^2$ 是总体方差 $\\sigma^2$ 的无偏估计，那么样本标准差 $S=\\sqrt{S^2}$ 是否是总体标准差 $\\sigma$ 的无偏估计？",
+      "back": "<b>不是！$S$ 是 $\\sigma$ 的有偏估计，且系统偏小（$E(S) < \\sigma$）！</b><br><b>秒证</b>：对非常数随机变量 $S$，$D(S)=E(S^2)-[E(S)]^2 > 0$，又 $E(S^2)=\\sigma^2$，故 $[E(S)]^2 < \\sigma^2 \\Rightarrow E(S) < \\sigma$。<br><i>一般地，无偏性不具有非线性变换不变性！</i>",
+      "tags": [
+        "Ch7",
+        "无偏性",
+        "是非高频"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 175,
+        "printed_page": 160,
+        "label": "浙大 P.160 · §7.3 无偏性"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 8,
+        "label": "复习提纲 · P.8 无偏估计"
+      }
+    },
+    {
+      "id": "fc_052",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "07",
+      "front": "<b>[概念辨析 | 有效性的比较前提]</b><br>若两个估计量满足 $D(\\hat{\\theta}_1) < D(\\hat{\\theta}_2)$，就能说 $\\hat{\\theta}_1$ 比 $\\hat{\\theta}_2$ 更有效吗？",
+      "back": "<b>不能！必须先验证两者都是 $\\theta$ 的无偏估计！</b><br>反例：常数估计量 $\\hat{\\theta}_1\\equiv 0$ 的方差 $D(\\hat{\\theta}_1)=0$ 最小，但它是严重有偏的，毫无意义。<br><i>此外，提纲例 9：对线性无偏估计 $\\sum a_i X_i$（$\\sum a_i=1$），由柯西不等式知 $a_i=\\frac{1}{n}$（即 $\\bar{X}$）方差最小、最有效。</i>",
+      "tags": [
+        "Ch7",
+        "有效性",
+        "提纲例9"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 176,
+        "printed_page": 161,
+        "label": "浙大 P.161 · §7.3 有效性"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 9,
+        "label": "复习提纲 · P.9 例9 线性无偏与有效"
+      }
+    },
+    {
+      "id": "fc_053",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "07",
+      "front": "<b>[概念辨析 | 无偏性 vs 相合性（一致性）]</b><br>无偏估计一定是相合估计吗？相合估计一定是无偏估计吗？如何快速证明一个估计量是相合的？",
+      "back": "<b>两者互不蕴含！</b><br>• <b>无偏 $\\not\\Rightarrow$ 相合</b>：如 $\\hat{\\mu}=X_1$（只用第一个样本）恒无偏，但 $D(X_1)=\\sigma^2\\not\\to 0$，不相合；<br>• <b>相合 $\\not\\Rightarrow$ 无偏</b>：如 $B_2=\\frac{n-1}{n}S^2$ 有偏，但 $n\\to\\infty$ 时依概率收敛于 $\\sigma^2$，是相合的。<br><b>快速判定充分条件</b>：若 $\\lim_{n\\to\\infty}E(\\hat{\\theta}_n)=\\theta$（无偏或渐近无偏）<b>且</b> $\\lim_{n\\to\\infty}D(\\hat{\\theta}_n)=0$，由切比雪夫不等式立得相合！",
+      "tags": [
+        "Ch7",
+        "相合性",
+        "无偏性"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 177,
+        "printed_page": 162,
+        "label": "浙大 P.162 · §7.3 相合性"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 8,
+        "label": "复习提纲 · P.8 相合估计"
+      }
+    },
+    {
+      "id": "fc_054",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "07",
+      "front": "<b>[方法对比 | 矩估计 vs 最大似然估计（MLE）]</b><br>矩估计和最大似然估计一定都是无偏估计吗？两者结果一定相同吗？MLE 有哪条极其好用的“不变性”？",
+      "back": "1. <b>未必无偏</b>：例如正态总体方差的矩估计和 MLE 都是 $B_2=\\frac{1}{n}\\sum(X_i-\\bar{X})^2$，是有偏估计；<br>2. <b>结果未必相同</b>：如 $U(0,\\theta)$ 矩估计为 $2\\bar{X}$，MLE 为 $X_{(n)}$；<br>3. <b>MLE 不变性</b>：若 $\\hat{\\theta}_L$ 是 $\\theta$ 的 MLE，且 $g(\\theta)$ 单调（或单值函数），则 $g(\\hat{\\theta}_L)$ 就是 $g(\\theta)$ 的 MLE（如先求 $\\hat{\\sigma}^2_L$ 再直接开方得 $\\hat{\\sigma}_L$）。",
+      "tags": [
+        "Ch7",
+        "矩估计",
+        "MLE不变性"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 171,
+        "printed_page": 156,
+        "label": "浙大 P.156 · §7.1 最大似然估计不变性"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 8,
+        "label": "复习提纲 · P.8 点估计方法"
+      }
+    },
+    {
+      "id": "fc_055",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "07",
+      "front": "<b>[计算第一坑 | 边界型 / 单调型 MLE]</b><br>当密度函数的支撑域（定义域）含有未知参数 $\\theta$（如 $U(0,\\theta)$ 或提纲例 8：$f(x;\\theta)=\\frac{2x}{\\theta^2},\\ 0<x<\\theta$）时，求 MLE 为何不能直接令 $\\dfrac{d\\ln L}{d\\theta}=0$？",
+      "back": "<b>因为似然函数在可行域上严格单调、没有驻点！</b><br><b>标准 3 步解法</b>：<br>1. 写出含指示条件的似然函数：$L(\\theta)=\\prod f(x_i;\\theta)$，条件为 $\\theta\\ge \\max_i x_i = x_{(n)}$（若 $x>\\theta$ 则 $\\theta\\le x_{(1)}$）；<br>2. 观察单调性：如 $L(\\theta)\\propto \\theta^{-2n}$ 关于 $\\theta$ <b>严格递减</b>；<br>3. 极值落在端点：取可行域下界 $\\hat{\\theta}_L = X_{(n)}$（若单调递增则取上界 $X_{(1)}$）。",
+      "tags": [
+        "Ch7",
+        "边界型MLE",
+        "提纲例8"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 171,
+        "printed_page": 156,
+        "label": "浙大 P.156 · §7.1 最大似然估计例7"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 9,
+        "label": "复习提纲 · P.9 例8 边界型MLE"
+      }
+    },
+    {
+      "id": "fc_056",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "07",
+      "front": "<b>[是非第一坑 | 置信区间的概率含义]</b><br>某次抽样算得 $\\mu$ 的 $95\\%$ 置信区间为 $[6.1, 6.9]$。判断正误：<br>① “未知参数 $\\mu$ 落入 $[6.1, 6.9]$ 的概率为 $0.95$”；<br>② “若重复独立抽样构造大量随机置信区间，约有 $95\\%$ 的区间会覆盖真值 $\\mu$”。",
+      "back": "<b>① 错误，② 正确！</b><br>未知参数 $\\mu$ 是<b>确定常数</b>而非随机变量，一旦算出具体区间 $[6.1,6.9]$，$\\mu$ 要么在里面（概率 $1$），要么不在（概率 $0$）。<br>$1-\\alpha$ 是<b>随机区间 $[\\hat{\\theta}_L(X), \\hat{\\theta}_U(X)]$ 覆盖固定真值 $\\theta$ 的概率</b>！",
+      "tags": [
+        "Ch7",
+        "置信区间",
+        "是非高频"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 179,
+        "printed_page": 164,
+        "label": "浙大 P.164 · §7.4 置信区间含义"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 9,
+        "label": "复习提纲 · P.9 区间估计"
+      }
+    },
+    {
+      "id": "fc_057",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "07",
+      "front": "<b>[概念辨析 | 置信区间长度（精度）的影响因素]</b><br>对正态总体均值 $\\mu$ 的置信区间 $\\bar{X}\\pm \\frac{\\sigma}{\\sqrt{n}}z_{\\alpha/2}$：<br>① 样本量 $n$ 不变，提高置信度 $1-\\alpha$，区间长度如何变化？<br>② 置信度不变，增大样本量 $n$，区间长度如何变化？",
+      "back": "1. <b>提高置信度 $1-\\alpha$</b> $\\Rightarrow \\alpha\\downarrow \\Rightarrow z_{\\alpha/2}\\uparrow \\Rightarrow$ <b>区间变宽（精度降低）</b>；<br>2. <b>增大样本量 $n$</b> $\\Rightarrow \\frac{1}{\\sqrt{n}}\\downarrow \\Rightarrow$ <b>区间变窄（精度提高）</b>。<br><i>结论：要同时提高可靠度与精度，唯一办法是增大样本容量 $n$！</i>",
+      "tags": [
+        "Ch7",
+        "置信区间长度",
+        "精密度与可靠度"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 181,
+        "printed_page": 166,
+        "label": "浙大 P.166 · §7.5 置信区间精度"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 9,
+        "label": "复习提纲 · P.9 区间估计"
+      }
+    },
+    {
+      "id": "fc_058",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "08",
+      "front": "<b>[假设检验铁律 | $H_0$ 与 $H_1$ 如何设定]</b><br>建立原假设 $H_0$ 与备择假设 $H_1$ 时，哪条硬性规则绝不能违反？如何决定把题目关注的主张放 $H_0$ 还是 $H_1$？",
+      "back": "1. <b>铁律：等号“$=$”必须包含在原假设 $H_0$ 中</b>（$H_0:\\mu=\\mu_0$、$\\mu\\le\\mu_0$ 或 $\\mu\\ge\\mu_0$，否则无法在 $\\theta=\\theta_0$ 处计算临界值！）；<br>2. <b>保护原假设原则</b>：通常把传统状态/无显著变化放在 $H_0$，把需要充分证据才能证实的新断言（如“显著提高”“超过 6 万元”）放在备择假设 $H_1$。",
+      "tags": [
+        "Ch8",
+        "原假设H0",
+        "是非高频"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 197,
+        "printed_page": 182,
+        "label": "浙大 P.182 · §8.1 假设检验基本概念"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 9,
+        "label": "复习提纲 · P.9 假设检验5步法"
+      }
+    },
+    {
+      "id": "fc_059",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "08",
+      "front": "<b>[是非高频坑 | “接受 $H_0$”的真实含义]</b><br>当检验统计量未落入拒绝域时，我们做出“接受 $H_0$（不拒绝 $H_0$）”的结论，这是否意味着我们证明了 $H_0$ 一定正确？",
+      "back": "<b>不是！</b><br>假设检验基于<b>小概率反证法</b>：<br>• 拒绝 $H_0$：有充分统计证据表明 $H_0$ 不成立（犯错概率被控制在 $\\alpha$ 以下）；<br>• 接受 $H_0$：仅表示<b>当前样本没有足够证据推翻 $H_0$</b>（此时若犯第二类错误，其概率 $\\beta$ 通常未知且可能较大）。",
+      "tags": [
+        "Ch8",
+        "假设检验逻辑",
+        "是非高频"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 198,
+        "printed_page": 183,
+        "label": "浙大 P.183 · §8.1 显著性检验"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 9,
+        "label": "复习提纲 · P.9 假设检验"
+      }
+    },
+    {
+      "id": "fc_060",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "08",
+      "front": "<b>[概念辨析 | 第一类错误 $\\alpha$ 与第二类错误 $\\beta$]</b><br>准确写出假设检验中两类错误的条件概率定义及中文简称（弃真 / 取伪）。",
+      "back": "1. <b>第一类错误（弃真错误）</b>：$H_0$ 实际上为真，却错误地拒绝了 $H_0$，概率为：<br>$$\\alpha = P(\\text{拒绝 }H_0 \\mid H_0\\text{ 为真}) = P(T\\in W \\mid H_0)$$<br>2. <b>第二类错误（取伪错误）</b>：$H_0$ 实际上为假，却错误地接受了 $H_0$，概率为：<br>$$\\beta = P(\\text{接受 }H_0 \\mid H_0\\text{ 为假}) = P(T\\in \\bar{W} \\mid H_1)$$",
+      "tags": [
+        "Ch8",
+        "两类错误",
+        "弃真取伪"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 199,
+        "printed_page": 184,
+        "label": "浙大 P.184 · §8.1 两类错误"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 9,
+        "label": "复习提纲 · P.9 两类错误"
+      }
+    },
+    {
+      "id": "fc_061",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "08",
+      "front": "<b>[是非高频坑 | $\\alpha$ 与 $\\beta$ 的关系]</b><br>判断正误：<br>① 犯两类错误的概率之和恒满足 $\\alpha+\\beta=1$；<br>② 样本量 $n$ 固定时，缩小 $\\alpha$ 可以同时使 $\\beta$ 也缩小。",
+      "back": "<b>两句均错误！</b><br>1. $\\alpha$ 与 $\\beta$ 是在<b>不同条件</b>（$H_0$ 为真 vs $H_1$ 为真）下的条件概率，一般 $\\alpha+\\beta\\ne 1$；<br>2. 样本量 $n$ 固定时，<b>$\\alpha$ 与 $\\beta$ 此消彼长</b>：减小 $\\alpha$ 会使拒绝域缩小，导致 $\\beta$ 增大！只有<b>增大样本量 $n$</b> 才能同时减小 $\\alpha$ 和 $\\beta$。",
+      "tags": [
+        "Ch8",
+        "两类错误",
+        "是非高频"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 199,
+        "printed_page": 184,
+        "label": "浙大 P.184 · §8.1 两类错误权衡"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 9,
+        "label": "复习提纲 · P.9 两类错误"
+      }
+    },
+    {
+      "id": "fc_062",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "08",
+      "front": "<b>[概念辨析 | 显著性检验原则]</b><br>为什么常规假设检验只事先给定 $\\alpha$（如 $0.05$）而不直接限定 $\\beta$？",
+      "back": "因为 $H_1$ 通常是复合假设（如 $\\mu\\ne\\mu_0$），$\\beta(\\mu)$ 依赖于未知的真实参数值，无法预先固定。<br>因此采用<b>显著性检验（Neyman–Pearson 原则）</b>：<b>优先控制第一类错误概率不超过 $\\alpha$</b>，在此前提下选择功效最大（$\\beta$ 最小）的拒绝域。",
+      "tags": [
+        "Ch8",
+        "显著性检验",
+        "NP原则"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 200,
+        "printed_page": 185,
+        "label": "浙大 P.185 · §8.1 显著性检验"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 9,
+        "label": "复习提纲 · P.9 显著性水平"
+      }
+    },
+    {
+      "id": "fc_063",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "08",
+      "front": "<b>[易混对比 | 双侧检验 vs 单侧检验]</b><br>同一显著性水平 $\\alpha=0.05$ 下，双侧 $Z$ 检验与右侧 $Z$ 检验的临界值分别是多少？若样本均值落入单侧拒绝域，是否一定落入双侧拒绝域？",
+      "back": "• 双侧检验：$W=\\{|Z|\\ge z_{0.025}=1.96\\}$；<br>• 右侧检验：$W=\\{Z\\ge z_{0.05}=1.645\\}$。<br><b>不一定！</b>若观测值 $Z_0=1.80$，则 $1.645 < 1.80 < 1.96$，右侧检验<b>拒绝 $H_0$</b>，但双侧检验<b>不拒绝 $H_0$</b>（单侧检验把全部 $\\alpha$ 集中在一侧，检测单向偏移更灵敏）。",
+      "tags": [
+        "Ch8",
+        "单双侧检验",
+        "临界值"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 202,
+        "printed_page": 187,
+        "label": "浙大 P.187 · §8.2 单双侧检验"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 9,
+        "label": "复习提纲 · P.9 拒绝域形式"
+      }
+    },
+    {
+      "id": "fc_064",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "08",
+      "front": "<b>[定理辨析 | 置信区间与双侧假设检验的对偶性]</b><br>在显著性水平 $\\alpha$ 下检验 $H_0:\\theta=\\theta_0\\ \\text{vs}\\ H_1:\\theta\\ne\\theta_0$，与求 $\\theta$ 的 $1-\\alpha$ 双侧置信区间之间有什么等价关系？",
+      "back": "<b>完全对偶等价：</b><br>• $\\theta_0$ 落入 $1-\\alpha$ 双侧置信区间 $\\iff$ 在水平 $\\alpha$ 下<b>接受（不拒绝）$H_0$</b>；<br>• $\\theta_0$ 落在 $1-\\alpha$ 双侧置信区间之外 $\\iff$ 在水平 $\\alpha$ 下<b>拒绝 $H_0$</b>。<br><i>例：若算出 $\\mu$ 的 $95\\%$ 置信区间为 $[6.1,6.9]$，则 $\\alpha=0.05$ 下双侧检验 $H_0:\\mu=6$ 必拒绝 $H_0$！</i>",
+      "tags": [
+        "Ch8",
+        "置信区间与假设检验",
+        "对偶关系"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 210,
+        "printed_page": 195,
+        "label": "浙大 P.195 · §8.4 置信区间与假设检验关系"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 9,
+        "label": "复习提纲 · P.9 区间估计与假设检验"
+      }
+    },
+    {
+      "id": "fc_065",
+      "deck": "concepts",
+      "deck_label": "概念与定理辨析",
+      "stage": "08",
+      "front": "<b>[冷门必考坑 | Pearson $\\chi^2$ 拟合检验三大细节]</b><br>做 Pearson $\\chi^2$ 分布拟合优度检验时：① 自由度怎么算？② 分组有何频数要求？③ 是双侧检验还是单侧检验？",
+      "back": "1. <b>自由度</b>：$\\mathrm{df} = k - 1 - r$，其中 $k$ 为合并后的组数，$r$ 为总体分布中需用样本 <b>MLE 估计的未知参数个数</b>（全已知则 $r=0$；正态未知 $\\mu,\\sigma^2$ 则 $r=2$）；<br>2. <b>分组要求</b>：样本量 $n\\ge 50$，且每组理论频数 $np_i \\ge 5$（不足 $5$ 必须与相邻组合并，并按合并后的 $k$ 算自由度）；<br>3. <b>检验方向</b>：<b>永远是右侧单侧检验</b>（$K$ 越大拟合越差），拒绝域 $W=\\{K\\ge \\chi^2_\\alpha(k-1-r)\\}$。",
+      "tags": [
+        "Ch8",
+        "Pearson卡方检验",
+        "自由度扣减"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 217,
+        "printed_page": 202,
+        "label": "浙大 P.202 · §8.6 分布拟合检验"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 10,
+        "label": "复习提纲 · P.10 第9节 分布拟合检验"
+      }
+    },
+    {
+      "id": "fc_066",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "01",
+      "front": "<b>[Ch1 | 必背公式]</b><br>写出两事件与三事件的<b>加法公式</b>，以及一般<b>减法公式</b>。",
+      "back": "1. <b>两事件加法</b>：$P(A\\cup B)=P(A)+P(B)-P(AB)$；<br>2. <b>三事件加法</b>：$P(A\\cup B\\cup C)=P(A)+P(B)+P(C)-P(AB)-P(AC)-P(BC)+P(ABC)$；<br>3. <b>减法公式</b>：$P(A-B)=P(A\\bar{B})=P(A)-P(AB)$。",
+      "tags": [
+        "Ch1",
+        "加法公式",
+        "减法公式"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 22,
+        "printed_page": 7,
+        "label": "浙大 P.7 · §1.3 概率加法公式"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 1,
+        "label": "复习提纲 · P.1 概率六条性质"
+      }
+    },
+    {
+      "id": "fc_067",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "01",
+      "front": "<b>[Ch1 | 必背公式]</b><br>写出<b>德摩根律</b>（De Morgan）以及三事件<b>条件概率乘法公式</b>。",
+      "back": "1. <b>德摩根律</b>：$\\overline{A\\cup B}=\\bar{A}\\bar{B}$，$\\overline{AB}=\\bar{A}\\cup\\bar{B}$；<br>2. <b>乘法公式</b>（$P(AB)>0$）：<br>$$P(ABC)=P(A)P(B\\mid A)P(C\\mid AB)$$<br><i>推论：两事件 $P(AB)=P(A)P(B\\mid A)=P(B)P(A\\mid B)$。</i>",
+      "tags": [
+        "Ch1",
+        "德摩根律",
+        "乘法公式"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 31,
+        "printed_page": 16,
+        "label": "浙大 P.16 · §1.5 乘法定理"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 1,
+        "label": "复习提纲 · P.1 条件概率与乘法"
+      }
+    },
+    {
+      "id": "fc_068",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "01",
+      "front": "<b>[Ch1 | 压轴必背]</b><br>设 $B_1,B_2,\\dots,B_n$ 是样本空间的一个划分且 $P(B_i)>0$，写出<b>全概率公式</b>。",
+      "back": "<b>全概率公式：</b><br>$$P(A)=\\sum_{i=1}^n P(B_i)\\,P(A\\mid B_i)$$<br><i>口诀：先找完备划分（原因 $B_i$），再把每条路径的“原因概率 $\\times$ 条件下结果概率”全部相加。</i>",
+      "tags": [
+        "Ch1",
+        "全概率公式",
+        "必考大题"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 33,
+        "printed_page": 18,
+        "label": "浙大 P.18 · §1.5 全概率公式"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 1,
+        "label": "复习提纲 · P.1 全概率与Bayes公式"
+      }
+    },
+    {
+      "id": "fc_069",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "01",
+      "front": "<b>[Ch1 | 压轴必背]</b><br>在全概率公式前提下，若 $P(A)>0$，写出<b>贝叶斯（Bayes）公式</b>。",
+      "back": "<b>贝叶斯公式：</b><br>$$P(B_k\\mid A)=\\frac{P(B_k)\\,P(A\\mid B_k)}{\\sum_{i=1}^n P(B_i)\\,P(A\\mid B_i)},\\quad k=1,2,\\dots,n$$<br><i>记忆：分母就是全概率 $P(A)$，分子取分母中对应原因 $B_k$ 的那一项！</i>",
+      "tags": [
+        "Ch1",
+        "贝叶斯公式",
+        "必考大题"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 34,
+        "printed_page": 19,
+        "label": "浙大 P.19 · §1.5 贝叶斯公式"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 1,
+        "label": "复习提纲 · P.1 全概率与Bayes公式"
+      }
+    },
+    {
+      "id": "fc_070",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "01",
+      "front": "<b>[Ch1 | 必背公式]</b><br>在 $n$ 重独立重复伯努利试验中，每次试验事件 $A$ 发生的概率为 $p\\ (0<p<1)$，写出事件 $A$ 恰发生 $k$ 次的概率公式。",
+      "back": "<b>伯努利概型（二项概率公式）：</b><br>$$P_n(k)=C_n^k\\,p^k(1-p)^{n-k},\\quad k=0,1,2,\\dots,n$$<br><i>典型变体：“至少发生一次”概率为 $1-(1-p)^n$；“第 $k$ 次首次成功”概率为 $(1-p)^{k-1}p$。</i>",
+      "tags": [
+        "Ch1",
+        "伯努利概型",
+        "独立重复试验"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 38,
+        "printed_page": 23,
+        "label": "浙大 P.23 · §1.6 伯努利概型"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 1,
+        "label": "复习提纲 · P.1 概率基本方法"
+      }
+    },
+    {
+      "id": "fc_071",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "02",
+      "front": "<b>[八大分布 ① | $(0\\text{-}1)$ 分布]</b><br>写出 $(0\\text{-}1)$ 分布（两点分布 $B(1,p)$）的分布律、数学期望 $E(X)$ 与方差 $D(X)$。",
+      "back": "• <b>分布律</b>：$P(X=k)=p^k(1-p)^{1-k}\\ (k=0,1,\\ 0<p<1)$；<br>• <b>期望</b>：$E(X)=p$；<br>• <b>方差</b>：$D(X)=p(1-p)$。<br><i>注：$n$ 个独立同分布 $B(1,p)$ 之和即为二项分布 $B(n,p)$。</i>",
+      "tags": [
+        "Ch2",
+        "0-1分布",
+        "八大分布"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 48,
+        "printed_page": 33,
+        "label": "浙大 P.33 · §2.2 (0-1)分布"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 2,
+        "label": "复习提纲 · P.2 常用分布"
+      }
+    },
+    {
+      "id": "fc_072",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "02",
+      "front": "<b>[八大分布 ② | 二项分布 $B(n,p)$]</b><br>写出二项分布 $X\\sim B(n,p)$ 的分布律、$E(X)$、$D(X)$ 及 $E(X^2)$。",
+      "back": "• <b>分布律</b>：$P(X=k)=C_n^k p^k(1-p)^{n-k}\\ (k=0,1,\\dots,n)$；<br>• <b>期望</b>：$E(X)=np$；<br>• <b>方差</b>：$D(X)=np(1-p)$；<br>• <b>二阶原点矩</b>：$E(X^2)=D(X)+(E(X))^2=np(1-p)+n^2p^2$。",
+      "tags": [
+        "Ch2",
+        "二项分布",
+        "八大分布"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 49,
+        "printed_page": 34,
+        "label": "浙大 P.34 · §2.2 二项分布"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 2,
+        "label": "复习提纲 · P.2 常用分布"
+      }
+    },
+    {
+      "id": "fc_073",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "02",
+      "front": "<b>[八大分布 ③ | 泊松分布 $P(\\lambda)$]</b><br>写出泊松分布 $X\\sim P(\\lambda)\\ (\\lambda>0)$ 的分布律、$E(X)$、$D(X)$、$E(X^2)$ 及可加性。",
+      "back": "• <b>分布律</b>：$P(X=k)=\\dfrac{\\lambda^k e^{-\\lambda}}{k!}\\ (k=0,1,2,\\dots)$；<br>• <b>期望与方差</b>：$E(X)=\\lambda$，$D(X)=\\lambda$（<b>期望等于方差</b>！）；<br>• <b>二阶原点矩</b>：$E(X^2)=\\lambda+\\lambda^2$；<br>• <b>可加性</b>：独立 $P(\\lambda_1)+P(\\lambda_2)\\sim P(\\lambda_1+\\lambda_2)$。",
+      "tags": [
+        "Ch2",
+        "泊松分布",
+        "八大分布"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 50,
+        "printed_page": 35,
+        "label": "浙大 P.35 · §2.2 泊松分布"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 2,
+        "label": "复习提纲 · P.2 常用分布"
+      }
+    },
+    {
+      "id": "fc_074",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "02",
+      "front": "<b>[八大分布 ④ | 几何分布 $Ge(p)$]</b><br>设 $X$ 表示伯努利试验中“首次成功所需的试验次数”，写出几何分布 $X\\sim Ge(p)$ 的分布律、$E(X)$、$D(X)$ 及无记忆性。",
+      "back": "• <b>分布律</b>：$P(X=k)=(1-p)^{k-1}p\\ (k=1,2,3,\\dots)$；<br>• <b>期望</b>：$E(X)=\\dfrac{1}{p}$；<br>• <b>方差</b>：$D(X)=\\dfrac{1-p}{p^2}$；<br>• <b>无记忆性</b>：$P(X>m+n\\mid X>m)=P(X>n)=(1-p)^n$。",
+      "tags": [
+        "Ch2",
+        "几何分布",
+        "八大分布"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 236,
+        "printed_page": 394,
+        "label": "浙大 P.394 · 附表1 常用离散分布表"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 2,
+        "label": "复习提纲 · P.2 常用分布"
+      }
+    },
+    {
+      "id": "fc_075",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "02",
+      "front": "<b>[八大分布 ⑤ | 超几何分布 $H(N,M,n)$]</b><br>$N$ 件产品含 $M$ 件次品，<b>不放回</b>任取 $n$ 件，记 $X$ 为取到的次品数。写出 $X$ 的分布律、$E(X)$ 与 $D(X)$。",
+      "back": "• <b>分布律</b>：$P(X=k)=\\dfrac{C_M^k C_{N-M}^{n-k}}{C_N^n}$，$k=\\max(0,n-N+M),\\dots,\\min(n,M)$；<br>• <b>期望</b>：$E(X)=n\\cdot\\dfrac{M}{N}$（与放回抽样相同！）；<br>• <b>方差</b>：$D(X)=n\\cdot\\dfrac{M}{N}\\left(1-\\dfrac{M}{N}\\right)\\cdot\\dfrac{N-n}{N-1}$。",
+      "tags": [
+        "Ch2",
+        "超几何分布",
+        "八大分布"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 236,
+        "printed_page": 394,
+        "label": "浙大 P.394 · 附表1 常用离散分布表"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 2,
+        "label": "复习提纲 · P.2 常用分布"
+      }
+    },
+    {
+      "id": "fc_076",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "02",
+      "front": "<b>[八大分布 ⑥ | 均匀分布 $U(a,b)$]</b><br>写出均匀分布 $X\\sim U(a,b)$ 的概率密度 $f(x)$、分布函数 $F(x)$、$E(X)$ 与 $D(X)$。",
+      "back": "• <b>密度</b>：$f(x)=\\dfrac{1}{b-a}\\ (a<x<b)$，其它为 $0$；<br>• <b>分布函数</b>：$F(x)=0\\ (x<a)$；$\\dfrac{x-a}{b-a}\\ (a\\le x<b)$；$1\\ (x\\ge b)$；<br>• <b>期望</b>：$E(X)=\\dfrac{a+b}{2}$；<br>• <b>方差</b>：$D(X)=\\dfrac{(b-a)^2}{12}$。",
+      "tags": [
+        "Ch2",
+        "均匀分布",
+        "八大分布"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 59,
+        "printed_page": 44,
+        "label": "浙大 P.44 · §2.4 均匀分布"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 2,
+        "label": "复习提纲 · P.2 常用分布"
+      }
+    },
+    {
+      "id": "fc_077",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "02",
+      "front": "<b>[八大分布 ⑦ | 指数分布 $E(\\lambda)$（注意浙大五版参数！）]</b><br>写出指数分布 $E(\\lambda)$（按率参数 $\\lambda>0$ 及浙大五版尺度参数 $\\theta=1/\\lambda$ 对照）的密度、分布函数、$E(X)$ 与 $D(X)$。",
+      "back": "<b>按率参数 $\\lambda>0$（真题最常用）：</b><br>• $f(x)=\\lambda e^{-\\lambda x}\\ (x>0)$，$F(x)=1-e^{-\\lambda x}\\ (x>0)$；<br>• $E(X)=\\dfrac{1}{\\lambda}$，$D(X)=\\dfrac{1}{\\lambda^2}$。<br><b>按浙大教材尺度参数 $\\theta=1/\\lambda>0$：</b><br>• $f(x)=\\frac{1}{\\theta}e^{-x/\\theta}\\ (x>0)$，$E(X)=\\theta$，$D(X)=\\theta^2$。<br><i>审题务必先看清题目给的是 $\\lambda$ 还是 $\\theta$！</i>",
+      "tags": [
+        "Ch2",
+        "指数分布",
+        "八大分布",
+        "参数对照"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 60,
+        "printed_page": 45,
+        "label": "浙大 P.45 · §2.4 指数分布"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 2,
+        "label": "复习提纲 · P.2 常用分布"
+      }
+    },
+    {
+      "id": "fc_078",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "02",
+      "front": "<b>[八大分布 ⑧ | 正态分布 $N(\\mu,\\sigma^2)$]</b><br>写出正态分布 $X\\sim N(\\mu,\\sigma^2)$ 的密度函数、标准化区间概率公式及 $3\\sigma$ 原则。",
+      "back": "• <b>密度</b>：$f(x)=\\dfrac{1}{\\sqrt{2\\pi}\\sigma}\\exp\\left(-\\dfrac{(x-\\mu)^2}{2\\sigma^2}\\right)$，$E(X)=\\mu,\\ D(X)=\\sigma^2$；<br>• <b>区间概率</b>：$P(a<X\\le b)=\\Phi\\left(\\dfrac{b-\\mu}{\\sigma}\\right)-\\Phi\\left(\\dfrac{a-\\mu}{\\sigma}\\right)$；<br>• <b>$3\\sigma$ 原则</b>：$P(|X-\\mu|<\\sigma)\\approx 0.6826$，$P(|X-\\mu|<2\\sigma)\\approx 0.9544$，$P(|X-\\mu|<3\\sigma)\\approx 0.9974$。",
+      "tags": [
+        "Ch2",
+        "正态分布",
+        "八大分布"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 62,
+        "printed_page": 47,
+        "label": "浙大 P.47 · §2.4 正态分布"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 2,
+        "label": "复习提纲 · P.2 常用分布"
+      }
+    },
+    {
+      "id": "fc_079",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "02",
+      "front": "<b>[必背常数 | 标准正态 $\\Phi(x)$ 对称公式与高频临界值]</b><br>写出 $\\Phi(-x)$ 与 $P(|Z|\\le a)$ 的对称公式，并默写 4 个必背上分位点：$z_{0.05},\\ z_{0.025},\\ z_{0.01},\\ z_{0.005}$。",
+      "back": "• <b>对称公式</b>：$\\Phi(-x)=1-\\Phi(x)$，$P(|Z|\\le a)=2\\Phi(a)-1$，$\\Phi(0)=0.5$；<br>• <b>必背临界值</b>：<br>$z_{0.05}=\\mathbf{1.645}$（$\\Phi=0.95$）；<br>$z_{0.025}=\\mathbf{1.960}$（$\\Phi=0.975$）；<br>$z_{0.01}=\\mathbf{2.326}$（$\\Phi=0.99$）；<br>$z_{0.005}=\\mathbf{2.576}$（$\\Phi=0.995$）。",
+      "tags": [
+        "Ch2",
+        "标准正态",
+        "必背分位点"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 239,
+        "printed_page": 397,
+        "label": "浙大 P.397 · 附表2 标准正态分布表"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 8,
+        "label": "复习提纲 · P.8 分位点查表"
+      }
+    },
+    {
+      "id": "fc_080",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "02",
+      "front": "<b>[Ch2 | 函数分布必背]</b><br>写出求连续型随机变量函数 $Y=g(X)$ 概率密度 $f_Y(y)$ 的两种标准公式（分布函数法 & 单调反函数定理）。",
+      "back": "1. <b>通用分布函数法（万能）</b>：先写 $F_Y(y)=P(g(X)\\le y)=\\int_{\\{x:g(x)\\le y\\}} f_X(x)\\,dx$，再对 $y$ 求导得 $f_Y(y)=F_Y'(y)$；<br>2. <b>单调反函数公式</b>：若 $y=g(x)$ 严格单调可导，反函数 $x=h(y)$，则在 $y$ 的值域 $(\\alpha,\\beta)$ 内：<br>$$f_Y(y)=f_X(h(y))\\,|h'(y)|$$<br>其它处 $f_Y(y)=0$。",
+      "tags": [
+        "Ch2",
+        "函数分布",
+        "必背公式"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 67,
+        "printed_page": 52,
+        "label": "浙大 P.52 · §2.5 随机变量函数分布"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 2,
+        "label": "复习提纲 · P.2 函数分布公式"
+      }
+    },
+    {
+      "id": "fc_081",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "02",
+      "front": "<b>[Ch2 | 速算公式]</b><br>已知连续型 $X$ 的密度 $f_X(x)$，直接写出线性变换 $Y=aX+b\\ (a\\ne 0)$ 与平方变换 $Y=X^2$ 的概率密度 $f_Y(y)$。",
+      "back": "1. <b>线性变换 $Y=aX+b$</b>：$f_Y(y)=\\dfrac{1}{|a|}f_X\\left(\\dfrac{y-b}{a}\\right)$；<br>2. <b>平方变换 $Y=X^2$</b>：当 $y>0$ 时<br>$$f_Y(y)=\\frac{1}{2\\sqrt{y}}\\left[f_X(\\sqrt{y})+f_X(-\\sqrt{y})\\right]$$<br>当 $y\\le 0$ 时 $f_Y(y)=0$（若 $X$ 关于 $0$ 对称则简化为 $\\frac{1}{\\sqrt{y}}f_X(\\sqrt{y})$）。",
+      "tags": [
+        "Ch2",
+        "函数分布",
+        "速算公式"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 68,
+        "printed_page": 53,
+        "label": "浙大 P.53 · §2.5 函数分布例题"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 4,
+        "label": "复习提纲 · P.4 例2 Y=X²密度"
+      }
+    },
+    {
+      "id": "fc_082",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "02",
+      "front": "<b>[微积分利器 | 概率必背 Gamma 与高斯积分]</b><br>默写概率大题中最常用的 3 个反常积分结果：<br>① $\\int_0^{+\\infty} x^n e^{-\\lambda x}\\,dx$；② $\\int_{-\\infty}^{+\\infty} e^{-x^2/2}\\,dx$；③ $\\Gamma(1/2)$。",
+      "back": "1. <b>Gamma 积分</b>（$\\lambda>0,\\ n\\in\\mathbb{N}$）：$\\displaystyle\\int_0^{+\\infty} x^n e^{-\\lambda x}\\,dx = \\frac{n!}{\\lambda^{n+1}}$（特别 $\\int_0^{+\\infty} x^n e^{-x}\\,dx = n!$）；<br>2. <b>高斯积分</b>：$\\displaystyle\\int_{-\\infty}^{+\\infty} e^{-x^2/2}\\,dx = \\sqrt{2\\pi}$（配凑正态密度归一化秒杀！）；<br>3. <b>半整数 Gamma</b>：$\\Gamma(1/2)=\\sqrt{\\pi}$，$\\Gamma(\\alpha+1)=\\alpha\\Gamma(\\alpha)$。",
+      "tags": [
+        "Ch2",
+        "Gamma积分",
+        "高斯积分"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 62,
+        "printed_page": 47,
+        "label": "浙大 P.47 · §2.4 正态分布积分"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 2,
+        "label": "复习提纲 · P.2 例1 积分计算"
+      }
+    },
+    {
+      "id": "fc_083",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "02",
+      "front": "<b>[Ch2 | 互求公式]</b><br>写出连续型随机变量分布函数 $F(x)$ 与概率密度 $f(x)$ 的互求关系，以及归一化条件。",
+      "back": "• <b>由密度求分布函数</b>：$F(x)=\\displaystyle\\int_{-\\infty}^x f(t)\\,dt$；<br>• <b>由分布函数求密度</b>：在 $F(x)$ 连续可导处 $f(x)=F'(x)$；<br>• <b>归一化条件</b>：离散型 $\\sum_i p_i = 1$（$p_i\\ge 0$）；连续型 $\\displaystyle\\int_{-\\infty}^{+\\infty} f(x)\\,dx = 1$（$f(x)\\ge 0$）。",
+      "tags": [
+        "Ch2",
+        "归一化",
+        "密度与分布函数"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 58,
+        "printed_page": 43,
+        "label": "浙大 P.43 · §2.4 概率密度性质"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 2,
+        "label": "复习提纲 · P.2 分布函数与密度关系"
+      }
+    },
+    {
+      "id": "fc_084",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "03",
+      "front": "<b>[Ch3 | 二维离散公式]</b><br>已知二维离散型 $(X,Y)$ 的联合分布律 $p_{ij}=P(X=x_i,Y=y_j)$，写出边缘分布律、条件分布律及独立性判别式。",
+      "back": "• <b>边缘分布律</b>：$p_{i\\cdot}=\\sum_j p_{ij}$（行求和），$p_{\\cdot j}=\\sum_i p_{ij}$（列求和）；<br>• <b>条件分布律</b>：$P(Y=y_j\\mid X=x_i)=\\dfrac{p_{ij}}{p_{i\\cdot}}$（$p_{i\\cdot}>0$）；<br>• <b>独立性充要条件</b>：对一切 $i,j$ 均有 $p_{ij}=p_{i\\cdot}\\,p_{\\cdot j}$。",
+      "tags": [
+        "Ch3",
+        "二维离散",
+        "条件分布律"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 80,
+        "printed_page": 65,
+        "label": "浙大 P.65 · §3.2 边缘分布律"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 6,
+        "label": "复习提纲 · P.6 例5 二维离散"
+      }
+    },
+    {
+      "id": "fc_085",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "03",
+      "front": "<b>[Ch3 | 二维连续必背]</b><br>已知二维连续型 $(X,Y)$ 的联合密度 $f(x,y)$，写出边缘密度、条件密度、联合密度还原公式及区域概率公式。",
+      "back": "• <b>边缘密度</b>：$f_X(x)=\\int_{-\\infty}^{+\\infty} f(x,y)\\,dy$，$f_Y(y)=\\int_{-\\infty}^{+\\infty} f(x,y)\\,dx$；<br>• <b>条件密度</b>：$f_{Y\\mid X}(y\\mid x)=\\dfrac{f(x,y)}{f_X(x)}$（$f_X(x)>0$）；<br>• <b>乘法还原</b>：$f(x,y)=f_X(x)\\,f_{Y\\mid X}(y\\mid x)$；<br>• <b>区域概率</b>：$P((X,Y)\\in G)=\\iint_G f(x,y)\\,dx\\,dy$。",
+      "tags": [
+        "Ch3",
+        "二维连续",
+        "必考大题"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 82,
+        "printed_page": 67,
+        "label": "浙大 P.67 · §3.2 边缘概率密度"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 5,
+        "label": "复习提纲 · P.5 联合边缘条件密度"
+      }
+    },
+    {
+      "id": "fc_086",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "03",
+      "front": "<b>[Ch3 | 二维均匀分布]</b><br>设 $(X,Y)$ 在平面有界区域 $D$（面积为 $S_D>0$）上服从均匀分布，写出其联合密度及事件 $\\{(X,Y)\\in G\\}$ 的概率公式。",
+      "back": "• <b>联合密度</b>：$f(x,y)=\\dfrac{1}{S_D}\\ ((x,y)\\in D)$，其它为 $0$；<br>• <b>区域概率（几何概型面积比）</b>：<br>$$P((X,Y)\\in G)=\\frac{S_{G\\cap D}}{S_D}$$<br><i>提示：求均匀分布区域概率时，直接画图算面积比比做二重积分更快更不易错！</i>",
+      "tags": [
+        "Ch3",
+        "二维均匀分布",
+        "面积比"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 79,
+        "printed_page": 64,
+        "label": "浙大 P.64 · §3.1 二维均匀分布"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 4,
+        "label": "复习提纲 · P.4 二维概率计算"
+      }
+    },
+    {
+      "id": "fc_087",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "03",
+      "front": "<b>[Ch3 | 二维正态分布必背]</b><br>设 $(X,Y)\\sim N(\\mu_1,\\mu_2,\\sigma_1^2,\\sigma_2^2,\\rho)$，写出其 5 个参数的统计意义、边缘分布及线性组合 $Z=aX+bY+c$ 的分布。",
+      "back": "• <b>5 参数意义</b>：$\\mu_1=E(X),\\ \\mu_2=E(Y),\\ \\sigma_1^2=D(X),\\ \\sigma_2^2=D(Y),\\ \\rho=\\rho_{XY}$；<br>• <b>边缘分布</b>：$X\\sim N(\\mu_1,\\sigma_1^2)$，$Y\\sim N(\\mu_2,\\sigma_2^2)$；<br>• <b>线性组合分布</b>：<br>$$aX+bY+c \\sim N\\left(a\\mu_1+b\\mu_2+c,\\ a^2\\sigma_1^2+b^2\\sigma_2^2+2ab\\rho\\sigma_1\\sigma_2\\right)$$",
+      "tags": [
+        "Ch3",
+        "二维正态",
+        "必背公式"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 83,
+        "printed_page": 68,
+        "label": "浙大 P.68 · §3.2 二维正态分布"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 5,
+        "label": "复习提纲 · P.5 二维正态5参数"
+      }
+    },
+    {
+      "id": "fc_088",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "03",
+      "front": "<b>[Ch3 | 卷积公式必背]</b><br>写出连续型随机变量和 $Z=X+Y$ 的密度公式（一般情况 & $X,Y$ 相互独立时的卷积公式）。",
+      "back": "1. <b>一般情况</b>：$f_{X+Y}(z)=\\displaystyle\\int_{-\\infty}^{+\\infty} f(x,z-x)\\,dx = \\int_{-\\infty}^{+\\infty} f(z-y,y)\\,dy$；<br>2. <b>独立卷积公式</b>：<br>$$f_{X+Y}(z)=\\int_{-\\infty}^{+\\infty} f_X(x)\\,f_Y(z-x)\\,dx = \\int_{-\\infty}^{+\\infty} f_X(z-y)\\,f_Y(y)\\,dy$$",
+      "tags": [
+        "Ch3",
+        "卷积公式",
+        "Z=X+Y"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 93,
+        "printed_page": 78,
+        "label": "浙大 P.78 · §3.5 Z=X+Y的分布"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 3,
+        "label": "复习提纲 · P.3 例1 卷积公式"
+      }
+    },
+    {
+      "id": "fc_089",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "03",
+      "front": "<b>[Ch3 | $\\max/\\min$ 分布必背]</b><br>设 $X_1,\\dots,X_n$ 相互独立，分布函数为 $F_i(x)$，写出 $M=\\max(X_1,\\dots,X_n)$ 与 $N=\\min(X_1,\\dots,X_n)$ 的分布函数，以及 i.i.d. 连续型时的密度公式。",
+      "back": "• <b>最大值分布函数</b>：$F_M(z)=\\prod_{i=1}^n F_i(z)$（所有都 $\\le z$）；<br>• <b>最小值分布函数</b>：$F_N(z)=1-\\prod_{i=1}^n [1-F_i(z)]$（不全 $>z$）；<br>• <b>i.i.d. 连续型密度</b>：<br>$f_M(z)=n[F(z)]^{n-1}f(z)$，$f_N(z)=n[1-F(z)]^{n-1}f(z)$。<br><i>特例：独立指数 $E(\\lambda_i)$ 的最小值服从 $E(\\sum\\lambda_i)$！</i>",
+      "tags": [
+        "Ch3",
+        "max/min分布",
+        "次序统计量"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 98,
+        "printed_page": 83,
+        "label": "浙大 P.83 · §3.5 M=max与N=min分布"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 5,
+        "label": "复习提纲 · P.5 max/min分布"
+      }
+    },
+    {
+      "id": "fc_090",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "03",
+      "front": "<b>[Ch3 | 四大独立可加性速查]</b><br>设 $X,Y$ 相互独立，默写二项、泊松、正态、卡方分布的可加性公式。",
+      "back": "1. <b>二项</b>（同 $p$）：$B(n_1,p)+B(n_2,p)\\sim B(n_1+n_2,p)$；<br>2. <b>泊松</b>：$P(\\lambda_1)+P(\\lambda_2)\\sim P(\\lambda_1+\\lambda_2)$；<br>3. <b>正态</b>：$N(\\mu_1,\\sigma_1^2)+N(\\mu_2,\\sigma_2^2)\\sim N(\\mu_1+\\mu_2,\\sigma_1^2+\\sigma_2^2)$；<br>4. <b>卡方</b>：$\\chi^2(n_1)+\\chi^2(n_2)\\sim \\chi^2(n_1+n_2)$。",
+      "tags": [
+        "Ch3",
+        "可加性",
+        "必背公式"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 94,
+        "printed_page": 79,
+        "label": "浙大 P.79 · §3.5 可加性定理"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 5,
+        "label": "复习提纲 · P.5 泊松与正态可加性"
+      }
+    },
+    {
+      "id": "fc_091",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "04",
+      "front": "<b>[Ch4 | 期望公式与性质]</b><br>写出 $E(g(X))$、$E(g(X,Y))$ 的计算公式及数学期望的 4 条核心性质。",
+      "back": "• <b>函数期望</b>：连续型 $E(g(X))=\\int_{-\\infty}^{+\\infty} g(x)f(x)\\,dx$，$E(g(X,Y))=\\iint g(x,y)f(x,y)\\,dx\\,dy$（离散型将积分换求和）；<br>• <b>4 条性质</b>：① $E(C)=C$；② $E(aX+b)=aE(X)+b$；③ <b>无条件线性</b> $E(X+Y)=E(X)+E(Y)$；④ 独立时 $E(XY)=E(X)E(Y)$。",
+      "tags": [
+        "Ch4",
+        "数学期望",
+        "性质"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 112,
+        "printed_page": 97,
+        "label": "浙大 P.97 · §4.1 数学期望性质"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 6,
+        "label": "复习提纲 · P.6 E(g(X))与性质"
+      }
+    },
+    {
+      "id": "fc_092",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "04",
+      "front": "<b>[Ch4 | 方差必背变形]</b><br>写出方差 $D(X)$ 的定义式、最常用计算公式，以及反求 $E(X^2)$ 的变形公式。",
+      "back": "• <b>定义式</b>：$D(X)=E\\left[(X-E(X))^2\\right]$；<br>• <b>常用计算式</b>：$D(X)=E(X^2)-[E(X)]^2$；<br>• <b>反求二阶原点矩（填空高频！）</b>：$E(X^2)=D(X)+[E(X)]^2$。<br><i>例：$X\\sim N(\\mu,\\sigma^2)\\Rightarrow E(X^2)=\\sigma^2+\\mu^2$。</i>",
+      "tags": [
+        "Ch4",
+        "方差公式",
+        "E(X²)"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 117,
+        "printed_page": 102,
+        "label": "浙大 P.102 · §4.2 方差计算公式"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 7,
+        "label": "复习提纲 · P.7 方差公式"
+      }
+    },
+    {
+      "id": "fc_093",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "04",
+      "front": "<b>[Ch4 | 线性组合方差必背]</b><br>写出 $D(aX+b)$、$D(aX\\pm bY)$ 及一般 $D\\left(\\sum_{i=1}^n a_i X_i\\right)$ 的展开公式。",
+      "back": "1. $D(aX+b)=a^2 D(X)$；<br>2. $D(aX\\pm bY)=a^2 D(X)+b^2 D(Y)\\pm 2ab\\,\\mathrm{Cov}(X,Y)$；<br>3. 一般和：$D\\left(\\sum_{i=1}^n a_i X_i\\right)=\\sum_{i=1}^n a_i^2 D(X_i)+2\\sum_{1\\le i<j\\le n} a_i a_j\\,\\mathrm{Cov}(X_i,X_j)$（两两不相关时交叉项为 $0$）。",
+      "tags": [
+        "Ch4",
+        "方差线性组合",
+        "必背公式"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 124,
+        "printed_page": 109,
+        "label": "浙大 P.109 · §4.3 协方差与方差"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 7,
+        "label": "复习提纲 · P.7 方差性质"
+      }
+    },
+    {
+      "id": "fc_094",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "04",
+      "front": "<b>[Ch4 | 协方差公式与性质]</b><br>写出协方差 $\\mathrm{Cov}(X,Y)$ 的定义式、常用计算式及 5 条核心双线性性质。",
+      "back": "• <b>定义与计算</b>：$\\mathrm{Cov}(X,Y)=E[(X-E(X))(Y-E(Y))]=E(XY)-E(X)E(Y)$；<br>• <b>核心性质</b>：<br>① 对称性：$\\mathrm{Cov}(X,Y)=\\mathrm{Cov}(Y,X)$；<br>② $\\mathrm{Cov}(X,X)=D(X)$，$\\mathrm{Cov}(X,C)=0$；<br>③ $\\mathrm{Cov}(aX+b,cY+d)=ac\\,\\mathrm{Cov}(X,Y)$；<br>④ $\\mathrm{Cov}(X_1+X_2,Y)=\\mathrm{Cov}(X_1,Y)+\\mathrm{Cov}(X_2,Y)$。",
+      "tags": [
+        "Ch4",
+        "协方差",
+        "双线性"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 123,
+        "printed_page": 108,
+        "label": "浙大 P.108 · §4.3 协方差性质"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 7,
+        "label": "复习提纲 · P.7 协方差性质"
+      }
+    },
+    {
+      "id": "fc_095",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "04",
+      "front": "<b>[Ch4 | 相关系数公式与线性变换]</b><br>写出相关系数 $\\rho_{XY}$ 的定义公式，以及对 $U=aX+b,\\ V=cY+d\\ (ac\\ne 0)$ 时 $\\rho_{UV}$ 与 $\\rho_{XY}$ 的关系。",
+      "back": "• <b>定义</b>：$\\rho_{XY}=\\dfrac{\\mathrm{Cov}(X,Y)}{\\sqrt{D(X)}\\sqrt{D(Y)}}$（同时有 $\\mathrm{Cov}(X,Y)=\\rho_{XY}\\sqrt{D(X)D(Y)}$）；<br>• <b>线性变换性质</b>：<br>$$\\rho_{aX+b,\\ cY+d}=\\mathrm{sgn}(ac)\\,\\rho_{XY}=\\begin{cases}\\rho_{XY}, & ac>0 \\\\ -\\rho_{XY}, & ac<0\\end{cases}$$<br><i>注意：平移常数 $b,d$ 不影响相关性，缩放系数只看 $ac$ 的正负号！</i>",
+      "tags": [
+        "Ch4",
+        "相关系数",
+        "线性变换"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 125,
+        "printed_page": 110,
+        "label": "浙大 P.110 · §4.3 相关系数"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 7,
+        "label": "复习提纲 · P.7 相关系数性质"
+      }
+    },
+    {
+      "id": "fc_096",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "04",
+      "front": "<b>[Ch4 & Ch6 | 原点矩、中心矩与样本矩]</b><br>写出总体 $k$ 阶原点矩 $\\mu_k$、中心矩 $\\nu_k$ 与样本 $k$ 阶原点矩 $A_k$、样本 $k$ 阶中心矩 $B_k$ 的定义公式。",
+      "back": "• <b>总体矩</b>：$\\mu_k=E(X^k)$（$\\mu_1=E(X)$）；$\\nu_k=E[(X-E(X))^k]$（$\\nu_2=D(X)$）；<br>• <b>样本矩</b>：$A_k=\\dfrac{1}{n}\\sum_{i=1}^n X_i^k$（$A_1=\\bar{X}$）；$B_k=\\dfrac{1}{n}\\sum_{i=1}^n (X_i-\\bar{X})^k$（$B_2=\\dfrac{n-1}{n}S^2$）。<br><i>矩估计核心：令 $\\mu_k=A_k$（$k=1,2,\\dots$）反解未知参数！</i>",
+      "tags": [
+        "Ch4",
+        "Ch6",
+        "原点矩",
+        "中心矩"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 127,
+        "printed_page": 112,
+        "label": "浙大 P.112 · §4.4 矩与协方差矩阵"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 8,
+        "label": "复习提纲 · P.8 矩估计基础"
+      }
+    },
+    {
+      "id": "fc_097",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "05",
+      "front": "<b>[Ch5 | 切比雪夫不等式必背]</b><br>设随机变量 $X$ 具有有限期望 $\\mu$ 和方差 $\\sigma^2$，写出切比雪夫不等式的两种等价形式（大偏差上界 & 小偏差下界）。",
+      "back": "对任意 $\\varepsilon>0$：<br>1. <b>大偏差上界</b>：$P(|X-\\mu|\\ge\\varepsilon)\\le \\dfrac{\\sigma^2}{\\varepsilon^2}$；<br>2. <b>小偏差下界</b>：$P(|X-\\mu|<\\varepsilon)\\ge 1-\\dfrac{\\sigma^2}{\\varepsilon^2}$。<br><i>常用于样本均值 $\\bar{X}$：$E(\\bar{X})=\\mu,\\ D(\\bar{X})=\\sigma^2/n$，故 $P(|\\bar{X}-\\mu|<\\varepsilon)\\ge 1-\\dfrac{\\sigma^2}{n\\varepsilon^2}$。</i>",
+      "tags": [
+        "Ch5",
+        "切比雪夫不等式",
+        "必背公式"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 136,
+        "printed_page": 121,
+        "label": "浙大 P.121 · §5.1 切比雪夫不等式"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 7,
+        "label": "复习提纲 · P.7 Chebyshev不等式"
+      }
+    },
+    {
+      "id": "fc_098",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "05",
+      "front": "<b>[Ch5 | 独立同分布 CLT 必背]</b><br>设 $X_1,\\dots,X_n$ 独立同分布，$E(X_i)=\\mu,\\ D(X_i)=\\sigma^2>0$，写出和 $\\sum_{i=1}^n X_i$ 与均值 $\\bar{X}$ 的中心极限定理标准化近似公式。",
+      "back": "当 $n$ 充分大时：<br>$$Y_n=\\frac{\\sum_{i=1}^n X_i - n\\mu}{\\sqrt{n}\\sigma}=\\frac{\\bar{X}-\\mu}{\\sigma/\\sqrt{n}}\\ \\dot{\\sim}\\ N(0,1)$$<br>故近似有：<br>$$P\\left(a<\\sum_{i=1}^n X_i\\le b\\right)\\approx \\Phi\\left(\\frac{b-n\\mu}{\\sqrt{n}\\sigma}\\right)-\\Phi\\left(\\frac{a-n\\mu}{\\sqrt{n}\\sigma}\\right)$$",
+      "tags": [
+        "Ch5",
+        "中心极限定理",
+        "近似计算"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 139,
+        "printed_page": 124,
+        "label": "浙大 P.124 · §5.2 独立同分布CLT"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 7,
+        "label": "复习提纲 · P.7 中心极限定理"
+      }
+    },
+    {
+      "id": "fc_099",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "05",
+      "front": "<b>[Ch5 | De Moivre–Laplace 定理]</b><br>设 $X\\sim B(n,p)$（$n$ 充分大），写出二项分布的中心极限定理（棣莫弗–拉普拉斯定理）标准化近似公式。",
+      "back": "当 $n$ 充分大时（一般 $np\\ge 5$ 且 $n(1-p)\\ge 5$）：<br>$$\\frac{X-np}{\\sqrt{np(1-p)}}\\ \\dot{\\sim}\\ N(0,1)$$<br>故 $P(a\\le X\\le b)\\approx \\Phi\\left(\\dfrac{b-np}{\\sqrt{np(1-p)}}\\right)-\\Phi\\left(\\dfrac{a-np}{\\sqrt{np(1-p)}}\\right)$。",
+      "tags": [
+        "Ch5",
+        "棣莫弗-拉普拉斯",
+        "二项正态近似"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 140,
+        "printed_page": 125,
+        "label": "浙大 P.125 · §5.2 棣莫弗-拉普拉斯定理"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 7,
+        "label": "复习提纲 · P.7 De Moivre-Laplace定理"
+      }
+    },
+    {
+      "id": "fc_100",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "06",
+      "front": "<b>[Ch6 | 通用总体样本数字特征]</b><br>设总体 $X$ 的期望为 $\\mu$、方差为 $\\sigma^2$（<b>不要求正态</b>），$X_1,\\dots,X_n$ 为简单随机样本，写出 $E(\\bar{X})$、$D(\\bar{X})$ 和 $E(S^2)$。",
+      "back": "• $E(\\bar{X})=\\mu$；<br>• $D(\\bar{X})=\\dfrac{\\sigma^2}{n}$；<br>• $E(S^2)=\\sigma^2$（其中 $S^2=\\frac{1}{n-1}\\sum(X_i-\\bar{X})^2$）。<br><i>特别注意：这三条对<b>任意</b>具有二阶矩的总体都成立；且若总体为正态，额外有 $D(S^2)=\\dfrac{2\\sigma^4}{n-1}$！</i>",
+      "tags": [
+        "Ch6",
+        "样本均值",
+        "样本方差"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 155,
+        "printed_page": 140,
+        "label": "浙大 P.140 · §6.3 样本均值与方差"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 8,
+        "label": "复习提纲 · P.8 抽样分布"
+      }
+    },
+    {
+      "id": "fc_101",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "06",
+      "front": "<b>[三大抽样分布 ① | $\\chi^2(n)$ 分布]</b><br>写出 $\\chi^2(n)$ 分布的构造定义、数学期望、方差及可加性公式。",
+      "back": "• <b>构造</b>：若 $X_1,\\dots,X_n \\overset{\\text{i.i.d.}}{\\sim} N(0,1)$，则 $\\chi^2=\\sum_{i=1}^n X_i^2 \\sim \\chi^2(n)$；<br>• <b>数字特征</b>：$E(\\chi^2)=n$，$D(\\chi^2)=2n$；<br>• <b>可加性</b>：若 $X\\sim\\chi^2(n_1),\\ Y\\sim\\chi^2(n_2)$ 独立，则 $X+Y\\sim\\chi^2(n_1+n_2)$。<br><i>记忆：自由度等于独立标准正态平方项的个数！</i>",
+      "tags": [
+        "Ch6",
+        "卡方分布",
+        "三大分布"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 156,
+        "printed_page": 141,
+        "label": "浙大 P.141 · §6.3 χ²分布"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 7,
+        "label": "复习提纲 · P.7 χ²分布定义与性质"
+      }
+    },
+    {
+      "id": "fc_102",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "06",
+      "front": "<b>[三大抽样分布 ② | $t(n)$ 分布]</b><br>写出 $t(n)$ 分布的构造定义（含独立性要求）及上 $\\alpha$ 分位点对称公式。",
+      "back": "• <b>构造</b>：若 $X\\sim N(0,1)$，$Y\\sim\\chi^2(n)$，且 $X$ 与 $Y$ <b>相互独立</b>，则<br>$$T=\\frac{X}{\\sqrt{Y/n}}\\sim t(n)$$<br>• <b>分位点对称性</b>：$t_{1-\\alpha}(n)=-t_\\alpha(n)$。<br><i>例：提纲例 7 中 $X,Y,Z\\overset{\\text{i.i.d.}}{\\sim}N(0,\\sigma^2)\\Rightarrow \\frac{(X+Y)/(\\sqrt{2}\\sigma)}{\\sqrt{Z^2/\\sigma^2}}=\\frac{X+Y}{\\sqrt{2}|Z|}\\sim t(1)$。</i>",
+      "tags": [
+        "Ch6",
+        "t分布",
+        "三大分布",
+        "提纲例7"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 157,
+        "printed_page": 142,
+        "label": "浙大 P.142 · §6.3 t分布"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 8,
+        "label": "复习提纲 · P.8 t分布与例7"
+      }
+    },
+    {
+      "id": "fc_103",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "06",
+      "front": "<b>[三大抽样分布 ③ | $F(m,n)$ 分布]</b><br>写出 $F(m,n)$ 分布的构造定义、倒数分布、分位点倒数公式以及它与 $t(n)$ 分布的平方关系。",
+      "back": "• <b>构造</b>：若 $U\\sim\\chi^2(m),\\ V\\sim\\chi^2(n)$ <b>相互独立</b>，则 $F=\\dfrac{U/m}{V/n}\\sim F(m,n)$；<br>• <b>倒数性质</b>：$\\dfrac{1}{F}\\sim F(n,m)$（自由度互换！）；<br>• <b>分位点倒数公式（必背！）</b>：$F_{1-\\alpha}(m,n)=\\dfrac{1}{F_\\alpha(n,m)}$；<br>• <b>与 $t$ 分布关系</b>：若 $T\\sim t(n)$，则 $T^2\\sim F(1,n)$。",
+      "tags": [
+        "Ch6",
+        "F分布",
+        "三大分布",
+        "分位点倒数"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 158,
+        "printed_page": 143,
+        "label": "浙大 P.143 · §6.3 F分布"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 8,
+        "label": "复习提纲 · P.8 F分布性质"
+      }
+    },
+    {
+      "id": "fc_104",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "06",
+      "front": "<b>[正态抽样分布 ①② | 单总体均值]</b><br>设 $X_1,\\dots,X_n \\overset{\\text{i.i.d.}}{\\sim} N(\\mu,\\sigma^2)$，写出 $\\sigma^2$ 已知和 $\\sigma^2$ 未知时关于样本均值 $\\bar{X}$ 的两个精确抽样分布。",
+      "back": "1. <b>$\\sigma^2$ 已知（$Z$ 分布）</b>：$\\dfrac{\\bar{X}-\\mu}{\\sigma/\\sqrt{n}}\\sim N(0,1)$；<br>2. <b>$\\sigma^2$ 未知（$t$ 分布）</b>：$\\dfrac{\\bar{X}-\\mu}{S/\\sqrt{n}}\\sim t(n-1)$。<br><i>口诀：用 $\\sigma$ 是 $N(0,1)$，换 $S$ 降成 $t(n-1)$！</i>",
+      "tags": [
+        "Ch6",
+        "正态抽样分布",
+        "Z与t分布"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 160,
+        "printed_page": 145,
+        "label": "浙大 P.145 · §6.3 正态总体抽样分布"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 8,
+        "label": "复习提纲 · P.8 八种抽样分布总表"
+      }
+    },
+    {
+      "id": "fc_105",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "06",
+      "front": "<b>[正态抽样分布 ③④ | 单总体方差与 Fisher 定理]</b><br>设 $X_1,\\dots,X_n \\overset{\\text{i.i.d.}}{\\sim} N(\\mu,\\sigma^2)$，写出 $\\mu$ 已知和 $\\mu$ 未知时的两个卡方抽样分布，以及 $\\bar{X}$ 与 $S^2$ 的独立性。",
+      "back": "3. <b>$\\mu$ 已知</b>：$\\dfrac{1}{\\sigma^2}\\sum_{i=1}^n (X_i-\\mu)^2 \\sim \\chi^2(n)$；<br>4. <b>$\\mu$ 未知</b>：$\\dfrac{(n-1)S^2}{\\sigma^2}=\\dfrac{1}{\\sigma^2}\\sum_{i=1}^n (X_i-\\bar{X})^2 \\sim \\chi^2(n-1)$；<br>• <b>Fisher 定理</b>：$\\bar{X}$ 与 $S^2$ <b>相互独立</b>。",
+      "tags": [
+        "Ch6",
+        "正态抽样分布",
+        "卡方与Fisher"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 160,
+        "printed_page": 145,
+        "label": "浙大 P.145 · §6.3 定理一与定理二"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 8,
+        "label": "复习提纲 · P.8 八种抽样分布总表"
+      }
+    },
+    {
+      "id": "fc_106",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "06",
+      "front": "<b>[正态抽样分布 ⑤⑥ | 双总体均值差]</b><br>设 $X_1,\\dots,X_m\\sim N(\\mu_1,\\sigma_1^2)$ 与 $Y_1,\\dots,Y_n\\sim N(\\mu_2,\\sigma_2^2)$ 独立，写出两总体均值差的 $Z$ 分布与合并方差 $t$ 分布公式。",
+      "back": "5. <b>$\\sigma_1^2,\\sigma_2^2$ 已知</b>：$\\dfrac{(\\bar{X}-\\bar{Y})-(\\mu_1-\\mu_2)}{\\sqrt{\\sigma_1^2/m+\\sigma_2^2/n}}\\sim N(0,1)$；<br>6. <b>$\\sigma_1^2=\\sigma_2^2=\\sigma^2$ 未知</b>：$\\dfrac{(\\bar{X}-\\bar{Y})-(\\mu_1-\\mu_2)}{S_w\\sqrt{\\frac{1}{m}+\\frac{1}{n}}}\\sim t(m+n-2)$，<br>其中合并样本方差 $S_w^2=\\dfrac{(m-1)S_X^2+(n-1)S_Y^2}{m+n-2}$。",
+      "tags": [
+        "Ch6",
+        "双总体抽样分布",
+        "合并方差Sw"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 161,
+        "printed_page": 146,
+        "label": "浙大 P.146 · §6.3 两正态总体抽样分布"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 8,
+        "label": "复习提纲 · P.8 八种抽样分布总表"
+      }
+    },
+    {
+      "id": "fc_107",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "06",
+      "front": "<b>[正态抽样分布 ⑦⑧ | 双总体方差比]</b><br>设两独立正态总体样本容量分别为 $m,n$，写出均值已知与均值未知时的两个 $F$ 抽样分布。",
+      "back": "7. <b>$\\mu_1,\\mu_2$ 已知</b>：$\\dfrac{\\frac{1}{m}\\sum_{i=1}^m(X_i-\\mu_1)^2/\\sigma_1^2}{\\frac{1}{n}\\sum_{j=1}^n(Y_j-\\mu_2)^2/\\sigma_2^2}\\sim F(m,n)$；<br>8. <b>$\\mu_1,\\mu_2$ 未知</b>：$\\dfrac{S_X^2/\\sigma_1^2}{S_Y^2/\\sigma_2^2}\\sim F(m-1,n-1)$。<br><i>记忆：未知均值各扣 1 个自由度，变成 $(m-1,n-1)$！</i>",
+      "tags": [
+        "Ch6",
+        "双总体方差比",
+        "F抽样分布"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 162,
+        "printed_page": 147,
+        "label": "浙大 P.147 · §6.3 定理四"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 8,
+        "label": "复习提纲 · P.8 八种抽样分布总表"
+      }
+    },
+    {
+      "id": "fc_108",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "07",
+      "front": "<b>[Ch7 | 矩估计法步骤公式]</b><br>写出求 $k$ 个未知参数 $\\theta_1,\\dots,\\theta_k$ 的矩估计量的标准方程组。",
+      "back": "<b>矩估计 3 步法：</b><br>1. 算总体前 $k$ 阶原点矩 $\\mu_j(\\theta_1,\\dots,\\theta_k)=E(X^j)\\ (j=1,\\dots,k)$；<br>2. 令总体矩等于样本矩：$\\mu_j(\\theta_1,\\dots,\\theta_k)=A_j=\\dfrac{1}{n}\\sum_{i=1}^n X_i^j$；<br>3. 反解得 $\\hat{\\theta}_1,\\dots,\\hat{\\theta}_k$（若一阶矩不含参数，如 $N(0,\\sigma^2)$，则改用二阶矩 $E(X^2)=A_2$！）。",
+      "tags": [
+        "Ch7",
+        "矩估计",
+        "必考大题"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 167,
+        "printed_page": 152,
+        "label": "浙大 P.152 · §7.1 矩估计法"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 8,
+        "label": "复习提纲 · P.8 参数点估计"
+      }
+    },
+    {
+      "id": "fc_109",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "07",
+      "front": "<b>[Ch7 | 最大似然估计法（MLE）公式]</b><br>写出离散型与连续型总体的似然函数 $L(\\theta)$ 及常规型/边界型 MLE 的求解公式。",
+      "back": "• <b>似然函数</b>：连续型 $L(\\theta)=\\prod_{i=1}^n f(x_i;\\theta)$；离散型 $L(\\theta)=\\prod_{i=1}^n p(x_i;\\theta)$；<br>• <b>常规型</b>：取对数 $\\ln L(\\theta)$，解似然方程组 $\\dfrac{\\partial \\ln L}{\\partial \\theta_j}=0$；<br>• <b>边界型</b>（支撑域含 $\\theta$）：写出约束 $\\theta\\ge x_{(n)}$ 或 $\\theta\\le x_{(1)}$，按单调性直接取端点 $X_{(n)}$ 或 $X_{(1)}$。",
+      "tags": [
+        "Ch7",
+        "最大似然估计",
+        "必考大题"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 169,
+        "printed_page": 154,
+        "label": "浙大 P.154 · §7.1 最大似然估计法"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 9,
+        "label": "复习提纲 · P.9 例8 MLE"
+      }
+    },
+    {
+      "id": "fc_110",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "07",
+      "front": "<b>[Ch7 | 单正态均值 $\\mu$ 置信区间]</b><br>写出置信度 $1-\\alpha$ 下，单正态总体均值 $\\mu$ 的双侧置信区间（$\\sigma^2$ 已知 vs $\\sigma^2$ 未知）。",
+      "back": "1. <b>$\\sigma^2$ 已知</b>（枢轴量 $Z\\sim N(0,1)$）：<br>$$\\left[\\bar{X}-\\frac{\\sigma}{\\sqrt{n}}z_{\\alpha/2},\\ \\bar{X}+\\frac{\\sigma}{\\sqrt{n}}z_{\\alpha/2}\\right]$$<br>2. <b>$\\sigma^2$ 未知</b>（枢轴量 $T\\sim t(n-1)$）：<br>$$\\left[\\bar{X}-\\frac{S}{\\sqrt{n}}t_{\\alpha/2}(n-1),\\ \\bar{X}+\\frac{S}{\\sqrt{n}}t_{\\alpha/2}(n-1)\\right]$$",
+      "tags": [
+        "Ch7",
+        "均值置信区间",
+        "必背公式"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 181,
+        "printed_page": 166,
+        "label": "浙大 P.166 · §7.5 单正态均值区间估计"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 9,
+        "label": "复习提纲 · P.9 区间估计3步法"
+      }
+    },
+    {
+      "id": "fc_111",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "07",
+      "front": "<b>[Ch7 | 单正态方差 $\\sigma^2$ 与 $\\sigma$ 置信区间]</b><br>写出 $\\mu$ 未知时，置信度 $1-\\alpha$ 下单正态总体方差 $\\sigma^2$ 与标准差 $\\sigma$ 的双侧置信区间（注意分母分位点顺序！）。",
+      "back": "枢轴量 $\\dfrac{(n-1)S^2}{\\sigma^2}\\sim\\chi^2(n-1)$，解不等式 $\\chi^2_{1-\\alpha/2}\\le \\frac{(n-1)S^2}{\\sigma^2}\\le \\chi^2_{\\alpha/2}$ 得：<br>• <b>方差 $\\sigma^2$</b>：$\\left[\\dfrac{(n-1)S^2}{\\chi^2_{\\alpha/2}(n-1)},\\ \\dfrac{(n-1)S^2}{\\chi^2_{1-\\alpha/2}(n-1)}\\right]$；<br>• <b>标准差 $\\sigma$</b>：两端直接开平方（提纲例 10）。<br><i>防错口诀：大数放左下（$\\chi^2_{\\alpha/2}$ 更大，倒数更小），小数放右下！</i>",
+      "tags": [
+        "Ch7",
+        "方差置信区间",
+        "提纲例10"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 182,
+        "printed_page": 167,
+        "label": "浙大 P.167 · §7.5 方差区间估计"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 10,
+        "label": "复习提纲 · P.10 例10 标准差置信区间"
+      }
+    },
+    {
+      "id": "fc_112",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "07",
+      "front": "<b>[Ch7 | 双正态均值差 $\\mu_1-\\mu_2$ 置信区间]</b><br>写出置信度 $1-\\alpha$ 下，双正态总体均值差 $\\mu_1-\\mu_2$ 的双侧置信区间（方差已知 & 方差未知相等）。",
+      "back": "1. <b>$\\sigma_1^2,\\sigma_2^2$ 已知</b>：<br>$$(\\bar{X}-\\bar{Y})\\pm z_{\\alpha/2}\\sqrt{\\frac{\\sigma_1^2}{m}+\\frac{\\sigma_2^2}{n}}$$<br>2. <b>$\\sigma_1^2=\\sigma_2^2$ 未知</b>：<br>$$(\\bar{X}-\\bar{Y})\\pm t_{\\alpha/2}(m+n-2)\\,S_w\\sqrt{\\frac{1}{m}+\\frac{1}{n}}$$<br>其中 $S_w^2=\\dfrac{(m-1)S_X^2+(n-1)S_Y^2}{m+n-2}$。",
+      "tags": [
+        "Ch7",
+        "双总体均值差区间",
+        "必背公式"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 183,
+        "printed_page": 168,
+        "label": "浙大 P.168 · §7.5 双总体均值差区间"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 8,
+        "label": "复习提纲 · P.8 双总体抽样分布"
+      }
+    },
+    {
+      "id": "fc_113",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "07",
+      "front": "<b>[Ch7 | 双正态方差比 $\\sigma_1^2/\\sigma_2^2$ 置信区间]</b><br>写出 $\\mu_1,\\mu_2$ 未知时，置信度 $1-\\alpha$ 下双正态总体方差比 $\\dfrac{\\sigma_1^2}{\\sigma_2^2}$ 的双侧置信区间。",
+      "back": "由 $\\dfrac{S_X^2/\\sigma_1^2}{S_Y^2/\\sigma_2^2}\\sim F(m-1,n-1)$ 解得：<br>$$\\left[\\frac{S_X^2}{S_Y^2}\\cdot\\frac{1}{F_{\\alpha/2}(m-1,n-1)},\\ \\frac{S_X^2}{S_Y^2}\\cdot\\frac{1}{F_{1-\\alpha/2}(m-1,n-1)}\\right]$$<br>利用倒数公式 $1/F_{1-\\alpha/2}(m-1,n-1)=F_{\\alpha/2}(n-1,m-1)$，右端点可改写为 $\\dfrac{S_X^2}{S_Y^2}F_{\\alpha/2}(n-1,m-1)$（查表更方便！）。",
+      "tags": [
+        "Ch7",
+        "双总体方差比区间",
+        "F分位点"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 184,
+        "printed_page": 169,
+        "label": "浙大 P.169 · §7.5 方差比区间估计"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 8,
+        "label": "复习提纲 · P.8 F分布性质"
+      }
+    },
+    {
+      "id": "fc_114",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "07",
+      "front": "<b>[Ch7 | 单侧置信限 & $(0\\text{-}1)$ 比例置信区间]</b><br>写出单正态均值 $\\mu$（$\\sigma$ 未知）的单侧置信下限，以及大样本下 $(0\\text{-}1)$ 分布比例 $p$ 的 $1-\\alpha$ 近似置信区间。",
+      "back": "1. <b>单侧置信下限</b>（把 $\\alpha/2$ 换为 $\\alpha$）：$\\underline{\\mu}=\\bar{X}-\\dfrac{S}{\\sqrt{n}}t_\\alpha(n-1)$（置信上限为 $\\bar{X}+\\frac{S}{\\sqrt{n}}t_\\alpha(n-1)$）；<br>2. <b>大样本比例 $p$ 近似区间</b>（记 $\\hat{p}=\\bar{X}$）：<br>$$\\left[\\hat{p}-z_{\\alpha/2}\\sqrt{\\frac{\\hat{p}(1-\\hat{p})}{n}},\\ \\hat{p}+z_{\\alpha/2}\\sqrt{\\frac{\\hat{p}(1-\\hat{p})}{n}}\\right]$$",
+      "tags": [
+        "Ch7",
+        "单侧置信区间",
+        "比例置信区间"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 186,
+        "printed_page": 171,
+        "label": "浙大 P.171 · §7.6-7.7 比例与单侧区间"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 9,
+        "label": "复习提纲 · P.9 区间估计"
+      }
+    },
+    {
+      "id": "fc_115",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "08",
+      "front": "<b>[Ch8 | 单正态均值 $Z$ 检验（$\\sigma^2$ 已知）]</b><br>写出检验统计量 $Z$ 及双侧（$H_1:\\mu\\ne\\mu_0$）、右侧（$H_1:\\mu>\\mu_0$）、左侧（$H_1:\\mu<\\mu_0$）的拒绝域。",
+      "back": "<b>检验统计量</b>：$Z=\\dfrac{\\bar{X}-\\mu_0}{\\sigma/\\sqrt{n}}\\sim N(0,1)$（$H_0$ 成立时）。<br>• <b>双侧</b>（$H_1:\\mu\\ne\\mu_0$）：$W=\\{|Z|\\ge z_{\\alpha/2}\\}$；<br>• <b>右侧</b>（$H_1:\\mu>\\mu_0$）：$W=\\{Z\\ge z_\\alpha\\}$；<br>• <b>左侧</b>（$H_1:\\mu<\\mu_0$）：$W=\\{Z\\le -z_\\alpha\\}$。",
+      "tags": [
+        "Ch8",
+        "Z检验",
+        "拒绝域"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 201,
+        "printed_page": 186,
+        "label": "浙大 P.186 · §8.2 单正态均值Z检验"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 9,
+        "label": "复习提纲 · P.9 假设检验5步法"
+      }
+    },
+    {
+      "id": "fc_116",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "08",
+      "front": "<b>[Ch8 | 单正态均值 $t$ 检验（$\\sigma^2$ 未知）]</b><br>写出检验统计量 $T$ 及双侧、右侧、左侧检验的拒绝域（提纲例 10）。",
+      "back": "<b>检验统计量</b>：$T=\\dfrac{\\bar{X}-\\mu_0}{S/\\sqrt{n}}\\sim t(n-1)$（$H_0$ 成立时）。<br>• <b>双侧</b>（$H_1:\\mu\\ne\\mu_0$）：$W=\\{|T|\\ge t_{\\alpha/2}(n-1)\\}$；<br>• <b>右侧</b>（$H_1:\\mu>\\mu_0$）：$W=\\{T\\ge t_\\alpha(n-1)\\}$；<br>• <b>左侧</b>（$H_1:\\mu<\\mu_0$）：$W=\\{T\\le -t_\\alpha(n-1)\\}$。",
+      "tags": [
+        "Ch8",
+        "t检验",
+        "提纲例10"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 202,
+        "printed_page": 187,
+        "label": "浙大 P.187 · §8.2 单正态均值t检验"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 10,
+        "label": "复习提纲 · P.10 例10 均值单侧t检验"
+      }
+    },
+    {
+      "id": "fc_117",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "08",
+      "front": "<b>[Ch8 | 单正态方差 $\\chi^2$ 检验（$\\mu$ 未知）]</b><br>写出检验 $H_0:\\sigma^2=\\sigma_0^2$ 的统计量及双侧、右侧（$\\sigma^2>\\sigma_0^2$）、左侧（$\\sigma^2<\\sigma_0^2$）的拒绝域。",
+      "back": "<b>检验统计量</b>：$\\chi^2=\\dfrac{(n-1)S^2}{\\sigma_0^2}\\sim\\chi^2(n-1)$（$H_0$ 成立时）。<br>• <b>双侧</b>：$W=\\{\\chi^2\\le \\chi^2_{1-\\alpha/2}(n-1)\\ \\text{或}\\ \\chi^2\\ge \\chi^2_{\\alpha/2}(n-1)\\}$；<br>• <b>右侧</b>（$H_1:\\sigma^2>\\sigma_0^2$）：$W=\\{\\chi^2\\ge \\chi^2_\\alpha(n-1)\\}$；<br>• <b>左侧</b>（$H_1:\\sigma^2<\\sigma_0^2$）：$W=\\{\\chi^2\\le \\chi^2_{1-\\alpha}(n-1)\\}$。",
+      "tags": [
+        "Ch8",
+        "方差卡方检验",
+        "拒绝域"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 206,
+        "printed_page": 191,
+        "label": "浙大 P.191 · §8.3 正态总体方差检验"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 9,
+        "label": "复习提纲 · P.9 假设检验步骤"
+      }
+    },
+    {
+      "id": "fc_118",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "08",
+      "front": "<b>[Ch8 | 双正态均值差 $Z$ / $t$ 检验]</b><br>写出检验 $H_0:\\mu_1-\\mu_2=\\delta$（常取 $\\delta=0$）时，方差已知与方差未知相等的两个检验统计量及双侧拒绝域。",
+      "back": "1. <b>$\\sigma_1^2,\\sigma_2^2$ 已知</b>：$Z=\\dfrac{(\\bar{X}-\\bar{Y})-\\delta}{\\sqrt{\\sigma_1^2/m+\\sigma_2^2/n}}$，双侧 $W=\\{|Z|\\ge z_{\\alpha/2}\\}$；<br>2. <b>$\\sigma_1^2=\\sigma_2^2$ 未知</b>：$T=\\dfrac{(\\bar{X}-\\bar{Y})-\\delta}{S_w\\sqrt{\\frac{1}{m}+\\frac{1}{n}}}\\sim t(m+n-2)$，双侧 $W=\\{|T|\\ge t_{\\alpha/2}(m+n-2)\\}$。",
+      "tags": [
+        "Ch8",
+        "双总体均值检验",
+        "两样本t检验"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 203,
+        "printed_page": 188,
+        "label": "浙大 P.188 · §8.2 两正态总体均值检验"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 8,
+        "label": "复习提纲 · P.8 双总体抽样分布"
+      }
+    },
+    {
+      "id": "fc_119",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "08",
+      "front": "<b>[Ch8 | 双正态方差齐性 $F$ 检验]</b><br>写出 $\\mu_1,\\mu_2$ 未知时检验 $H_0:\\sigma_1^2=\\sigma_2^2$ 的统计量及双侧、右侧、左侧拒绝域。",
+      "back": "<b>检验统计量</b>：$F=\\dfrac{S_X^2}{S_Y^2}\\sim F(m-1,n-1)$（$H_0$ 成立时）。<br>• <b>双侧</b>：$W=\\{F\\le F_{1-\\alpha/2}(m-1,n-1)\\ \\text{或}\\ F\\ge F_{\\alpha/2}(m-1,n-1)\\}$；<br>• <b>右侧</b>（$H_1:\\sigma_1^2>\\sigma_2^2$）：$W=\\{F\\ge F_\\alpha(m-1,n-1)\\}$；<br>• <b>左侧</b>（$H_1:\\sigma_1^2<\\sigma_2^2$）：$W=\\{F\\le F_{1-\\alpha}(m-1,n-1)\\}$。",
+      "tags": [
+        "Ch8",
+        "方差齐性F检验",
+        "拒绝域"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 207,
+        "printed_page": 192,
+        "label": "浙大 P.192 · §8.3 两总体方差F检验"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 8,
+        "label": "复习提纲 · P.8 F抽样分布"
+      }
+    },
+    {
+      "id": "fc_120",
+      "deck": "formulas",
+      "deck_label": "分布参数与必背公式",
+      "stage": "08",
+      "front": "<b>[Ch8 | Pearson $\\chi^2$ 拟合优度检验公式]</b><br>写出 Pearson $\\chi^2$ 分布拟合检验的统计量计算公式、自由度与拒绝域（提纲例 11）。",
+      "back": "• <b>检验统计量</b>（$f_i$ 为第 $i$ 组实测频数，$np_i$ 为理论频数）：<br>$$K = \\sum_{i=1}^k \\frac{(f_i - n\\hat{p}_i)^2}{n\\hat{p}_i} = \\sum_{i=1}^k \\frac{f_i^2}{n\\hat{p}_i} - n \\ \\dot{\\sim}\\ \\chi^2(k-1-r)$$<br>• <b>拒绝域（恒为右侧）</b>：$W = \\{K \\ge \\chi^2_\\alpha(k-1-r)\\}$，其中 $r$ 为未知参数 MLE 个数。",
+      "tags": [
+        "Ch8",
+        "Pearson卡方检验",
+        "提纲例11"
+      ],
+      "ref": {
+        "kind": "textbook",
+        "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+        "page": 218,
+        "printed_page": 203,
+        "label": "浙大 P.203 · §8.6 Pearson χ²检验"
+      },
+      "slide_ref": {
+        "kind": "guide",
+        "file": "pdfs/guides/复习提纲_概率统计.pdf",
+        "page": 10,
+        "label": "复习提纲 · P.10 第9节 与例11"
+      }
+    }
+  ]
+}

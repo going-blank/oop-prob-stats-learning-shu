@@ -1,0 +1,422 @@
+{
+  "total": 10,
+  "items": [
+    {
+      "id": "manual_01",
+      "code": "CH01",
+      "title": "第 1 章 随机事件与概率",
+      "subtitle": "事件运算、互斥 vs 独立辨析、全概率与贝叶斯逆概救命手册",
+      "textbook_refs": [
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+          "page": 16,
+          "printed_page": 1,
+          "label": "浙大 P.1 · 第1章 随机事件与概率"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+          "page": 30,
+          "printed_page": 15,
+          "label": "浙大 P.15 · §1.5 条件概率与贝叶斯"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+          "page": 36,
+          "printed_page": 21,
+          "label": "浙大 P.21 · §1.6 独立性"
+        }
+      ],
+      "slide_refs": [
+        {
+          "kind": "guide",
+          "file": "pdfs/guides/复习提纲_概率统计.pdf",
+          "page": 1,
+          "label": "复习提纲 · P.1 概率论基本概念"
+        }
+      ],
+      "html": "<h1>第 1 章 救命手册：随机事件与概率（高权重 · 约 16 分）</h1>\n<blockquote>\n<p><strong>考情速览</strong>：上海大学期末必考 1 道 10–15 分的全概率/贝叶斯综合大题，外加 2–3 道选择/填空/判断题（事件运算、互斥 vs 独立辨析、条件概率与几何/古典概型）。</p>\n</blockquote>\n\n<h2>一、核心事件关系与必背运算法则</h2>\n<table>\n<thead><tr><th>概念/公式</th><th>数学表达</th><th>考场速记与辨析</th></tr></thead>\n<tbody>\n<tr><td><strong>德摩根律（对偶律）</strong></td><td>$\\overline{A\\cup B}=\\overline{A}\\,\\overline{B}$，$\\overline{A\\cap B}=\\overline{A}\\cup\\overline{B}$</td><td>“长杠拆开，符号翻转”，高频用于“至少有一个不发生”转化</td></tr>\n<tr><td><strong>差事件分解</strong></td><td>$A-B = A\\overline{B} = A - AB$，$P(A-B)=P(A)-P(AB)$</td><td>只有当 $B\\subset A$ 时才有 $P(A-B)=P(A)-P(B)$！</td></tr>\n<tr><td><strong>一般加法公式</strong></td><td>$P(A\\cup B)=P(A)+P(B)-P(AB)$</td><td>三事件：$P(A\\cup B\\cup C)=\\sum P(A)-\\sum P(AB)+P(ABC)$</td></tr>\n<tr><td><strong>条件概率</strong></td><td>$P(B|A)=\\dfrac{P(AB)}{P(A)}\\;(P(A)>0)$</td><td>乘法公式：$P(AB)=P(A)P(B|A)=P(B)P(A|B)$</td></tr>\n<tr><td><strong>相互独立</strong></td><td>$P(AB)=P(A)P(B)$</td><td>三事件相互独立需满足 <strong>4 个等式</strong>（3 个两两独立 + $P(ABC)=P(A)P(B)P(C)$）</td></tr>\n</tbody>\n</table>\n\n<h2>二、全概率公式与贝叶斯公式（100% 必考压轴母题）</h2>\n<p>设 $B_1,B_2,\\dots,B_n$ 为样本空间 $\\Omega$ 的一个<strong>完备事件组（划分）</strong>，即两两互不相容且 $\\bigcup_{i=1}^n B_i=\\Omega$，且 $P(B_i)>0$，则对任意事件 $A$：</p>\n<ul>\n<li><strong>全概率公式（由因推果）</strong>：\n$$P(A)=\\sum_{i=1}^{n} P(B_i)P(A|B_i)$$</li>\n<li><strong>贝叶斯公式（由果溯因 / 逆概率）</strong>：\n$$P(B_k|A)=\\frac{P(B_k)P(A|B_k)}{\\sum_{i=1}^{n} P(B_i)P(A|B_i)},\\qquad k=1,2,\\dots,n$$</li>\n</ul>\n\n<h2>三、高频易错陷阱（判断题/选择题专杀）</h2>\n<ol>\n<li><strong>互斥（互不相容） vs 相互独立（头号高频坑！）</strong>：\n  <ul>\n  <li>互斥：$AB=\\varnothing \\implies P(AB)=0$。</li>\n  <li>独立：$P(AB)=P(A)P(B)$。</li>\n  <li><strong>铁律</strong>：若 $P(A)>0, P(B)>0$，则<strong>互斥与独立不能同时成立</strong>！（互斥 $\\implies$ 必不独立；独立 $\\implies$ 必不互斥）。</li>\n  </ul>\n</li>\n<li><strong>独立性的传递与互补</strong>：若 $A,B$ 独立，则 $(A,\\overline{B})$、$(\\overline{A},B)$、$(\\overline{A},\\overline{B})$ 均独立；但独立性<strong>不具有传递性</strong>（$A,B$ 独立且 $B,C$ 独立 $\\not\\Rightarrow A,C$ 独立）。</li>\n<li><strong>两两独立 $\\not\\Rightarrow$ 相互独立</strong>：经典反例为伯恩斯坦三面涂色球或抛两次硬币（$A$=第1次正面，$B$=第2次正面，$C$=两次结果相同）。</li>\n<li><strong>$P(A)=0$ 与不可能事件 $\\varnothing$</strong>：$A=\\varnothing \\implies P(A)=0$，但逆命题不成立（连续型随机变量取单点概率为 $0$，并非不可能事件）。</li>\n<li><strong>古典概型与超几何/二项区分</strong>：不放回抽样用组合数 $\\dfrac{C_M^k C_{N-M}^{n-k}}{C_N^n}$；有放回或总体极大近似用二项分布 $C_n^k p^k(1-p)^{n-k}$。</li>\n</ol>\n"
+    },
+    {
+      "id": "manual_02",
+      "code": "CH02",
+      "title": "第 2 章 随机变量及其分布",
+      "subtitle": "分布函数充要条件、七大一维分布与 Y=g(X) 变换通法",
+      "textbook_refs": [
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+          "page": 45,
+          "printed_page": 30,
+          "label": "浙大 P.30 · 第2章 随机变量及其分布"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+          "page": 53,
+          "printed_page": 38,
+          "label": "浙大 P.38 · §2.3 分布函数"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+          "page": 65,
+          "printed_page": 50,
+          "label": "浙大 P.50 · §2.5 随机变量函数的分布"
+        }
+      ],
+      "slide_refs": [
+        {
+          "kind": "guide",
+          "file": "pdfs/guides/复习提纲_概率统计.pdf",
+          "page": 2,
+          "label": "复习提纲 · P.2 分布律与密度性质"
+        },
+        {
+          "kind": "guide",
+          "file": "pdfs/guides/复习提纲_概率统计.pdf",
+          "page": 4,
+          "label": "复习提纲 · P.4 一维函数分布例题"
+        }
+      ],
+      "html": "<h1>第 2 章 救命手册：随机变量及其分布（高权重 · 约 14 分）</h1>\n<blockquote>\n<p><strong>考情速览</strong>：核心高频考点为<strong>分布函数 $F(x)$ 的充要条件与分段求参</strong>、<strong>常见一维分布（0-1、二项、泊松、几何、均匀、指数、正态）建模</strong>、以及<strong>一维随机变量函数 $Y=g(X)$ 的分布</strong>（近 5 年高频大题）。</p>\n</blockquote>\n\n<h2>一、分布函数 $F(x)$ 与概率密度 $f(x)$ 的核心性质</h2>\n<ul>\n<li><strong>分布函数定义</strong>：$F(x)=P\\{X\\le x\\}$（注意是<strong>小于等于</strong>！）。</li>\n<li><strong>充要性质（三条铁律）</strong>：\n  <ol>\n  <li>单调不减：$x_1 < x_2 \\implies F(x_1)\\le F(x_2)$；</li>\n  <li>规范性：$F(-\\infty)=\\lim_{x\\to-\\infty}F(x)=0$，$F(+\\infty)=\\lim_{x\\to+\\infty}F(x)=1$；</li>\n  <li><strong>右连续性</strong>：$F(x+0)=F(x)$（离散型呈阶梯状，跳跃高度 $P(X=x_k)=F(x_k)-F(x_k-0)$；连续型则处处连续）。</li>\n  </ol>\n</li>\n<li><strong>密度函数充要条件</strong>：$f(x)\\ge 0$ 且 $\\int_{-\\infty}^{+\\infty} f(x)\\,dx=1$。区间概率 $P(a<X\\le b)=F(b)-F(a)=\\int_a^b f(x)\\,dx$（连续型端点等号不影响概率）。</li>\n</ul>\n\n<h2>二、七大必背一维分布速查</h2>\n<table>\n<thead><tr><th>分布</th><th>记号</th><th>分布律 / 密度函数</th><th>$E(X)$</th><th>$D(X)$</th><th>核心性质</th></tr></thead>\n<tbody>\n<tr><td>两点分布</td><td>$B(1,p)$</td><td>$P(X=1)=p,\\; P(X=0)=1-p$</td><td>$p$</td><td>$p(1-p)$</td><td>示性变量基础</td></tr>\n<tr><td>二项分布</td><td>$B(n,p)$</td><td>$C_n^k p^k(1-p)^{n-k}\\;(k=0,\\dots,n)$</td><td>$np$</td><td>$np(1-p)$</td><td>可加性（同 $p$）</td></tr>\n<tr><td>泊松分布</td><td>$P(\\lambda)$</td><td>$\\dfrac{\\lambda^k}{k!}e^{-\\lambda}\\;(k=0,1,\\dots)$</td><td>$\\lambda$</td><td>$\\lambda$</td><td>可加性；$n$ 大 $p$ 小逼近 $B(n,p)$</td></tr>\n<tr><td>几何分布</td><td>$G(p)$</td><td>$(1-p)^{k-1}p\\;(k=1,2,\\dots)$</td><td>$\\dfrac{1}{p}$</td><td>$\\dfrac{1-p}{p^2}$</td><td><strong>无记忆性</strong></td></tr>\n<tr><td>均匀分布</td><td>$U(a,b)$</td><td>$\\dfrac{1}{b-a}\\;(a<x<b)$</td><td>$\\dfrac{a+b}{2}$</td><td>$\\dfrac{(b-a)^2}{12}$</td><td>区间概率与长度成正比</td></tr>\n<tr><td>指数分布</td><td>$E(\\lambda)$</td><td>$\\lambda e^{-\\lambda x}\\;(x>0)$（注：浙大版常用 $\\theta=1/\\lambda$）</td><td>$\\dfrac{1}{\\lambda}$</td><td>$\\dfrac{1}{\\lambda^2}$</td><td><strong>无记忆性</strong>：$P(X>s+t|X>s)=P(X>t)$</td></tr>\n<tr><td>正态分布</td><td>$N(\\mu,\\sigma^2)$</td><td>$\\dfrac{1}{\\sqrt{2\\pi}\\sigma}e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}$</td><td>$\\mu$</td><td>$\\sigma^2$</td><td>标准化 $\\dfrac{X-\\mu}{\\sigma}\\sim N(0,1)$；线性组合仍正态</td></tr>\n</tbody>\n</table>\n\n<h2>三、一维函数分布 $Y=g(X)$ 两大通法</h2>\n<ol>\n<li><strong>分布函数法（万能，分段/非单调必用）</strong>：\n  <p>写出 $F_Y(y)=P\\{g(X)\\le y\\}$，反解出 $X$ 的取值集合（注意 $Y=X^2$、分段常数型如 22-23 春 A 卷 Q4-02 会在常数点产生<strong>离散跳跃</strong>！），求出 $F_Y(y)$ 后，若连续再求导得 $f_Y(y)=F_Y'(y)$。</p>\n</li>\n<li><strong>公式法（严格单调且可导时秒杀）</strong>：若 $y=g(x)$ 严格单调，反函数 $x=h(y)$ 可导，则\n$$f_Y(y)=f_X(h(y))\\,|h'(y)|,\\qquad y\\in g(\\text{支集})$$\n</li>\n</ol>\n\n<h2>四、考场易错陷阱</h2>\n<ul>\n<li><strong>指数分布参数约定</strong>：浙大教材常用参数 $\\theta$ 写作 $f(x)=\\frac{1}{\\theta}e^{-x/\\theta}$（此时 $E(X)=\\theta, D(X)=\\theta^2$），而部分考卷写作 $\\lambda e^{-\\lambda x}$（此时 $E(X)=1/\\lambda$），<strong>务必看清题干密度表达式！</strong></li>\n<li><strong>正态分布 $\\Phi(-z)=1-\\Phi(z)$</strong>：对称区间 $P(|X-\\mu|<k\\sigma)=2\\Phi(k)-1$。</li>\n<li><strong>混合型分布函数</strong>：若 $Y$ 在某段 $X$ 上取常数 $c$，则 $Y$ 不是连续型随机变量（在 $y=c$ 处有跃度 $P(Y=c)>0$），<strong>不能直接求导写密度</strong>，只能给出分段分布函数 $F_Y(y)$。</li>\n</ul>\n"
+    },
+    {
+      "id": "manual_03",
+      "code": "CH03",
+      "title": "第 3 章 多维随机变量及其分布",
+      "subtitle": "二维联合/边缘/条件密度、二维正态与卷积/极值分布",
+      "textbook_refs": [
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+          "page": 76,
+          "printed_page": 61,
+          "label": "浙大 P.61 · 第3章 多维随机变量"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+          "page": 80,
+          "printed_page": 65,
+          "label": "浙大 P.65 · §3.2 边缘分布"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+          "page": 84,
+          "printed_page": 69,
+          "label": "浙大 P.69 · §3.3 条件分布"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+          "page": 92,
+          "printed_page": 77,
+          "label": "浙大 P.77 · §3.5 两个随机变量函数的分布"
+        }
+      ],
+      "slide_refs": [
+        {
+          "kind": "guide",
+          "file": "pdfs/guides/复习提纲_概率统计.pdf",
+          "page": 5,
+          "label": "复习提纲 · P.5 多维条件密度与二维正态"
+        },
+        {
+          "kind": "guide",
+          "file": "pdfs/guides/复习提纲_概率统计.pdf",
+          "page": 6,
+          "label": "复习提纲 · P.6 二维积分与数字特征例题"
+        }
+      ],
+      "html": "<h1>第 3 章 救命手册：多维随机变量及其分布（核心重头戏 · 约 18 分）</h1>\n<blockquote>\n<p><strong>考情速览</strong>：上海大学每套卷子<strong>几乎 100% 必考 1 道 15–20 分的二维连续型/离散型综合大题</strong>！常考四连问：① 归一化定常数 $c$；② 边缘密度 $f_X, f_Y$ 与独立性判定；③ 条件密度 $f_{Y|X}(y|x)$；④ 区域概率 $P(X+Y<1)$ 或函数分布 $Z=X+Y, \\max/\\min$。</p>\n</blockquote>\n\n<h2>一、二维联合、边缘、条件与独立性公式链</h2>\n<table>\n<thead><tr><th>模块</th><th>连续型核心公式</th><th>关键注意事项</th></tr></thead>\n<tbody>\n<tr><td><strong>联合分布函数</strong></td><td>$F(x,y)=\\int_{-\\infty}^x\\int_{-\\infty}^y f(u,v)\\,du\\,dv$</td><td>矩形概率 $P(x_1<X\\le x_2, y_1<Y\\le y_2)=F(x_2,y_2)-F(x_1,y_2)-F(x_2,y_1)+F(x_1,y_1)\\ge 0$（19-20 冬 A 卷压轴证明！）</td></tr>\n<tr><td><strong>边缘密度</strong></td><td>$f_X(x)=\\int_{-\\infty}^{+\\infty} f(x,y)\\,dy$，$f_Y(y)=\\int_{-\\infty}^{+\\infty} f(x,y)\\,dx$</td><td><strong>先画支撑域 $D$！</strong>求 $f_X(x)$ 时固定 $x$ 画竖线定 $y$ 的上下限</td></tr>\n<tr><td><strong>条件密度</strong></td><td>$f_{Y|X}(y|x)=\\dfrac{f(x,y)}{f_X(x)}$（要求 $f_X(x)>0$）</td><td><strong>必须写明 $y$ 的范围（通常依赖 $x$）</strong>，否则扣 1–2 分！</td></tr>\n<tr><td><strong>独立性判定</strong></td><td>$f(x,y)=f_X(x)f_Y(y)$（几乎处处成立）</td><td><strong>速判技巧</strong>：若支撑域 $D$ 不是矩形（如三角形 $0<x<y<1$ 或圆域 $x^2+y^2\\le 1$），则<strong>必不独立</strong>！</td></tr>\n</tbody>\n</table>\n\n<h2>二、二维正态分布 $N(\\mu_1,\\mu_2,\\sigma_1^2,\\sigma_2^2,\\rho)$ 五大必背结论</h2>\n<ol>\n<li>边缘分布：$X\\sim N(\\mu_1,\\sigma_1^2)$，$Y\\sim N(\\mu_2,\\sigma_2^2)$（与 $\\rho$ 无关）。</li>\n<li><strong>独立 $\\iff$ 不相关</strong>：$X,Y$ 相互独立 $\\iff \\rho=0$（仅二维正态成立，一般分布不成立！）。</li>\n<li>线性组合仍服从正态分布：$aX+bY \\sim N\\big(a\\mu_1+b\\mu_2,\\; a^2\\sigma_1^2+b^2\\sigma_2^2+2ab\\rho\\sigma_1\\sigma_2\\big)$。</li>\n<li>条件分布仍正态：$Y|X=x \\sim N\\!\\left(\\mu_2+\\rho\\frac{\\sigma_2}{\\sigma_1}(x-\\mu_1),\\; \\sigma_2^2(1-\\rho^2)\\right)$。</li>\n<li>联合分布由五个参数唯一确定，边缘相同但 $\\rho$ 不同则联合分布不同。</li>\n</ol>\n\n<h2>三、两个随机变量函数的分布（高频大题）</h2>\n<ul>\n<li><strong>和的分布 $Z=X+Y$（卷积公式）</strong>：\n$$f_Z(z)=\\int_{-\\infty}^{+\\infty} f(x, z-x)\\,dx = \\int_{-\\infty}^{+\\infty} f(z-y, y)\\,dy$$\n当 $X,Y$ 独立时，$f_Z(z)=\\int_{-\\infty}^{+\\infty} f_X(x)f_Y(z-x)\\,dx$。<strong>定限口诀</strong>：同时满足 $x\\in D_X$ 与 $z-x\\in D_Y$，按 $z$ 的分段区间逐段积分！</li>\n<li><strong>极值分布（独立时秒杀）</strong>：\n  <ul>\n  <li>$M=\\max(X,Y)$：$F_M(z)=P(X\\le z, Y\\le z)=F_X(z)F_Y(z)$</li>\n  <li>$N=\\min(X,Y)$：$F_N(z)=1-P(X>z, Y>z)=1-[1-F_X(z)][1-F_Y(z)]$</li>\n  </ul>\n</li>\n<li><strong>四大常用分布可加性（独立前提）</strong>：\n  <ul>\n  <li>$B(n_1,p)+B(n_2,p)\\sim B(n_1+n_2,p)$；</li>\n  <li>$P(\\lambda_1)+P(\\lambda_2)\\sim P(\\lambda_1+\\lambda_2)$；</li>\n  <li>$N(\\mu_1,\\sigma_1^2)+N(\\mu_2,\\sigma_2^2)\\sim N(\\mu_1+\\mu_2,\\sigma_1^2+\\sigma_2^2)$；</li>\n  <li>$\\chi^2(n_1)+\\chi^2(n_2)\\sim \\chi^2(n_1+n_2)$。</li>\n  </ul>\n</li>\n</ul>\n"
+    },
+    {
+      "id": "manual_04",
+      "code": "CH04",
+      "title": "第 4 章 随机变量的数字特征",
+      "subtitle": "期望、方差、协方差、相关系数与不相关≠独立反例库",
+      "textbook_refs": [
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+          "page": 106,
+          "printed_page": 91,
+          "label": "浙大 P.91 · 第4章 数学期望"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+          "page": 116,
+          "printed_page": 101,
+          "label": "浙大 P.101 · §4.2 方差"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+          "page": 123,
+          "printed_page": 108,
+          "label": "浙大 P.108 · §4.3 协方差及相关系数"
+        }
+      ],
+      "slide_refs": [
+        {
+          "kind": "guide",
+          "file": "pdfs/guides/复习提纲_概率统计.pdf",
+          "page": 7,
+          "label": "复习提纲 · P.7 数字特征与相关系数"
+        }
+      ],
+      "html": "<h1>第 4 章 救命手册：随机变量的数字特征（核心高频 · 约 14 分）</h1>\n<blockquote>\n<p><strong>考情速览</strong>：渗透全卷！既有独立计算大题（如分组混检期望优化、报童模型、不相关但不独立反例），又深度结合第 3 章（求 $E(X), D(X), \\operatorname{Cov}(X,Y), \\rho_{XY}$）和第 7 章（矩估计、无偏性与有效性比较）。</p>\n</blockquote>\n\n<h2>一、期望、方差、协方差与相关系数核心公式</h2>\n<table>\n<thead><tr><th>数字特征</th><th>定义与核心计算公式</th><th>高频运算法则</th></tr></thead>\n<tbody>\n<tr><td><strong>数学期望</strong></td><td>离散：$E(X)=\\sum x_k p_k$；连续：$E(X)=\\int_{-\\infty}^{+\\infty} x f(x)\\,dx$<br>函数期望：$E[g(X)]=\\int g(x)f(x)\\,dx$（无需先求 $g(X)$ 分布！）</td><td>线性性（<strong>无需独立</strong>）：$E(aX+bY+c)=aE(X)+bE(Y)+c$<br>独立时：$E(XY)=E(X)E(Y)$</td></tr>\n<tr><td><strong>方差</strong></td><td>$D(X)=E[(X-E(X))^2]=\\mathbf{E(X^2)-[E(X)]^2}$</td><td>$D(aX+b)=a^2 D(X)$；<br>$D(aX\\pm bY)=a^2D(X)+b^2D(Y)\\pm 2ab\\operatorname{Cov}(X,Y)$</td></tr>\n<tr><td><strong>协方差</strong></td><td>$\\operatorname{Cov}(X,Y)=\\mathbf{E(XY)-E(X)E(Y)}$</td><td>双线性性：$\\operatorname{Cov}(aX+b, cY+d)=ac\\operatorname{Cov}(X,Y)$；<br>$\\operatorname{Cov}(X,X)=D(X)$</td></tr>\n<tr><td><strong>相关系数</strong></td><td>$\\rho_{XY}=\\dfrac{\\operatorname{Cov}(X,Y)}{\\sqrt{D(X)}\\sqrt{D(Y)}}$</td><td>$|\\rho_{XY}|\\le 1$；$|\\rho_{XY}|=1 \\iff P(Y=aX+b)=1$（线性相关）</td></tr>\n</tbody>\n</table>\n\n<h2>二、考场最爱考的三大模型与反例</h2>\n<ol>\n<li><strong>独立 vs 不相关（$\\rho_{XY}=0$）逻辑链</strong>：\n  <ul>\n  <li>$X,Y$ 相互独立 $\\implies \\operatorname{Cov}(X,Y)=0 \\iff \\rho_{XY}=0 \\iff E(XY)=E(X)E(Y) \\iff D(X\\pm Y)=D(X)+D(Y)$。</li>\n  <li><strong>逆命题一般不成立！</strong>三大经典反例（上海大学 19-20 冬 A 卷刚考过！）：\n    <ul>\n    <li>反例 1：$X\\sim N(0,1)$ 或对称分布 $f(x)=\\frac{1}{2}e^{-|x|}$，令 $Y=X^2$，因奇函数积分为 $0$ 得 $E(X)=E(X^3)=0 \\implies \\operatorname{Cov}(X,Y)=0$，但 $Y$ 完全由 $X$ 决定，必不独立。</li>\n    <li>反例 2：$(X,Y)$ 在单位圆 $x^2+y^2\\le 1$ 上均匀分布，$\\operatorname{Cov}(X,Y)=0$，但支撑域非矩形，不独立。</li>\n    <li>反例 3：$X=\\cos\\Theta, Y=\\sin\\Theta$（$\\Theta\\sim U(0,2\\pi)$），不相关但 $X^2+Y^2=1$ 不独立。</li>\n    </ul>\n  </li>\n  <li><strong>两个特例下“不相关 $\\iff$ 独立”</strong>：① 二维正态分布；② $(X,Y)$ 为 0-1 分布对。</li>\n  </ul>\n</li>\n<li><strong>拆和法（示性变量法）求期望</strong>：遇到分组混检（20-21 冬 A 卷）、抽球配对、盒中空盒数等问题，将总次数 $X$ 拆成 $X=X_1+X_2+\\dots+X_k$，直接用 $E(X)=\\sum E(X_i)$ 秒杀！</li>\n<li><strong>二阶矩速算口诀</strong>：看到 $E(X^2)$ 立刻反应 $E(X^2)=D(X)+[E(X)]^2$！例如 $X\\sim N(\\mu,\\sigma^2)\\implies E(X^2)=\\sigma^2+\\mu^2$；$X\\sim P(\\lambda)\\implies E(X^2)=\\lambda+\\lambda^2$；$X\\sim E(\\lambda)\\implies E(X^2)=2/\\lambda^2$。</li>\n</ol>\n"
+    },
+    {
+      "id": "manual_05",
+      "code": "CH05",
+      "title": "第 5 章 大数定律及中心极限定理",
+      "subtitle": "切比雪夫不等式、三大大数定律辨析与 CLT 标准化近似",
+      "textbook_refs": [
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+          "page": 136,
+          "printed_page": 121,
+          "label": "浙大 P.121 · §5.1 大数定律"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+          "page": 138,
+          "printed_page": 123,
+          "label": "浙大 P.123 · §5.2 中心极限定理"
+        }
+      ],
+      "slide_refs": [
+        {
+          "kind": "guide",
+          "file": "pdfs/guides/复习提纲_概率统计.pdf",
+          "page": 7,
+          "label": "复习提纲 · P.7 极限定理要点"
+        }
+      ],
+      "html": "<h1>第 5 章 救命手册：大数定律及中心极限定理（中高权重 · 约 8 分）</h1>\n<blockquote>\n<p><strong>考情速览</strong>：主要以选择、填空、判断题和 1 道中等计算/证明题出现，核心是<strong>切比雪夫不等式估算概率界</strong>、<strong>三大大数定律的条件辨析</strong>、以及<strong>中心极限定理（CLT）标准化查 $\\Phi(z)$ 近似计算</strong>。</p>\n</blockquote>\n\n<h2>一、切比雪夫不等式与三大大数定律</h2>\n<ul>\n<li><strong>切比雪夫不等式</strong>：设 $E(X)=\\mu,\\; D(X)=\\sigma^2$ 存在，则对任意 $\\varepsilon>0$：\n$$P(|X-\\mu|\\ge \\varepsilon)\\le \\frac{\\sigma^2}{\\varepsilon^2} \\quad \\Longleftrightarrow \\quad P(|X-\\mu|<\\varepsilon)\\ge 1-\\frac{\\sigma^2}{\\varepsilon^2}$$\n<em>（15-16 春 A 卷曾考完整证明：利用马尔可夫放缩 $\\int_{|x-\\mu|\\ge\\varepsilon}\\frac{(x-\\mu)^2}{\\varepsilon^2}f(x)\\,dx \\le \\frac{D(X)}{\\varepsilon^2}$。）</em></li>\n<li><strong>依概率收敛定义</strong>：对任意 $\\varepsilon>0$，$\\lim_{n\\to\\infty} P(|Y_n-a|<\\varepsilon)=1$，记作 $Y_n\\xrightarrow{P} a$。</li>\n<li><strong>三大大数定律条件对比（判断题高频）</strong>：\n  <table>\n  <thead><tr><th>定律名称</th><th>前提条件</th><th>结论</th></tr></thead>\n  <tbody>\n  <tr><td><strong>切比雪夫大数定律</strong></td><td>两两不相关（或独立），方差存在且<strong>一致有界</strong>（$D(X_i)\\le C$）</td><td>$\\dfrac{1}{n}\\sum_{i=1}^n X_i - \\dfrac{1}{n}\\sum_{i=1}^n E(X_i) \\xrightarrow{P} 0$</td></tr>\n  <tr><td><strong>辛钦大数定律</strong></td><td><strong>独立同分布（i.i.d.）</strong>，只需<strong>数学期望 $\\mu$ 存在</strong>（不要求方差存在！）</td><td>$\\overline{X}_n \\xrightarrow{P} \\mu$</td></tr>\n  <tr><td><strong>伯努利大数定律</strong></td><td>$n$ 重伯努利试验，事件发生次数 $n_A\\sim B(n,p)$</td><td>$\\dfrac{n_A}{n}\\xrightarrow{P} p$（频率稳定于概率）</td></tr>\n  </tbody>\n  </table>\n</li>\n</ul>\n\n<h2>二、两大中心极限定理（CLT）与标准化 4 步法</h2>\n<ol>\n<li><strong>独立同分布中心极限定理（列维-林德伯格定理）</strong>：设 $X_1,\\dots,X_n$ i.i.d.，$E(X_i)=\\mu$，$D(X_i)=\\sigma^2>0$，则 $n$ 充分大时：\n$$\\frac{\\sum_{i=1}^n X_i - n\\mu}{\\sqrt{n}\\sigma} = \\frac{\\overline{X}_n - \\mu}{\\sigma/\\sqrt{n}} \\;\\stackrel{\\text{近似}}{\\sim}\\; N(0,1)$$</li>\n<li><strong>棣莫弗-拉普拉斯定理（二项分布正态近似）</strong>：若 $S_n\\sim B(n,p)$，则 $n$ 充分大时：\n$$\\frac{S_n - np}{\\sqrt{np(1-p)}} \\;\\stackrel{\\text{近似}}{\\sim}\\; N(0,1)$$</li>\n<li><strong>考场速算 4 步</strong>：① 识别独立同分布个体 $X_i$，写出 $\\mu=E(X_i),\\;\\sigma^2=D(X_i)$；② 写出总和 $S_n=\\sum X_i$ 的均值 $n\\mu$ 与标准差 $\\sqrt{n}\\sigma$；③ 标准化 $P(a\\le S_n\\le b)\\approx \\Phi\\!\\left(\\frac{b-n\\mu}{\\sqrt{n}\\sigma}\\right)-\\Phi\\!\\left(\\frac{a-n\\mu}{\\sqrt{n}\\sigma}\\right)$；④ 查表或反向求样本容量 $n$（注意向上取整！）。</li>\n</ol>\n"
+    },
+    {
+      "id": "manual_06",
+      "code": "CH06",
+      "title": "第 6 章 样本及抽样分布",
+      "subtitle": "三大抽样分布构造（χ²/t/F）与正态总体四大黄金定理",
+      "textbook_refs": [
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+          "page": 146,
+          "printed_page": 131,
+          "label": "浙大 P.131 · §6.1 随机样本"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+          "page": 154,
+          "printed_page": 139,
+          "label": "浙大 P.139 · §6.3 抽样分布"
+        }
+      ],
+      "slide_refs": [
+        {
+          "kind": "guide",
+          "file": "pdfs/guides/复习提纲_概率统计.pdf",
+          "page": 8,
+          "label": "复习提纲 · P.8 三大抽样分布与分位点"
+        }
+      ],
+      "html": "<h1>第 6 章 救命手册：样本及抽样分布（关键桥梁 · 约 10 分）</h1>\n<blockquote>\n<p><strong>考情速览</strong>：数理统计的基石！选择题/填空题几乎必考 1–2 题<strong>“构造 $\\chi^2 / t / F$ 分布并定自由度与系数”</strong>，且直接决定第 7 章区间估计与第 8 章假设检验的枢轴量选择。</p>\n</blockquote>\n\n<h2>一、常用统计量与样本方差分母 $n-1$</h2>\n<ul>\n<li>样本均值 $\\overline{X}=\\frac{1}{n}\\sum_{i=1}^n X_i$；样本方差 $S^2=\\frac{1}{n-1}\\sum_{i=1}^n(X_i-\\overline{X})^2$；样本二阶中心矩 $B_2=\\frac{1}{n}\\sum_{i=1}^n(X_i-\\overline{X})^2=\\frac{n-1}{n}S^2$。</li>\n<li><strong>对任意总体（只要求 $E(X)=\\mu, D(X)=\\sigma^2$）均成立</strong>：\n$$E(\\overline{X})=\\mu,\\qquad D(\\overline{X})=\\frac{\\sigma^2}{n},\\qquad E(S^2)=\\sigma^2$$</li>\n</ul>\n\n<h2>二、三大抽样分布构造定义与性质总表</h2>\n<table>\n<thead><tr><th>分布</th><th>严格构造条件</th><th>自由度与数字特征</th><th>分位点对称/倒数性质</th></tr></thead>\n<tbody>\n<tr><td><strong>$\\chi^2(n)$ 分布</strong></td><td>$X_1,\\dots,X_n \\stackrel{\\text{i.i.d.}}{\\sim} N(0,1)$，$\\chi^2=\\sum_{i=1}^n X_i^2$</td><td>$E=n,\\; D=2n$；<br>独立可加：$\\chi^2(n_1)+\\chi^2(n_2)\\sim \\chi^2(n_1+n_2)$</td><td>右偏非负，查上 $\\alpha$ 分位点 $\\chi^2_\\alpha(n)$</td></tr>\n<tr><td><strong>$t(n)$ 分布</strong></td><td>$X\\sim N(0,1)$，$Y\\sim \\chi^2(n)$，<strong>$X,Y$ 相互独立</strong>，$T=\\dfrac{X}{\\sqrt{Y/n}}$</td><td>关于 $0$ 对称；<br>$n>1$ 时 $E(T)=0$；$n>2$ 时 $D(T)=\\dfrac{n}{n-2}$</td><td><strong>对称性</strong>：$t_{1-\\alpha}(n)=-t_\\alpha(n)$；<br>$n\\to\\infty$ 趋于 $N(0,1)$</td></tr>\n<tr><td><strong>$F(n_1,n_2)$ 分布</strong></td><td>$U\\sim \\chi^2(n_1)$，$V\\sim \\chi^2(n_2)$，<strong>$U,V$ 相互独立</strong>，$F=\\dfrac{U/n_1}{V/n_2}$</td><td>第一自由度 $n_1$（分子），第二自由度 $n_2$（分母）</td><td><strong>倒数性质</strong>：$1/F\\sim F(n_2,n_1)$；<br>$F_{1-\\alpha}(n_1,n_2)=\\dfrac{1}{F_\\alpha(n_2,n_1)}$；<br>$T\\sim t(n)\\implies T^2\\sim F(1,n)$</td></tr>\n</tbody>\n</table>\n\n<h2>三、正态总体抽样分布四大黄金定理（必须倒背如流！）</h2>\n<p>设 $X_1,\\dots,X_n \\stackrel{\\text{i.i.d.}}{\\sim} N(\\mu,\\sigma^2)$，则：</p>\n<ol>\n<li>$\\overline{X}\\sim N\\!\\left(\\mu, \\dfrac{\\sigma^2}{n}\\right)$，即 $\\dfrac{\\overline{X}-\\mu}{\\sigma/\\sqrt{n}}\\sim N(0,1)$；</li>\n<li>$\\dfrac{(n-1)S^2}{\\sigma^2}=\\dfrac{1}{\\sigma^2}\\sum_{i=1}^n(X_i-\\overline{X})^2 \\sim \\chi^2(n-1)$，且 <strong>$\\overline{X}$ 与 $S^2$ 相互独立</strong>！（注意：若用已知 $\\mu$ 代替 $\\overline{X}$，则 $\\dfrac{1}{\\sigma^2}\\sum_{i=1}^n(X_i-\\mu)^2 \\sim \\chi^2(n)$，自由度是 $n$ 不是 $n-1$！）；</li>\n<li>$\\dfrac{\\overline{X}-\\mu}{S/\\sqrt{n}}\\sim t(n-1)$；</li>\n<li>两独立正态总体 $N(\\mu_1,\\sigma_1^2)$（样本量 $n_1$）与 $N(\\mu_2,\\sigma_2^2)$（样本量 $n_2$）：\n  <ul>\n  <li>方差比：$\\dfrac{S_1^2/\\sigma_1^2}{S_2^2/\\sigma_2^2}\\sim F(n_1-1, n_2-1)$；</li>\n  <li>等方差（$\\sigma_1^2=\\sigma_2^2=\\sigma^2$）均值差：$\\dfrac{(\\overline{X}-\\overline{Y})-(\\mu_1-\\mu_2)}{S_w\\sqrt{\\frac{1}{n_1}+\\frac{1}{n_2}}}\\sim t(n_1+n_2-2)$，其中 $S_w^2=\\dfrac{(n_1-1)S_1^2+(n_2-1)S_2^2}{n_1+n_2-2}$。</li>\n  </ul>\n</li>\n</ol>\n"
+    },
+    {
+      "id": "manual_07",
+      "code": "CH07",
+      "title": "第 7 章 参数估计",
+      "subtitle": "矩估计、最大似然估计（含边界型MLE）、评选标准与置信区间总表",
+      "textbook_refs": [
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+          "page": 166,
+          "printed_page": 151,
+          "label": "浙大 P.151 · §7.1 点估计"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+          "page": 175,
+          "printed_page": 160,
+          "label": "浙大 P.160 · §7.3 估计量评选标准"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+          "page": 181,
+          "printed_page": 166,
+          "label": "浙大 P.166 · §7.5 正态总体区间估计"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+          "page": 186,
+          "printed_page": 171,
+          "label": "浙大 P.171 · §7.7 单侧置信区间"
+        }
+      ],
+      "slide_refs": [
+        {
+          "kind": "guide",
+          "file": "pdfs/guides/复习提纲_概率统计.pdf",
+          "page": 9,
+          "label": "复习提纲 · P.9 矩估计与边界型 MLE 例题"
+        },
+        {
+          "kind": "guide",
+          "file": "pdfs/guides/复习提纲_概率统计.pdf",
+          "page": 10,
+          "label": "复习提纲 · P.10 置信区间与假设检验例题"
+        }
+      ],
+      "html": "<h1>第 7 章 救命手册：参数估计（超高权重 · 约 18 分）</h1>\n<blockquote>\n<p><strong>考情速览</strong>：全卷分值最高章节之一！必考 1 道 10–15 分的<strong>矩估计 + 最大似然估计（常含边界支集型 MLE！）</strong>，外加 1 道<strong>无偏性/有效性比较证明</strong>或<strong>正态总体置信区间</strong>。</p>\n</blockquote>\n\n<h2>一、点估计两大核心方法</h2>\n<ol>\n<li><strong>矩估计法（MoM）</strong>：\n  <ul>\n  <li>单参数：令总体一阶矩 $E(X)=\\overline{X}$，反解 $\\hat{\\theta}_M$；</li>\n  <li>双参数：联立 $E(X)=A_1=\\overline{X}$ 与 $E(X^2)=A_2=\\frac{1}{n}\\sum X_i^2$（或 $D(X)=B_2=\\frac{1}{n}\\sum(X_i-\\overline{X})^2$，<strong>注意不是 $S^2$！</strong>）。</li>\n  </ul>\n</li>\n<li><strong>最大似然估计法（MLE）</strong>：\n  <ul>\n  <li>写出似然函数 $L(\\theta)=\\prod_{i=1}^n f(x_i;\\theta)$（离散型为 $\\prod p(x_i;\\theta)$）；</li>\n  <li><strong>分支 A（支集不含参数 $\\theta$，常规求导型）</strong>：取对数 $\\ln L(\\theta)$，求导令 $\\frac{d\\ln L}{d\\theta}=0$ 解出 $\\hat{\\theta}_L$；</li>\n  <li><strong>分支 B（支集含参数 $\\theta$，边界单调型 — 上海大学压轴最爱！）</strong>：\n    <ul>\n    <li>若 $x \\le \\theta$（如 $U(0,\\theta)$ 或 $f(x)=\\frac{2x}{\\theta^2}, 0<x<\\theta$），则 $L(\\theta)$ 要求 $\\theta \\ge \\max(x_1,\\dots,x_n)=x_{(n)}$ 且在 $[\\max x_i, +\\infty)$ 上关于 $\\theta$ <strong>严格单调递减</strong>，故 $\\hat{\\theta}_L = X_{(n)} = \\max_{1\\le i\\le n} X_i$！</li>\n    <li>若 $x \\ge \\mu$（如平移指数分布 $f(x;\\theta,\\mu)=\\frac{1}{\\theta}e^{-(x-\\mu)/\\theta}, x>\\mu$，22-23 春 A 卷 Q4-05！），则 $L$ 要求 $\\mu\\le X_{(1)}$ 且关于 $\\mu$ <strong>严格单调递增</strong>，故 $\\hat{\\mu}_L = X_{(1)} = \\min_{1\\le i\\le n} X_i$，再对 $\\theta$ 求导得 $\\hat{\\theta}_L = \\overline{X}-X_{(1)}$！</li>\n    </ul>\n  </li>\n  </ul>\n</li>\n</ol>\n\n<h2>二、估计量的三大评选标准</h2>\n<ul>\n<li><strong>无偏性</strong>：$E(\\hat{\\theta})=\\theta$。若 $E(\\hat{\\theta})=c\\theta$，则纠偏为 $\\hat{\\theta}/c$。</li>\n<li><strong>有效性</strong>：在<strong>同为无偏估计</strong>的前提下，方差越小越有效：$D(\\hat{\\theta}_1) < D(\\hat{\\theta}_2)$。<em>（高频题：$\\hat{\\sigma}^2=\\frac{1}{n}\\sum(X_i-\\mu)^2$ 比 $S^2$ 更有效，因 $\\frac{2\\sigma^4}{n}<\\frac{2\\sigma^4}{n-1}$；线性无偏组合 $\\sum c_i X_i$ 中 $\\overline{X}$ 方差最小。）</em></li>\n<li><strong>相合性（一致性）</strong>：$\\hat{\\theta}_n \\xrightarrow{P} \\theta$。充分条件（切比雪夫）：无偏且 $\\lim_{n\\to\\infty} D(\\hat{\\theta}_n)=0$。</li>\n</ul>\n\n<h2>三、正态总体与 (0-1) 分布置信区间总表（置信度 $1-\\alpha$）</h2>\n<table>\n<thead><tr><th>待估参数</th><th>条件</th><th>枢轴量与分布</th><th>双侧 $1-\\alpha$ 置信区间</th></tr></thead>\n<tbody>\n<tr><td>单总体 $\\mu$</td><td>$\\sigma^2$ 已知</td><td>$\\dfrac{\\overline{X}-\\mu}{\\sigma/\\sqrt{n}}\\sim N(0,1)$</td><td>$\\left[\\overline{X}-z_{\\alpha/2}\\dfrac{\\sigma}{\\sqrt{n}},\\; \\overline{X}+z_{\\alpha/2}\\dfrac{\\sigma}{\\sqrt{n}}\\right]$</td></tr>\n<tr><td>单总体 $\\mu$</td><td>$\\sigma^2$ 未知</td><td>$\\dfrac{\\overline{X}-\\mu}{S/\\sqrt{n}}\\sim t(n-1)$</td><td>$\\left[\\overline{X}-t_{\\alpha/2}(n-1)\\dfrac{S}{\\sqrt{n}},\\; \\overline{X}+t_{\\alpha/2}(n-1)\\dfrac{S}{\\sqrt{n}}\\right]$</td></tr>\n<tr><td>单总体 $\\sigma^2$</td><td>$\\mu$ 未知</td><td>$\\dfrac{(n-1)S^2}{\\sigma^2}\\sim \\chi^2(n-1)$</td><td>$\\left[\\dfrac{(n-1)S^2}{\\chi^2_{\\alpha/2}(n-1)},\\; \\dfrac{(n-1)S^2}{\\chi^2_{1-\\alpha/2}(n-1)}\\right]$（<strong>注意分母大在下限！</strong>）</td></tr>\n<tr><td>两总体 $\\mu_1-\\mu_2$</td><td>$\\sigma_1^2=\\sigma_2^2$ 未知</td><td>$\\dfrac{(\\overline{X}-\\overline{Y})-(\\mu_1-\\mu_2)}{S_w\\sqrt{\\frac{1}{n_1}+\\frac{1}{n_2}}}\\sim t(n_1+n_2-2)$</td><td>$(\\overline{X}-\\overline{Y})\\pm t_{\\alpha/2}(n_1+n_2-2)\\,S_w\\sqrt{\\dfrac{1}{n_1}+\\dfrac{1}{n_2}}$</td></tr>\n<tr><td>两总体 $\\sigma_1^2/\\sigma_2^2$</td><td>$\\mu_1,\\mu_2$ 未知</td><td>$\\dfrac{S_1^2/\\sigma_1^2}{S_2^2/\\sigma_2^2}\\sim F(n_1-1,n_2-1)$</td><td>$\\left[\\dfrac{S_1^2/S_2^2}{F_{\\alpha/2}(n_1-1,n_2-1)},\\; \\dfrac{S_1^2/S_2^2}{F_{1-\\alpha/2}(n_1-1,n_2-1)}\\right]$</td></tr>\n<tr><td>单侧区间</td><td>如 $\\mu$ 下限 / $\\sigma^2$ 上限</td><td>改 $\\alpha/2$ 为 $\\alpha$</td><td>$\\mu$ 下限：$\\overline{X}-t_\\alpha(n-1)\\frac{S}{\\sqrt{n}}$；$\\sigma^2$ 上限：$\\dfrac{(n-1)S^2}{\\chi^2_{1-\\alpha}(n-1)}$</td></tr>\n<tr><td>(0-1) 总体 $p$</td><td>大样本 $n\\ge 50$</td><td>$\\dfrac{\\hat{p}-p}{\\sqrt{\\hat{p}(1-\\hat{p})/n}}\\approx N(0,1)$</td><td>$\\hat{p}\\pm z_{\\alpha/2}\\sqrt{\\dfrac{\\hat{p}(1-\\hat{p})}{n}}$（其中 $\\hat{p}=\\overline{X}$）</td></tr>\n</tbody>\n</table>\n"
+    },
+    {
+      "id": "manual_08",
+      "code": "CH08",
+      "title": "第 8 章 假设检验与拟合检验",
+      "subtitle": "补齐原书 P.191 缺页：均值/方差 χ²/F 检验、两类错误与 Pearson χ² 拟合检验",
+      "textbook_refs": [
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+          "page": 196,
+          "printed_page": 181,
+          "label": "浙大 P.181 · §8.1 假设检验"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+          "page": 201,
+          "printed_page": 186,
+          "label": "浙大 P.186 · §8.2 正态均值假设检验"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+          "page": 206,
+          "printed_page": 191,
+          "label": "浙大 P.191 · §8.3 方差检验(原书缺页已在本手册补齐)"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+          "page": 217,
+          "printed_page": 202,
+          "label": "浙大 P.202 · §8.6 分布拟合检验"
+        }
+      ],
+      "slide_refs": [
+        {
+          "kind": "guide",
+          "file": "pdfs/guides/复习提纲_概率统计.pdf",
+          "page": 10,
+          "label": "复习提纲 · P.10 假设检验例题"
+        },
+        {
+          "kind": "guide",
+          "file": "pdfs/guides/复习提纲_概率统计.pdf",
+          "page": 11,
+          "label": "复习提纲 · P.11 Pearson χ² 拟合检验"
+        }
+      ],
+      "html": "<h1>第 8 章 救命手册：假设检验与分布拟合检验（含原书 P.191 缺页全补齐）</h1>\n<blockquote>\n<p><strong>特别声明（补齐教材缺页）</strong>：浙大五版原书 P.191（同步教材 PDF P.206，§8.3 正态总体方差的假设检验首页）与 P.210（同步 PDF P.225，§8.7 p 值法）存在扫描空白。本手册已<strong>完整补齐单/双正态总体方差 $\\chi^2/F$ 检验、单/双总体均值 $Z/t$ 检验、两类错误以及 Pearson $\\chi^2$ 分布拟合优度检验</strong>的全部公式与标准考场步骤！</p>\n</blockquote>\n\n<h2>一、假设检验核心概念与两类错误</h2>\n<ul>\n<li><strong>小概率原理</strong>：在原假设 $H_0$ 成立的条件下，检验统计量落入拒绝域 $W$ 的概率不超过显著性水平 $\\alpha$。</li>\n<li><strong>两类错误对比（高频选择题）</strong>：\n  <table>\n  <thead><tr><th>错误类型</th><th>定义（真实情况 vs 决策）</th><th>概率记号</th><th>控制关系</th></tr></thead>\n  <tbody>\n  <tr><td><strong>第一类错误（弃真）</strong></td><td>$H_0$ 实际为真，却拒绝了 $H_0$</td><td>$\\alpha = P(\\text{拒绝 } H_0 \\mid H_0 \\text{ 真})$</td><td>显著性水平直接控制上限</td></tr>\n  <tr><td><strong>第二类错误（取伪）</strong></td><td>$H_0$ 实际为假，却接受了 $H_0$</td><td>$\\beta = P(\\text{接受 } H_0 \\mid H_0 \\text{ 假})$</td><td>样本量 $n$ 固定时，$\\alpha\\downarrow \\implies \\beta\\uparrow$；只有增大 $n$ 才能同时减小 $\\alpha,\\beta$</td></tr>\n  </tbody>\n  </table>\n</li>\n<li><strong>原假设 $H_0$ 书写铁律</strong>：等号（$=, \\le, \\ge$）<strong>必须放在 $H_0$ 中</strong>；需要被“证实”或“显著变化/提高/降低”的命题通常放在备择假设 $H_1$ 中。</li>\n</ul>\n\n<h2>二、正态总体均值与方差假设检验全表（补齐原书 P.191 缺页！）</h2>\n<table>\n<thead><tr><th>检验对象</th><th>条件</th><th>检验统计量（$H_0$ 下分布）</th><th>双侧拒绝域 ($H_1:\\neq$)</th><th>右侧 ($H_1:>$) / 左侧 ($H_1:<$)</th></tr></thead>\n<tbody>\n<tr><td>单均值 $\\mu=\\mu_0$</td><td>$\\sigma^2$ 已知</td><td>$Z=\\dfrac{\\overline{X}-\\mu_0}{\\sigma/\\sqrt{n}}\\sim N(0,1)$</td><td>$|Z|\\ge z_{\\alpha/2}$</td><td>$Z\\ge z_\\alpha$ / $Z\\le -z_\\alpha$</td></tr>\n<tr><td>单均值 $\\mu=\\mu_0$</td><td>$\\sigma^2$ 未知</td><td>$T=\\dfrac{\\overline{X}-\\mu_0}{S/\\sqrt{n}}\\sim t(n-1)$</td><td>$|T|\\ge t_{\\alpha/2}(n-1)$</td><td>$T\\ge t_\\alpha(n-1)$ / $T\\le -t_\\alpha(n-1)$</td></tr>\n<tr><td><strong>单方差 $\\sigma^2=\\sigma_0^2$（补缺页 P.191）</strong></td><td>$\\mu$ 未知</td><td>$\\chi^2=\\dfrac{(n-1)S^2}{\\sigma_0^2}\\sim \\chi^2(n-1)$</td><td>$\\chi^2\\le \\chi^2_{1-\\alpha/2}(n-1)$ 或 $\\chi^2\\ge \\chi^2_{\\alpha/2}(n-1)$</td><td>右：$\\chi^2\\ge \\chi^2_\\alpha(n-1)$<br>左：$\\chi^2\\le \\chi^2_{1-\\alpha}(n-1)$</td></tr>\n<tr><td>双均值 $\\mu_1=\\mu_2$</td><td>$\\sigma_1^2,\\sigma_2^2$ 已知</td><td>$Z=\\dfrac{\\overline{X}-\\overline{Y}}{\\sqrt{\\sigma_1^2/n_1+\\sigma_2^2/n_2}}\\sim N(0,1)$</td><td>$|Z|\\ge z_{\\alpha/2}$</td><td>$Z\\ge z_\\alpha$ / $Z\\le -z_\\alpha$</td></tr>\n<tr><td>双均值 $\\mu_1=\\mu_2$</td><td>$\\sigma_1^2=\\sigma_2^2$ 未知</td><td>$T=\\dfrac{\\overline{X}-\\overline{Y}}{S_w\\sqrt{\\frac{1}{n_1}+\\frac{1}{n_2}}}\\sim t(n_1+n_2-2)$</td><td>$|T|\\ge t_{\\alpha/2}(n_1+n_2-2)$</td><td>$T\\ge t_\\alpha$ / $T\\le -t_\\alpha$</td></tr>\n<tr><td><strong>双方差 $\\sigma_1^2=\\sigma_2^2$（补缺页 P.191）</strong></td><td>$\\mu_1,\\mu_2$ 未知</td><td>$F=\\dfrac{S_1^2}{S_2^2}\\sim F(n_1-1, n_2-1)$</td><td>$F\\le F_{1-\\alpha/2}(n_1-1,n_2-1)$ 或 $F\\ge F_{\\alpha/2}(n_1-1,n_2-1)$</td><td>右：$F\\ge F_\\alpha(n_1-1,n_2-1)$<br>左：$F\\le F_{1-\\alpha}(n_1-1,n_2-1)$</td></tr>\n</tbody>\n</table>\n\n<h2>三、Pearson $\\chi^2$ 分布拟合优度检验（复习提纲例 11 · 高频补漏）</h2>\n<p>用于检验总体 $X$ 是否服从某一给定分布 $F_0(x)$（如均匀分布、泊松分布、正态分布）：</p>\n<ol>\n<li><strong>提出假设</strong>：$H_0: X$ 服从分布 $F_0(x)$；$H_1: X$ 不服从 $F_0(x)$。</li>\n<li><strong>分组与理论频数合并铁律</strong>：将取值域分为 $k$ 个互斥区间 $A_1,\\dots,A_k$，记观测频数为 $f_i$，在 $H_0$ 下理论概率为 $p_i=P(X\\in A_i)$（若含 $r$ 个未知参数，先用 MLE 估计出 $\\hat{p}_i$）。<strong>必须检查 $n\\hat{p}_i \\ge 5$</strong>，若尾部小组不足 5，必须与相邻小组合并，合并后的实际组数记为 $k$！</li>\n<li><strong>计算 Pearson 统计量</strong>：\n$$\\chi^2 = \\sum_{i=1}^{k} \\frac{(f_i - n\\hat{p}_i)^2}{n\\hat{p}_i} = \\sum_{i=1}^{k}\\frac{f_i^2}{n\\hat{p}_i} - n \\;\\stackrel{\\text{近似}}{\\sim}\\; \\chi^2(k - r - 1)$$</li>\n<li><strong>确定自由度与拒绝域（永远是右侧单边检验！）</strong>：自由度 $\\text{df} = k - r - 1$（$r$ 为被估计的未知参数个数：完全已知分布 $r=0$，泊松估 $\\lambda$ 则 $r=1$，正态估 $\\mu,\\sigma^2$ 则 $r=2$）。拒绝域：\n$$\\chi^2 \\ge \\chi^2_\\alpha(k - r - 1)$$</li>\n</ol>\n"
+    },
+    {
+      "id": "manual_report",
+      "code": "REPORT",
+      "title": "16 套真题 TOP20 考频报告",
+      "subtitle": "基于 data/questions.json 全库 345 题 Python 实时统计的章节/题型/TOP20 考点分布",
+      "textbook_refs": [
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+          "page": 16,
+          "printed_page": 1,
+          "label": "浙大 P.1 · 全书目录与前8章范围"
+        }
+      ],
+      "slide_refs": [
+        {
+          "kind": "guide",
+          "file": "pdfs/guides/复习提纲_概率统计.pdf",
+          "page": 1,
+          "label": "复习提纲 · P.1 考试范围总览"
+        },
+        {
+          "kind": "guide",
+          "file": "pdfs/guides/复习提纲_概率统计.pdf",
+          "page": 11,
+          "label": "复习提纲 · P.11 压轴考点收尾"
+        }
+      ],
+      "html": "<h1>上海大学 16 套真题（345 题）TOP20 高频考点考频统计报告</h1>\n<blockquote>\n<p><strong>数据来源与统计口径</strong>：本报告由 Python 直接实时统计 <code>data/questions.json</code> 全库 <strong>345 道题</strong>（含 16 套上海大学历年期末真题共 327 题，其中近 5 年核心卷 124 题、早期真题 203 题，以及针对冷门/缺页考点的官方提纲补漏题 18 题），原始细粒度 <code>cluster_id</code> 共 226 个，经同义聚类归并后生成精准 TOP20 考点考频榜。</p>\n</blockquote>\n\n<h2>一、各章节（第 1–8 章）出题频次与分值分布</h2>\n<table>\n<thead><tr><th>章节</th><th>总题数</th><th>题量占比</th><th>累计分值</th><th>近5年核心卷题数</th><th>战略权重</th></tr></thead>\n<tbody>\n<tr><td><strong>第 1 章 随机事件与概率</strong></td><td>72</td><td>20.9%</td><td>289</td><td>26</td><td>极高（核心压轴）</td></tr><tr><td><strong>第 2 章 随机变量及其分布</strong></td><td>59</td><td>17.1%</td><td>260</td><td>25</td><td>极高（核心压轴）</td></tr><tr><td><strong>第 3 章 多维随机变量及其分布</strong></td><td>51</td><td>14.8%</td><td>359</td><td>21</td><td>极高（核心压轴）</td></tr><tr><td><strong>第 4 章 随机变量的数字特征</strong></td><td>29</td><td>8.4%</td><td>150</td><td>15</td><td>高（必考支柱）</td></tr><tr><td><strong>第 5 章 大数定律及中心极限定理</strong></td><td>18</td><td>5.2%</td><td>59</td><td>6</td><td>中（稳定得分）</td></tr><tr><td><strong>第 6 章 样本及抽样分布</strong></td><td>29</td><td>8.4%</td><td>80</td><td>10</td><td>高（必考支柱）</td></tr><tr><td><strong>第 7 章 参数估计</strong></td><td>60</td><td>17.4%</td><td>342</td><td>15</td><td>极高（核心压轴）</td></tr><tr><td><strong>第 8 章 假设检验</strong></td><td>27</td><td>7.8%</td><td>211</td><td>6</td><td>中（稳定得分）</td></tr>\n</tbody>\n</table>\n\n<h2>二、全库题型结构与均分分布</h2>\n<table>\n<thead><tr><th>题型</th><th>总题数</th><th>占比</th><th>累计分值</th><th>单题均分</th></tr></thead>\n<tbody>\n<tr><td>计算大题 (calc)</td><td>91</td><td>26.4%</td><td>977</td><td>10.7 分</td></tr><tr><td>选择题 (choice)</td><td>90</td><td>26.1%</td><td>204</td><td>2.3 分</td></tr><tr><td>填空题 (fill_blank)</td><td>86</td><td>24.9%</td><td>277</td><td>3.2 分</td></tr><tr><td>判断题 (true_false)</td><td>60</td><td>17.4%</td><td>120</td><td>2.0 分</td></tr><tr><td>证明题 (proof)</td><td>13</td><td>3.8%</td><td>102</td><td>7.8 分</td></tr><tr><td>综合压轴题 (comprehensive)</td><td>5</td><td>1.4%</td><td>70</td><td>14.0 分</td></tr>\n</tbody>\n</table>\n\n<h2>三、TOP 20 高频考点考频总榜（按归并考点簇实时统计）</h2>\n<table>\n<thead><tr><th>排名</th><th>高频考点簇</th><th>出现次数</th><th>占全库比</th><th>近5年频次</th><th>累计分值</th><th>覆盖细分子簇</th></tr></thead>\n<tbody>\n<tr><td><strong>#1</strong></td><td>事件关系、概率公理与条件概率计算</td><td><strong>42</strong></td><td>12.2%</td><td>12</td><td>99</td><td>22 个细分子簇</td></tr><tr><td><strong>#2</strong></td><td>分布函数 F(x) 与密度 f(x) 性质及定参</td><td><strong>32</strong></td><td>9.3%</td><td>15</td><td>123</td><td>23 个细分子簇</td></tr><tr><td><strong>#3</strong></td><td>三大抽样分布构造与正态抽样定理</td><td><strong>30</strong></td><td>8.7%</td><td>11</td><td>90</td><td>21 个细分子簇</td></tr><tr><td><strong>#4</strong></td><td>期望、方差、协方差与相关系数计算</td><td><strong>29</strong></td><td>8.4%</td><td>13</td><td>138</td><td>23 个细分子簇</td></tr><tr><td><strong>#5</strong></td><td>矩估计与最大似然估计（含边界型MLE）</td><td><strong>28</strong></td><td>8.1%</td><td>9</td><td>202</td><td>15 个细分子簇</td></tr><tr><td><strong>#6</strong></td><td>二维连续型联合/边缘/条件密度与独立性</td><td><strong>26</strong></td><td>7.5%</td><td>8</td><td>241</td><td>18 个细分子簇</td></tr><tr><td><strong>#7</strong></td><td>常用一维分布建模（二项/泊松/指数/正态/几何）</td><td><strong>22</strong></td><td>6.4%</td><td>11</td><td>59</td><td>20 个细分子簇</td></tr><tr><td><strong>#8</strong></td><td>正态总体区间估计（单/双侧与样本量）</td><td><strong>22</strong></td><td>6.4%</td><td>7</td><td>152</td><td>15 个细分子簇</td></tr><tr><td><strong>#9</strong></td><td>正态总体均值与方差假设检验</td><td><strong>20</strong></td><td>5.8%</td><td>3</td><td>141</td><td>14 个细分子簇</td></tr><tr><td><strong>#10</strong></td><td>估计量评选标准（无偏性/有效性/相合性）</td><td><strong>19</strong></td><td>5.5%</td><td>4</td><td>64</td><td>10 个细分子簇</td></tr><tr><td><strong>#11</strong></td><td>全概率公式与贝叶斯逆概</td><td><strong>18</strong></td><td>5.2%</td><td>7</td><td>163</td><td>9 个细分子簇</td></tr><tr><td><strong>#12</strong></td><td>一维随机变量函数的分布 Y=g(X)</td><td><strong>15</strong></td><td>4.3%</td><td>6</td><td>134</td><td>11 个细分子簇</td></tr><tr><td><strong>#13</strong></td><td>大数定律与依概率收敛</td><td><strong>12</strong></td><td>3.5%</td><td>2</td><td>45</td><td>7 个细分子簇</td></tr><tr><td><strong>#14</strong></td><td>事件独立性与互斥辨析</td><td><strong>11</strong></td><td>3.2%</td><td>5</td><td>33</td><td>9 个细分子簇</td></tr><tr><td><strong>#15</strong></td><td>二维随机变量函数分布（Z=X+Y / max / min）</td><td><strong>6</strong></td><td>1.7%</td><td>1</td><td>32</td><td>6 个细分子簇</td></tr><tr><td><strong>#16</strong></td><td>中心极限定理 (CLT) 与正态近似</td><td><strong>6</strong></td><td>1.7%</td><td>4</td><td>14</td><td>4 个细分子簇</td></tr><tr><td><strong>#17</strong></td><td>古典概型与几何概型</td><td><strong>5</strong></td><td>1.4%</td><td>4</td><td>16</td><td>3 个细分子簇</td></tr><tr><td><strong>#18</strong></td><td>二维离散型联合/边缘分布律与相关计算</td><td><strong>2</strong></td><td>0.6%</td><td>2</td><td>4</td><td>1 个细分子簇</td></tr>\n</tbody>\n</table>\n\n<h2>四、16 套真题卷 + 补漏库覆盖清单</h2>\n<table>\n<thead><tr><th>试卷编号</th><th>所属时代</th><th>题量</th><th>答案核验来源</th></tr></thead>\n<tbody>\n<tr><td><code>2010-2011-冬-A</code></td><td>早期真题 (2010–2018)</td><td>20</td><td>完整官方答案</td></tr><tr><td><code>2012-2013-秋-A</code></td><td>早期真题 (2010–2018)</td><td>20</td><td>完整官方答案</td></tr><tr><td><code>2014-2015-冬-A</code></td><td>早期真题 (2010–2018)</td><td>20</td><td>完整官方答案</td></tr><tr><td><code>2015-2016-冬-A</code></td><td>早期真题 (2010–2018)</td><td>22</td><td>Python sympy/scipy 全量双验算</td></tr><tr><td><code>2015-2016-春-A</code></td><td>早期真题 (2010–2018)</td><td>22</td><td>Python sympy/scipy 全量双验算</td></tr><tr><td><code>2015-2016-春-B</code></td><td>早期真题 (2010–2018)</td><td>21</td><td>Python sympy/scipy 全量双验算</td></tr><tr><td><code>2016-2017-冬-A</code></td><td>早期真题 (2010–2018)</td><td>19</td><td>Python sympy/scipy 全量双验算</td></tr><tr><td><code>2016-2017-冬-B</code></td><td>早期真题 (2010–2018)</td><td>19</td><td>Python sympy/scipy 全量双验算</td></tr><tr><td><code>2017-2018-冬-A</code></td><td>早期真题 (2010–2018)</td><td>20</td><td>完整官方答案</td></tr><tr><td><code>2017-2018-冬-B</code></td><td>早期真题 (2010–2018)</td><td>20</td><td>Python sympy/scipy 全量双验算</td></tr><tr><td><code>2018-2019-冬-A</code></td><td>近5年核心卷 (2018–2023)</td><td>20</td><td>完整官方答案</td></tr><tr><td><code>2018-2019-冬-B</code></td><td>近5年核心卷 (2018–2023)</td><td>20</td><td>Python sympy/scipy 全量双验算</td></tr><tr><td><code>2019-2020-冬-A</code></td><td>近5年核心卷 (2018–2023)</td><td>21</td><td>完整官方答案</td></tr><tr><td><code>2020-2021-冬-A</code></td><td>近5年核心卷 (2018–2023)</td><td>21</td><td>Python sympy/scipy 全量双验算</td></tr><tr><td><code>2021-2022-冬-A</code></td><td>近5年核心卷 (2018–2023)</td><td>21</td><td>Python sympy/scipy 全量双验算</td></tr><tr><td><code>2022-2023-春-A</code></td><td>近5年核心卷 (2018–2023)</td><td>21</td><td>部分官方答案 (2/21) + Python双验算</td></tr><tr><td><code>supplement</code></td><td>官方提纲补漏题</td><td>18</td><td>Python sympy/scipy 全量双验算</td></tr>\n</tbody>\n</table>\n\n<h2>五、上海大学期末命题规律与抢分策略</h2>\n<ol>\n<li><strong>三大必争主战场（占全库超 52% 题量与 65%+ 大题分值）</strong>：<strong>第 1 章（72 题）</strong>的全概率/贝叶斯、<strong>第 7 章（60 题）</strong>的矩估计/边界型 MLE/区间估计、<strong>第 2–3 章（110 题）</strong>的一维/二维连续型密度综合题。</li>\n<li><strong>近 5 年核心卷（2018–2023）命题新风向</strong>：\n  <ul>\n  <li>参数估计大题越来越偏好<strong>含支集边界参数的双参数 MLE</strong>（如 22-23 春 A 卷平移指数分布 $x>\\mu$）及<strong>无偏性/有效性联合证明</strong>；</li>\n  <li>二维连续型大题偏爱<strong>非矩形支撑域（三角形 $0\\le x\\le y\\le 1$）</strong>与<strong>$Z=X+Y$ 卷积/区域概率</strong>；</li>\n  <li>压轴证明题常结合<strong>正态抽样分布 + 单调性求导</strong>（22-23 春 A 卷 Q5-01）或<strong>二维分布函数矩形非负性 / 不相关但不独立反例</strong>。</li>\n  </ul>\n</li>\n<li><strong>冷门补漏防失分</strong>：原书缺页对应的<strong>单/双总体方差 $\\chi^2/F$ 检验</strong>与复习提纲例 11 的<strong>Pearson $\\chi^2$ 拟合优度检验</strong>已被全量补齐至补漏题库与第 8 章手册，考前务必演练 1 遍！</li>\n</ol>\n"
+    },
+    {
+      "id": "manual_tables",
+      "code": "TABLES",
+      "title": "常用统计分布与临界值速查表",
+      "subtitle": "scipy.stats 精确核验：八大分布性质总表 + Φ(z)/t/χ²/F 常用临界值（补齐原书缺页）",
+      "textbook_refs": [
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+          "page": 236,
+          "printed_page": 394,
+          "label": "浙大 附表1 · 常用概率分布表(已补齐)"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+          "page": 239,
+          "printed_page": 397,
+          "label": "浙大 附表2 · 标准正态分布表"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+          "page": 241,
+          "printed_page": 399,
+          "label": "浙大 附表4 · t 分布表"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+          "page": 242,
+          "printed_page": 400,
+          "label": "浙大 附表5 · χ² 分布表(已补齐)"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+          "page": 243,
+          "printed_page": 401,
+          "label": "浙大 附表6 · F 分布表(P.245 已补齐)"
+        }
+      ],
+      "slide_refs": [
+        {
+          "kind": "guide",
+          "file": "pdfs/guides/复习提纲_概率统计.pdf",
+          "page": 8,
+          "label": "复习提纲 · P.8 分位点记号说明"
+        }
+      ],
+      "html": "<h1>常用统计分布与临界值速查表（scipy.stats 精确核验 · 补齐原书缺页）</h1>\n<blockquote>\n<p><strong>精度说明</strong>：本表全部数值由 Python <code>scipy.stats</code> 实时计算并精确到小数点后 3–4 位，完整补齐浙大五版教材 P.236（附表 1 离散分布表）、P.242（附表 5 $\\chi^2$ 分布表）及 P.245（附表 6 $F_{0.025}$ 分布表）的缺页内容。</p>\n</blockquote>\n\n<h2>一、八大常用分布与数字特征速查总表</h2>\n<table>\n<thead><tr><th>分布名称</th><th>记号</th><th>分布律 / 概率密度</th><th>数学期望 $E(X)$</th><th>方差 $D(X)$</th><th>二阶矩 $E(X^2)$</th></tr></thead>\n<tbody>\n<tr><td>0-1 分布</td><td>$B(1,p)$</td><td>$P(X=k)=p^k(1-p)^{1-k},\\; k=0,1$</td><td>$p$</td><td>$p(1-p)$</td><td>$p$</td></tr>\n<tr><td>二项分布</td><td>$B(n,p)$</td><td>$P(X=k)=C_n^k p^k(1-p)^{n-k}$</td><td>$np$</td><td>$np(1-p)$</td><td>$np(1-p)+n^2p^2$</td></tr>\n<tr><td>泊松分布</td><td>$P(\\lambda)$</td><td>$P(X=k)=\\dfrac{\\lambda^k}{k!}e^{-\\lambda},\\; k=0,1,\\dots$</td><td>$\\lambda$</td><td>$\\lambda$</td><td>$\\lambda+\\lambda^2$</td></tr>\n<tr><td>几何分布</td><td>$G(p)$</td><td>$P(X=k)=(1-p)^{k-1}p,\\; k=1,2,\\dots$</td><td>$\\dfrac{1}{p}$</td><td>$\\dfrac{1-p}{p^2}$</td><td>$\\dfrac{2-p}{p^2}$</td></tr>\n<tr><td>均匀分布</td><td>$U(a,b)$</td><td>$f(x)=\\dfrac{1}{b-a},\\; a<x<b$</td><td>$\\dfrac{a+b}{2}$</td><td>$\\dfrac{(b-a)^2}{12}$</td><td>$\\dfrac{a^2+ab+b^2}{3}$</td></tr>\n<tr><td>指数分布</td><td>$E(\\lambda)$</td><td>$f(x)=\\lambda e^{-\\lambda x},\\; x>0$</td><td>$\\dfrac{1}{\\lambda}$</td><td>$\\dfrac{1}{\\lambda^2}$</td><td>$\\dfrac{2}{\\lambda^2}$</td></tr>\n<tr><td>正态分布</td><td>$N(\\mu,\\sigma^2)$</td><td>$f(x)=\\dfrac{1}{\\sqrt{2\\pi}\\sigma}e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}$</td><td>$\\mu$</td><td>$\\sigma^2$</td><td>$\\sigma^2+\\mu^2$</td></tr>\n<tr><td>卡方分布</td><td>$\\chi^2(n)$</td><td>$n$ 个独立 $N(0,1)$ 平方和</td><td>$n$</td><td>$2n$</td><td>$2n+n^2$</td></tr>\n</tbody>\n</table>\n\n<h2>二、标准正态分布常用上分位点与 $\\Phi(z)$ 速查表</h2>\n<p><strong>高频上分位点（必背！）</strong>：</p>\n<table>\n<tbody><tr><td><strong>$z_{0.1}=1.2816$</strong></td><td><strong>$z_{0.05}=1.6449$</strong></td><td><strong>$z_{0.025}=1.9600$</strong></td><td><strong>$z_{0.01}=2.3263$</strong></td><td><strong>$z_{0.005}=2.5758$</strong></td></tr></tbody>\n</table>\n<p>下表给出 $\\Phi(z)=P(Z\\le z)$（$z\\ge 0$；负值用 $\\Phi(-z)=1-\\Phi(z)$）：</p>\n<table>\n<thead><tr><th>$z$</th><th>.00</th><th>.01</th><th>.02</th><th>.03</th><th>.04</th><th>.05</th><th>.06</th><th>.07</th><th>.08</th><th>.09</th></tr></thead>\n<tbody>\n<tr><td><strong>0.0</strong></td><td>0.5000</td><td>0.5040</td><td>0.5080</td><td>0.5120</td><td>0.5160</td><td>0.5199</td><td>0.5239</td><td>0.5279</td><td>0.5319</td><td>0.5359</td></tr><tr><td><strong>0.1</strong></td><td>0.5398</td><td>0.5438</td><td>0.5478</td><td>0.5517</td><td>0.5557</td><td>0.5596</td><td>0.5636</td><td>0.5675</td><td>0.5714</td><td>0.5753</td></tr><tr><td><strong>0.2</strong></td><td>0.5793</td><td>0.5832</td><td>0.5871</td><td>0.5910</td><td>0.5948</td><td>0.5987</td><td>0.6026</td><td>0.6064</td><td>0.6103</td><td>0.6141</td></tr><tr><td><strong>0.3</strong></td><td>0.6179</td><td>0.6217</td><td>0.6255</td><td>0.6293</td><td>0.6331</td><td>0.6368</td><td>0.6406</td><td>0.6443</td><td>0.6480</td><td>0.6517</td></tr><tr><td><strong>0.4</strong></td><td>0.6554</td><td>0.6591</td><td>0.6628</td><td>0.6664</td><td>0.6700</td><td>0.6736</td><td>0.6772</td><td>0.6808</td><td>0.6844</td><td>0.6879</td></tr><tr><td><strong>0.5</strong></td><td>0.6915</td><td>0.6950</td><td>0.6985</td><td>0.7019</td><td>0.7054</td><td>0.7088</td><td>0.7123</td><td>0.7157</td><td>0.7190</td><td>0.7224</td></tr><tr><td><strong>0.6</strong></td><td>0.7257</td><td>0.7291</td><td>0.7324</td><td>0.7357</td><td>0.7389</td><td>0.7422</td><td>0.7454</td><td>0.7486</td><td>0.7517</td><td>0.7549</td></tr><tr><td><strong>0.7</strong></td><td>0.7580</td><td>0.7611</td><td>0.7642</td><td>0.7673</td><td>0.7704</td><td>0.7734</td><td>0.7764</td><td>0.7794</td><td>0.7823</td><td>0.7852</td></tr><tr><td><strong>0.8</strong></td><td>0.7881</td><td>0.7910</td><td>0.7939</td><td>0.7967</td><td>0.7995</td><td>0.8023</td><td>0.8051</td><td>0.8078</td><td>0.8106</td><td>0.8133</td></tr><tr><td><strong>0.9</strong></td><td>0.8159</td><td>0.8186</td><td>0.8212</td><td>0.8238</td><td>0.8264</td><td>0.8289</td><td>0.8315</td><td>0.8340</td><td>0.8365</td><td>0.8389</td></tr><tr><td><strong>1.0</strong></td><td>0.8413</td><td>0.8438</td><td>0.8461</td><td>0.8485</td><td>0.8508</td><td>0.8531</td><td>0.8554</td><td>0.8577</td><td>0.8599</td><td>0.8621</td></tr><tr><td><strong>1.1</strong></td><td>0.8643</td><td>0.8665</td><td>0.8686</td><td>0.8708</td><td>0.8729</td><td>0.8749</td><td>0.8770</td><td>0.8790</td><td>0.8810</td><td>0.8830</td></tr><tr><td><strong>1.2</strong></td><td>0.8849</td><td>0.8869</td><td>0.8888</td><td>0.8907</td><td>0.8925</td><td>0.8944</td><td>0.8962</td><td>0.8980</td><td>0.8997</td><td>0.9015</td></tr><tr><td><strong>1.3</strong></td><td>0.9032</td><td>0.9049</td><td>0.9066</td><td>0.9082</td><td>0.9099</td><td>0.9115</td><td>0.9131</td><td>0.9147</td><td>0.9162</td><td>0.9177</td></tr><tr><td><strong>1.4</strong></td><td>0.9192</td><td>0.9207</td><td>0.9222</td><td>0.9236</td><td>0.9251</td><td>0.9265</td><td>0.9279</td><td>0.9292</td><td>0.9306</td><td>0.9319</td></tr><tr><td><strong>1.5</strong></td><td>0.9332</td><td>0.9345</td><td>0.9357</td><td>0.9370</td><td>0.9382</td><td>0.9394</td><td>0.9406</td><td>0.9418</td><td>0.9429</td><td>0.9441</td></tr><tr><td><strong>1.6</strong></td><td>0.9452</td><td>0.9463</td><td>0.9474</td><td>0.9484</td><td>0.9495</td><td>0.9505</td><td>0.9515</td><td>0.9525</td><td>0.9535</td><td>0.9545</td></tr><tr><td><strong>1.7</strong></td><td>0.9554</td><td>0.9564</td><td>0.9573</td><td>0.9582</td><td>0.9591</td><td>0.9599</td><td>0.9608</td><td>0.9616</td><td>0.9625</td><td>0.9633</td></tr><tr><td><strong>1.8</strong></td><td>0.9641</td><td>0.9649</td><td>0.9656</td><td>0.9664</td><td>0.9671</td><td>0.9678</td><td>0.9686</td><td>0.9693</td><td>0.9699</td><td>0.9706</td></tr><tr><td><strong>1.9</strong></td><td>0.9713</td><td>0.9719</td><td>0.9726</td><td>0.9732</td><td>0.9738</td><td>0.9744</td><td>0.9750</td><td>0.9756</td><td>0.9761</td><td>0.9767</td></tr><tr><td><strong>2.0</strong></td><td>0.9772</td><td>0.9778</td><td>0.9783</td><td>0.9788</td><td>0.9793</td><td>0.9798</td><td>0.9803</td><td>0.9808</td><td>0.9812</td><td>0.9817</td></tr><tr><td><strong>2.1</strong></td><td>0.9821</td><td>0.9826</td><td>0.9830</td><td>0.9834</td><td>0.9838</td><td>0.9842</td><td>0.9846</td><td>0.9850</td><td>0.9854</td><td>0.9857</td></tr><tr><td><strong>2.2</strong></td><td>0.9861</td><td>0.9864</td><td>0.9868</td><td>0.9871</td><td>0.9875</td><td>0.9878</td><td>0.9881</td><td>0.9884</td><td>0.9887</td><td>0.9890</td></tr><tr><td><strong>2.3</strong></td><td>0.9893</td><td>0.9896</td><td>0.9898</td><td>0.9901</td><td>0.9904</td><td>0.9906</td><td>0.9909</td><td>0.9911</td><td>0.9913</td><td>0.9916</td></tr><tr><td><strong>2.4</strong></td><td>0.9918</td><td>0.9920</td><td>0.9922</td><td>0.9925</td><td>0.9927</td><td>0.9929</td><td>0.9931</td><td>0.9932</td><td>0.9934</td><td>0.9936</td></tr><tr><td><strong>2.5</strong></td><td>0.9938</td><td>0.9940</td><td>0.9941</td><td>0.9943</td><td>0.9945</td><td>0.9946</td><td>0.9948</td><td>0.9949</td><td>0.9951</td><td>0.9952</td></tr><tr><td><strong>2.6</strong></td><td>0.9953</td><td>0.9955</td><td>0.9956</td><td>0.9957</td><td>0.9959</td><td>0.9960</td><td>0.9961</td><td>0.9962</td><td>0.9963</td><td>0.9964</td></tr><tr><td><strong>2.7</strong></td><td>0.9965</td><td>0.9966</td><td>0.9967</td><td>0.9968</td><td>0.9969</td><td>0.9970</td><td>0.9971</td><td>0.9972</td><td>0.9973</td><td>0.9974</td></tr><tr><td><strong>2.8</strong></td><td>0.9974</td><td>0.9975</td><td>0.9976</td><td>0.9977</td><td>0.9977</td><td>0.9978</td><td>0.9979</td><td>0.9979</td><td>0.9980</td><td>0.9981</td></tr><tr><td><strong>2.9</strong></td><td>0.9981</td><td>0.9982</td><td>0.9982</td><td>0.9983</td><td>0.9984</td><td>0.9984</td><td>0.9985</td><td>0.9985</td><td>0.9986</td><td>0.9986</td></tr><tr><td><strong>3.0</strong></td><td>0.9987</td><td>0.9987</td><td>0.9987</td><td>0.9988</td><td>0.9988</td><td>0.9989</td><td>0.9989</td><td>0.9989</td><td>0.9990</td><td>0.9990</td></tr>\n</tbody>\n</table>\n\n<h2>三、$t$ 分布上 $\\alpha$ 分位点 $t_\\alpha(n)$ 速查表（$P(T > t_\\alpha(n))=\\alpha$）</h2>\n<p><em>提示：左分位点满足 $t_{1-\\alpha}(n)=-t_\\alpha(n)$；双侧置信度 $1-\\alpha=0.95$ 查 $\\alpha/2=0.025$ 列。</em></p>\n<table>\n<thead><tr><th>自由度 $n$</th><th>$\\alpha=0.10$</th><th>$\\alpha=0.05$</th><th>$\\alpha=0.025$</th><th>$\\alpha=0.01$</th><th>$\\alpha=0.005$</th></tr></thead>\n<tbody>\n<tr><td><strong>1</strong></td><td>3.0777</td><td>6.3138</td><td>12.7062</td><td>31.8205</td><td>63.6567</td></tr><tr><td><strong>2</strong></td><td>1.8856</td><td>2.9200</td><td>4.3027</td><td>6.9646</td><td>9.9248</td></tr><tr><td><strong>3</strong></td><td>1.6377</td><td>2.3534</td><td>3.1824</td><td>4.5407</td><td>5.8409</td></tr><tr><td><strong>4</strong></td><td>1.5332</td><td>2.1318</td><td>2.7764</td><td>3.7469</td><td>4.6041</td></tr><tr><td><strong>5</strong></td><td>1.4759</td><td>2.0150</td><td>2.5706</td><td>3.3649</td><td>4.0321</td></tr><tr><td><strong>6</strong></td><td>1.4398</td><td>1.9432</td><td>2.4469</td><td>3.1427</td><td>3.7074</td></tr><tr><td><strong>7</strong></td><td>1.4149</td><td>1.8946</td><td>2.3646</td><td>2.9980</td><td>3.4995</td></tr><tr><td><strong>8</strong></td><td>1.3968</td><td>1.8595</td><td>2.3060</td><td>2.8965</td><td>3.3554</td></tr><tr><td><strong>9</strong></td><td>1.3830</td><td>1.8331</td><td>2.2622</td><td>2.8214</td><td>3.2498</td></tr><tr><td><strong>10</strong></td><td>1.3722</td><td>1.8125</td><td>2.2281</td><td>2.7638</td><td>3.1693</td></tr><tr><td><strong>11</strong></td><td>1.3634</td><td>1.7959</td><td>2.2010</td><td>2.7181</td><td>3.1058</td></tr><tr><td><strong>12</strong></td><td>1.3562</td><td>1.7823</td><td>2.1788</td><td>2.6810</td><td>3.0545</td></tr><tr><td><strong>13</strong></td><td>1.3502</td><td>1.7709</td><td>2.1604</td><td>2.6503</td><td>3.0123</td></tr><tr><td><strong>14</strong></td><td>1.3450</td><td>1.7613</td><td>2.1448</td><td>2.6245</td><td>2.9768</td></tr><tr><td><strong>15</strong></td><td>1.3406</td><td>1.7531</td><td>2.1314</td><td>2.6025</td><td>2.9467</td></tr><tr><td><strong>16</strong></td><td>1.3368</td><td>1.7459</td><td>2.1199</td><td>2.5835</td><td>2.9208</td></tr><tr><td><strong>17</strong></td><td>1.3334</td><td>1.7396</td><td>2.1098</td><td>2.5669</td><td>2.8982</td></tr><tr><td><strong>18</strong></td><td>1.3304</td><td>1.7341</td><td>2.1009</td><td>2.5524</td><td>2.8784</td></tr><tr><td><strong>19</strong></td><td>1.3277</td><td>1.7291</td><td>2.0930</td><td>2.5395</td><td>2.8609</td></tr><tr><td><strong>20</strong></td><td>1.3253</td><td>1.7247</td><td>2.0860</td><td>2.5280</td><td>2.8453</td></tr><tr><td><strong>25</strong></td><td>1.3163</td><td>1.7081</td><td>2.0595</td><td>2.4851</td><td>2.7874</td></tr><tr><td><strong>30</strong></td><td>1.3104</td><td>1.6973</td><td>2.0423</td><td>2.4573</td><td>2.7500</td></tr><tr><td><strong>40</strong></td><td>1.3031</td><td>1.6839</td><td>2.0211</td><td>2.4233</td><td>2.7045</td></tr><tr><td><strong>60</strong></td><td>1.2958</td><td>1.6706</td><td>2.0003</td><td>2.3901</td><td>2.6603</td></tr><tr><td><strong>120</strong></td><td>1.2886</td><td>1.6577</td><td>1.9799</td><td>2.3578</td><td>2.6174</td></tr><tr><td><strong>$\\infty$</strong></td><td>1.2816</td><td>1.6449</td><td>1.9600</td><td>2.3263</td><td>2.5758</td></tr>\n</tbody>\n</table>\n\n<h2>四、$\\chi^2$ 分布上 $\\alpha$ 分位点 $\\chi^2_\\alpha(n)$ 速查表（补齐原书附表 5）</h2>\n<p><em>提示：$P(\\chi^2 > \\chi^2_\\alpha(n))=\\alpha$。双侧 $0.95$ 置信区间查 $\\alpha=0.025$（大值放分母做下限）与 $\\alpha=0.975$（小值放分母做上限）。</em></p>\n<table>\n<thead><tr><th>自由度 $n$</th><th>$0.995$</th><th>$0.99$</th><th>$0.975$</th><th>$0.95$</th><th>$0.05$</th><th>$0.025$</th><th>$0.01$</th><th>$0.005$</th></tr></thead>\n<tbody>\n<tr><td><strong>1</strong></td><td>0.0000</td><td>0.0002</td><td>0.0010</td><td>0.0039</td><td>3.8415</td><td>5.0239</td><td>6.6349</td><td>7.8794</td></tr><tr><td><strong>2</strong></td><td>0.0100</td><td>0.0201</td><td>0.0506</td><td>0.1026</td><td>5.9915</td><td>7.3778</td><td>9.2103</td><td>10.5966</td></tr><tr><td><strong>3</strong></td><td>0.0717</td><td>0.1148</td><td>0.2158</td><td>0.3518</td><td>7.8147</td><td>9.3484</td><td>11.3449</td><td>12.8382</td></tr><tr><td><strong>4</strong></td><td>0.2070</td><td>0.2971</td><td>0.4844</td><td>0.7107</td><td>9.4877</td><td>11.1433</td><td>13.2767</td><td>14.8603</td></tr><tr><td><strong>5</strong></td><td>0.4117</td><td>0.5543</td><td>0.8312</td><td>1.1455</td><td>11.0705</td><td>12.8325</td><td>15.0863</td><td>16.7496</td></tr><tr><td><strong>6</strong></td><td>0.6757</td><td>0.8721</td><td>1.2373</td><td>1.6354</td><td>12.5916</td><td>14.4494</td><td>16.8119</td><td>18.5476</td></tr><tr><td><strong>7</strong></td><td>0.9893</td><td>1.2390</td><td>1.6899</td><td>2.1673</td><td>14.0671</td><td>16.0128</td><td>18.4753</td><td>20.2777</td></tr><tr><td><strong>8</strong></td><td>1.3444</td><td>1.6465</td><td>2.1797</td><td>2.7326</td><td>15.5073</td><td>17.5345</td><td>20.0902</td><td>21.9550</td></tr><tr><td><strong>9</strong></td><td>1.7349</td><td>2.0879</td><td>2.7004</td><td>3.3251</td><td>16.9190</td><td>19.0228</td><td>21.6660</td><td>23.5894</td></tr><tr><td><strong>10</strong></td><td>2.1559</td><td>2.5582</td><td>3.2470</td><td>3.9403</td><td>18.3070</td><td>20.4832</td><td>23.2093</td><td>25.1882</td></tr><tr><td><strong>11</strong></td><td>2.6032</td><td>3.0535</td><td>3.8157</td><td>4.5748</td><td>19.6751</td><td>21.9200</td><td>24.7250</td><td>26.7568</td></tr><tr><td><strong>12</strong></td><td>3.0738</td><td>3.5706</td><td>4.4038</td><td>5.2260</td><td>21.0261</td><td>23.3367</td><td>26.2170</td><td>28.2995</td></tr><tr><td><strong>13</strong></td><td>3.5650</td><td>4.1069</td><td>5.0088</td><td>5.8919</td><td>22.3620</td><td>24.7356</td><td>27.6882</td><td>29.8195</td></tr><tr><td><strong>14</strong></td><td>4.0747</td><td>4.6604</td><td>5.6287</td><td>6.5706</td><td>23.6848</td><td>26.1189</td><td>29.1412</td><td>31.3193</td></tr><tr><td><strong>15</strong></td><td>4.6009</td><td>5.2293</td><td>6.2621</td><td>7.2609</td><td>24.9958</td><td>27.4884</td><td>30.5779</td><td>32.8013</td></tr><tr><td><strong>16</strong></td><td>5.1422</td><td>5.8122</td><td>6.9077</td><td>7.9616</td><td>26.2962</td><td>28.8454</td><td>31.9999</td><td>34.2672</td></tr><tr><td><strong>17</strong></td><td>5.6972</td><td>6.4078</td><td>7.5642</td><td>8.6718</td><td>27.5871</td><td>30.1910</td><td>33.4087</td><td>35.7185</td></tr><tr><td><strong>18</strong></td><td>6.2648</td><td>7.0149</td><td>8.2307</td><td>9.3905</td><td>28.8693</td><td>31.5264</td><td>34.8053</td><td>37.1565</td></tr><tr><td><strong>19</strong></td><td>6.8440</td><td>7.6327</td><td>8.9065</td><td>10.1170</td><td>30.1435</td><td>32.8523</td><td>36.1909</td><td>38.5823</td></tr><tr><td><strong>20</strong></td><td>7.4338</td><td>8.2604</td><td>9.5908</td><td>10.8508</td><td>31.4104</td><td>34.1696</td><td>37.5662</td><td>39.9968</td></tr><tr><td><strong>25</strong></td><td>10.5197</td><td>11.5240</td><td>13.1197</td><td>14.6114</td><td>37.6525</td><td>40.6465</td><td>44.3141</td><td>46.9279</td></tr><tr><td><strong>30</strong></td><td>13.7867</td><td>14.9535</td><td>16.7908</td><td>18.4927</td><td>43.7730</td><td>46.9792</td><td>50.8922</td><td>53.6720</td></tr>\n</tbody>\n</table>\n\n<h2>五、$F$ 分布临界值表 $F_{0.05}(n_1,n_2)$ 与 $F_{0.025}(n_1,n_2)$（补齐原书附表 6）</h2>\n<p><em>倒数公式：$F_{1-\\alpha}(n_1,n_2)=\\dfrac{1}{F_\\alpha(n_2,n_1)}$（注意分子分母自由度互换！）。</em></p>\n<h3>5.1 $F_{0.05}(n_1, n_2)$（单侧 $\\alpha=0.05$ 或双侧 $\\alpha=0.10$）</h3>\n<table>\n<thead><tr><th>$n_2 \\backslash n_1$</th><th>$n_1=1$</th><th>$n_1=2$</th><th>$n_1=3$</th><th>$n_1=4$</th><th>$n_1=5$</th><th>$n_1=6$</th><th>$n_1=8$</th><th>$n_1=10$</th><th>$n_1=12$</th><th>$n_1=15$</th><th>$n_1=20$</th></tr></thead>\n<tbody><tr><td><strong>4</strong></td><td>7.709</td><td>6.944</td><td>6.591</td><td>6.388</td><td>6.256</td><td>6.163</td><td>6.041</td><td>5.964</td><td>5.912</td><td>5.858</td><td>5.803</td></tr><tr><td><strong>5</strong></td><td>6.608</td><td>5.786</td><td>5.409</td><td>5.192</td><td>5.050</td><td>4.950</td><td>4.818</td><td>4.735</td><td>4.678</td><td>4.619</td><td>4.558</td></tr><tr><td><strong>6</strong></td><td>5.987</td><td>5.143</td><td>4.757</td><td>4.534</td><td>4.387</td><td>4.284</td><td>4.147</td><td>4.060</td><td>4.000</td><td>3.938</td><td>3.874</td></tr><tr><td><strong>8</strong></td><td>5.318</td><td>4.459</td><td>4.066</td><td>3.838</td><td>3.687</td><td>3.581</td><td>3.438</td><td>3.347</td><td>3.284</td><td>3.218</td><td>3.150</td></tr><tr><td><strong>10</strong></td><td>4.965</td><td>4.103</td><td>3.708</td><td>3.478</td><td>3.326</td><td>3.217</td><td>3.072</td><td>2.978</td><td>2.913</td><td>2.845</td><td>2.774</td></tr><tr><td><strong>12</strong></td><td>4.747</td><td>3.885</td><td>3.490</td><td>3.259</td><td>3.106</td><td>2.996</td><td>2.849</td><td>2.753</td><td>2.687</td><td>2.617</td><td>2.544</td></tr><tr><td><strong>15</strong></td><td>4.543</td><td>3.682</td><td>3.287</td><td>3.056</td><td>2.901</td><td>2.790</td><td>2.641</td><td>2.544</td><td>2.475</td><td>2.403</td><td>2.328</td></tr><tr><td><strong>20</strong></td><td>4.351</td><td>3.493</td><td>3.098</td><td>2.866</td><td>2.711</td><td>2.599</td><td>2.447</td><td>2.348</td><td>2.278</td><td>2.203</td><td>2.124</td></tr><tr><td><strong>24</strong></td><td>4.260</td><td>3.403</td><td>3.009</td><td>2.776</td><td>2.621</td><td>2.508</td><td>2.355</td><td>2.255</td><td>2.183</td><td>2.108</td><td>2.027</td></tr><tr><td><strong>30</strong></td><td>4.171</td><td>3.316</td><td>2.922</td><td>2.690</td><td>2.534</td><td>2.421</td><td>2.266</td><td>2.165</td><td>2.092</td><td>2.015</td><td>1.932</td></tr></tbody>\n</table>\n\n<h3>5.2 $F_{0.025}(n_1, n_2)$（单侧 $\\alpha=0.025$ 或双侧 $\\alpha=0.05$）</h3>\n<table>\n<thead><tr><th>$n_2 \\backslash n_1$</th><th>$n_1=1$</th><th>$n_1=2$</th><th>$n_1=3$</th><th>$n_1=4$</th><th>$n_1=5$</th><th>$n_1=6$</th><th>$n_1=8$</th><th>$n_1=10$</th><th>$n_1=12$</th><th>$n_1=15$</th><th>$n_1=20$</th></tr></thead>\n<tbody><tr><td><strong>4</strong></td><td>12.218</td><td>10.649</td><td>9.979</td><td>9.605</td><td>9.364</td><td>9.197</td><td>8.980</td><td>8.844</td><td>8.751</td><td>8.657</td><td>8.560</td></tr><tr><td><strong>5</strong></td><td>10.007</td><td>8.434</td><td>7.764</td><td>7.388</td><td>7.146</td><td>6.978</td><td>6.757</td><td>6.619</td><td>6.525</td><td>6.428</td><td>6.329</td></tr><tr><td><strong>6</strong></td><td>8.813</td><td>7.260</td><td>6.599</td><td>6.227</td><td>5.988</td><td>5.820</td><td>5.600</td><td>5.461</td><td>5.366</td><td>5.269</td><td>5.168</td></tr><tr><td><strong>8</strong></td><td>7.571</td><td>6.059</td><td>5.416</td><td>5.053</td><td>4.817</td><td>4.652</td><td>4.433</td><td>4.295</td><td>4.200</td><td>4.101</td><td>3.999</td></tr><tr><td><strong>10</strong></td><td>6.937</td><td>5.456</td><td>4.826</td><td>4.468</td><td>4.236</td><td>4.072</td><td>3.855</td><td>3.717</td><td>3.621</td><td>3.522</td><td>3.419</td></tr><tr><td><strong>12</strong></td><td>6.554</td><td>5.096</td><td>4.474</td><td>4.121</td><td>3.891</td><td>3.728</td><td>3.512</td><td>3.374</td><td>3.277</td><td>3.177</td><td>3.073</td></tr><tr><td><strong>15</strong></td><td>6.200</td><td>4.765</td><td>4.153</td><td>3.804</td><td>3.576</td><td>3.415</td><td>3.199</td><td>3.060</td><td>2.963</td><td>2.862</td><td>2.756</td></tr><tr><td><strong>20</strong></td><td>5.871</td><td>4.461</td><td>3.859</td><td>3.515</td><td>3.289</td><td>3.128</td><td>2.913</td><td>2.774</td><td>2.676</td><td>2.573</td><td>2.464</td></tr><tr><td><strong>24</strong></td><td>5.717</td><td>4.319</td><td>3.721</td><td>3.379</td><td>3.155</td><td>2.995</td><td>2.779</td><td>2.640</td><td>2.541</td><td>2.437</td><td>2.327</td></tr><tr><td><strong>30</strong></td><td>5.568</td><td>4.182</td><td>3.589</td><td>3.250</td><td>3.026</td><td>2.867</td><td>2.651</td><td>2.511</td><td>2.412</td><td>2.307</td><td>2.195</td></tr></tbody>\n</table>\n"
+    }
+  ]
+}
