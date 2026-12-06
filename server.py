@@ -895,8 +895,7 @@ class ObjectOrientHandler(http.server.BaseHTTPRequestHandler):
                 try:
                     for part_header, start, part_len in parts_meta:
                         self.wfile.write(part_header)
-                        self._stream_asset_range(asset, start, part_len)
-                        if self.close_connection:
+                        if not self._stream_asset_range(asset, start, part_len):
                             return
                         self.wfile.write(b"\r\n")
                     self.wfile.write(closing)
@@ -920,7 +919,7 @@ class ObjectOrientHandler(http.server.BaseHTTPRequestHandler):
         if send_body and file_size > 0:
             self._stream_asset_range(asset, 0, file_size)
 
-    def _copy_exact(self, fh: Any, start: int, length: int) -> None:
+    def _copy_exact(self, fh: Any, start: int, length: int) -> bool:
         try:
             fh.seek(start)
             remaining = length
@@ -930,22 +929,24 @@ class ObjectOrientHandler(http.server.BaseHTTPRequestHandler):
                     break
                 self.wfile.write(chunk)
                 remaining -= len(chunk)
+            return True
         except SILENT_NET_ERRORS:
             self.close_connection = True
+            return False
 
-    def _stream_range(self, file_path: Path, start: int, length: int) -> None:
+    def _stream_range(self, file_path: Path, start: int, length: int) -> bool:
         try:
             with open(file_path, "rb") as fh:
-                self._copy_exact(fh, start, length)
+                return self._copy_exact(fh, start, length)
         except SILENT_NET_ERRORS:
             self.close_connection = True
+            return False
 
-    def _stream_asset_range(self, asset: StaticAsset, start: int, length: int) -> None:
+    def _stream_asset_range(self, asset: StaticAsset, start: int, length: int) -> bool:
         if length <= 0:
-            return
+            return True
         if asset.kind == "file":
-            self._stream_range(asset.virtual_path, start, length)
-            return
+            return self._stream_range(asset.virtual_path, start, length)
 
         cur = start
         remaining = length
@@ -956,14 +957,15 @@ class ObjectOrientHandler(http.server.BaseHTTPRequestHandler):
                 local_off = cur - p_start
                 take = min(remaining, p_size - local_off)
                 with open(p_path, "rb") as fh:
-                    self._copy_exact(fh, local_off, take)
-                if self.close_connection:
-                    return
+                    if not self._copy_exact(fh, local_off, take):
+                        return False
                 cur += take
                 remaining -= take
                 idx += 1
+            return True
         except SILENT_NET_ERRORS:
             self.close_connection = True
+            return False
 
     def do_POST(self) -> None:
         parsed = urllib.parse.urlparse(self.path)
