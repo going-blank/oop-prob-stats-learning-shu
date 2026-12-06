@@ -5,27 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <title>C++ OOP · 课程与笔记</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23181818'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23F4F4F0'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232B579A'/%3E%3Cpath d='M12 10.5 6.5 16l5.5 5.5M20 10.5 25.5 16 20 21.5M17.8 9.2 14.2 22.8' fill='none' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./assets/app.css">
 </head>
 <body>
-  <!-- 顶部 2px 瑞士朱红全局学习进度细线 -->
+  <!-- 顶部 2px 全局学习进度细线 -->
   <div class="global-progress-track" aria-hidden="true">
     <div class="global-progress-fill" id="globalProgressFill"></div>
   </div>
 
   <div class="app-shell">
-    <!-- 平板分屏 / 窄宽抽屉遮罩 -->
-    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
-
-    <!-- PC & 平板横屏可折叠精简侧栏导航 -->
+    <!-- PC & 平板横屏一级可折叠侧栏导航（推拉布局，不遮挡正文） -->
     <aside class="sidebar" id="appSidebar" aria-label="主导航">
       <div class="sidebar-head">
         <div class="brand-minimal">
           <span class="brand-mark" aria-hidden="true">
-            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M5.5 3.2C4.2 3.2 3.8 4 3.8 5v1.6c0 .8-.5 1.4-1.3 1.4.8 0 1.3.6 1.3 1.4V11c0 1 .4 1.8 1.7 1.8"/>
-              <path d="M10.5 3.2c1.3 0 1.7.8 1.7 1.8v1.6c0 .8.5 1.4 1.3 1.4-.8 0-1.3.6-1.3 1.4V11c0 1-.4 1.8-1.7 1.8"/>
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5.5 4.5 2 8l3.5 3.5"/>
+              <path d="M10.5 4.5 14 8l-3.5 3.5"/>
+              <line x1="9.2" y1="3.5" x2="6.8" y2="12.5"/>
             </svg>
           </span>
           <span class="brand-name">C++ OOP</span>
@@ -173,19 +171,44 @@
         </div>
       </header>
 
-      <!-- 外观设置瑞士风浮层 -->
+      <!-- 外观设置浮层 -->
       <div class="popover-backdrop hidden" id="appearanceBackdrop"></div>
       <div class="appearance-popover hidden" id="appearancePopover" role="dialog" aria-label="外观与学习概览">
         <div class="popover-head">
-          <span>外观设置</span>
+          <span>阅读外观</span>
           <button type="button" class="popover-close" id="btnCloseAppearance" aria-label="关闭设置">×</button>
         </div>
         <div class="popover-section">
-          <div class="popover-label">纸面主题</div>
-          <div class="seg-group seg-block" role="group" aria-label="主题切换">
-            <button type="button" class="seg-btn active" data-theme-set="paper">纸白</button>
-            <button type="button" class="seg-btn" data-theme-set="warm">暖纸</button>
-            <button type="button" class="seg-btn" data-theme-set="dark">深色</button>
+          <div class="popover-label">学习配色</div>
+          <div class="theme-grid" role="group" aria-label="主题切换">
+            <button type="button" class="theme-card active" data-theme-set="paper">
+              <span class="theme-swatch theme-swatch-paper" aria-hidden="true"></span>
+              <span class="theme-card-meta">
+                <span class="theme-card-name">文档白</span>
+                <span class="theme-card-desc">Word 清爽</span>
+              </span>
+            </button>
+            <button type="button" class="theme-card" data-theme-set="sage">
+              <span class="theme-swatch theme-swatch-sage" aria-hidden="true"></span>
+              <span class="theme-card-meta">
+                <span class="theme-card-name">护眼绿</span>
+                <span class="theme-card-desc">柔绿防疲劳</span>
+              </span>
+            </button>
+            <button type="button" class="theme-card" data-theme-set="warm">
+              <span class="theme-swatch theme-swatch-warm" aria-hidden="true"></span>
+              <span class="theme-card-meta">
+                <span class="theme-card-name">柔米纸</span>
+                <span class="theme-card-desc">轻暖书页</span>
+              </span>
+            </button>
+            <button type="button" class="theme-card" data-theme-set="dark">
+              <span class="theme-swatch theme-swatch-dark" aria-hidden="true"></span>
+              <span class="theme-card-meta">
+                <span class="theme-card-name">深夜灰</span>
+                <span class="theme-card-desc">低眩光护眼</span>
+              </span>
+            </button>
           </div>
         </div>
         <div class="popover-section">

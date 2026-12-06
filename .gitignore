@@ -10,4 +10,21 @@ __pycache__/
 *.pyo
 .DS_Store
 Thumbs.db
+desktop.ini
+~$*
 * (conflict *).*
+*.log
+*.tmp
+
+# 编辑器与编译产物（含 g++ 临时编译文件）
+.vscode/
+.idea/
+*.exe
+*.out
+*.o
+*.obj
+
+# 压缩归档包（避免误提交大体积文件）
+*.rar
+*.zip
+*.7z

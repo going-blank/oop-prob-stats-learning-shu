@@ -10,12 +10,32 @@ import {
   toggleLastPdf,
 } from './pdf_drawer.js';
 import { VISUALIZERS, mountVisualizer } from './visualizers.js';
+import {
+  initAskAi,
+  getAskAiPrefs,
+  setAskAiPrefs,
+  refreshAskAi,
+  isAskAiActiveOnDevice,
+  isAndroidDevice,
+} from './ask_ai.js';
 
 const STORAGE_STATE_KEY = 'oo_sprint_state_v2';
 const STORAGE_DEVICE_KEY = 'oo_sprint_device_id';
 const STORAGE_SIDEBAR_KEY = 'oo_sidebar_collapsed';
 const SIDEBAR_DOCK_MIN_WIDTH = 1180;
+const VALID_THEMES = new Set(['paper', 'sage', 'warm', 'dark']);
 const PROGRESS_BUCKETS = ['questions', 'flashcards', 'lessons', 'checklist', 'notes'];
+
+function getInitialSidebarCollapsed() {
+  try {
+    const saved = localStorage.getItem(STORAGE_SIDEBAR_KEY);
+    if (saved === '1') return true;
+    if (saved === '0') return false;
+  } catch {
+    // ignore storage errors
+  }
+  return window.innerWidth >= 900 && window.innerWidth < SIDEBAR_DOCK_MIN_WIDTH;
+}
 
 const TAB_META = {
   curriculum: { num: '01', name: '课程讲义' },
@@ -101,8 +121,7 @@ const app = {
 
   ui: {
     appearanceOpen: false,
-    sidebarCollapsed: localStorage.getItem(STORAGE_SIDEBAR_KEY) === '1',
-    sidebarDrawerOpen: false,
+    sidebarCollapsed: getInitialSidebarCollapsed(),
     sidebarAutoCollapsedForPdf: false,
     activeStageIdx: 0,
     activeVizId: 'v_ptr_mem',
@@ -205,7 +224,7 @@ function pushViewHistory(snapshot) {
 }
 
 function isAtRootView() {
-  if (isTocOpen() || isPdfOpen() || app.ui.sidebarDrawerOpen || app.ui.appearanceOpen || app.ui.quizAdvOpen) return false;
+  if (isTocOpen() || isPdfOpen() || app.ui.appearanceOpen || app.ui.quizAdvOpen) return false;
   if (app.tab !== 'curriculum') return false;
   return true;
 }
@@ -269,12 +288,7 @@ function performLayeredBack({ fromPopstate = false, popEventState = null } = {})
     return true;
   }
 
-  // Priority 3: Sidebar overlay drawer, Appearance popover, or Quiz Advanced Filter drawer
-  if (app.ui.sidebarDrawerOpen) {
-    setSidebarDrawerOpen(false, { fromPopstate: true });
-    if (fromPopstate && popEventState?.__oo === 'guard') pushNavState('view');
-    return true;
-  }
+  // Priority 3: Appearance popover or Quiz Advanced Filter drawer
   if (app.ui.appearanceOpen) {
     setAppearanceOpen(false, { fromPopstate: true });
     if (fromPopstate && popEventState?.__oo === 'guard') pushNavState('view');
@@ -358,41 +372,13 @@ function initHistoryGuard() {
   });
 }
 
-/* ---------------- Collapsible Sidebar & Split-Screen Drawer ---------------- */
-function isSidebarOverlayMode() {
-  return window.innerWidth >= 900 && window.innerWidth < SIDEBAR_DOCK_MIN_WIDTH;
-}
-
+/* ---------------- First-Level Push-Layout Collapsible Sidebar ---------------- */
 function syncSidebarUI() {
-  const overlay = isSidebarOverlayMode();
-  const drawerOpen = overlay && app.ui.sidebarDrawerOpen;
   document.body.classList.toggle('sidebar-collapsed', app.ui.sidebarCollapsed);
-  document.body.classList.toggle('sidebar-drawer-open', drawerOpen);
 
   const openBtn = document.getElementById('btnOpenSidebar');
   if (openBtn) {
-    const expanded = overlay ? drawerOpen : !app.ui.sidebarCollapsed;
-    openBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-  }
-  const backdrop = document.getElementById('sidebarBackdrop');
-  if (backdrop) {
-    backdrop.setAttribute('aria-hidden', drawerOpen ? 'false' : 'true');
-  }
-}
-
-function setSidebarDrawerOpen(open, { fromPopstate = false } = {}) {
-  const next = Boolean(open) && isSidebarOverlayMode();
-  if (app.ui.sidebarDrawerOpen === next) {
-    syncSidebarUI();
-    return;
-  }
-  app.ui.sidebarDrawerOpen = next;
-  syncSidebarUI();
-  if (next) {
-    pushNavState('sidebar');
-  } else if (!fromPopstate && window.history.state?.layer === 'sidebar') {
-    nav.suppressNextPop = true;
-    window.history.back();
+    openBtn.setAttribute('aria-expanded', app.ui.sidebarCollapsed ? 'false' : 'true');
   }
 }
 
@@ -410,20 +396,12 @@ function setSidebarCollapsed(collapsed, { persist = true } = {}) {
 
 function toggleSidebar() {
   if (window.innerWidth < 900) return;
-  if (isSidebarOverlayMode()) {
-    setSidebarDrawerOpen(!app.ui.sidebarDrawerOpen);
-    return;
-  }
   app.ui.sidebarAutoCollapsedForPdf = false;
   setSidebarCollapsed(!app.ui.sidebarCollapsed, { persist: true });
 }
 
 function collapseSidebar() {
   if (window.innerWidth < 900) return;
-  if (isSidebarOverlayMode()) {
-    setSidebarDrawerOpen(false);
-    return;
-  }
   app.ui.sidebarAutoCollapsedForPdf = false;
   setSidebarCollapsed(true, { persist: true });
 }
@@ -500,6 +478,27 @@ function scrollWorkspaceTop() {
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
+function scrollElementIntoReadingView(el, { offset = 12, onlyIfOutOfView = false, behavior = 'smooth' } = {}) {
+  if (!el) return;
+  const topbarH = document.querySelector('.topbar')?.getBoundingClientRect().height || 48;
+  const useMainWrap = document.body.classList.contains('pdf-open') && window.innerWidth >= 900;
+  const mw = useMainWrap ? document.getElementById('mainWrap') : null;
+  const rect = el.getBoundingClientRect();
+
+  if (mw) {
+    const cRect = mw.getBoundingClientRect();
+    const relTop = rect.top - cRect.top;
+    if (onlyIfOutOfView && relTop >= topbarH && relTop <= cRect.height * 0.45) return;
+    const targetTop = Math.max(0, mw.scrollTop + relTop - topbarH - offset);
+    mw.scrollTo({ top: targetTop, behavior });
+    return;
+  }
+
+  if (onlyIfOutOfView && rect.top >= topbarH && rect.top <= window.innerHeight * 0.45) return;
+  const targetTop = Math.max(0, window.scrollY + rect.top - topbarH - offset);
+  window.scrollTo({ top: targetTop, behavior });
+}
+
 function scrollToFocusQuestion() {
   const topBar = document.getElementById('focusTopBar');
   if (topBar && app.ui.quizFocusControlsOpen) {
@@ -533,6 +532,55 @@ function buildQuestionDigestPayload(qid, clickedRef = null) {
     pdfRefs: refs,
     defaultPdfRef,
   };
+}
+
+function getCurrentAskAiContext(anchorEl) {
+  const digestEl = anchorEl?.closest?.('#pdfDigestView');
+  if (digestEl) {
+    const title = digestEl.querySelector('.digest-title')?.textContent?.trim()
+      || document.getElementById('pdfInfoLabel')?.textContent?.trim();
+    return title ? `考点精摘 · ${title}` : '考点精摘';
+  }
+
+  const qCard = anchorEl?.closest?.('.q-card[data-qid]');
+  let qid = qCard?.dataset?.qid || '';
+  if (!qid && app.tab === 'quiz' && app.ui.quizMode === 'focus') {
+    const filtered = getFilteredQuestions();
+    qid = filtered[app.ui.quizFocusIdx]?.id || '';
+  }
+  if (qid) {
+    const q = app.data.questionById.get(qid);
+    const typeLbl = q ? (TYPE_LABELS[q.type] || q.type || '') : '';
+    return typeLbl ? `真题 ${qid} · ${typeLbl}` : `真题 ${qid}`;
+  }
+
+  if (app.tab === 'curriculum') {
+    const stages = app.data.curriculum?.stages || [];
+    const st = stages[app.ui.activeStageIdx];
+    if (st) {
+      const sn = STAGE_SHORT_NAMES[st.code] || st.title || '';
+      const lesCard = anchorEl?.closest?.('.lesson-card, [data-lesson-id]');
+      const lesTitle = lesCard?.querySelector?.('.lesson-title-line strong, .lesson-title, .card-title')?.textContent?.trim() || '';
+      return lesTitle
+        ? `Stage ${st.code} ${sn} / ${lesTitle}`
+        : `Stage ${st.code} ${sn}`;
+    }
+  }
+
+  if (app.tab === 'flashcards') {
+    if (app.ui.fcSubTab === 'manuals') {
+      const m = (app.data.manuals || [])[app.ui.manualIdx];
+      return m?.title ? `速查手册 · ${m.title}` : '速查手册';
+    }
+    if (app.ui.fcSubTab === 'templates') {
+      const tplCard = anchorEl?.closest?.('.card');
+      const tplTitle = tplCard?.querySelector?.('.card-title')?.textContent?.trim() || '';
+      return tplTitle ? `代码模板 · ${tplTitle}` : '代码模板';
+    }
+    return '速记卡片';
+  }
+
+  return TAB_META[app.tab]?.name || 'C++ OOP';
 }
 function showToast(msg) {
   const el = document.getElementById('toast');
@@ -620,10 +668,12 @@ function saveLocalState() {
 
 function applyThemeAndFont() {
   const html = document.documentElement;
-  html.setAttribute('data-theme', app.state.theme || 'paper');
+  const theme = VALID_THEMES.has(app.state.theme) ? app.state.theme : 'paper';
+  app.state.theme = theme;
+  html.setAttribute('data-theme', theme);
   html.setAttribute('data-font', app.state.font || 'md');
   document.querySelectorAll('[data-theme-set]').forEach((btn) => {
-    btn.classList.toggle('active', btn.dataset.themeSet === app.state.theme);
+    btn.classList.toggle('active', btn.dataset.themeSet === theme);
   });
   document.querySelectorAll('[data-font-set]').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.fontSet === app.state.font);
@@ -936,7 +986,6 @@ function syncTabActiveClasses(tabName) {
 }
 
 function switchTab(tabName, { recordHistory = true } = {}) {
-  if (app.ui.sidebarDrawerOpen) setSidebarDrawerOpen(false, { fromPopstate: true });
   if (app.ui.appearanceOpen) setAppearanceOpen(false, { fromPopstate: true });
   if (app.ui.quizAdvOpen) setQuizAdvOpen(false, { fromPopstate: true });
 
@@ -1495,9 +1544,20 @@ function bindCurriculumDelegation() {
     if (topicBtn) {
       const lid = topicBtn.dataset.lessonTopic;
       const tidx = Math.max(0, Number(topicBtn.dataset.topicIdx) || 0);
+      const fromStepFoot = Boolean(topicBtn.closest('.topic-step-foot'));
       const cur = app.ui.lessonOpen[lid] || { topicIdx: 0, showAllTopics: false, example: false, stepIdx: 0 };
       app.ui.lessonOpen[lid] = { ...cur, topicIdx: tidx, showAllTopics: false };
       updateSingleLessonCard(lid);
+      requestAnimationFrame(() => {
+        const card = document.getElementById(`lesson-${lid}`);
+        const target = card?.querySelector('.lesson-step-block') || card;
+        if (target) {
+          scrollElementIntoReadingView(fromStepFoot ? card : target, {
+            offset: 12,
+            onlyIfOutOfView: !fromStepFoot,
+          });
+        }
+      });
       return;
     }
 
@@ -1556,14 +1616,14 @@ function bindCurriculumDelegation() {
     const scrollChecksBtn = e.target.closest('[data-scroll-checks]');
     if (scrollChecksBtn) {
       const target = document.getElementById(`checks-${scrollChecksBtn.dataset.scrollChecks}`);
-      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (target) scrollElementIntoReadingView(target, { offset: 12 });
       return;
     }
 
     const scrollLessonBtn = e.target.closest('[data-scroll-lesson]');
     if (scrollLessonBtn) {
       const target = document.getElementById(`lesson-${scrollLessonBtn.dataset.scrollLesson}`);
-      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (target) scrollElementIntoReadingView(target, { offset: 12 });
       return;
     }
 
@@ -4040,6 +4100,15 @@ function renderSync() {
       </tr>`).join('')
     : '<tr><td colspan="2" class="muted">暂无服务端设备记录（本地修改会自动同步到 sync/devices/&lt;deviceId&gt;.json）</td></tr>';
 
+  const askPrefs = getAskAiPrefs(app.deviceId);
+  const askActive = isAskAiActiveOnDevice(askPrefs, app.deviceId);
+  const askJumpHint = isAndroidDevice()
+    ? '复制后直接切至 Gemini App（不弹白屏空标签）；若未安装 App 则保留剪贴板内容。'
+    : '复制后复用单个 Gemini 网页标签页，避免重复弹出空白页。';
+  const askModeHint = askPrefs.action === 'copy'
+    ? '点击后立即复制带上下文的提问，不跳转不白屏，适合平板分屏直接粘贴到右侧 Gemini。'
+    : askJumpHint;
+
   pane.innerHTML = `
     <div class="kpi-grid">
       <div class="kpi-card">
@@ -4105,6 +4174,49 @@ function renderSync() {
     </div>
 
     <div class="card">
+      <div class="ask-ai-card-head">
+        <div>
+          <h3 class="card-title">划词问 Gemini</h3>
+          <p class="ask-ai-card-sub">
+            仅作用于当前设备（<span class="tabular">${escHtml(app.deviceId)}</span>），选中讲义或题目文字即弹出快捷浮条。
+          </p>
+        </div>
+        <label class="switch-toggle" aria-label="本机开启划词问 Gemini">
+          <input type="checkbox" id="chkAskAiEnabled" ${askActive ? 'checked' : ''}>
+          <span class="switch-track"></span>
+          <span class="switch-state">${askActive ? '已开启' : '已关闭'}</span>
+        </label>
+      </div>
+      ${askActive ? `
+      <div class="ask-ai-body">
+        <div class="ask-ai-row">
+          <span class="ask-ai-row-label">点击行为</span>
+          <div class="seg-group" role="group" aria-label="划词点击行为">
+            <button type="button" class="seg-btn ${askPrefs.action === 'copy' ? 'active' : ''}" data-askai-action="copy">仅复制（分屏推荐）</button>
+            <button type="button" class="seg-btn ${askPrefs.action === 'jump' ? 'active' : ''}" data-askai-action="jump">复制并前往 Gemini</button>
+          </div>
+        </div>
+        <p class="ask-ai-hint">${askModeHint}</p>
+        <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.84em;cursor:pointer;">
+          <input type="checkbox" id="chkAskAiContext" ${askPrefs.withContext ? 'checked' : ''}>
+          <span>自动附带当前课程章节 / 题号上下文</span>
+        </label>
+        <details class="ask-ai-adv">
+          <summary>更多选项（浮条位置：${askPrefs.position === 'bottom' ? '底部' : '顶部'}） ▾</summary>
+          <div class="ask-ai-adv-inner">
+            <div class="ask-ai-row">
+              <span class="ask-ai-row-label">浮条位置</span>
+              <div class="seg-group" role="group" aria-label="划词浮条位置">
+                <button type="button" class="seg-btn ${askPrefs.position === 'top' ? 'active' : ''}" data-askai-pos="top">顶部（默认防遮挡）</button>
+                <button type="button" class="seg-btn ${askPrefs.position === 'bottom' ? 'active' : ''}" data-askai-pos="bottom">底部（抬高）</button>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>` : ''}
+    </div>
+
+    <div class="card">
       <h3 class="card-title" style="margin-bottom:10px;">离线 JSON 备份与恢复</h3>
       <div style="display:flex;flex-wrap:wrap;gap:8px;">
         <button type="button" class="btn btn-sm" id="btnExportJson">导出进度 JSON</button>
@@ -4155,8 +4267,10 @@ function renderSync() {
     btn.addEventListener('click', () => {
       app.deviceId = btn.dataset.presetDev;
       localStorage.setItem(STORAGE_DEVICE_KEY, app.deviceId);
+      refreshAskAi();
       updateSyncUI();
       pushProgressToServer(true);
+      renderSync();
     });
   });
 
@@ -4165,8 +4279,40 @@ function renderSync() {
     if (!val) { showToast('设备名仅允许字母、数字、下划线或连字符'); return; }
     app.deviceId = val;
     localStorage.setItem(STORAGE_DEVICE_KEY, val);
+    refreshAskAi();
     updateSyncUI();
     pushProgressToServer(true);
+    renderSync();
+  });
+
+  document.getElementById('chkAskAiEnabled')?.addEventListener('change', (e) => {
+    const on = Boolean(e.target.checked);
+    setAskAiPrefs({ enabled: on });
+    renderSync();
+    showToast(on ? '本机已开启划词问 Gemini' : '本机已关闭划词问 Gemini');
+  });
+
+  pane.querySelectorAll('[data-askai-action]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setAskAiPrefs({ action: btn.dataset.askaiAction });
+      renderSync();
+      showToast(btn.dataset.askaiAction === 'copy'
+        ? '已切换为「仅复制」（分屏零跳转）'
+        : '已切换为「复制并前往 Gemini」');
+    });
+  });
+
+  pane.querySelectorAll('[data-askai-pos]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setAskAiPrefs({ position: btn.dataset.askaiPos });
+      renderSync();
+      showToast(btn.dataset.askaiPos === 'top' ? '划词浮条已设在顶部' : '划词浮条已设在底部');
+    });
+  });
+
+  document.getElementById('chkAskAiContext')?.addEventListener('change', (e) => {
+    setAskAiPrefs({ withContext: Boolean(e.target.checked) });
+    showToast(e.target.checked ? '已开启自动附带课程/题号上下文' : '已关闭上下文附带');
   });
 
   document.getElementById('btnExportJson')?.addEventListener('click', () => {
@@ -4220,17 +4366,8 @@ function bindShellEvents() {
   document.getElementById('btnCollapseSidebar')?.addEventListener('click', () => {
     collapseSidebar();
   });
-  document.getElementById('sidebarBackdrop')?.addEventListener('click', () => {
-    setSidebarDrawerOpen(false);
-  });
-  document.querySelector('.sidebar-book-btn')?.addEventListener('click', () => {
-    if (app.ui.sidebarDrawerOpen) setSidebarDrawerOpen(false, { fromPopstate: true });
-  });
 
   window.addEventListener('resize', () => {
-    if (!isSidebarOverlayMode() && app.ui.sidebarDrawerOpen) {
-      app.ui.sidebarDrawerOpen = false;
-    }
     syncSidebarUI();
   });
 
@@ -4270,8 +4407,7 @@ function bindShellEvents() {
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      if (app.ui.sidebarDrawerOpen) setSidebarDrawerOpen(false);
-      else if (app.ui.appearanceOpen) setAppearanceOpen(false);
+      if (app.ui.appearanceOpen) setAppearanceOpen(false);
       else if (app.ui.quizAdvOpen) setQuizAdvOpen(false);
       return;
     }
@@ -4296,6 +4432,11 @@ async function boot() {
   bindQuizDelegation();
   bindQuizKeyboardShortcuts();
   bindFlashcardDelegation();
+  initAskAi({
+    getContext: getCurrentAskAiContext,
+    getDeviceId: () => app.deviceId,
+    showToast,
+  });
 
   initPdfDrawer({
     getTextbookToc: () => app.data.toc,
@@ -4305,8 +4446,7 @@ async function boot() {
       const btn = document.getElementById('btnToggleLastPdf');
       if (btn) btn.classList.toggle('btn-primary', isOpen);
       if (isOpen) {
-        if (app.ui.sidebarDrawerOpen) setSidebarDrawerOpen(false, { fromPopstate: true });
-        if (window.innerWidth >= SIDEBAR_DOCK_MIN_WIDTH && window.innerWidth < 1400 && !app.ui.sidebarCollapsed) {
+        if (window.innerWidth >= 900 && window.innerWidth < 1400 && !app.ui.sidebarCollapsed) {
           app.ui.sidebarAutoCollapsedForPdf = true;
           setSidebarCollapsed(true, { persist: false });
         }
