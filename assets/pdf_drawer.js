@@ -134,14 +134,17 @@ function getTocInfo() {
 
 function computePrintedPage(pdfPage) {
   if (!isTextbookFile(state.file)) return null;
+  const p = Number(pdfPage);
+  if (!Number.isFinite(p)) return null;
   const { pageOffset, items } = getTocInfo();
   if (Array.isArray(items) && items.length) {
-    const exact = items.find((it) => Number(it.pdf_page) === Number(pdfPage) && Number.isFinite(Number(it.printed_page)));
+    const exact = items.find((it) => Number(it.pdf_page) === p && Number.isFinite(Number(it.printed_page)));
     if (exact) return Number(exact.printed_page);
   }
-  if (pdfPage >= 236 && pdfPage <= 246) return pdfPage + 158; // 附表区 orig=pdfPage+173, printed=orig-15
-  if (pageOffset && pdfPage > pageOffset) return pdfPage - pageOffset;
-  if (state.printedPage && pdfPage === state.page) return state.printedPage;
+  if (p >= 236 && p <= 246) return p + 158; // 同步教材附表 1-6 追加区：orig = new + 173, printed = orig - 15
+  const offset = pageOffset || 15;
+  if (p > offset && p <= 235) return p - offset;
+  if (state.printedPage && p === state.page) return state.printedPage;
   return null;
 }
 

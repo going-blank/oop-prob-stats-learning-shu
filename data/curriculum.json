@@ -789,7 +789,7 @@
               "printed_page": 39,
               "label": "浙大 P.39 · §2.3 例1"
             },
-            "problem_html": "<p>设离散型随机变量 $X$ 的分布律为 $P(X=-1)=\\frac{1}{4},\\ P(X=1)=\\frac{1}{2},\\ P(X=2)=\\frac{1}{4}$。(1) 写出 $X$ 的分布函数 $F(x)$；(2) 计算 $P\\{-1<X\\le 2\\}$、$P\\{-1\\le X<2\\}$ 与 $P\\{X=1\\}$。</p>",
+            "problem_html": "<p>设离散型随机变量 $X$ 的分布律为 $P(X=-1)=\\frac{1}{4},\\ P(X=1)=\\frac{1}{2},\\ P(X=2)=\\frac{1}{4}$。(1) 写出 $X$ 的分布函数 $F(x)$；(2) 计算 $P\\{-1&lt;X\\le 2\\}$、$P\\{-1\\le X&lt;2\\}$ 与 $P\\{X=1\\}$。</p>",
             "solution_formula": "$$F(x)=\\begin{cases}0,& x<-1\\\\ \\frac{1}{4},& -1\\le x<1\\\\ \\frac{3}{4},& 1\\le x<2\\\\ 1,& x\\ge 2\\end{cases},\\qquad P\\{-1<X\\le 2\\}=\\frac{3}{4},\\quad P\\{-1\\le X<2\\}=\\frac{3}{4}$$",
             "walkthrough_steps": [
               "Step 1：将所有可能取值从小到大排列为 $-1, 1, 2$，把实轴划为 4 个左闭右开区间：$(-\\infty,-1), [-1,1), [1,2), [2,+\\infty)$。",
@@ -1096,7 +1096,7 @@
               "page": 3,
               "label": "复习提纲 · P.3–4 例2（全4答）"
             },
-            "problem_html": "<p>设随机变量 $X$ 的分布函数为 $F(x)=A+B\\arctan x\\ (-\\infty<x<+\\infty)$，试计算：(1) 常数 $A$ 和 $B$；(2) $X$ 的概率密度 $f(x)$；(3) $P\\{|X|\\le 1\\}$；(4) $Y=X^2$ 的概率密度 $f_Y(y)$。</p>",
+            "problem_html": "<p>设随机变量 $X$ 的分布函数为 $F(x)=A+B\\arctan x\\ (-\\infty&lt;x&lt;+\\infty)$，试计算：(1) 常数 $A$ 和 $B$；(2) $X$ 的概率密度 $f(x)$；(3) $P\\{|X|\\le 1\\}$；(4) $Y=X^2$ 的概率密度 $f_Y(y)$。</p>",
             "solution_formula": "$$A=\\frac{1}{2},\\ B=\\frac{1}{\\pi},\\quad f(x)=\\frac{1}{\\pi(1+x^2)},\\quad P\\{|X|\\le 1\\}=\\frac{1}{2},\\quad f_Y(y)=\\begin{cases}\\dfrac{1}{\\pi\\sqrt{y}(1+y)},& y>0\\\\ 0,& y\\le 0\\end{cases}$$",
             "walkthrough_steps": [
               "Step 1（定常数）：由分布函数极限性质，$F(-\\infty)=A-\\frac{\\pi}{2}B=0$，$F(+\\infty)=A+\\frac{\\pi}{2}B=1$，联立解得 $A=\\frac{1}{2},\\ B=\\frac{1}{\\pi}$。",

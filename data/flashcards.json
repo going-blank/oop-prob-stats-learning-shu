@@ -267,7 +267,7 @@
       "deck_label": "概念与定理辨析",
       "stage": "02",
       "front": "<b>[是非高频坑 | 分布函数的充要条件]</b><br>函数 $F(x)$ 成为某个随机变量的分布函数，必须满足哪 3 条充要条件？特别注意它是左连续还是右连续？",
-      "back": "<b>充要条件（缺一不可）：</b><br>1. <b>单调不减</b>：对 $x_1<x_2$，有 $F(x_1)\\le F(x_2)$；<br>2. <b>规范极限</b>：$F(-\\infty)=\\lim_{x\\to-\\infty}F(x)=0$，$F(+\\infty)=\\lim_{x\\to+\\infty}F(x)=1$；<br>3. <b>右连续</b>：$\\lim_{x\\to x_0^+}F(x)=F(x_0)$（因定义 $F(x)=P(X\\le x)$ 含右端点，<b>不是左连续</b>！）。",
+      "back": "<b>充要条件（缺一不可）：</b><br>1. <b>单调不减</b>：对 $x_1&lt;x_2$，有 $F(x_1)\\le F(x_2)$；<br>2. <b>规范极限</b>：$F(-\\infty)=\\lim_{x\\to-\\infty}F(x)=0$，$F(+\\infty)=\\lim_{x\\to+\\infty}F(x)=1$；<br>3. <b>右连续</b>：$\\lim_{x\\to x_0^+}F(x)=F(x_0)$（因定义 $F(x)=P(X\\le x)$ 含右端点，<b>不是左连续</b>！）。",
       "tags": [
         "Ch2",
         "分布函数",
@@ -318,8 +318,8 @@
       "deck": "concepts",
       "deck_label": "概念与定理辨析",
       "stage": "02",
-      "front": "<b>[是非高频坑 | 区间端点开闭性]</b><br>公式 $P(a<X\\le b)=F(b)-F(a)$ 对一切随机变量都成立吗？若把不等号改为 $P(a\\le X\\le b)$ 或 $P(a<X<b)$，对离散型和连续型有何不同？",
-      "back": "1. <b>左开右闭</b> $P(a<X\\le b)=F(b)-F(a)$ 对<b>一切</b>随机变量恒成立；<br>2. <b>连续型</b>因单点概率为 $0$，端点开闭不影响结果，四种区间概率均等于 $F(b)-F(a)$；<br>3. <b>离散型/混合型</b>对端点敏感：<br>• $P(a\\le X\\le b)=F(b)-F(a^-)$；<br>• $P(a<X<b)=F(b^-)-F(a)$；<br>• $P(a\\le X<b)=F(b^-)-F(a^-)$。",
+      "front": "<b>[是非高频坑 | 区间端点开闭性]</b><br>公式 $P(a&lt;X\\le b)=F(b)-F(a)$ 对一切随机变量都成立吗？若把不等号改为 $P(a\\le X\\le b)$ 或 $P(a&lt;X&lt;b)$，对离散型和连续型有何不同？",
+      "back": "1. <b>左开右闭</b> $P(a&lt;X\\le b)=F(b)-F(a)$ 对<b>一切</b>随机变量恒成立；<br>2. <b>连续型</b>因单点概率为 $0$，端点开闭不影响结果，四种区间概率均等于 $F(b)-F(a)$；<br>3. <b>离散型/混合型</b>对端点敏感：<br>• $P(a\\le X\\le b)=F(b)-F(a^-)$；<br>• $P(a&lt;X&lt;b)=F(b^-)-F(a)$；<br>• $P(a\\le X&lt;b)=F(b^-)-F(a^-)$。",
       "tags": [
         "Ch2",
         "区间概率",
@@ -345,7 +345,7 @@
       "deck_label": "概念与定理辨析",
       "stage": "02",
       "front": "<b>[是非高频坑 | 概率密度 $f(x)$ 的取值范围]</b><br>判断正误：<br>① 概率密度函数必须满足 $0\\le f(x)\\le 1$；<br>② $f(x_0)$ 表示随机变量 $X$ 取值 $x_0$ 的概率。",
-      "back": "<b>两句均错误！</b><br>1. 概率密度只需满足 $f(x)\\ge 0$ 与 $\\int_{-\\infty}^{+\\infty}f(x)\\,dx=1$，<b>完全可以大于 1</b>（例如 $U(0,0.5)$ 的密度为 $f(x)=2$）；<br>2. $f(x_0)$ 是概率的“线密度”而非概率本身，连续型单点概率恒为 $P(X=x_0)=0$；$f(x_0)\\,dx \\approx P(x_0<X\\le x_0+dx)$。",
+      "back": "<b>两句均错误！</b><br>1. 概率密度只需满足 $f(x)\\ge 0$ 与 $\\int_{-\\infty}^{+\\infty}f(x)\\,dx=1$，<b>完全可以大于 1</b>（例如 $U(0,0.5)$ 的密度为 $f(x)=2$）；<br>2. $f(x_0)$ 是概率的“线密度”而非概率本身，连续型单点概率恒为 $P(X=x_0)=0$；$f(x_0)\\,dx \\approx P(x_0&lt;X\\le x_0+dx)$。",
       "tags": [
         "Ch2",
         "概率密度",
@@ -528,7 +528,7 @@
       "deck_label": "概念与定理辨析",
       "stage": "03",
       "front": "<b>[是非高频坑 | 二维分布函数的矩形非负性]</b><br>一个二元函数 $F(x,y)$ 满足关于 $x,y$ 均单调不减、右连续，且满足边界极限 $0$ 和 $1$，它就一定是二维分布函数吗？",
-      "back": "<b>不一定！还必须满足第 4 条：矩形非负性！</b><br>对任意 $x_1<x_2,\\ y_1<y_2$，必须有：<br>$$P(x_1<X\\le x_2,\\ y_1<Y\\le y_2)=F(x_2,y_2)-F(x_2,y_1)-F(x_1,y_2)+F(x_1,y_1)\\ge 0$$<br><i>经典反例：阶跃面 $F(x,y)=1\\ (x+y\\ge 0)$，其它为 $0$，在矩形 $[-1,1]\\times[-1,1]$ 上该式等于 $1-1-1+0=-1<0$，不是分布函数！</i>",
+      "back": "<b>不一定！还必须满足第 4 条：矩形非负性！</b><br>对任意 $x_1&lt;x_2,\\ y_1&lt;y_2$，必须有：<br>$$P(x_1&lt;X\\le x_2,\\ y_1&lt;Y\\le y_2)=F(x_2,y_2)-F(x_2,y_1)-F(x_1,y_2)+F(x_1,y_1)\\ge 0$$<br><i>经典反例：阶跃面 $F(x,y)=1\\ (x+y\\ge 0)$，其它为 $0$，在矩形 $[-1,1]\\times[-1,1]$ 上该式等于 $1-1-1+0=-1&lt;0$，不是分布函数！</i>",
       "tags": [
         "Ch3",
         "二维分布函数",
@@ -580,7 +580,7 @@
       "deck_label": "概念与定理辨析",
       "stage": "03",
       "front": "<b>[速判技巧 | 二维连续型独立性一眼识别]</b><br>给定二维联合密度 $f(x,y)$ 在区域 $D$ 上非零，如何快速判断 $X$ 与 $Y$ 是否相互独立？",
-      "back": "<b>两步必查（缺一不可）：</b><br>1. <b>看支撑域 $D$</b>：若 $D$ 不是坐标轴平行的矩形（或直积 $A\\times B$），如三角形 $0<x<y<1$ 或圆域 $x^2+y^2\\le 1$，则<b>必不独立</b>！<br>2. <b>看表达式能否因子分解</b>：在矩形域上，当且仅当 $f(x,y)=g(x)h(y)$（变量可分离）时相互独立。<br><i>例：$f(x,y)=x+y\\ (0<x,y<1)$ 虽是矩形域，但 $x+y$ 不可分解，故不独立。</i>",
+      "back": "<b>两步必查（缺一不可）：</b><br>1. <b>看支撑域 $D$</b>：若 $D$ 不是坐标轴平行的矩形（或直积 $A\\times B$），如三角形 $0&lt;x&lt;y&lt;1$ 或圆域 $x^2+y^2\\le 1$，则<b>必不独立</b>！<br>2. <b>看表达式能否因子分解</b>：在矩形域上，当且仅当 $f(x,y)=g(x)h(y)$（变量可分离）时相互独立。<br><i>例：$f(x,y)=x+y\\ (0&lt;x,y&lt;1)$ 虽是矩形域，但 $x+y$ 不可分解，故不独立。</i>",
       "tags": [
         "Ch3",
         "独立性",
@@ -606,7 +606,7 @@
       "deck_label": "概念与定理辨析",
       "stage": "03",
       "front": "<b>[概念辨析 | 连续型条件分布的意义]</b><br>对连续型随机变量，$P(X=x)=0$，为什么仍可定义条件概率密度 $f_{Y\\mid X}(y\\mid x)=\\dfrac{f(x,y)}{f_X(x)}$？使用该公式有何前提？",
-      "back": "<b>前提</b>：必须在使边缘密度 $f_X(x)>0$ 的 $x$ 处定义。<br><b>本质</b>：它是通过极限 $P(Y\\le y\\mid x<X\\le x+\\Delta x)$ 当 $\\Delta x\\to 0^+$ 导出的；固定 $x$ 后，$f_{Y\\mid X}(y\\mid x)$ 作为 $y$ 的函数是一个标准的一维概率密度（对 $y$ 积分恒为 $1$）。",
+      "back": "<b>前提</b>：必须在使边缘密度 $f_X(x)>0$ 的 $x$ 处定义。<br><b>本质</b>：它是通过极限 $P(Y\\le y\\mid x&lt;X\\le x+\\Delta x)$ 当 $\\Delta x\\to 0^+$ 导出的；固定 $x$ 后，$f_{Y\\mid X}(y\\mid x)$ 作为 $y$ 的函数是一个标准的一维概率密度（对 $y$ 积分恒为 $1$）。",
       "tags": [
         "Ch3",
         "条件密度",
@@ -762,7 +762,7 @@
       "deck_label": "概念与定理辨析",
       "stage": "04",
       "front": "<b>[概念辨析 | 数学期望存在的充要条件]</b><br>所有随机变量都有数学期望吗？连续型随机变量期望 $E(X)$ 存在的充要条件是什么？举一个经典反例。",
-      "back": "<b>并非所有随机变量都有数学期望！</b><br>充要条件：积分 $\\int_{-\\infty}^{+\\infty} |x|f(x)\\,dx < +\\infty$（离散型要求级数 $\\sum |x_i|p_i$ <b>绝对收敛</b>）。<br><b>经典反例</b>：柯西（Cauchy）分布 $f(x)=\\dfrac{1}{\\pi(1+x^2)}$，因 $\\int_{-\\infty}^{+\\infty}\\frac{|x|}{1+x^2}\\,dx=+\\infty$，故<b>期望与方差均不存在</b>（切勿由对称性误答 $E(X)=0$！）。",
+      "back": "<b>并非所有随机变量都有数学期望！</b><br>充要条件：积分 $\\int_{-\\infty}^{+\\infty} |x|f(x)\\,dx &lt; +\\infty$（离散型要求级数 $\\sum |x_i|p_i$ <b>绝对收敛</b>）。<br><b>经典反例</b>：柯西（Cauchy）分布 $f(x)=\\dfrac{1}{\\pi(1+x^2)}$，因 $\\int_{-\\infty}^{+\\infty}\\frac{|x|}{1+x^2}\\,dx=+\\infty$，故<b>期望与方差均不存在</b>（切勿由对称性误答 $E(X)=0$！）。",
       "tags": [
         "Ch4",
         "数学期望",
@@ -815,7 +815,7 @@
       "deck_label": "概念与定理辨析",
       "stage": "04",
       "front": "<b>[定理辨析 | $|\\rho_{XY}|=1$ 的充要条件]</b><br>相关系数 $\\rho_{XY}$ 的取值范围是什么？$|\\rho_{XY}|=1$ 的充要条件是什么？",
-      "back": "1. <b>取值范围</b>：$-1\\le \\rho_{XY}\\le 1$（由 Cauchy–Schwarz 不等式保证）；<br>2. <b>充要条件</b>：$|\\rho_{XY}|=1 \\iff$ 存在常数 $a,b\\ (b\\ne 0)$，使得 $P(Y=a+bX)=1$（以概率 $1$ 呈线性关系）。<br>• $\\rho_{XY}=1$ 时 $b>0$（完全正线性相关）；$\\rho_{XY}=-1$ 时 $b<0$（完全负线性相关）。",
+      "back": "1. <b>取值范围</b>：$-1\\le \\rho_{XY}\\le 1$（由 Cauchy–Schwarz 不等式保证）；<br>2. <b>充要条件</b>：$|\\rho_{XY}|=1 \\iff$ 存在常数 $a,b\\ (b\\ne 0)$，使得 $P(Y=a+bX)=1$（以概率 $1$ 呈线性关系）。<br>• $\\rho_{XY}=1$ 时 $b>0$（完全正线性相关）；$\\rho_{XY}=-1$ 时 $b&lt;0$（完全负线性相关）。",
       "tags": [
         "Ch4",
         "相关系数",
@@ -1023,7 +1023,7 @@
       "deck_label": "概念与定理辨析",
       "stage": "05",
       "front": "<b>[概念辨析 | 依概率收敛与大数定律的本质]</b><br>大数定律说 $\\bar{X}_n \\xrightarrow{P} \\mu$，这是否意味着只要 $n$ 足够大，样本均值 $\\bar{X}_n$ 就一定严格等于 $\\mu$？",
-      "back": "<b>不是！依概率收敛的准确含义是：</b><br>对任意 $\\varepsilon>0$，$\\lim_{n\\to\\infty}P(|\\bar{X}_n-\\mu|<\\varepsilon)=1$（或 $P(|\\bar{X}_n-\\mu|\\ge\\varepsilon)\\to 0$）。<br>它允许个别样本轨迹出现偏差，但偏差超过 $\\varepsilon$ 的<b>概率</b>随 $n\\to\\infty$ 趋于 $0$。",
+      "back": "<b>不是！依概率收敛的准确含义是：</b><br>对任意 $\\varepsilon>0$，$\\lim_{n\\to\\infty}P(|\\bar{X}_n-\\mu|&lt;\\varepsilon)=1$（或 $P(|\\bar{X}_n-\\mu|\\ge\\varepsilon)\\to 0$）。<br>它允许个别样本轨迹出现偏差，但偏差超过 $\\varepsilon$ 的<b>概率</b>随 $n\\to\\infty$ 趋于 $0$。",
       "tags": [
         "Ch5",
         "大数定律",
@@ -1179,7 +1179,7 @@
       "deck_label": "概念与定理辨析",
       "stage": "06",
       "front": "<b>[概念辨析 | 修正样本方差为何除以 $n-1$]</b><br>样本方差 $S^2=\\dfrac{1}{n-1}\\sum_{i=1}^n (X_i-\\bar{X})^2$ 为什么分母是 $n-1$ 而不是 $n$？",
-      "back": "1. <b>无偏性</b>：因 $\\sum(X_i-\\bar{X})=0$ 存在 $1$ 个线性约束，自由度损失 $1$，计算得 $E\\left[\\sum(X_i-\\bar{X})^2\\right]=(n-1)\\sigma^2$，故除以 $n-1$ 才能使 $E(S^2)=\\sigma^2$（无偏）；<br>2. 若除以 $n$ 得样本二阶中心矩 $B_2=\\frac{n-1}{n}S^2$，则 $E(B_2)=\\frac{n-1}{n}\\sigma^2 < \\sigma^2$，是<b>有偏</b>的（但渐近无偏）。",
+      "back": "1. <b>无偏性</b>：因 $\\sum(X_i-\\bar{X})=0$ 存在 $1$ 个线性约束，自由度损失 $1$，计算得 $E\\left[\\sum(X_i-\\bar{X})^2\\right]=(n-1)\\sigma^2$，故除以 $n-1$ 才能使 $E(S^2)=\\sigma^2$（无偏）；<br>2. 若除以 $n$ 得样本二阶中心矩 $B_2=\\frac{n-1}{n}S^2$，则 $E(B_2)=\\frac{n-1}{n}\\sigma^2 &lt; \\sigma^2$，是<b>有偏</b>的（但渐近无偏）。",
       "tags": [
         "Ch6",
         "样本方差",
@@ -1257,7 +1257,7 @@
       "deck_label": "概念与定理辨析",
       "stage": "06",
       "front": "<b>[形态对比 | $t(n)$ 分布 vs 标准正态 $N(0,1)$]</b><br>$t(n)$ 分布与标准正态分布 $N(0,1)$ 在图形和分位点上有什么异同？",
-      "back": "1. <b>相同点</b>：密度曲线均关于 $y$ 轴对称（单峰钟形，$t_{1-\\alpha}(n)=-t_\\alpha(n)$）；<br>2. <b>不同点</b>：$t(n)$ 比 $N(0,1)$ <b>峰更低、尾部更厚</b>，因此在同一 $\\alpha<0.5$ 下有 $t_\\alpha(n) > z_\\alpha$；<br>3. <b>极限关系</b>：当自由度 $n\\to\\infty$ 时（实际 $n>45$），$t(n)$ 近似等于 $N(0,1)$。",
+      "back": "1. <b>相同点</b>：密度曲线均关于 $y$ 轴对称（单峰钟形，$t_{1-\\alpha}(n)=-t_\\alpha(n)$）；<br>2. <b>不同点</b>：$t(n)$ 比 $N(0,1)$ <b>峰更低、尾部更厚</b>，因此在同一 $\\alpha&lt;0.5$ 下有 $t_\\alpha(n) > z_\\alpha$；<br>3. <b>极限关系</b>：当自由度 $n\\to\\infty$ 时（实际 $n>45$），$t(n)$ 近似等于 $N(0,1)$。",
       "tags": [
         "Ch6",
         "t分布",
@@ -1309,7 +1309,7 @@
       "deck_label": "概念与定理辨析",
       "stage": "07",
       "front": "<b>[是非高频坑 | $S^2$ 无偏 vs $S$ 有偏]</b><br>已知修正样本方差 $S^2$ 是总体方差 $\\sigma^2$ 的无偏估计，那么样本标准差 $S=\\sqrt{S^2}$ 是否是总体标准差 $\\sigma$ 的无偏估计？",
-      "back": "<b>不是！$S$ 是 $\\sigma$ 的有偏估计，且系统偏小（$E(S) < \\sigma$）！</b><br><b>秒证</b>：对非常数随机变量 $S$，$D(S)=E(S^2)-[E(S)]^2 > 0$，又 $E(S^2)=\\sigma^2$，故 $[E(S)]^2 < \\sigma^2 \\Rightarrow E(S) < \\sigma$。<br><i>一般地，无偏性不具有非线性变换不变性！</i>",
+      "back": "<b>不是！$S$ 是 $\\sigma$ 的有偏估计，且系统偏小（$E(S) &lt; \\sigma$）！</b><br><b>秒证</b>：对非常数随机变量 $S$，$D(S)=E(S^2)-[E(S)]^2 > 0$，又 $E(S^2)=\\sigma^2$，故 $[E(S)]^2 &lt; \\sigma^2 \\Rightarrow E(S) &lt; \\sigma$。<br><i>一般地，无偏性不具有非线性变换不变性！</i>",
       "tags": [
         "Ch7",
         "无偏性",
@@ -1334,7 +1334,7 @@
       "deck": "concepts",
       "deck_label": "概念与定理辨析",
       "stage": "07",
-      "front": "<b>[概念辨析 | 有效性的比较前提]</b><br>若两个估计量满足 $D(\\hat{\\theta}_1) < D(\\hat{\\theta}_2)$，就能说 $\\hat{\\theta}_1$ 比 $\\hat{\\theta}_2$ 更有效吗？",
+      "front": "<b>[概念辨析 | 有效性的比较前提]</b><br>若两个估计量满足 $D(\\hat{\\theta}_1) &lt; D(\\hat{\\theta}_2)$，就能说 $\\hat{\\theta}_1$ 比 $\\hat{\\theta}_2$ 更有效吗？",
       "back": "<b>不能！必须先验证两者都是 $\\theta$ 的无偏估计！</b><br>反例：常数估计量 $\\hat{\\theta}_1\\equiv 0$ 的方差 $D(\\hat{\\theta}_1)=0$ 最小，但它是严重有偏的，毫无意义。<br><i>此外，提纲例 9：对线性无偏估计 $\\sum a_i X_i$（$\\sum a_i=1$），由柯西不等式知 $a_i=\\frac{1}{n}$（即 $\\bar{X}$）方差最小、最有效。</i>",
       "tags": [
         "Ch7",
@@ -1412,7 +1412,7 @@
       "deck": "concepts",
       "deck_label": "概念与定理辨析",
       "stage": "07",
-      "front": "<b>[计算第一坑 | 边界型 / 单调型 MLE]</b><br>当密度函数的支撑域（定义域）含有未知参数 $\\theta$（如 $U(0,\\theta)$ 或提纲例 8：$f(x;\\theta)=\\frac{2x}{\\theta^2},\\ 0<x<\\theta$）时，求 MLE 为何不能直接令 $\\dfrac{d\\ln L}{d\\theta}=0$？",
+      "front": "<b>[计算第一坑 | 边界型 / 单调型 MLE]</b><br>当密度函数的支撑域（定义域）含有未知参数 $\\theta$（如 $U(0,\\theta)$ 或提纲例 8：$f(x;\\theta)=\\frac{2x}{\\theta^2},\\ 0&lt;x&lt;\\theta$）时，求 MLE 为何不能直接令 $\\dfrac{d\\ln L}{d\\theta}=0$？",
       "back": "<b>因为似然函数在可行域上严格单调、没有驻点！</b><br><b>标准 3 步解法</b>：<br>1. 写出含指示条件的似然函数：$L(\\theta)=\\prod f(x_i;\\theta)$，条件为 $\\theta\\ge \\max_i x_i = x_{(n)}$（若 $x>\\theta$ 则 $\\theta\\le x_{(1)}$）；<br>2. 观察单调性：如 $L(\\theta)\\propto \\theta^{-2n}$ 关于 $\\theta$ <b>严格递减</b>；<br>3. 极值落在端点：取可行域下界 $\\hat{\\theta}_L = X_{(n)}$（若单调递增则取上界 $X_{(1)}$）。",
       "tags": [
         "Ch7",
@@ -1621,7 +1621,7 @@
       "deck_label": "概念与定理辨析",
       "stage": "08",
       "front": "<b>[易混对比 | 双侧检验 vs 单侧检验]</b><br>同一显著性水平 $\\alpha=0.05$ 下，双侧 $Z$ 检验与右侧 $Z$ 检验的临界值分别是多少？若样本均值落入单侧拒绝域，是否一定落入双侧拒绝域？",
-      "back": "• 双侧检验：$W=\\{|Z|\\ge z_{0.025}=1.96\\}$；<br>• 右侧检验：$W=\\{Z\\ge z_{0.05}=1.645\\}$。<br><b>不一定！</b>若观测值 $Z_0=1.80$，则 $1.645 < 1.80 < 1.96$，右侧检验<b>拒绝 $H_0$</b>，但双侧检验<b>不拒绝 $H_0$</b>（单侧检验把全部 $\\alpha$ 集中在一侧，检测单向偏移更灵敏）。",
+      "back": "• 双侧检验：$W=\\{|Z|\\ge z_{0.025}=1.96\\}$；<br>• 右侧检验：$W=\\{Z\\ge z_{0.05}=1.645\\}$。<br><b>不一定！</b>若观测值 $Z_0=1.80$，则 $1.645 &lt; 1.80 &lt; 1.96$，右侧检验<b>拒绝 $H_0$</b>，但双侧检验<b>不拒绝 $H_0$</b>（单侧检验把全部 $\\alpha$ 集中在一侧，检测单向偏移更灵敏）。",
       "tags": [
         "Ch8",
         "单双侧检验",
@@ -1959,7 +1959,7 @@
       "deck_label": "分布参数与必背公式",
       "stage": "02",
       "front": "<b>[八大分布 ⑥ | 均匀分布 $U(a,b)$]</b><br>写出均匀分布 $X\\sim U(a,b)$ 的概率密度 $f(x)$、分布函数 $F(x)$、$E(X)$ 与 $D(X)$。",
-      "back": "• <b>密度</b>：$f(x)=\\dfrac{1}{b-a}\\ (a<x<b)$，其它为 $0$；<br>• <b>分布函数</b>：$F(x)=0\\ (x<a)$；$\\dfrac{x-a}{b-a}\\ (a\\le x<b)$；$1\\ (x\\ge b)$；<br>• <b>期望</b>：$E(X)=\\dfrac{a+b}{2}$；<br>• <b>方差</b>：$D(X)=\\dfrac{(b-a)^2}{12}$。",
+      "back": "• <b>密度</b>：$f(x)=\\dfrac{1}{b-a}\\ (a&lt;x&lt;b)$，其它为 $0$；<br>• <b>分布函数</b>：$F(x)=0\\ (x&lt;a)$；$\\dfrac{x-a}{b-a}\\ (a\\le x&lt;b)$；$1\\ (x\\ge b)$；<br>• <b>期望</b>：$E(X)=\\dfrac{a+b}{2}$；<br>• <b>方差</b>：$D(X)=\\dfrac{(b-a)^2}{12}$。",
       "tags": [
         "Ch2",
         "均匀分布",
@@ -2012,7 +2012,7 @@
       "deck_label": "分布参数与必背公式",
       "stage": "02",
       "front": "<b>[八大分布 ⑧ | 正态分布 $N(\\mu,\\sigma^2)$]</b><br>写出正态分布 $X\\sim N(\\mu,\\sigma^2)$ 的密度函数、标准化区间概率公式及 $3\\sigma$ 原则。",
-      "back": "• <b>密度</b>：$f(x)=\\dfrac{1}{\\sqrt{2\\pi}\\sigma}\\exp\\left(-\\dfrac{(x-\\mu)^2}{2\\sigma^2}\\right)$，$E(X)=\\mu,\\ D(X)=\\sigma^2$；<br>• <b>区间概率</b>：$P(a<X\\le b)=\\Phi\\left(\\dfrac{b-\\mu}{\\sigma}\\right)-\\Phi\\left(\\dfrac{a-\\mu}{\\sigma}\\right)$；<br>• <b>$3\\sigma$ 原则</b>：$P(|X-\\mu|<\\sigma)\\approx 0.6826$，$P(|X-\\mu|<2\\sigma)\\approx 0.9544$，$P(|X-\\mu|<3\\sigma)\\approx 0.9974$。",
+      "back": "• <b>密度</b>：$f(x)=\\dfrac{1}{\\sqrt{2\\pi}\\sigma}\\exp\\left(-\\dfrac{(x-\\mu)^2}{2\\sigma^2}\\right)$，$E(X)=\\mu,\\ D(X)=\\sigma^2$；<br>• <b>区间概率</b>：$P(a&lt;X\\le b)=\\Phi\\left(\\dfrac{b-\\mu}{\\sigma}\\right)-\\Phi\\left(\\dfrac{a-\\mu}{\\sigma}\\right)$；<br>• <b>$3\\sigma$ 原则</b>：$P(|X-\\mu|&lt;\\sigma)\\approx 0.6826$，$P(|X-\\mu|&lt;2\\sigma)\\approx 0.9544$，$P(|X-\\mu|&lt;3\\sigma)\\approx 0.9974$。",
       "tags": [
         "Ch2",
         "正态分布",
@@ -2402,7 +2402,7 @@
       "deck_label": "分布参数与必背公式",
       "stage": "04",
       "front": "<b>[Ch4 | 线性组合方差必背]</b><br>写出 $D(aX+b)$、$D(aX\\pm bY)$ 及一般 $D\\left(\\sum_{i=1}^n a_i X_i\\right)$ 的展开公式。",
-      "back": "1. $D(aX+b)=a^2 D(X)$；<br>2. $D(aX\\pm bY)=a^2 D(X)+b^2 D(Y)\\pm 2ab\\,\\mathrm{Cov}(X,Y)$；<br>3. 一般和：$D\\left(\\sum_{i=1}^n a_i X_i\\right)=\\sum_{i=1}^n a_i^2 D(X_i)+2\\sum_{1\\le i<j\\le n} a_i a_j\\,\\mathrm{Cov}(X_i,X_j)$（两两不相关时交叉项为 $0$）。",
+      "back": "1. $D(aX+b)=a^2 D(X)$；<br>2. $D(aX\\pm bY)=a^2 D(X)+b^2 D(Y)\\pm 2ab\\,\\mathrm{Cov}(X,Y)$；<br>3. 一般和：$D\\left(\\sum_{i=1}^n a_i X_i\\right)=\\sum_{i=1}^n a_i^2 D(X_i)+2\\sum_{1\\le i&lt;j\\le n} a_i a_j\\,\\mathrm{Cov}(X_i,X_j)$（两两不相关时交叉项为 $0$）。",
       "tags": [
         "Ch4",
         "方差线性组合",
@@ -2454,7 +2454,7 @@
       "deck_label": "分布参数与必背公式",
       "stage": "04",
       "front": "<b>[Ch4 | 相关系数公式与线性变换]</b><br>写出相关系数 $\\rho_{XY}$ 的定义公式，以及对 $U=aX+b,\\ V=cY+d\\ (ac\\ne 0)$ 时 $\\rho_{UV}$ 与 $\\rho_{XY}$ 的关系。",
-      "back": "• <b>定义</b>：$\\rho_{XY}=\\dfrac{\\mathrm{Cov}(X,Y)}{\\sqrt{D(X)}\\sqrt{D(Y)}}$（同时有 $\\mathrm{Cov}(X,Y)=\\rho_{XY}\\sqrt{D(X)D(Y)}$）；<br>• <b>线性变换性质</b>：<br>$$\\rho_{aX+b,\\ cY+d}=\\mathrm{sgn}(ac)\\,\\rho_{XY}=\\begin{cases}\\rho_{XY}, & ac>0 \\\\ -\\rho_{XY}, & ac<0\\end{cases}$$<br><i>注意：平移常数 $b,d$ 不影响相关性，缩放系数只看 $ac$ 的正负号！</i>",
+      "back": "• <b>定义</b>：$\\rho_{XY}=\\dfrac{\\mathrm{Cov}(X,Y)}{\\sqrt{D(X)}\\sqrt{D(Y)}}$（同时有 $\\mathrm{Cov}(X,Y)=\\rho_{XY}\\sqrt{D(X)D(Y)}$）；<br>• <b>线性变换性质</b>：<br>$$\\rho_{aX+b,\\ cY+d}=\\mathrm{sgn}(ac)\\,\\rho_{XY}=\\begin{cases}\\rho_{XY}, & ac>0 \\\\ -\\rho_{XY}, & ac&lt;0\\end{cases}$$<br><i>注意：平移常数 $b,d$ 不影响相关性，缩放系数只看 $ac$ 的正负号！</i>",
       "tags": [
         "Ch4",
         "相关系数",
@@ -2507,7 +2507,7 @@
       "deck_label": "分布参数与必背公式",
       "stage": "05",
       "front": "<b>[Ch5 | 切比雪夫不等式必背]</b><br>设随机变量 $X$ 具有有限期望 $\\mu$ 和方差 $\\sigma^2$，写出切比雪夫不等式的两种等价形式（大偏差上界 & 小偏差下界）。",
-      "back": "对任意 $\\varepsilon>0$：<br>1. <b>大偏差上界</b>：$P(|X-\\mu|\\ge\\varepsilon)\\le \\dfrac{\\sigma^2}{\\varepsilon^2}$；<br>2. <b>小偏差下界</b>：$P(|X-\\mu|<\\varepsilon)\\ge 1-\\dfrac{\\sigma^2}{\\varepsilon^2}$。<br><i>常用于样本均值 $\\bar{X}$：$E(\\bar{X})=\\mu,\\ D(\\bar{X})=\\sigma^2/n$，故 $P(|\\bar{X}-\\mu|<\\varepsilon)\\ge 1-\\dfrac{\\sigma^2}{n\\varepsilon^2}$。</i>",
+      "back": "对任意 $\\varepsilon>0$：<br>1. <b>大偏差上界</b>：$P(|X-\\mu|\\ge\\varepsilon)\\le \\dfrac{\\sigma^2}{\\varepsilon^2}$；<br>2. <b>小偏差下界</b>：$P(|X-\\mu|&lt;\\varepsilon)\\ge 1-\\dfrac{\\sigma^2}{\\varepsilon^2}$。<br><i>常用于样本均值 $\\bar{X}$：$E(\\bar{X})=\\mu,\\ D(\\bar{X})=\\sigma^2/n$，故 $P(|\\bar{X}-\\mu|&lt;\\varepsilon)\\ge 1-\\dfrac{\\sigma^2}{n\\varepsilon^2}$。</i>",
       "tags": [
         "Ch5",
         "切比雪夫不等式",
@@ -2533,7 +2533,7 @@
       "deck_label": "分布参数与必背公式",
       "stage": "05",
       "front": "<b>[Ch5 | 独立同分布 CLT 必背]</b><br>设 $X_1,\\dots,X_n$ 独立同分布，$E(X_i)=\\mu,\\ D(X_i)=\\sigma^2>0$，写出和 $\\sum_{i=1}^n X_i$ 与均值 $\\bar{X}$ 的中心极限定理标准化近似公式。",
-      "back": "当 $n$ 充分大时：<br>$$Y_n=\\frac{\\sum_{i=1}^n X_i - n\\mu}{\\sqrt{n}\\sigma}=\\frac{\\bar{X}-\\mu}{\\sigma/\\sqrt{n}}\\ \\dot{\\sim}\\ N(0,1)$$<br>故近似有：<br>$$P\\left(a<\\sum_{i=1}^n X_i\\le b\\right)\\approx \\Phi\\left(\\frac{b-n\\mu}{\\sqrt{n}\\sigma}\\right)-\\Phi\\left(\\frac{a-n\\mu}{\\sqrt{n}\\sigma}\\right)$$",
+      "back": "当 $n$ 充分大时：<br>$$Y_n=\\frac{\\sum_{i=1}^n X_i - n\\mu}{\\sqrt{n}\\sigma}=\\frac{\\bar{X}-\\mu}{\\sigma/\\sqrt{n}}\\ \\dot{\\sim}\\ N(0,1)$$<br>故近似有：<br>$$P\\left(a&lt;\\sum_{i=1}^n X_i\\le b\\right)\\approx \\Phi\\left(\\frac{b-n\\mu}{\\sqrt{n}\\sigma}\\right)-\\Phi\\left(\\frac{a-n\\mu}{\\sqrt{n}\\sigma}\\right)$$",
       "tags": [
         "Ch5",
         "中心极限定理",
@@ -2976,8 +2976,8 @@
       "deck": "formulas",
       "deck_label": "分布参数与必背公式",
       "stage": "08",
-      "front": "<b>[Ch8 | 单正态均值 $Z$ 检验（$\\sigma^2$ 已知）]</b><br>写出检验统计量 $Z$ 及双侧（$H_1:\\mu\\ne\\mu_0$）、右侧（$H_1:\\mu>\\mu_0$）、左侧（$H_1:\\mu<\\mu_0$）的拒绝域。",
-      "back": "<b>检验统计量</b>：$Z=\\dfrac{\\bar{X}-\\mu_0}{\\sigma/\\sqrt{n}}\\sim N(0,1)$（$H_0$ 成立时）。<br>• <b>双侧</b>（$H_1:\\mu\\ne\\mu_0$）：$W=\\{|Z|\\ge z_{\\alpha/2}\\}$；<br>• <b>右侧</b>（$H_1:\\mu>\\mu_0$）：$W=\\{Z\\ge z_\\alpha\\}$；<br>• <b>左侧</b>（$H_1:\\mu<\\mu_0$）：$W=\\{Z\\le -z_\\alpha\\}$。",
+      "front": "<b>[Ch8 | 单正态均值 $Z$ 检验（$\\sigma^2$ 已知）]</b><br>写出检验统计量 $Z$ 及双侧（$H_1:\\mu\\ne\\mu_0$）、右侧（$H_1:\\mu>\\mu_0$）、左侧（$H_1:\\mu&lt;\\mu_0$）的拒绝域。",
+      "back": "<b>检验统计量</b>：$Z=\\dfrac{\\bar{X}-\\mu_0}{\\sigma/\\sqrt{n}}\\sim N(0,1)$（$H_0$ 成立时）。<br>• <b>双侧</b>（$H_1:\\mu\\ne\\mu_0$）：$W=\\{|Z|\\ge z_{\\alpha/2}\\}$；<br>• <b>右侧</b>（$H_1:\\mu>\\mu_0$）：$W=\\{Z\\ge z_\\alpha\\}$；<br>• <b>左侧</b>（$H_1:\\mu&lt;\\mu_0$）：$W=\\{Z\\le -z_\\alpha\\}$。",
       "tags": [
         "Ch8",
         "Z检验",
@@ -3003,7 +3003,7 @@
       "deck_label": "分布参数与必背公式",
       "stage": "08",
       "front": "<b>[Ch8 | 单正态均值 $t$ 检验（$\\sigma^2$ 未知）]</b><br>写出检验统计量 $T$ 及双侧、右侧、左侧检验的拒绝域（提纲例 10）。",
-      "back": "<b>检验统计量</b>：$T=\\dfrac{\\bar{X}-\\mu_0}{S/\\sqrt{n}}\\sim t(n-1)$（$H_0$ 成立时）。<br>• <b>双侧</b>（$H_1:\\mu\\ne\\mu_0$）：$W=\\{|T|\\ge t_{\\alpha/2}(n-1)\\}$；<br>• <b>右侧</b>（$H_1:\\mu>\\mu_0$）：$W=\\{T\\ge t_\\alpha(n-1)\\}$；<br>• <b>左侧</b>（$H_1:\\mu<\\mu_0$）：$W=\\{T\\le -t_\\alpha(n-1)\\}$。",
+      "back": "<b>检验统计量</b>：$T=\\dfrac{\\bar{X}-\\mu_0}{S/\\sqrt{n}}\\sim t(n-1)$（$H_0$ 成立时）。<br>• <b>双侧</b>（$H_1:\\mu\\ne\\mu_0$）：$W=\\{|T|\\ge t_{\\alpha/2}(n-1)\\}$；<br>• <b>右侧</b>（$H_1:\\mu>\\mu_0$）：$W=\\{T\\ge t_\\alpha(n-1)\\}$；<br>• <b>左侧</b>（$H_1:\\mu&lt;\\mu_0$）：$W=\\{T\\le -t_\\alpha(n-1)\\}$。",
       "tags": [
         "Ch8",
         "t检验",
@@ -3028,8 +3028,8 @@
       "deck": "formulas",
       "deck_label": "分布参数与必背公式",
       "stage": "08",
-      "front": "<b>[Ch8 | 单正态方差 $\\chi^2$ 检验（$\\mu$ 未知）]</b><br>写出检验 $H_0:\\sigma^2=\\sigma_0^2$ 的统计量及双侧、右侧（$\\sigma^2>\\sigma_0^2$）、左侧（$\\sigma^2<\\sigma_0^2$）的拒绝域。",
-      "back": "<b>检验统计量</b>：$\\chi^2=\\dfrac{(n-1)S^2}{\\sigma_0^2}\\sim\\chi^2(n-1)$（$H_0$ 成立时）。<br>• <b>双侧</b>：$W=\\{\\chi^2\\le \\chi^2_{1-\\alpha/2}(n-1)\\ \\text{或}\\ \\chi^2\\ge \\chi^2_{\\alpha/2}(n-1)\\}$；<br>• <b>右侧</b>（$H_1:\\sigma^2>\\sigma_0^2$）：$W=\\{\\chi^2\\ge \\chi^2_\\alpha(n-1)\\}$；<br>• <b>左侧</b>（$H_1:\\sigma^2<\\sigma_0^2$）：$W=\\{\\chi^2\\le \\chi^2_{1-\\alpha}(n-1)\\}$。",
+      "front": "<b>[Ch8 | 单正态方差 $\\chi^2$ 检验（$\\mu$ 未知）]</b><br>写出检验 $H_0:\\sigma^2=\\sigma_0^2$ 的统计量及双侧、右侧（$\\sigma^2>\\sigma_0^2$）、左侧（$\\sigma^2&lt;\\sigma_0^2$）的拒绝域。",
+      "back": "<b>检验统计量</b>：$\\chi^2=\\dfrac{(n-1)S^2}{\\sigma_0^2}\\sim\\chi^2(n-1)$（$H_0$ 成立时）。<br>• <b>双侧</b>：$W=\\{\\chi^2\\le \\chi^2_{1-\\alpha/2}(n-1)\\ \\text{或}\\ \\chi^2\\ge \\chi^2_{\\alpha/2}(n-1)\\}$；<br>• <b>右侧</b>（$H_1:\\sigma^2>\\sigma_0^2$）：$W=\\{\\chi^2\\ge \\chi^2_\\alpha(n-1)\\}$；<br>• <b>左侧</b>（$H_1:\\sigma^2&lt;\\sigma_0^2$）：$W=\\{\\chi^2\\le \\chi^2_{1-\\alpha}(n-1)\\}$。",
       "tags": [
         "Ch8",
         "方差卡方检验",
@@ -3081,7 +3081,7 @@
       "deck_label": "分布参数与必背公式",
       "stage": "08",
       "front": "<b>[Ch8 | 双正态方差齐性 $F$ 检验]</b><br>写出 $\\mu_1,\\mu_2$ 未知时检验 $H_0:\\sigma_1^2=\\sigma_2^2$ 的统计量及双侧、右侧、左侧拒绝域。",
-      "back": "<b>检验统计量</b>：$F=\\dfrac{S_X^2}{S_Y^2}\\sim F(m-1,n-1)$（$H_0$ 成立时）。<br>• <b>双侧</b>：$W=\\{F\\le F_{1-\\alpha/2}(m-1,n-1)\\ \\text{或}\\ F\\ge F_{\\alpha/2}(m-1,n-1)\\}$；<br>• <b>右侧</b>（$H_1:\\sigma_1^2>\\sigma_2^2$）：$W=\\{F\\ge F_\\alpha(m-1,n-1)\\}$；<br>• <b>左侧</b>（$H_1:\\sigma_1^2<\\sigma_2^2$）：$W=\\{F\\le F_{1-\\alpha}(m-1,n-1)\\}$。",
+      "back": "<b>检验统计量</b>：$F=\\dfrac{S_X^2}{S_Y^2}\\sim F(m-1,n-1)$（$H_0$ 成立时）。<br>• <b>双侧</b>：$W=\\{F\\le F_{1-\\alpha/2}(m-1,n-1)\\ \\text{或}\\ F\\ge F_{\\alpha/2}(m-1,n-1)\\}$；<br>• <b>右侧</b>（$H_1:\\sigma_1^2>\\sigma_2^2$）：$W=\\{F\\ge F_\\alpha(m-1,n-1)\\}$；<br>• <b>左侧</b>（$H_1:\\sigma_1^2&lt;\\sigma_2^2$）：$W=\\{F\\le F_{1-\\alpha}(m-1,n-1)\\}$。",
       "tags": [
         "Ch8",
         "方差齐性F检验",

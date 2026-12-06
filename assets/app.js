@@ -113,12 +113,11 @@ const app = {
     quizAutoNextTimer: null,
     quizPage: 1,
     quizFocusIdx: 0,
-    quizDisclosure: {}, // { [qid]: { h1, h2, ans, cpp } }
+    quizDisclosure: {}, // { [qid]: { h1, h2, ans } }
     quizVizOpen: {},    // { [qid]: boolean }
     quizNoteOpen: {},   // { [qid]: boolean }
     quizSubjChecked: {}, // { [qid]: boolean }
     quizRubricChecks: {}, // { [qid]: { [idx]: boolean } }
-    cppRunState: {},    // { [qid]: { running, compiled, stdout, stderr, compileStderr, exitCode, elapsedMs, compiler, error, isUserCode } }
     lessonOpen: {},     // { [lid]: { example, stepIdx } }
     libSubTab: 'slides',
     slideSearch: '',
@@ -537,7 +536,7 @@ function getCurrentAskAiContext(anchorEl) {
     if (app.ui.fcSubTab === 'templates') {
       const tplCard = anchorEl?.closest?.('.card');
       const tplTitle = tplCard?.querySelector?.('.card-title')?.textContent?.trim() || '';
-      return tplTitle ? `代码模板 · ${tplTitle}` : '代码模板';
+      return tplTitle ? `解题套路 · ${tplTitle}` : '解题套路';
     }
     return '速记卡片';
   }
@@ -764,8 +763,6 @@ async function probeAndSyncInitial() {
     if (!info || !info.ok) throw new Error('Invalid /api/info');
 
     app.serverMode = true;
-    app.cppRunnerAvailable = Boolean(info.cppRunner);
-    app.cppCompiler = String(info.cppCompiler || '');
     app.devices = Array.isArray(info.devices) ? info.devices : [];
     if (!app.deviceId) {
       app.deviceId = info.defaultDeviceId || 'pc';
@@ -1019,28 +1016,6 @@ function shortenRefLabel(ref) {
     .replace(/（[^）]{14,}）/g, '');
 }
 
-function renderAnnotatedCpp(code) {
-  const lines = String(code || '').replace(/\r\n/g, '\n').split('\n');
-  const tokRe = /(&quot;[^&]*?&quot;|&#39;[^&]*?&#39;)|\b(alignas|auto|bool|break|case|catch|char|class|const|constexpr|continue|default|delete|do|double|else|enum|explicit|extern|false|float|for|friend|goto|if|inline|int|long|mutable|namespace|new|noexcept|nullptr|NULL|operator|override|private|protected|public|return|short|signed|sizeof|static|struct|switch|template|this|throw|true|try|typedef|typename|unsigned|using|virtual|void|while|cout|cin|endl|ostream|istream|ifstream|ofstream|fstream|istringstream|ostringstream|string|ios)\b/g;
-  const htmlLines = lines.map((line) => {
-    const cmIdx = line.indexOf('//');
-    const codePart = cmIdx >= 0 ? line.slice(0, cmIdx) : line;
-    const cmPart = cmIdx >= 0 ? line.slice(cmIdx) : '';
-    const safeCode = escHtml(codePart).replace(tokRe, (m, strLit, kw) => {
-      if (strLit) return `<span class="cpp-str">${strLit}</span>`;
-      if (kw) return `<span class="cpp-kw">${kw}</span>`;
-      return m;
-    });
-    let safeCm = '';
-    if (cmPart) {
-      const isHighlight = /^\/\/\s*(★|关键|易错|注意|钩子|核心|陷阱)/.test(cmPart);
-      safeCm = `<span class="${isHighlight ? 'cpp-cm-hl' : 'cpp-cm'}">${escHtml(cmPart)}</span>`;
-    }
-    return safeCode + safeCm;
-  });
-  return `<pre class="annotated-code"><code>${htmlLines.join('\n')}</code></pre>`;
-}
-
 function renderTopicBlockHtml(les, topic, tidx, totalTopics, showAll) {
   const tbFile = app.data.toc?.pdf_file || 'pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf';
   const introHtml = topic.intro
@@ -1097,8 +1072,8 @@ function renderTopicBlockHtml(les, topic, tidx, totalTopics, showAll) {
     const codeHtml = topic.code
       ? `<div class="topic-code-wrap">
           <div class="topic-code-head">
-            <span class="tabular muted">${escHtml(topic.code_title || '示例代码')}</span>
-            <button type="button" class="btn-link-inline" data-copy-topic-code="${escHtml(les.id)}" data-topic-idx="${tidx}">复制代码</button>
+            <span class="tabular muted">${escHtml(topic.code_title || '核心公式')}</span>
+            <button type="button" class="btn-link-inline" data-copy-topic-code="${escHtml(les.id)}" data-topic-idx="${tidx}">复制公式</button>
           </div>
           <pre><code>${escHtml(topic.code)}</code></pre>
         </div>`
@@ -1768,9 +1743,8 @@ function isQuickChipActive(kind) {
       f.exam === 'all'
     );
   }
-  if (kind === 'oop_recent') return f.era === 'recent';
-  if (kind === 'official') return f.status === 'official';
-  if (['high_freq', 'wrong', 'todo', 'starred', 'official'].includes(kind)) return f.status === kind;
+  if (kind === 'recent') return f.era === 'recent';
+  if (['high_freq', 'official', 'wrong', 'todo', 'starred'].includes(kind)) return f.status === kind;
   return false;
 }
 
@@ -1975,14 +1949,25 @@ function normalizeSymbolicAnswer(str) {
 function parseProbBlanks(q) {
   if (!q || q.question_type !== 'fill_blank') return [];
   if (Array.isArray(q.blanks) && q.blanks.length > 0) {
-    return q.blanks.map((b, i) => ({
-      label: b.label || `①②③④⑤⑥⑦⑧⑨⑩`[i] || `#${i + 1}`,
-      display: b.display || String((b.accept_exprs || [])[0] || ''),
-      numeric: typeof b.numeric === 'number' && Number.isFinite(b.numeric) ? b.numeric : null,
-      tol: typeof b.tol === 'number' && b.tol > 0 ? b.tol : 0.001,
-      accept_exprs: Array.isArray(b.accept_exprs) ? b.accept_exprs : [],
-      symbolic_aliases: Array.isArray(b.symbolic_aliases) ? b.symbolic_aliases : [],
-    }));
+    return q.blanks.map((b, i) => {
+      const acceptExprs = Array.isArray(b.accept_exprs)
+        ? b.accept_exprs
+        : (Array.isArray(b.accept) ? b.accept : []);
+      const display = b.display || b.answer_html || b.answer || String(acceptExprs[0] || '');
+      let numeric = (typeof b.numeric === 'number' && Number.isFinite(b.numeric)) ? b.numeric : null;
+      if (numeric === null && acceptExprs.length > 0) {
+        const fallbackNum = evalSafeMathExpr(acceptExprs[0]);
+        if (Number.isFinite(fallbackNum)) numeric = fallbackNum;
+      }
+      return {
+        label: b.label || `①②③④⑤⑥⑦⑧⑨⑩`[i] || `#${i + 1}`,
+        display,
+        numeric,
+        tol: typeof b.tol === 'number' && b.tol > 0 ? b.tol : 0.001,
+        accept_exprs: acceptExprs,
+        symbolic_aliases: Array.isArray(b.symbolic_aliases) ? b.symbolic_aliases : [],
+      };
+    });
   }
   const raw = String(q.answer || '');
   const matches = [...raw.matchAll(/([①②③④⑤⑥⑦⑧⑨⑩])\s*([^\n①②③④⑤⑥⑦⑧⑨⑩]+)/g)];
@@ -2034,10 +2019,18 @@ function checkProbBlankMatch(userVal, spec) {
 
 function getProbRubric(q) {
   if (Array.isArray(q.rubric_steps) && q.rubric_steps.length > 0) {
-    return q.rubric_steps.map((s) => ({
-      step: s.step || String(s),
-      points: Number(s.points) || 2,
-    }));
+    return q.rubric_steps.map((s) => {
+      if (typeof s === 'string') {
+        return { step: s, points: 2 };
+      }
+      const titlePart = s && s.title ? String(s.title) : '';
+      const detailPart = s && s.detail_html ? String(s.detail_html) : '';
+      const combined = titlePart && detailPart ? `${titlePart}：${detailPart}` : (titlePart || detailPart);
+      return {
+        step: (s && (s.step || s.desc || combined)) || String(s || ''),
+        points: Number(s && s.points) || 2,
+      };
+    });
   }
   const st = String(q.stage || '01');
   const defaults = {
@@ -2268,8 +2261,6 @@ function renderQuestionCard(q, indexNum) {
   const answerHtml = q.answer_html || (q.answer ? `<pre><code>${escHtml(q.answer)}</code></pre>` : '');
   const explHtml = q.explanation_html || (q.explanation ? `<p>${escHtml(q.explanation)}</p>` : '');
 
-  const cppVerifyHtml = '';
-
   return `<article class="q-card" id="qcard-${escHtml(q.id)}" data-qid="${escHtml(q.id)}" data-qindex="${indexNum}">
     <div class="q-head">
       <div class="tag-row">
@@ -2299,17 +2290,17 @@ function renderQuestionCard(q, indexNum) {
     <div class="disc-bar">
       <button type="button" class="btn btn-sm disc-btn ${disc.h1 ? 'active' : ''}" data-disc-qid="${escHtml(q.id)}" data-disc-layer="h1">提示</button>
       <button type="button" class="btn btn-sm disc-btn ${disc.h2 ? 'active' : ''}" data-disc-qid="${escHtml(q.id)}" data-disc-layer="h2">易错点</button>
-      <button type="button" class="btn btn-sm disc-btn ${showAns ? 'active' : ''}" data-disc-qid="${escHtml(q.id)}" data-disc-layer="ans">解析与实测</button>
+      <button type="button" class="btn btn-sm disc-btn ${showAns ? 'active' : ''}" data-disc-qid="${escHtml(q.id)}" data-disc-layer="ans">答案与解析</button>
     </div>
 
     ${disc.h1 ? `<div class="disc-panel disc-hint">
       <div class="disc-panel-head"><span>解题提示</span></div>
-      <div>${renderInlineMd(q.hint1 || (q.topics || []).join(' / ') || '结合本题涉及的类/内存规则分析。')}</div>
+      <div>${renderInlineMd(q.hint1 || (q.topics || []).join(' / ') || '先明确随机变量类型与分布模型，再套用对应性质或公式。')}</div>
     </div>` : ''}
 
     ${disc.h2 ? `<div class="disc-panel disc-pitfall">
       <div class="disc-panel-head"><span>易错陷阱</span></div>
-      <div>${renderInlineMd(q.hint2 || '先检查对象构造/析构时机、const 修饰与指针所有权。')}</div>
+      <div>${renderInlineMd(q.hint2 || '仔细核查定义域、积分上下限、独立性前提与单双侧检验方向。')}</div>
     </div>` : ''}
 
     ${showAns ? `<div class="disc-panel disc-ans">
@@ -2325,7 +2316,6 @@ function renderQuestionCard(q, indexNum) {
         <div class="disc-sec-title"><span>详细解析</span></div>
         <div class="disc-expl-body">${explHtml}</div>
       </div>` : ''}
-      ${cppVerifyHtml}
     </div>` : ''}
 
     <div class="q-footer">
@@ -2476,7 +2466,7 @@ function renderQuizListOnly() {
             <div class="shortcut-item"><span>判断题 正确 / 错误</span><span><span class="kbd">T</span>/<span class="kbd">1</span> <span class="kbd">F</span>/<span class="kbd">2</span></span></div>
             <div class="shortcut-item"><span>选择题选项</span><span><span class="kbd">A</span>-<span class="kbd">D</span></span></div>
             <div class="shortcut-item"><span>提示 / 易错点</span><span><span class="kbd">H</span> <span class="kbd">P</span></span></div>
-            <div class="shortcut-item"><span>解析与实测</span><span><span class="kbd">Space</span></span></div>
+            <div class="shortcut-item"><span>答案与解析</span><span><span class="kbd">Space</span></span></div>
             <div class="shortcut-item"><span>收藏 / 答题卡 / 重做</span><span><span class="kbd">S</span> <span class="kbd">G</span> <span class="kbd">R</span></span></div>
           </div>
         </div>`
@@ -2600,8 +2590,9 @@ function renderQuiz() {
     <div class="quiz-controls-shell">
       <div class="chip-rail" role="tablist" aria-label="快捷筛选（支持叠加）">
         <button type="button" class="chip-btn ${isQuickChipActive('all') ? 'active' : ''}" data-qchip="all">全部 (${all.length})</button>
-        <button type="button" class="chip-btn ${isQuickChipActive('oop_recent') ? 'active' : ''}" data-qchip="oop_recent">近10年OOP</button>
+        <button type="button" class="chip-btn ${isQuickChipActive('recent') ? 'active' : ''}" data-qchip="recent">近5年核心卷</button>
         <button type="button" class="chip-btn ${isQuickChipActive('high_freq') ? 'active' : ''}" data-qchip="high_freq">高频必考</button>
+        <button type="button" class="chip-btn ${isQuickChipActive('official') ? 'active' : ''}" data-qchip="official">官方答案</button>
         <button type="button" class="chip-btn ${isQuickChipActive('wrong') ? 'active' : ''}" data-qchip="wrong">错题本</button>
         <button type="button" class="chip-btn ${isQuickChipActive('todo') ? 'active' : ''}" data-qchip="todo">未做</button>
         <button type="button" class="chip-btn ${isQuickChipActive('starred') ? 'active' : ''}" data-qchip="starred">收藏</button>
@@ -2663,6 +2654,7 @@ function renderQuiz() {
               <option value="wrong" ${f.status === 'wrong' ? 'selected' : ''}>仅错题本</option>
               <option value="starred" ${f.status === 'starred' ? 'selected' : ''}>仅收藏</option>
               <option value="high_freq" ${f.status === 'high_freq' ? 'selected' : ''}>高频必考</option>
+              <option value="official" ${f.status === 'official' ? 'selected' : ''}>仅官方答案卷</option>
             </select>
           </div>
         </div>
@@ -2882,9 +2874,9 @@ function bindQuizDelegation() {
           stageLabel: '',
         };
         pane.querySelector('.stage-quiz-banner')?.remove();
-      } else if (kind === 'oop_recent') {
+      } else if (kind === 'recent') {
         f.era = f.era === 'recent' ? 'all' : 'recent';
-      } else if (['high_freq', 'wrong', 'todo', 'starred'].includes(kind)) {
+      } else if (['high_freq', 'official', 'wrong', 'todo', 'starred'].includes(kind)) {
         f.status = f.status === kind ? 'all' : kind;
       }
       app.ui.quizPage = 1;
@@ -3238,7 +3230,7 @@ function bindQuizDelegation() {
       return;
     }
 
-    // C++ Runner: reference cpp_code
+    // Open offline stat table calculator
     const statTblBtn = e.target.closest('[data-open-stat-table]');
     if (statTblBtn) {
       app.ui.activeVizId = 'v_stat_tables';
@@ -3804,7 +3796,7 @@ function renderFlashcards() {
     }
   } else {
     if (!tpls.length) {
-      bodyHtml = '<div class="card">代码模板数据 <code>data/templates.json</code> 暂未加载或为空。</div>';
+      bodyHtml = '<div class="card">解题套路数据 <code>data/templates.json</code> 暂未加载或为空。</div>';
     } else {
       const filteredTpls = tpls.filter((t) => app.ui.tplCategory === 'all' || t.category === app.ui.tplCategory);
       bodyHtml = `
@@ -4061,7 +4053,7 @@ function renderSync() {
       <div class="kpi-card">
         <div class="kpi-label">闪卡掌握</div>
         <div class="kpi-val">${goodFc}/${fcs.length || 111}</div>
-        <div class="kpi-sub">核心概念与代码卡</div>
+        <div class="kpi-sub">核心概念与公式卡</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">同步状态</div>

@@ -48,21 +48,25 @@ chmod +x "$SCRIPT_DIR/start_termux.sh" 2>/dev/null || true
 
 echo "[4/4] 生成桌面快捷方式与命令行入口..."
 mkdir -p "$HOME/.shortcuts" "$HOME/bin"
+BASH_BIN="$(command -v bash || printf '%s' "${PREFIX:-/data/data/com.termux/files/usr}/bin/bash")"
 
 cat > "$HOME/.shortcuts/$SHORTCUT_NAME" <<EOF
-#!/usr/bin/env bash
+#!${BASH_BIN}
 export EXAM_DEVICE_ID="$DEV_ID"
 export PROB_DEVICE_ID="$DEV_ID"
-exec bash "$SCRIPT_DIR/start_termux.sh"
+exec "${BASH_BIN}" "$SCRIPT_DIR/start_termux.sh"
 EOF
 chmod +x "$HOME/.shortcuts/$SHORTCUT_NAME"
 
 cat > "$HOME/bin/$BIN_ALIAS" <<EOF
-#!/usr/bin/env bash
+#!${BASH_BIN}
 export EXAM_DEVICE_ID="$DEV_ID"
 export PROB_DEVICE_ID="$DEV_ID"
-exec bash "$SCRIPT_DIR/start_termux.sh" "\$@"
+exec "${BASH_BIN}" "$SCRIPT_DIR/start_termux.sh" "\$@"
 EOF
 chmod +x "$HOME/bin/$BIN_ALIAS"
+if command -v termux-fix-shebang >/dev/null 2>&1; then
+  termux-fix-shebang "$HOME/.shortcuts/$SHORTCUT_NAME" "$HOME/bin/$BIN_ALIAS" >/dev/null 2>&1 || true
+fi
 
 echo "初始化完成！图标: ~/.shortcuts/$SHORTCUT_NAME | 命令: ~/bin/$BIN_ALIAS"
