@@ -1,0 +1,88 @@
+# oop-prob-stats-learning-shu · 上海大学双科三端离线期末学习系统
+
+面向上海大学（SHU）大二下期末冲刺打造的双科离线三端 Web 学习系统，由原 `oop-learning` 仓库升级并扩展而来，统一收纳 **`面向对象程序设计（C++ / OOP）`** 与 **`概率论与数理统计 A（浙大五版前 8 章）`** 两套同源架构、端口隔离的零依赖学习系统，支持 **Windows PC / 小米 Pad 7 / 小米 17 Max（Termux）** 本地离线运行与零冲突双向进度同步。
+
+---
+
+## 一、两门课程系统概览
+
+| 科目目录 | 固定端口 | 题库与内容规模 | 核心亮点 | 详细说明 |
+| :--- | :---: | :--- | :--- | :--- |
+| **`面向对象/`** | **`8765`** | 8 关 16 节交互讲义 · **318 道真题** · 36 张核心精摘卡 · 111 张闪卡 · 38 份课件索引 · 241 条李青教材目录 | 一级推拉可折叠侧栏、5 套护眼配色、本机 `g++` 在线实测运行、划词问 Gemini、C++ 内存与多态交互图解 | [面向对象/README.md](面向对象/README.md) |
+| **`概率论/`** | **`8766`** | 8 关 18 节讲义 · **345 道真题**（16 套卷 + 18 道补漏题，100% SymPy/SciPy 双验算）· 40 张精摘卡 · 120 张闪卡 · 20 篇套路范例 | 离线精简 KaTeX 公式渲染、划词还原纯 LaTeX、6 大概率统计交互图解、高精度离线统计查表器、数学表达式容差判题与大题踩分点自检 | [概率论/README.md](概率论/README.md) |
+
+> **多科隔离设计**：两科拥有独立的 `127.0.0.1:<PORT>` 浏览器 Origin 与独立 `localStorage` 键名前缀（`oo_*` / `prob_*`），支持在 PC、平板与手机浏览器中双标签并行复习互不干扰；`server.py` 均内置透明 `.parts/` 8 MiB 虚拟分片流式协议，完美绕过 DriveSync 免费版单文件体积限制。
+
+---
+
+## 二、快速启动
+
+### 1. Windows（PC）
+
+两科可同时启动，互不冲突：
+
+```powershell
+# 启动《面向对象》（端口 8765）
+cd 面向对象
+python server.py --host 127.0.0.1 --port 8765 --device pc
+# 或直接双击 面向对象\start_pc.bat
+
+# 启动《概率论与数理统计》（端口 8766）
+cd 概率论
+python server.py --host 127.0.0.1 --port 8766 --device pc
+# 或直接双击 概率论\start_pc.bat
+```
+
+浏览器访问：
+- 面向对象：`http://127.0.0.1:8765/`
+- 概率论：`http://127.0.0.1:8766/`
+
+如需在平板上通过 HTTPS 远程预览 PC 端最新页面，可双击各科目录下的 `start_preview_tunnel.bat`。
+
+### 2. Android 平板 / 手机（Termux + DriveSync）
+
+1. 使用 DriveSync 将运行目录双向同步至设备本地（**注意**：设备同步区仅存放运行文件，**严禁**放入 `.git/` 目录，详见 [GEMINI.md](GEMINI.md)）。
+2. 在 Termux 中运行顶层一键初始化脚本（自动扫描所有科目并生成 Termux:Widget 桌面图标与快捷命令）：
+   ```bash
+   f=$(find /sdcard -maxdepth 4 -name 'setup_termux.sh' 2>/dev/null | head -n 1); echo "Found: ${f:-none}"; [ -n "$f" ] && bash "$f"
+   ```
+3. 回到桌面刷新 **Termux:Widget**，点击对应图标即可一键启动并自动保活：
+   - `面向对象学习.sh`（或命令 `oo-start`）→ `http://127.0.0.1:8765/`
+   - `概率论学习.sh`（或命令 `prob-start`）→ `http://127.0.0.1:8766/`
+
+---
+
+## 三、仓库目录结构
+
+```text
+oop-prob-stats-learning-shu/
+├── README.md                  # 本总览文档与更新日志
+├── GEMINI.md                  # 同步红线、Termux/DriveSync 防踩坑与排障规范
+├── setup_termux.sh            # 顶层全科目 Termux 一键初始化脚本（纯净 LF）
+├── .gitattributes             # 强制 .sh 纯净 LF / .bat CRLF 行尾约束
+├── .gitignore                 # 排除大体积 pdfs/、个人刷题进度 sync/devices/*.json 与缓存
+├── 面向对象/                   # 端口 8765 · SHU C++ 面向对象三端学习系统
+│   ├── index.html / server.py / start_pc.bat / start_preview_tunnel.bat / start_termux.sh / termux_setup.sh
+│   ├── README.md / 三端同步与使用指南.md / 远程平板预览与内网穿透指南.md
+│   ├── assets/                # 前端代码、5 套学习主题样式、交互图解、划词问 Gemini 与离线 PDF.js
+│   ├── data/                  # 8 份结构化课程、真题、精摘卡、闪卡、手册、模板与教材/课件索引 JSON
+│   └── sync/README.txt        # 三端设备快照同步目录说明（运行时 JSON 已忽略）
+└── 概率论/                     # 端口 8766 · SHU 概率论与数理统计三端学习系统
+    ├── index.html / server.py / start_pc.bat / start_preview_tunnel.bat / start_termux.sh / termux_setup.sh
+    ├── README.md / 概率论学习系统全量建设说明书.md
+    ├── assets/                # 前端代码、离线 KaTeX 引擎、高精度统计数学库、6 大交互图解与离线 PDF.js
+    ├── data/                  # 8 份经 SymPy/SciPy 双验算的结构化课程、真题、精摘卡、闪卡与套路 JSON
+    └── sync/README.txt        # 三端设备快照同步目录说明（运行时 JSON 已忽略）
+```
+
+> **关于 PDF 资料**：教材、课件与历年真题 PDF（含 8 MiB `.parts/` 分片）因版权与仓库体积原因已通过 `.gitignore` 排除，仅保留在个人网盘同步目录中；将对应 `pdfs/` 放回各科子目录后，离线 PDF.js 抽屉与原书精准跳页功能即自动生效。
+
+---
+
+## 四、更新日志
+
+- **2026-12-06（仓库更名为 `oop-prob-stats-learning-shu` 并升级为双科统一仓库）**：
+  - 将原单科仓库 `oop-learning` 正式更名为 `oop-prob-stats-learning-shu`，无损保留《面向对象》全部历史提交，并将《面向对象》源码归位至 `面向对象/` 子目录（同步纳入一级推拉侧栏、5 套学习主题、划词问 Gemini、8 MiB 透明分片流式服务、端口隔离与 Termux 原生 Bash Shebang 修复）。
+  - 完整合并《概率论与数理统计》三端离线学习系统（v1.0 → v1.2 全量历史）至 `概率论/` 子目录，包含 345 道双验算真题、离线 KaTeX、6 大交互图解、高精度查表器及最新浏览器端到端渲染修复。
+  - 新增仓库顶层 `setup_termux.sh`、`GEMINI.md`、`.gitattributes`（强制 `.sh` 纯净 LF 行尾）、`.gitignore` 与总览 `README.md`，并在本地版本控制目录配置一键同步脚本，严格保持 DriveSync 同步目录零 `.git/` 污染。
+- **2026-12-01（原 `oop-learning` 阶段）**：完成《面向对象》16 节阶梯式精编交互讲义升级、全书 241 条目录与真题精准页码校准、右屏「核心摘录 | 原书 PDF」双 Tab 抽屉重构及 110 道 `g++` 实测题库优化。

@@ -1,0 +1,34 @@
+# 大体积静态 PDF 教材/课件/真题（含 .parts/ 8 MiB 分片，存于网盘本地同步区，不入代码仓）
+pdfs/
+**/pdfs/
+
+# 运行时个人三端刷题进度（随时变动，避免污染代码提交历史）
+sync/devices/*.json
+**/sync/devices/*.json
+
+# Python / 系统缓存、快捷方式与云盘冲突副本
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db
+desktop.ini
+*.lnk
+~$*
+* (conflict *).*
+*.log
+*.tmp
+
+# 编辑器与本机 C++ 试运行编译产物
+.vscode/
+.idea/
+*.exe
+*.out
+*.o
+*.obj
+
+# 压缩包
+*.rar
+*.zip
+*.7z
