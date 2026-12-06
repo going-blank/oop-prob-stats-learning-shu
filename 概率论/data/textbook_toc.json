@@ -1,0 +1,704 @@
+{
+  "pdf_file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+  "title": "概率论与数理统计（浙大第五版 · 前8章及附表）",
+  "page_offset": 15,
+  "total_pages": 246,
+  "body_pages": 235,
+  "verified_note": "方案A：P.1–235与原书一致(printed+15)；P.236–246为附表1–6(orig-173，P.242已由卡方函数表.jpg补齐；P.206/225缺页已叠印提示；P.236/245已程序补表)",
+  "entries": [
+    {
+      "id": "toc_001",
+      "title": "第一章 概率论的基本概念",
+      "level": 1,
+      "pdf_page": 16,
+      "printed_page": 1,
+      "stage": "01",
+      "lesson_id": "L01_01",
+      "core": true
+    },
+    {
+      "id": "toc_002",
+      "title": "§1 随机试验",
+      "level": 2,
+      "pdf_page": 16,
+      "printed_page": 1,
+      "stage": "01",
+      "lesson_id": "L01_01",
+      "core": true
+    },
+    {
+      "id": "toc_003",
+      "title": "§2 样本空间、随机事件",
+      "level": 2,
+      "pdf_page": 17,
+      "printed_page": 2,
+      "stage": "01",
+      "lesson_id": "L01_01",
+      "core": true
+    },
+    {
+      "id": "toc_004",
+      "title": "§3 频率与概率",
+      "level": 2,
+      "pdf_page": 20,
+      "printed_page": 5,
+      "stage": "01",
+      "lesson_id": "L01_01",
+      "core": true
+    },
+    {
+      "id": "toc_005",
+      "title": "§4 等可能概型（古典概型）",
+      "level": 2,
+      "pdf_page": 24,
+      "printed_page": 9,
+      "stage": "01",
+      "lesson_id": "L01_01",
+      "core": true
+    },
+    {
+      "id": "toc_006",
+      "title": "§5 条件概率",
+      "level": 2,
+      "pdf_page": 30,
+      "printed_page": 15,
+      "stage": "01",
+      "lesson_id": "L01_02",
+      "core": true
+    },
+    {
+      "id": "toc_007",
+      "title": "§6 独立性",
+      "level": 2,
+      "pdf_page": 36,
+      "printed_page": 21,
+      "stage": "01",
+      "lesson_id": "L01_02",
+      "core": true
+    },
+    {
+      "id": "toc_008",
+      "title": "小结",
+      "level": 2,
+      "pdf_page": 39,
+      "printed_page": 24,
+      "stage": "01",
+      "lesson_id": "L01_02",
+      "core": true
+    },
+    {
+      "id": "toc_009",
+      "title": "习题",
+      "level": 2,
+      "pdf_page": 40,
+      "printed_page": 25,
+      "stage": "01",
+      "lesson_id": "L01_02",
+      "core": true
+    },
+    {
+      "id": "toc_010",
+      "title": "第二章 随机变量及其分布",
+      "level": 1,
+      "pdf_page": 45,
+      "printed_page": 30,
+      "stage": "02",
+      "lesson_id": "L02_01",
+      "core": true
+    },
+    {
+      "id": "toc_011",
+      "title": "§1 随机变量",
+      "level": 2,
+      "pdf_page": 45,
+      "printed_page": 30,
+      "stage": "02",
+      "lesson_id": "L02_01",
+      "core": true
+    },
+    {
+      "id": "toc_012",
+      "title": "§2 离散型随机变量及其分布律",
+      "level": 2,
+      "pdf_page": 47,
+      "printed_page": 32,
+      "stage": "02",
+      "lesson_id": "L02_01",
+      "core": true
+    },
+    {
+      "id": "toc_013",
+      "title": "§3 随机变量的分布函数",
+      "level": 2,
+      "pdf_page": 53,
+      "printed_page": 38,
+      "stage": "02",
+      "lesson_id": "L02_02",
+      "core": true
+    },
+    {
+      "id": "toc_014",
+      "title": "§4 连续型随机变量及其概率密度",
+      "level": 2,
+      "pdf_page": 57,
+      "printed_page": 42,
+      "stage": "02",
+      "lesson_id": "L02_02",
+      "core": true
+    },
+    {
+      "id": "toc_015",
+      "title": "§5 随机变量的函数的分布",
+      "level": 2,
+      "pdf_page": 65,
+      "printed_page": 50,
+      "stage": "02",
+      "lesson_id": "L02_02",
+      "core": true
+    },
+    {
+      "id": "toc_016",
+      "title": "小结",
+      "level": 2,
+      "pdf_page": 69,
+      "printed_page": 54,
+      "stage": "02",
+      "lesson_id": "L02_03",
+      "core": true
+    },
+    {
+      "id": "toc_017",
+      "title": "习题",
+      "level": 2,
+      "pdf_page": 70,
+      "printed_page": 55,
+      "stage": "02",
+      "lesson_id": "L02_03",
+      "core": true
+    },
+    {
+      "id": "toc_018",
+      "title": "第三章 多维随机变量及其分布",
+      "level": 1,
+      "pdf_page": 76,
+      "printed_page": 61,
+      "stage": "03",
+      "lesson_id": "L03_01",
+      "core": true
+    },
+    {
+      "id": "toc_019",
+      "title": "§1 二维随机变量",
+      "level": 2,
+      "pdf_page": 76,
+      "printed_page": 61,
+      "stage": "03",
+      "lesson_id": "L03_01",
+      "core": true
+    },
+    {
+      "id": "toc_020",
+      "title": "§2 边缘分布",
+      "level": 2,
+      "pdf_page": 80,
+      "printed_page": 65,
+      "stage": "03",
+      "lesson_id": "L03_01",
+      "core": true
+    },
+    {
+      "id": "toc_021",
+      "title": "§3 条件分布",
+      "level": 2,
+      "pdf_page": 84,
+      "printed_page": 69,
+      "stage": "03",
+      "lesson_id": "L03_01",
+      "core": true
+    },
+    {
+      "id": "toc_022",
+      "title": "§4 相互独立的随机变量",
+      "level": 2,
+      "pdf_page": 89,
+      "printed_page": 74,
+      "stage": "03",
+      "lesson_id": "L03_02",
+      "core": true
+    },
+    {
+      "id": "toc_023",
+      "title": "§5 两个随机变量的函数的分布",
+      "level": 2,
+      "pdf_page": 92,
+      "printed_page": 77,
+      "stage": "03",
+      "lesson_id": "L03_02",
+      "core": true
+    },
+    {
+      "id": "toc_024",
+      "title": "小结",
+      "level": 2,
+      "pdf_page": 100,
+      "printed_page": 85,
+      "stage": "03",
+      "lesson_id": "L03_03",
+      "core": true
+    },
+    {
+      "id": "toc_025",
+      "title": "习题",
+      "level": 2,
+      "pdf_page": 101,
+      "printed_page": 86,
+      "stage": "03",
+      "lesson_id": "L03_03",
+      "core": true
+    },
+    {
+      "id": "toc_026",
+      "title": "第四章 随机变量的数字特征",
+      "level": 1,
+      "pdf_page": 106,
+      "printed_page": 91,
+      "stage": "04",
+      "lesson_id": "L04_01",
+      "core": true
+    },
+    {
+      "id": "toc_027",
+      "title": "§1 数学期望",
+      "level": 2,
+      "pdf_page": 106,
+      "printed_page": 91,
+      "stage": "04",
+      "lesson_id": "L04_01",
+      "core": true
+    },
+    {
+      "id": "toc_028",
+      "title": "§2 方差",
+      "level": 2,
+      "pdf_page": 116,
+      "printed_page": 101,
+      "stage": "04",
+      "lesson_id": "L04_01",
+      "core": true
+    },
+    {
+      "id": "toc_029",
+      "title": "§3 协方差及相关系数",
+      "level": 2,
+      "pdf_page": 123,
+      "printed_page": 108,
+      "stage": "04",
+      "lesson_id": "L04_02",
+      "core": true
+    },
+    {
+      "id": "toc_030",
+      "title": "§4 矩、协方差矩阵",
+      "level": 2,
+      "pdf_page": 127,
+      "printed_page": 112,
+      "stage": "04",
+      "lesson_id": "L04_02",
+      "core": true
+    },
+    {
+      "id": "toc_031",
+      "title": "小结",
+      "level": 2,
+      "pdf_page": 129,
+      "printed_page": 114,
+      "stage": "04",
+      "lesson_id": "L04_02",
+      "core": true
+    },
+    {
+      "id": "toc_032",
+      "title": "习题",
+      "level": 2,
+      "pdf_page": 130,
+      "printed_page": 115,
+      "stage": "04",
+      "lesson_id": "L04_02",
+      "core": true
+    },
+    {
+      "id": "toc_033",
+      "title": "第五章 大数定律及中心极限定理",
+      "level": 1,
+      "pdf_page": 136,
+      "printed_page": 121,
+      "stage": "05",
+      "lesson_id": "L05_01",
+      "core": true
+    },
+    {
+      "id": "toc_034",
+      "title": "§1 大数定律",
+      "level": 2,
+      "pdf_page": 136,
+      "printed_page": 121,
+      "stage": "05",
+      "lesson_id": "L05_01",
+      "core": true
+    },
+    {
+      "id": "toc_035",
+      "title": "§2 中心极限定理",
+      "level": 2,
+      "pdf_page": 138,
+      "printed_page": 123,
+      "stage": "05",
+      "lesson_id": "L05_01",
+      "core": true
+    },
+    {
+      "id": "toc_036",
+      "title": "小结",
+      "level": 2,
+      "pdf_page": 143,
+      "printed_page": 128,
+      "stage": "05",
+      "lesson_id": "L05_02",
+      "core": true
+    },
+    {
+      "id": "toc_037",
+      "title": "习题",
+      "level": 2,
+      "pdf_page": 143,
+      "printed_page": 128,
+      "stage": "05",
+      "lesson_id": "L05_02",
+      "core": true
+    },
+    {
+      "id": "toc_038",
+      "title": "第六章 样本及抽样分布",
+      "level": 1,
+      "pdf_page": 146,
+      "printed_page": 131,
+      "stage": "06",
+      "lesson_id": "L06_01",
+      "core": true
+    },
+    {
+      "id": "toc_039",
+      "title": "§1 随机样本",
+      "level": 2,
+      "pdf_page": 146,
+      "printed_page": 131,
+      "stage": "06",
+      "lesson_id": "L06_01",
+      "core": true
+    },
+    {
+      "id": "toc_040",
+      "title": "§2 直方图和箱线图",
+      "level": 2,
+      "pdf_page": 148,
+      "printed_page": 133,
+      "stage": "06",
+      "lesson_id": "L06_01",
+      "core": true
+    },
+    {
+      "id": "toc_041",
+      "title": "§3 抽样分布",
+      "level": 2,
+      "pdf_page": 154,
+      "printed_page": 139,
+      "stage": "06",
+      "lesson_id": "L06_01",
+      "core": true
+    },
+    {
+      "id": "toc_042",
+      "title": "小结",
+      "level": 2,
+      "pdf_page": 163,
+      "printed_page": 148,
+      "stage": "06",
+      "lesson_id": "L06_02",
+      "core": true
+    },
+    {
+      "id": "toc_043",
+      "title": "习题",
+      "level": 2,
+      "pdf_page": 164,
+      "printed_page": 149,
+      "stage": "06",
+      "lesson_id": "L06_02",
+      "core": true
+    },
+    {
+      "id": "toc_044",
+      "title": "第七章 参数估计",
+      "level": 1,
+      "pdf_page": 166,
+      "printed_page": 151,
+      "stage": "07",
+      "lesson_id": "L07_01",
+      "core": true
+    },
+    {
+      "id": "toc_045",
+      "title": "§1 点估计",
+      "level": 2,
+      "pdf_page": 166,
+      "printed_page": 151,
+      "stage": "07",
+      "lesson_id": "L07_01",
+      "core": true
+    },
+    {
+      "id": "toc_046",
+      "title": "§2 基于截尾样本的最大似然估计",
+      "level": 2,
+      "pdf_page": 173,
+      "printed_page": 158,
+      "stage": "07",
+      "lesson_id": "L07_01",
+      "core": true
+    },
+    {
+      "id": "toc_047",
+      "title": "§3 估计量的评选标准",
+      "level": 2,
+      "pdf_page": 175,
+      "printed_page": 160,
+      "stage": "07",
+      "lesson_id": "L07_01",
+      "core": true
+    },
+    {
+      "id": "toc_048",
+      "title": "§4 区间估计",
+      "level": 2,
+      "pdf_page": 178,
+      "printed_page": 163,
+      "stage": "07",
+      "lesson_id": "L07_02",
+      "core": true
+    },
+    {
+      "id": "toc_049",
+      "title": "§5 正态总体均值与方差的区间估计",
+      "level": 2,
+      "pdf_page": 181,
+      "printed_page": 166,
+      "stage": "07",
+      "lesson_id": "L07_02",
+      "core": true
+    },
+    {
+      "id": "toc_050",
+      "title": "§6 (0-1)分布参数的区间估计",
+      "level": 2,
+      "pdf_page": 185,
+      "printed_page": 170,
+      "stage": "07",
+      "lesson_id": "L07_02",
+      "core": true
+    },
+    {
+      "id": "toc_051",
+      "title": "§7 单侧置信区间",
+      "level": 2,
+      "pdf_page": 186,
+      "printed_page": 171,
+      "stage": "07",
+      "lesson_id": "L07_02",
+      "core": true
+    },
+    {
+      "id": "toc_052",
+      "title": "小结",
+      "level": 2,
+      "pdf_page": 188,
+      "printed_page": 173,
+      "stage": "07",
+      "lesson_id": "L07_02",
+      "core": true
+    },
+    {
+      "id": "toc_053",
+      "title": "习题",
+      "level": 2,
+      "pdf_page": 191,
+      "printed_page": 176,
+      "stage": "07",
+      "lesson_id": "L07_02",
+      "core": true
+    },
+    {
+      "id": "toc_054",
+      "title": "第八章 假设检验",
+      "level": 1,
+      "pdf_page": 196,
+      "printed_page": 181,
+      "stage": "08",
+      "lesson_id": "L08_01",
+      "core": true
+    },
+    {
+      "id": "toc_055",
+      "title": "§1 假设检验",
+      "level": 2,
+      "pdf_page": 196,
+      "printed_page": 181,
+      "stage": "08",
+      "lesson_id": "L08_01",
+      "core": true
+    },
+    {
+      "id": "toc_056",
+      "title": "§2 正态总体均值的假设检验",
+      "level": 2,
+      "pdf_page": 201,
+      "printed_page": 186,
+      "stage": "08",
+      "lesson_id": "L08_01",
+      "core": true
+    },
+    {
+      "id": "toc_057",
+      "title": "§3 正态总体方差的假设检验",
+      "level": 2,
+      "pdf_page": 206,
+      "printed_page": 191,
+      "stage": "08",
+      "lesson_id": "L08_02",
+      "core": true,
+      "missing_note": "原书 P.191 扫描空白，已叠印提示；完整方差检验公式见 Stage 08 与 Ch8 救命手册"
+    },
+    {
+      "id": "toc_058",
+      "title": "§4 置信区间与假设检验之间的关系",
+      "level": 2,
+      "pdf_page": 210,
+      "printed_page": 195,
+      "stage": "08",
+      "lesson_id": "L08_02",
+      "core": true
+    },
+    {
+      "id": "toc_059",
+      "title": "§5 样本容量的选取",
+      "level": 2,
+      "pdf_page": 212,
+      "printed_page": 197,
+      "stage": "08",
+      "lesson_id": "L08_02",
+      "core": false
+    },
+    {
+      "id": "toc_060",
+      "title": "§6 分布拟合检验",
+      "level": 2,
+      "pdf_page": 217,
+      "printed_page": 202,
+      "stage": "08",
+      "lesson_id": "L08_02",
+      "core": true
+    },
+    {
+      "id": "toc_061",
+      "title": "§7 假设检验问题的 p 值法",
+      "level": 2,
+      "pdf_page": 225,
+      "printed_page": 210,
+      "stage": "08",
+      "lesson_id": "L08_02",
+      "core": false,
+      "missing_note": "原书 P.210 扫描损坏空白，已叠印提示（了解性内容）"
+    },
+    {
+      "id": "toc_062",
+      "title": "小结",
+      "level": 2,
+      "pdf_page": 229,
+      "printed_page": 214,
+      "stage": "08",
+      "lesson_id": "L08_02",
+      "core": true
+    },
+    {
+      "id": "toc_063",
+      "title": "习题",
+      "level": 2,
+      "pdf_page": 230,
+      "printed_page": 215,
+      "stage": "08",
+      "lesson_id": "L08_02",
+      "core": true
+    },
+    {
+      "id": "toc_064",
+      "title": "附表 1 几种常用的概率分布表（P.236 离散表已高清补齐）",
+      "level": 1,
+      "pdf_page": 236,
+      "printed_page": 394,
+      "stage": "06",
+      "lesson_id": "L06_02",
+      "core": true,
+      "missing_note": "原书 P.394 扫描空白，已由程序高清补齐离散分布总表"
+    },
+    {
+      "id": "toc_065",
+      "title": "附表 2 标准正态分布表",
+      "level": 1,
+      "pdf_page": 239,
+      "printed_page": 397,
+      "stage": "06",
+      "lesson_id": "L06_02",
+      "core": true
+    },
+    {
+      "id": "toc_066",
+      "title": "附表 3 泊松分布表",
+      "level": 1,
+      "pdf_page": 240,
+      "printed_page": 398,
+      "stage": "06",
+      "lesson_id": "L06_02",
+      "core": true
+    },
+    {
+      "id": "toc_067",
+      "title": "附表 4 t 分布表",
+      "level": 1,
+      "pdf_page": 241,
+      "printed_page": 399,
+      "stage": "06",
+      "lesson_id": "L06_02",
+      "core": true
+    },
+    {
+      "id": "toc_068",
+      "title": "附表 5 χ² 分布表（已由卡方函数表.jpg 高清补齐）",
+      "level": 1,
+      "pdf_page": 242,
+      "printed_page": 400,
+      "stage": "06",
+      "lesson_id": "L06_02",
+      "core": true,
+      "missing_note": "原书 P.400 扫描空白，已由 卡方函数表.jpg 高清补齐"
+    },
+    {
+      "id": "toc_069",
+      "title": "附表 6 F 分布表（P.245 F_0.025 已程序高清补齐）",
+      "level": 1,
+      "pdf_page": 243,
+      "printed_page": 401,
+      "stage": "06",
+      "lesson_id": "L06_02",
+      "core": true
+    }
+  ]
+}

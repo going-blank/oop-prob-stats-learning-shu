@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="paper" data-font="md">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>概率论与数理统计 · 课程与笔记</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23B91C1C'/%3E%3Cpath d='M5 24 C10 24 12 9 16 9 C20 9 22 24 27 24' fill='none' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round'/%3E%3Cline x1='5' y1='24' x2='27' y2='24' stroke='%23FFFFFF' stroke-width='1.5' stroke-opacity='0.65'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./assets/katex/katex.min.css">
+  <link rel="stylesheet" href="./assets/app.css">
+</head>
+<body>
+  <!-- 顶部 2px 全局学习进度细线 -->
+  <div class="global-progress-track" aria-hidden="true">
+    <div class="global-progress-fill" id="globalProgressFill"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- PC & 平板横屏一级可折叠侧栏导航（推拉布局，不遮挡正文） -->
+    <aside class="sidebar" id="appSidebar" aria-label="主导航">
+      <div class="sidebar-head">
+        <div class="brand-minimal">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1.8 12.2 C4.6 12.2 5.8 3.6 8 3.6 C10.2 3.6 11.4 12.2 14.2 12.2"/>
+              <line x1="1.8" y1="12.2" x2="14.2" y2="12.2" stroke-opacity="0.45"/>
+            </svg>
+          </span>
+          <span class="brand-name">概率论与数理统计</span>
+        </div>
+        <button type="button" class="sidebar-icon-btn" id="btnCollapseSidebar"
+          aria-label="收起侧栏导航" title="收起侧栏 ( [ )">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2.5" width="12" height="11" rx="1.5"/>
+            <line x1="6" y1="2.5" x2="6" y2="13.5"/>
+            <path d="M10.5 6.2 8.7 8l1.8 1.8"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="nav-list" id="sidebarNav">
+        <button type="button" class="nav-btn active" data-tab="curriculum">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 3.2h7.5A1.5 1.5 0 0 1 12 4.7v8.1H4.5A1.5 1.5 0 0 0 3 14.3V3.2Z"/>
+              <path d="M3 12.8h9.5v-8"/>
+              <line x1="5.5" y1="6.2" x2="9.5" y2="6.2"/>
+              <line x1="5.5" y1="8.7" x2="8.5" y2="8.7"/>
+            </svg>
+          </span>
+          <span class="nav-text">课程讲义</span>
+          <span class="nav-count tabular" id="nbCurriculum">--</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="visualizers">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2.2" y="2.5" width="4.4" height="4.4" rx="1"/>
+              <rect x="9.4" y="2.5" width="4.4" height="4.4" rx="1"/>
+              <rect x="5.8" y="9.5" width="4.4" height="4.4" rx="1"/>
+              <path d="M4.4 6.9V8.2h7.2V6.9M8 8.2v1.3"/>
+            </svg>
+          </span>
+          <span class="nav-text">交互图解</span>
+          <span class="nav-count tabular" id="nbViz">06</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="quiz">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2.5" y="2.5" width="11" height="11" rx="1.5"/>
+              <path d="m5.5 8.1 1.7 1.7 3.4-3.6"/>
+            </svg>
+          </span>
+          <span class="nav-text">习题练习</span>
+          <span class="nav-count tabular" id="nbQuiz">--</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="library">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2.5 3.5h3.8c1 0 1.7.7 1.7 1.7v7.6c0-.8-.7-1.3-1.5-1.3H2.5v-8Z"/>
+              <path d="M13.5 3.5H9.7c-1 0-1.7.7-1.7 1.7v7.6c0-.8.7-1.3 1.5-1.3h4v-8Z"/>
+            </svg>
+          </span>
+          <span class="nav-text">教材原卷</span>
+          <span class="nav-count tabular" id="nbLibrary">--</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="flashcards">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2.2" y="4.8" width="9.8" height="8.2" rx="1.2"/>
+              <path d="M4.5 4.8V3.6A1.1 1.1 0 0 1 5.6 2.5h7.1a1.1 1.1 0 0 1 1.1 1.1v6.2a1.1 1.1 0 0 1-1.1 1.1H12"/>
+            </svg>
+          </span>
+          <span class="nav-text">速记卡片</span>
+          <span class="nav-count tabular" id="nbFc">--</span>
+        </button>
+
+        <div class="nav-divider" role="separator"></div>
+
+        <button type="button" class="nav-btn nav-btn-util" data-tab="sync">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 5.5h10M10.5 3.2 13 5.5l-2.5 2.3"/>
+              <path d="M13 10.5H3M5.5 8.2 3 10.5l2.5 2.3"/>
+            </svg>
+          </span>
+          <span class="nav-text">同步设置</span>
+          <span class="nav-count tabular" id="nbSync">--</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <button type="button" class="sidebar-book-btn"
+          data-pdf-file="pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf"
+          data-pdf-page="1"
+          data-pdf-label="浙大五版教材 · 封面目录">
+          <span class="sidebar-book-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3.5 2.5h7.2L13 4.8v8.7H3.5v-11Z"/>
+              <path d="M10.5 2.5V5H13"/>
+              <line x1="5.8" y1="8" x2="10.5" y2="8"/>
+              <line x1="5.8" y1="10.5" x2="9.2" y2="10.5"/>
+            </svg>
+          </span>
+          <span class="sidebar-book-label">浙大五版教材</span>
+          <span class="sidebar-book-meta tabular">246P</span>
+        </button>
+        <button type="button" class="sidebar-status-row" id="sidebarSyncStatus" data-tab="sync" title="查看同步状态与设备">
+          <span class="sync-dot" id="syncDot"></span>
+          <span class="sidebar-status-text" id="syncText">检测服务...</span>
+          <span class="sidebar-device tabular" id="sidebarDeviceLabel">pc</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- 中间主学习工作区 -->
+    <div class="main-wrap" id="mainWrap">
+      <!-- 清爽单行 48px 顶栏 -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="topbar-sidebar-btn" id="btnOpenSidebar"
+            aria-label="展开侧栏导航" aria-expanded="false" aria-controls="appSidebar" title="展开/收起侧栏 ( [ )">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2.5" width="12" height="11" rx="1.5"/>
+              <line x1="6" y1="2.5" x2="6" y2="13.5"/>
+            </svg>
+          </button>
+          <button type="button" class="topbar-back hidden" id="topbarBackBtn" aria-label="返回上一视图">
+            ← 返回
+          </button>
+          <div class="topbar-title" id="topbarTitle">
+            <span class="topbar-name" id="topbarName">课程讲义</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="topbar-desk-stats">
+            <span class="stat-micro tabular">正确率 <strong id="statAccDesk">--</strong></span>
+            <span class="stat-micro tabular">错题 <strong id="statWrongDesk">0</strong></span>
+            <span class="stat-micro tabular">闪卡 <strong id="statFcDesk">--</strong></span>
+          </div>
+          <span class="stat-capsule tabular" id="topbarCapsule" title="已做真题 / 总题数">
+            <strong id="statDone">--</strong>
+          </span>
+          <button type="button" class="btn btn-sm topbar-action-btn" id="btnToggleLastPdf" title="打开/收起 PDF 阅读器">
+            PDF
+          </button>
+          <button type="button" class="btn btn-sm topbar-action-btn tabular" id="btnAppearance"
+            aria-expanded="false" aria-controls="appearancePopover" title="外观与字号设置">
+            Aa
+          </button>
+        </div>
+      </header>
+
+      <!-- 外观设置浮层 -->
+      <div class="popover-backdrop hidden" id="appearanceBackdrop"></div>
+      <div class="appearance-popover hidden" id="appearancePopover" role="dialog" aria-label="外观与学习概览">
+        <div class="popover-head">
+          <span>阅读外观</span>
+          <button type="button" class="popover-close" id="btnCloseAppearance" aria-label="关闭设置">×</button>
+        </div>
+        <div class="popover-section">
+          <div class="popover-label">学习配色</div>
+          <div class="theme-grid" role="group" aria-label="主题切换">
+            <button type="button" class="theme-card theme-card-wide active" data-theme-set="paper">
+              <span class="theme-swatch theme-swatch-paper" aria-hidden="true"></span>
+              <span class="theme-card-meta">
+                <span class="theme-card-name">经典朱红</span>
+                <span class="theme-card-desc">原版瑞士白 · 熟悉配色</span>
+              </span>
+            </button>
+            <button type="button" class="theme-card" data-theme-set="word">
+              <span class="theme-swatch theme-swatch-word" aria-hidden="true"></span>
+              <span class="theme-card-meta">
+                <span class="theme-card-name">文档白</span>
+                <span class="theme-card-desc">Word 清爽</span>
+              </span>
+            </button>
+            <button type="button" class="theme-card" data-theme-set="sage">
+              <span class="theme-swatch theme-swatch-sage" aria-hidden="true"></span>
+              <span class="theme-card-meta">
+                <span class="theme-card-name">护眼绿</span>
+                <span class="theme-card-desc">柔绿防疲劳</span>
+              </span>
+            </button>
+            <button type="button" class="theme-card" data-theme-set="warm">
+              <span class="theme-swatch theme-swatch-warm" aria-hidden="true"></span>
+              <span class="theme-card-meta">
+                <span class="theme-card-name">柔米纸</span>
+                <span class="theme-card-desc">轻暖书页</span>
+              </span>
+            </button>
+            <button type="button" class="theme-card" data-theme-set="dark">
+              <span class="theme-swatch theme-swatch-dark" aria-hidden="true"></span>
+              <span class="theme-card-meta">
+                <span class="theme-card-name">深夜灰</span>
+                <span class="theme-card-desc">低眩光护眼</span>
+              </span>
+            </button>
+          </div>
+        </div>
+        <div class="popover-section">
+          <div class="popover-label">阅读字号</div>
+          <div class="seg-group seg-block" role="group" aria-label="字号切换">
+            <button type="button" class="seg-btn tabular" data-font-set="sm">S 紧凑</button>
+            <button type="button" class="seg-btn active tabular" data-font-set="md">M 标准</button>
+            <button type="button" class="seg-btn tabular" data-font-set="lg">L 大号</button>
+          </div>
+        </div>
+        <div class="popover-stats-grid tabular">
+          <div class="pop-stat"><span>正确率</span><strong id="statAcc">--</strong></div>
+          <div class="pop-stat"><span>错题本</span><strong id="statWrong">0</strong></div>
+          <div class="pop-stat"><span>闪卡</span><strong id="statFc">--</strong></div>
+          <div class="pop-stat"><span>课程</span><strong id="statLessons">--</strong></div>
+        </div>
+      </div>
+
+      <main class="content" id="mainContent">
+        <div id="bootBanner" class="boot-banner">
+          <div class="boot-title">正在载入概率论讲义、真题库与浙大五版教材目录...</div>
+          <div class="boot-sub">若通过 file:// 直接双击打开受浏览器跨域限制，请使用 <code>start_pc.bat</code> 或 <code>start_termux.sh</code> 启动本地服务。</div>
+        </div>
+
+        <section class="tab-pane active" id="pane-curriculum" aria-label="课程讲义"></section>
+        <section class="tab-pane" id="pane-visualizers" aria-label="交互图解"></section>
+        <section class="tab-pane" id="pane-quiz" aria-label="习题练习"></section>
+        <section class="tab-pane" id="pane-library" aria-label="教材原卷"></section>
+        <section class="tab-pane" id="pane-flashcards" aria-label="速记卡片"></section>
+        <section class="tab-pane" id="pane-sync" aria-label="同步设置"></section>
+      </main>
+    </div>
+
+    <!-- 手机竖屏底部触控 Tab 栏 -->
+    <nav class="bottom-nav" id="bottomNav" aria-label="移动端导航">
+      <button type="button" class="bnav-btn active" data-tab="curriculum">
+        <svg class="bnav-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 3.2h7.5A1.5 1.5 0 0 1 12 4.7v8.1H4.5A1.5 1.5 0 0 0 3 14.3V3.2Z"/>
+          <path d="M3 12.8h9.5v-8"/>
+        </svg>
+        <span>讲义</span>
+      </button>
+      <button type="button" class="bnav-btn" data-tab="visualizers">
+        <svg class="bnav-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.2" y="2.5" width="4.4" height="4.4" rx="1"/>
+          <rect x="9.4" y="2.5" width="4.4" height="4.4" rx="1"/>
+          <rect x="5.8" y="9.5" width="4.4" height="4.4" rx="1"/>
+          <path d="M4.4 6.9V8.2h7.2V6.9M8 8.2v1.3"/>
+        </svg>
+        <span>图解</span>
+      </button>
+      <button type="button" class="bnav-btn" data-tab="quiz">
+        <svg class="bnav-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="11" height="11" rx="1.5"/>
+          <path d="m5.5 8.1 1.7 1.7 3.4-3.6"/>
+        </svg>
+        <span>习题</span>
+      </button>
+      <button type="button" class="bnav-btn" data-tab="library">
+        <svg class="bnav-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2.5 3.5h3.8c1 0 1.7.7 1.7 1.7v7.6c0-.8-.7-1.3-1.5-1.3H2.5v-8Z"/>
+          <path d="M13.5 3.5H9.7c-1 0-1.7.7-1.7 1.7v7.6c0-.8.7-1.3 1.5-1.3h4v-8Z"/>
+        </svg>
+        <span>教材</span>
+      </button>
+      <button type="button" class="bnav-btn" data-tab="flashcards">
+        <svg class="bnav-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.2" y="4.8" width="9.8" height="8.2" rx="1.2"/>
+          <path d="M4.5 4.8V3.6A1.1 1.1 0 0 1 5.6 2.5h7.1a1.1 1.1 0 0 1 1.1 1.1v6.2a1.1 1.1 0 0 1-1.1 1.1H12"/>
+        </svg>
+        <span>卡片</span>
+      </button>
+      <button type="button" class="bnav-btn" data-tab="sync">
+        <svg class="bnav-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 5.5h10M10.5 3.2 13 5.5l-2.5 2.3"/>
+          <path d="M13 10.5H3M5.5 8.2 3 10.5l2.5 2.3"/>
+        </svg>
+        <span>设置</span>
+      </button>
+    </nav>
+
+    <!-- 同屏右侧 / 手机全屏 PDF.js 精准定页阅读器 -->
+    <aside class="pdf-drawer" id="pdfDrawer" aria-hidden="true" aria-label="PDF 阅读器">
+      <div class="pdf-drawer-hdr">
+        <div class="pdf-hdr-top">
+          <button type="button" class="btn btn-sm pdf-back-btn" id="pdfBtnBack" title="返回上一页">← 返回</button>
+          <div class="pdf-title-wrap">
+            <div class="pdf-doc-title" id="pdfInfoLabel">未打开文档</div>
+            <div class="pdf-doc-sub tabular" id="pdfSubLabel">P.1 / --</div>
+          </div>
+          <div class="seg-group pdf-view-tabs hidden" id="pdfViewTabs" role="tablist" aria-label="右屏视图切换">
+            <button type="button" class="seg-btn active" data-drawer-tab="digest">核心摘录</button>
+            <button type="button" class="seg-btn" data-drawer-tab="pdf">原书PDF</button>
+          </div>
+          <button type="button" class="btn btn-sm btn-danger pdf-close-x" id="pdfBtnClose" title="关闭右屏 (Esc)" aria-label="关闭右屏">×</button>
+        </div>
+
+        <div class="pdf-hdr-actions" id="pdfHdrActions">
+          <button type="button" class="btn btn-sm" id="pdfBtnToc" title="切换浙大五版教材目录" hidden>目录</button>
+          <button type="button" class="btn btn-sm" id="pdfBtnMode" title="切换连续滚动 / 单页专注模式">连续</button>
+          <button type="button" class="btn btn-sm" id="pdfBtnFullscreen" title="切换全屏沉浸阅读">全屏</button>
+          <a class="btn btn-sm" id="pdfBtnDownload" href="#" download title="下载原 PDF 用系统/WPS 打开">下载</a>
+          <div class="pdf-page-jump-mini">
+            <input type="number" id="pdfPageInput" class="pdf-page-input tabular" min="1" value="1" aria-label="输入页码跳转">
+            <span class="pdf-page-total tabular" id="pdfPageTotal">/ --</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pdf-notice hidden" id="pdfFileProtoNotice">
+        <strong>提示：当前为 <code>file://</code> 本地文件协议</strong>，浏览器会拦截 ES 模块与 PDF Range 分片请求。请运行 <code>start_pc.bat</code>（PC）或 Termux <code>bash start_termux.sh</code>（平板/手机）。
+        <a id="pdfProtoFallbackLink" href="#" download class="btn btn-sm" style="margin-top:8px;">下载当前 PDF 用系统阅读器打开</a>
+      </div>
+
+      <!-- 核心考点精摘视图（默认先看精摘，一键切回原书PDF） -->
+      <div class="digest-view hidden" id="pdfDigestView" aria-label="核心考点摘录"></div>
+
+      <div class="pdf-drawer-body" id="pdfDrawerBody">
+        <div class="pdf-toc-panel hidden" id="pdfTocPanel">
+          <div class="pdf-toc-head">
+            <div class="pdf-toc-head-row">
+              <span class="tabular" id="pdfTocCount">浙大五版教材目录</span>
+              <button type="button" class="btn btn-sm" id="pdfBtnTocClose">收起</button>
+            </div>
+            <input type="search" id="pdfTocSearch" class="f-input" placeholder="搜索章节或页码...">
+          </div>
+          <div class="pdf-toc-list" id="pdfTocList"></div>
+        </div>
+
+        <div class="pdf-canvas-wrap" id="pdfCanvasWrap">
+          <div class="pdf-loading hidden" id="pdfLoading">
+            <div class="pdf-loading-track">
+              <div class="pdf-loading-bar" id="pdfLoadingBar"></div>
+            </div>
+            <span class="tabular" id="pdfLoadingText">正在加载 PDF 页面...</span>
+          </div>
+          <div class="pdf-error hidden" id="pdfError"></div>
+
+          <!-- 连续滚动模式容器 (默认) -->
+          <div class="pdf-scroll-container" id="pdfScrollContainer"></div>
+
+          <!-- 单页专注模式容器 -->
+          <div class="pdf-single-container hidden" id="pdfSingleContainer">
+            <div class="pdf-stage" id="pdfSingleStage">
+              <canvas id="pdfCanvas"></canvas>
+              <div class="pdf-tap-zone pdf-tap-prev" id="pdfTapPrev" aria-label="上一页"></div>
+              <div class="pdf-tap-zone pdf-tap-center" id="pdfTapCenter" aria-label="切换沉浸阅读工具栏"></div>
+              <div class="pdf-tap-zone pdf-tap-next" id="pdfTapNext" aria-label="下一页"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 滑块拖动大号页码气泡 -->
+        <div class="pdf-scrub-bubble hidden tabular" id="pdfScrubBubble">P.1 / --</div>
+      </div>
+
+      <!-- 大拇指友好底部悬浮翻页与缩放控制条 -->
+      <div class="pdf-bottom-bar" id="pdfBottomBar">
+        <button type="button" class="btn btn-sm pdf-nav-btn" id="pdfBtnPrev" title="上一页">◀ 上页</button>
+        <div class="pdf-slider-wrap">
+          <input type="range" id="pdfPageSlider" class="pdf-page-slider" min="1" max="1" value="1" aria-label="拖动滑块快速翻页">
+        </div>
+        <button type="button" class="btn btn-sm pdf-nav-btn" id="pdfBtnNext" title="下一页">下页 ▶</button>
+        <div class="pdf-zoom-cluster">
+          <button type="button" class="btn btn-sm pdf-zbtn" id="pdfBtnZoomOut" title="缩小">−</button>
+          <button type="button" class="btn btn-sm pdf-zbtn tabular" id="pdfBtnFit" title="适应宽度">适宽</button>
+          <button type="button" class="btn btn-sm pdf-zbtn" id="pdfBtnZoomIn" title="放大">+</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script defer src="./assets/katex/katex.min.js"></script>
+  <script defer src="./assets/katex/contrib/auto-render.min.js"></script>
+  <script type="module" src="./assets/app.js"></script>
+</body>
+</html>

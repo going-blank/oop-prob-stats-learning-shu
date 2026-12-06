@@ -1,0 +1,1120 @@
+{
+  "total": 40,
+  "digests": [
+    {
+      "id": "d_ch1_01",
+      "title": "事件关系、集合运算与德摩根律",
+      "stage": "01",
+      "visualizer_id": "v_bayes_tree",
+      "one_liner": "随机事件本质是样本空间 $\\Omega$ 的子集；熟练用交、并、差、对立与德摩根律把文字描述翻译成集合表达式。",
+      "rules": [
+        "差事件等价转化：$A - B = A\\bar{B} = A - AB$，注意一般不等于 $P(A)-P(B)$（仅当 $B \\subset A$ 时相等）。",
+        "德摩根律（对偶律）：$\\overline{A \\cup B} = \\bar{A}\\bar{B}$，$\\overline{A \\cap B} = \\bar{A} \\cup \\bar{B}$；「至少一个未发生」即 $\\bar{A}\\cup\\bar{B}\\cup\\bar{C} = \\overline{ABC}$。",
+        "互不相容（互斥）指 $AB = \\emptyset$；对立事件要求同时满足 $AB=\\emptyset$ 且 $A \\cup B = \\Omega$，对立必互斥，互斥未必对立。"
+      ],
+      "core_formula": "$$A - B = A\\bar{B}, \\quad \\overline{\\bigcup_{i=1}^n A_i} = \\bigcap_{i=1}^n \\bar{A}_i, \\quad \\overline{\\bigcap_{i=1}^n A_i} = \\bigcup_{i=1}^n \\bar{A}_i$$",
+      "deep_principle": "事件的布尔代数与集合代数完全同构：包含 $A \\subset B$ 表示 $A$ 发生必导致 $B$ 发生，此时 $AB=A$ 且 $A\\cup B=B$；复杂文字事件可借助文氏图（Venn Diagram）把样本空间拆成互不相容的基本块来验证恒等式。",
+      "good_vs_bad": {
+        "good": "「$A,B,C$ 中至多发生一个」写成 $\\bar{A}\\bar{B}\\bar{C} \\cup A\\bar{B}\\bar{C} \\cup \\bar{A}B\\bar{C} \\cup \\bar{A}\\bar{B}C$，或用对立面 $\\overline{AB \\cup BC \\cup AC}$。",
+        "bad": "把「$A,B,C$ 不全发生」误写成 $\\bar{A}\\bar{B}\\bar{C}$（这实际是「全不发生」）。",
+        "why": "「不全发生」是「全发生 $ABC$」的对立事件，由德摩根律应为 $\\overline{ABC} = \\bar{A}\\cup\\bar{B}\\cup\\bar{C}$。"
+      }
+    },
+    {
+      "id": "d_ch1_02",
+      "title": "概率公理、加减法公式与零概率辨析",
+      "stage": "01",
+      "visualizer_id": "v_bayes_tree",
+      "one_liner": "概率满足非负性、规范性与可列可加性；广义加法公式去重交集，且 $P(A)=0$ 绝不等价于 $A=\\emptyset$。",
+      "rules": [
+        "两事件加法：$P(A\\cup B)=P(A)+P(B)-P(AB)$；三事件容斥：$P(A\\cup B\\cup C)=\\sum P(A_i)-\\sum P(A_iA_j)+P(ABC)$。",
+        "减法与单调性：$P(A-B)=P(A)-P(AB)$；若 $B\\subset A$，则 $P(A-B)=P(A)-P(B)$ 且 $P(B)\\le P(A)$。",
+        "零概率与不可能事件：$A=\\emptyset \\implies P(A)=0$，但逆命题不成立（如连续型单点事件 $P(X=x_0)=0$ 仍可能发生）；同理 $P(A)=1 \\not\\Rightarrow A=\\Omega$。",
+        "交并概率界：$\\max(0, P(A)+P(B)-1) \\le P(AB) \\le \\min(P(A), P(B))$。"
+      ],
+      "core_formula": "$$P(A\\cup B)=P(A)+P(B)-P(AB), \\quad P(A-B)=P(A)-P(AB)$$",
+      "deep_principle": "柯尔莫哥洛夫公理体系仅保证两两互不相容事件的「可列可加性」（不能推广到不可数并，例如 $[0,1]$ 上每个单点概率为 $0$，但不可数并的概率为 $1$）。",
+      "good_vs_bad": {
+        "good": "已知 $P(A)=0.6, P(B)=0.7$，立即由 $P(AB)=P(A)+P(B)-P(A\\cup B)\\ge 0.6+0.7-1=0.3$ 判定 $A,B$ 不可能互斥。",
+        "bad": "看到 $P(A)=0$ 就直接推断 $A=\\emptyset$，或看到 $P(A\\cup B)=P(A)+P(B)$ 就断定 $AB=\\emptyset$。",
+        "why": "$P(AB)=0$ 只说明交事件是零概率事件，不一定为空集；同理 $P(A)=0$ 不能推出 $A=\\emptyset$。"
+      }
+    },
+    {
+      "id": "d_ch1_03",
+      "title": "古典概型、摸球抽样与伯努利概型",
+      "stage": "01",
+      "visualizer_id": "v_bayes_tree",
+      "one_liner": "古典概型要求样本空间有限且等可能；摸球区分有放回与无放回，独立重复试验用伯努利公式直接算。",
+      "rules": [
+        "无放回抽样（超几何模型）：$N$ 件产品含 $M$ 件次品，任取 $n$ 件恰有 $k$ 件次品的概率为 $\\frac{C_M^k C_{N-M}^{n-k}}{C_N^n}$。",
+        "抽签原理（对称性）：不放回逐个抽取时，第 $k$ 次抽到红球的无条件概率恒等于第 1 次抽到红球的概率 $M/N$，与次序无关。",
+        "$n$ 重伯努利试验：每次独立且成功概率为 $p$，恰成功 $k$ 次的概率为 $P_n(k)=C_n^k p^k (1-p)^{n-k}$。"
+      ],
+      "core_formula": "$$P(A)=\\frac{|A|}{|\\Omega|}, \\quad P_n(k)=C_n^k p^k (1-p)^{n-k} \\; (k=0,1,\\dots,n)$$",
+      "deep_principle": "古典概型计数必须保证分子与分母采用同一种样本空间口径（要么都按有序排列 $A_n^k$，要么都按无序组合 $C_n^k$）；生日问题等「至少两人相同」优先转求对立事件「全部不同」。",
+      "good_vs_bad": {
+        "good": "求 $n$ 个人中至少两人生日相同的概率，先算全不同的概率 $\\frac{A_{365}^n}{365^n}$，再用 $1$ 减去它。",
+        "bad": "分母用无序组合 $C_N^n$，分子却把先后顺序算成排列 $A_M^k$，导致分子大于分母或结果失真。",
+        "why": "古典概型要求每个基本事件等可能，分子和分母的计数粒度（有序或无序）必须严格一致。"
+      }
+    },
+    {
+      "id": "d_ch1_04",
+      "title": "条件概率、乘法公式与独立性辨析",
+      "stage": "01",
+      "visualizer_id": "v_bayes_tree",
+      "one_liner": "条件概率是在缩小的样本空间 $B$ 上重新归一化；独立性是概率乘积关系 $P(AB)=P(A)P(B)$，与互斥本质不同。",
+      "rules": [
+        "条件概率与乘法公式：当 $P(B)>0$ 时，$P(A|B)=\\frac{P(AB)}{P(B)}$，且 $P(\\cdot|B)$ 满足概率的一切公理（如 $P(\\bar{A}|B)=1-P(A|B)$）。",
+        "独立 vs 互斥（必考辨析）：若 $P(A)>0, P(B)>0$，则「独立」与「互斥」不可兼得——独立必相容（$P(AB)>0$），互斥必不独立（$P(AB)=0\\ne P(A)P(B)$）。",
+        "对立保持独立性：$A,B$ 独立 $\\iff$ $A,\\bar{B}$ 独立 $\\iff$ $\\bar{A},B$ 独立 $\\iff$ $\\bar{A},\\bar{B}$ 独立。",
+        "零概率/必然事件特例：若 $P(A)=0$ 或 $P(A)=1$，则 $A$ 与任意事件 $B$ 均相互独立；三事件相互独立需同时满足两两独立及 $P(ABC)=P(A)P(B)P(C)$。"
+      ],
+      "core_formula": "$$P(A|B)=\\frac{P(AB)}{P(B)}, \\quad A \\perp B \\iff P(AB)=P(A)P(B)$$",
+      "deep_principle": "互斥描述的是集合是否相交（$AB=\\emptyset$），独立描述的是事件发生是否改变另一事件的概率（$P(A|B)=P(A)$）。二者分属集合层面与测度层面，切忌混淆。",
+      "good_vs_bad": {
+        "good": "证明 $A,B$ 独立 $\\implies A,\\bar{B}$ 独立：$P(A\\bar{B})=P(A)-P(AB)=P(A)-P(A)P(B)=P(A)(1-P(B))=P(A)P(\\bar{B})$。",
+        "bad": "看到「$A,B$ 相互独立」就误以为 $P(A\\cup B)=P(A)+P(B)$，或把 $P(A|\\bar{B})$ 误算成 $1-P(A|B)$。",
+        "why": "独立时 $P(A\\cup B)=P(A)+P(B)-P(A)P(B)$；互补性质仅对条件竖线左侧成立：$P(\\bar{A}|B)=1-P(A|B)$，对右侧条件不成立。"
+      }
+    },
+    {
+      "id": "d_ch1_05",
+      "title": "全概率公式与贝叶斯逆概率",
+      "stage": "01",
+      "visualizer_id": "v_bayes_tree",
+      "one_liner": "全概率公式是「由因推果」的加权平均，贝叶斯公式是「执果索因」的后验概率更新，画概率树可秒解。",
+      "rules": [
+        "先找完备事件组 $B_1,\\dots,B_n$（两两互斥且 $\\bigcup B_i=\\Omega$，$P(B_i)>0$），再写出各分支的先验 $P(B_i)$ 与似然 $P(A|B_i)$。",
+        "全概率公式：$P(A)=\\sum_{i=1}^n P(B_i)P(A|B_i)$，即把所有通向结果 $A$ 的树枝路径乘积相加。",
+        "贝叶斯公式：$P(B_k|A)=\\frac{P(B_k)P(A|B_k)}{\\sum_{i=1}^n P(B_i)P(A|B_i)}$，分子是目标分支路径，分母就是刚算出的全概率 $P(A)$。"
+      ],
+      "core_formula": "$$P(A)=\\sum_{i=1}^n P(B_i)P(A|B_i), \\quad P(B_k|A)=\\frac{P(B_k)P(A|B_k)}{\\sum_{i=1}^n P(B_i)P(A|B_i)}$$",
+      "deep_principle": "贝叶斯公式实质是乘法公式与全概率公式的联合应用：在观测到结果 $A$ 后，将原样本空间压缩至 $A$，各原因 $B_k$ 的后验权重正比于其联合概率 $P(AB_k)=P(B_k)P(A|B_k)$。",
+      "good_vs_bad": {
+        "good": "两箱摸球先从甲箱取一球入乙箱，以「转入红球 $B_1$ / 白球 $B_2$」作完备划分，清晰写出两步路径再套公式。",
+        "bad": "把条件概率方向写反（将「患病呈阳性 $P(+|D)$」当成「阳性则患病 $P(D|+)$」），或划分漏掉某个状态导致 $\\sum P(B_i)\\ne 1$。",
+        "why": "区分先验原因与观测结果是贝叶斯题的命门：竖线右侧是已知条件，求逆概率必须用贝叶斯公式翻转方向。"
+      }
+    },
+    {
+      "id": "d_ch2_01",
+      "title": "分布函数性质、右连续性与跳跃点",
+      "stage": "02",
+      "visualizer_id": "v_distributions",
+      "one_liner": "分布函数 $F(x)=P(X\\le x)$ 对一切随机变量（离散、连续、混合）通用，单点概率等于该点处右极限减左极限的跳跃高度。",
+      "rules": [
+        "充要条件三条：① 单调不减；② 右连续 $F(x+0)=F(x)$；③ $F(-\\infty)=0, F(+\\infty)=1$。",
+        "区间概率四公式（切记左闭右开习惯）：$P(a<X\\le b)=F(b)-F(a)$；$P(X=a)=F(a)-F(a-0)$；$P(a\\le X\\le b)=F(b)-F(a-0)$。",
+        "偶密度对称性：若 $f(-x)=f(x)$，则 $F(-x)=1-F(x)$，且 $F(0)=\\frac{1}{2}$，$P(|X|\\le a)=2F(a)-1$。"
+      ],
+      "core_formula": "$$F(x)=P(X\\le x), \\quad P(X=a)=F(a)-F(a-0), \\quad P(a<X\\le b)=F(b)-F(a)$$",
+      "deep_principle": "离散型 $F(x)$ 呈阶梯状右连续，连续型 $F(x)$ 处处连续，混合型 $F(x)$ 既有连续上升段又有跳跃间断点——无论哪一类，用 $F(x)$ 与左极限 $F(x-0)$ 都能精确写出任意开闭区间概率。",
+      "good_vs_bad": {
+        "good": "面对混合型分布函数求 $P(X=1)$，先算右连续值 $F(1)$ 再算左极限 $F(1-0)$，两者相减得跳跃高度。",
+        "bad": "对离散型或混合型变量盲目认为 $P(a\\le X\\le b)=F(b)-F(a)$，漏掉左端点跳跃概率 $P(X=a)$。",
+        "why": "$F(b)-F(a)$ 恒等于 $P(a < X \\le b)$，仅当 $F(x)$ 在 $a$ 处连续（$P(X=a)=0$）时才与闭区间概率相等。"
+      }
+    },
+    {
+      "id": "d_ch2_02",
+      "title": "概率密度性质、归一性与 PDF↔CDF 互求",
+      "stage": "02",
+      "visualizer_id": "v_distributions",
+      "one_liner": "概率密度 $f(x)$ 不是概率值（可大于 $1$），其面积才是概率；满足非负性与归一性即可定待定常数。",
+      "rules": [
+        "密度充要条件：① $f(x)\\ge 0$；② $\\int_{-\\infty}^{+\\infty} f(x)\\,dx = 1$（常考高斯积分 $\\int_{-\\infty}^{+\\infty} e^{-x^2/2}dx=\\sqrt{2\\pi}$ 定常数）。",
+        "由 $f(x)$ 求 $F(x)$：$F(x)=\\int_{-\\infty}^x f(t)\\,dt$，必须按 $f(t)$ 的分段区间逐段累加积分，确保端点处连续且 $F(+\\infty)=1$。",
+        "由 $F(x)$ 求 $f(x)$：在 $F(x)$ 可导点处 $f(x)=F'(x)$，连续型 $F(x)$ 在分段衔接点必须连续，可借此列出定参方程。"
+      ],
+      "core_formula": "$$f(x)\\ge 0, \\quad \\int_{-\\infty}^{+\\infty} f(x)\\,dx = 1, \\quad F(x)=\\int_{-\\infty}^x f(t)\\,dt, \\quad P(a\\le X\\le b)=\\int_a^b f(x)\\,dx$$",
+      "deep_principle": "连续型随机变量的分布函数绝对连续，故任意单点概率 $P(X=c)=0$，区间端点开闭不影响概率；两个密度的凸组合 $\\alpha f_1(x)+(1-\\alpha)f_2(x)\\;(0\\le\\alpha\\le 1)$ 仍是合法密度，但乘积或差一般不是。",
+      "good_vs_bad": {
+        "good": "求分段密度 $f(x)$ 对应的 $F(x)$ 时，在第二段 $[1,2)$ 上写成 $F(x)=\\int_0^1 f_1(t)\\,dt + \\int_1^x f_2(t)\\,dt$，把前一段总面积加进去。",
+        "bad": "认为概率密度一定满足 $0\\le f(x)\\le 1$，或在分段求 $F(x)$ 时忘记累加前一段的积分面积。",
+        "why": "例如 $U(0, 0.5)$ 的密度高达 $f(x)=2 > 1$；$F(x)$ 是从 $-\\infty$ 累积到 $x$ 的总面积，缺前段必在衔接点断崖跳变。"
+      }
+    },
+    {
+      "id": "d_ch2_03",
+      "title": "常见离散型分布（0-1、二项、泊松、几何）",
+      "stage": "02",
+      "visualizer_id": "v_distributions",
+      "one_liner": "离散型随机变量用分布律 $p_k=P(X=x_k)$ 刻画，满足 $p_k\\ge 0$ 与 $\\sum p_k=1$；牢记四大模型的场景与公式。",
+      "rules": [
+        "二项分布 $X\\sim B(n,p)$：$P(X=k)=C_n^k p^k (1-p)^{n-k}$，$E(X)=np, D(X)=np(1-p)$；当 $p=1/2$ 时对称，常用对称性秒算 $P(X>Y)$。",
+        "泊松分布 $X\\sim P(\\lambda)$：$P(X=k)=\\frac{\\lambda^k}{k!}e^{-\\lambda}\\;(k=0,1,2,\\dots)$，$E(X)=D(X)=\\lambda$（稀有事件计数模型，记住级数 $\\sum_{k=0}^\\infty \\frac{\\lambda^k}{k!}=e^\\lambda$）。",
+        "几何分布 $X\\sim G(p)$：首次成功所需试验次数 $P(X=k)=(1-p)^{k-1}p\\;(k=1,2,\\dots)$，$E(X)=\\frac{1}{p}, D(X)=\\frac{1-p}{p^2}$，具有离散无记忆性。"
+      ],
+      "core_formula": "$$B(n,p): C_n^k p^k q^{n-k}; \\quad P(\\lambda): \\frac{\\lambda^k}{k!}e^{-\\lambda}; \\quad G(p): (1-p)^{k-1}p$$",
+      "deep_principle": "当 $n$ 很大、$p$ 很小且 $\\lambda=np$ 适中时，泊松定理给出 $B(n,p)\\approx P(\\lambda)$；由分布律定待定常数时，往往利用几何级数 $\\sum_{k=0}^\\infty q^k = \\frac{1}{1-q}$ 或指数级数 $\\sum_{k=0}^\\infty \\frac{\\lambda^k}{k!}=e^\\lambda$ 归一。",
+      "good_vs_bad": {
+        "good": "求泊松分布 $P(X\\ge 1)$ 时直接取对立事件 $1-P(X=0)=1-e^{-\\lambda}$，一步出结果。",
+        "bad": "把泊松分布取值起点误记为 $k=1$，漏掉 $P(X=0)=e^{-\\lambda}$；或把几何分布前 $k-1$ 次失败的指数写成 $k$。",
+        "why": "泊松分布 $k$ 从 $0$ 开始计数，几何分布「第 $k$ 次首次成功」意味着前 $k-1$ 次失败、第 $k$ 次成功，故 $k$ 从 $1$ 开始。"
+      }
+    },
+    {
+      "id": "d_ch2_04",
+      "title": "常见连续型分布（均匀、指数与正态标准化）",
+      "stage": "02",
+      "visualizer_id": "v_distributions",
+      "one_liner": "均匀看长度比，指数靠无记忆性，正态全靠标准化 $Z=\\frac{X-\\mu}{\\sigma}\\sim N(0,1)$ 查 $\\Phi(z)$ 表。",
+      "rules": [
+        "均匀分布 $X\\sim U(a,b)$：$f(x)=\\frac{1}{b-a}\\;(a<x<b)$，落在子区间的概率等于长度之比；常结合二次方程判别式 $\\Delta\\ge 0$ 转化为区间概率。",
+        "指数分布 $X\\sim E(\\lambda)$：$f(x)=\\lambda e^{-\\lambda x}\\;(x>0)$，尾概率 $P(X>t)=e^{-\\lambda t}$，无记忆性 $P(X>s+t\\mid X>s)=P(X>t)$（注意区分参数 $\\lambda$ 与均值 $1/\\lambda$！）。",
+        "正态分布 $X\\sim N(\\mu,\\sigma^2)$：记号第二项是方差 $\\sigma^2$！标准化 $P(a<X\\le b)=\\Phi(\\frac{b-\\mu}{\\sigma})-\\Phi(\\frac{a-\\mu}{\\sigma})$，且 $\\Phi(-z)=1-\\Phi(z)$。",
+        "正态参数无关性：$P(|X-\\mu|<k\\sigma)=2\\Phi(k)-1$ 只与 $k$ 有关，与 $\\mu,\\sigma$ 无关（$3\\sigma$ 原则：$k=1,2,3$ 对应 $68.27\\%, 95.45\\%, 99.73\\%$）。"
+      ],
+      "core_formula": "$$X\\sim N(\\mu,\\sigma^2) \\implies \\frac{X-\\mu}{\\sigma}\\sim N(0,1), \\quad P(X\\le x)=\\Phi\\!\\left(\\frac{x-\\mu}{\\sigma}\\right), \\quad \\Phi(-z)=1-\\Phi(z)$$",
+      "deep_principle": "正态分布对非退化线性变换封闭：若 $X\\sim N(\\mu,\\sigma^2)$，则 $aX+b\\sim N(a\\mu+b, a^2\\sigma^2)$；识别密度 $Ce^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}$ 时，先配方读出 $\\mu$ 与 $\\sigma^2$，再利用 $C=\\frac{1}{\\sqrt{2\\pi}\\sigma}$ 速定常数。",
+      "good_vs_bad": {
+        "good": "已知 $X\\sim N(2, 4)$，立刻认出 $\\mu=2, \\sigma=\\sqrt{4}=2$，标准化写成 $\\frac{X-2}{2}\\sim N(0,1)$。",
+        "bad": "看到 $N(2, 4)$ 直接除以方差 $4$ 写成 $\\Phi(\\frac{x-2}{4})$，或把指数分布 $E(\\lambda)$ 的期望误记成 $\\lambda$。",
+        "why": "正态记号 $N(\\mu,\\sigma^2)$ 第二参数是方差，标准化必须除以标准差 $\\sigma$；指数分布 $f(x)=\\lambda e^{-\\lambda x}$ 的期望为 $1/\\lambda$。"
+      }
+    },
+    {
+      "id": "d_ch2_05",
+      "title": "一维随机变量函数 Y=g(X) 的分布",
+      "stage": "02",
+      "visualizer_id": "v_distributions",
+      "one_liner": "求 $Y=g(X)$ 的分布首选万能「分布函数法」：$F_Y(y)=P(g(X)\\le y)$；严格单调可导时可用公式法，务必先定 $y$ 的取值域！",
+      "rules": [
+        "万能分布函数法 3 步：① 确定 $Y$ 的值域；② 按 $y$ 的分段范围解不等式 $g(X)\\le y$ 化为 $X$ 的概率并用 $F_X$ 表示；③ 连续段对 $y$ 求导得 $f_Y(y)$。",
+        "严格单调公式法：若 $y=g(x)$ 严格单调且反函数 $x=h(y)$ 可导，则 $f_Y(y)=f_X(h(y))|h'(y)|$（$y\\in(\\alpha,\\beta)$，其余为 $0$）。",
+        "高频特例：$Y=X^2$（非单调，$y>0$ 时 $F_Y(y)=F_X(\\sqrt{y})-F_X(-\\sqrt{y})$，当 $X\\sim N(0,1)$ 时 $Y\\sim\\chi^2(1)$）；$Y=e^X$（对数正态）；分段常数函数易产生混合型跳跃点！"
+      ],
+      "core_formula": "$$F_Y(y)=P(g(X)\\le y), \\qquad f_Y(y)=f_X(h(y))\\,|h'(y)| \\;\\; (\\text{严格单调})$$",
+      "deep_principle": "公式法本质是分布函数求导与链式法则的快捷封装，遇到非单调函数（如 $X^2, |X|, \\sin X$）或分段平直函数（如 $\\min(X,c)$）时公式法失效，退回分布函数法永不出错。",
+      "good_vs_bad": {
+        "good": "求 $Y=X^2$ 的密度时，先注明 $y\\le 0$ 时 $F_Y(y)=0$，对 $y>0$ 写 $F_Y(y)=P(-\\sqrt{y}\\le X\\le\\sqrt{y})$ 再求导得 $\\frac{1}{2\\sqrt{y}}[f_X(\\sqrt{y})+f_X(-\\sqrt{y})]$。",
+        "bad": "对非单调的 $Y=X^2$ 直接套单调公式只写正半支 $\\frac{1}{2\\sqrt{y}}f_X(\\sqrt{y})$，丢掉负半支，或在反函数求导时漏掉绝对值 $|h'(y)|$。",
+        "why": "单调递减时 $h'(y)<0$，不加绝对值会导致密度为负；$Y=X^2$ 是二对一映射，正负两支概率必须相加。"
+      }
+    },
+    {
+      "id": "d_ch3_01",
+      "title": "二维联合分布函数、矩形非负性与离散联合表",
+      "stage": "03",
+      "visualizer_id": "v_joint_2d",
+      "one_liner": "二维分布函数 $F(x,y)=P(X\\le x, Y\\le y)$ 必须满足矩形概率非负性；二维离散题用联合分布表按行/列求和得边缘分布。",
+      "rules": [
+        "矩形概率容斥公式：$P(x_1<X\\le x_2, y_1<Y\\le y_2)=F(x_2,y_2)-F(x_2,y_1)-F(x_1,y_2)+F(x_1,y_1) \\ge 0$（判别合法二维 CDF 的杀手锏！）。",
+        "边缘分布函数：$F_X(x)=F(x,+\\infty)$，$F_Y(y)=F(+\\infty,y)$；半无限区域 $P(X>a,Y>b)=1-F_X(a)-F_Y(b)+F(a,b)$。",
+        "二维离散联合表：总和 $\\sum_i\\sum_j p_{ij}=1$；行和为 $p_{i\\cdot}$，列和为 $p_{\\cdot j}$；独立 $\\iff$ 所有格点满足 $p_{ij}=p_{i\\cdot}p_{\\cdot j}$；条件分布律 $P(X=x_i|Y=y_j)=p_{ij}/p_{\\cdot j}$。"
+      ],
+      "core_formula": "$$P(x_1<X\\le x_2, y_1<Y\\le y_2)=F(x_2,y_2)-F(x_2,y_1)-F(x_1,y_2)+F(x_1,y_1)\\ge 0$$",
+      "deep_principle": "仅满足关于 $x,y$ 各自单调不减、右连续及边界极限还不足以成为二维分布函数，必须额外满足矩形非负性（即混合二阶差分非负）；离散二维函数 $Z=g(X,Y)$ 只需枚举所有 $(x_i,y_j)$ 格点并合并相同 $Z$ 值的概率。",
+      "good_vs_bad": {
+        "good": "检验阶梯函数能否作二维分布函数时，专门找一个跨跳变线的矩形 $(x_1,x_2]\\times(y_1,y_2]$ 代入容斥公式，算出负值即反证。",
+        "bad": "把 $P(X>a, Y>b)$ 错写成 $1-F(a,b)$。",
+        "why": "$1-F(a,b)=P(\\{X>a\\}\\cup\\{Y>b\\})$ 是「至少一个超过」，而「同时超过」须用德摩根律加容斥：$1-F_X(a)-F_Y(b)+F(a,b)$。"
+      }
+    },
+    {
+      "id": "d_ch3_02",
+      "title": "二维连续型联合/边缘密度与非矩形区域积分",
+      "stage": "03",
+      "visualizer_id": "v_joint_2d",
+      "one_liner": "解二维连续型大题第一步永远是「画出支撑域 $D$」，再按切片投影定出边缘密度积分限与区域概率二重积分。",
+      "rules": [
+        "归一性定常数：$\\iint_D f(x,y)\\,dxdy = 1$；二维均匀分布的密度恒为 $f(x,y)=1/S_D$（$S_D$ 为区域 $D$ 的面积）。",
+        "求边缘密度：$f_X(x)=\\int_{-\\infty}^{+\\infty} f(x,y)\\,dy$（固定 $x$，作竖直线穿区域 $D$ 读出 $y$ 的上下限）；$f_Y(y)=\\int_{-\\infty}^{+\\infty} f(x,y)\\,dx$（固定 $y$，作水平线穿 $D$ 读出 $x$ 的左右限）。",
+        "区域概率：$P((X,Y)\\in G)=\\iint_{G\\cap D} f(x,y)\\,dxdy$，务必与支撑域 $D$ 取交集，画图确定 $G\\cap D$ 边界后再定积分次序。"
+      ],
+      "core_formula": "$$f_X(x)=\\int_{-\\infty}^{+\\infty} f(x,y)\\,dy, \\quad f_Y(y)=\\int_{-\\infty}^{+\\infty} f(x,y)\\,dx, \\quad P((X,Y)\\in G)=\\iint_{G\\cap D} f(x,y)\\,dxdy$$",
+      "deep_principle": "三角形区域（如 $0<x<y<1$ 或 $x>0,y>0,x+y<1$）与圆域（$x^2+y^2\\le R^2$）是期末压轴常客：积分限随固定变量动态变化，因此边缘密度不再是常数，必须显式写出 $x$ 或 $y$ 的有效范围。",
+      "good_vs_bad": {
+        "good": "在 $0<x<y<1$ 上求 $f_X(x)$：固定 $x\\in(0,1)$，竖线穿区域得 $y$ 从 $x$ 积到 $1$，即 $f_X(x)=\\int_x^1 f(x,y)\\,dy$，其余为 $0$。",
+        "bad": "不画图直接把积分限全写成 $\\int_0^1$，或写完边缘密度后漏写分段范围（如 $0<x<1$）。",
+        "why": "三角形支集中 $y$ 的下限依赖 $x$，硬积 $[0,1]$ 会把 $f=0$ 的外部区域误代入非零表达式，结果必然错。"
+      }
+    },
+    {
+      "id": "d_ch3_03",
+      "title": "二维条件密度、独立性秒判与 i.i.d. 对称性",
+      "stage": "03",
+      "visualizer_id": "v_joint_2d",
+      "one_liner": "条件密度就是「联合除以边缘」；非矩形支撑域直接秒判不独立；i.i.d. 比较 $P(X\\le Y)$ 须严分连续型与离散型！",
+      "rules": [
+        "条件概率密度：当 $f_Y(y)>0$ 时，$f_{X|Y}(x|y)=\\frac{f(x,y)}{f_Y(y)}$，切记把支撑域关于 $x$ 的约束（随 $y$ 变化）写清楚！",
+        "独立性充要与秒判：$X\\perp Y \\iff f(x,y)=f_X(x)f_Y(y)$（几乎处处）；若联合密度非零支撑域不是与坐标轴平行的矩形（如三角形、圆盘），必不独立！",
+        "i.i.d. 对称性陷阱：若 $X,Y$ 独立同分布，则 $P(X<Y)=P(X>Y)$；连续型因 $P(X=Y)=0$ 故 $P(X\\le Y)=\\frac{1}{2}$，但离散型 $P(X=Y)>0$，故 $P(X\\le Y)=\\frac{1+P(X=Y)}{2} > \\frac{1}{2}$！"
+      ],
+      "core_formula": "$$f_{X|Y}(x|y)=\\frac{f(x,y)}{f_Y(y)}, \\qquad P(X\\le Y)=\\frac{1+P(X=Y)}{2} \\; (X,Y \\text{ i.i.d.})$$",
+      "deep_principle": "乘法形式 $f(x,y)=g(x)h(y)$ 仅在支撑域可写成笛卡尔积 $I_X \\times I_Y$ 时才能推出独立；正态条件密度常通过把联合指数项关于 $x$ 配方直接读出条件均值与条件方差。",
+      "good_vs_bad": {
+        "good": "题目给出 $(X,Y)$ 在 $x^2+y^2\\le 1$ 上均匀分布，算出 $f_X(x)f_Y(y)\\ne \\frac{1}{\\pi}$（如取点 $(0.9,0.9)$ 在圆外 $f=0$ 而 $f_Xf_Y>0$），严谨证不独立。",
+        "bad": "对离散型 i.i.d. 随机变量（如掷骰子或二项分布）盲目断定 $P(X\\le Y)=\\frac{1}{2}$。",
+        "why": "离散型变量取等号的概率 $P(X=Y)=\\sum_k [P(X=k)]^2 > 0$，因此 $P(X\\le Y)=P(X<Y)+P(X=Y)$ 严格大于 $1/2$。"
+      }
+    },
+    {
+      "id": "d_ch3_04",
+      "title": "二维正态分布与常见分布可加性",
+      "stage": "03",
+      "visualizer_id": "v_joint_2d",
+      "one_liner": "二维正态由 5 参数 $(\\mu_1,\\mu_2,\\sigma_1^2,\\sigma_2^2,\\rho)$ 唯一确定，边缘必正态但逆不成立；正态、泊松、二项（同 $p$）、卡方在独立下皆具可加性。",
+      "rules": [
+        "二维正态性质：① 边缘分布 $X\\sim N(\\mu_1,\\sigma_1^2), Y\\sim N(\\mu_2,\\sigma_2^2)$ 与 $\\rho$ 无关；② 独立 $\\iff \\rho=0$；③ 任意非零线性组合 $aX+bY$ 仍服从正态分布。",
+        "易错辨析：边缘都是正态分布，联合分布未必是二维正态分布；仅当 $X,Y$ 相互独立（或联合正态）时 $X+Y$ 才一定服从正态分布！",
+        "四大可加性（前提：$X,Y$ 相互独立）：① $N(\\mu_1,\\sigma_1^2)+N(\\mu_2,\\sigma_2^2)\\sim N(\\mu_1+\\mu_2,\\sigma_1^2+\\sigma_2^2)$；② $B(n_1,p)+B(n_2,p)\\sim B(n_1+n_2,p)$（必须同 $p$！）；③ $P(\\lambda_1)+P(\\lambda_2)\\sim P(\\lambda_1+\\lambda_2)$；④ $\\chi^2(n_1)+\\chi^2(n_2)\\sim\\chi^2(n_1+n_2)$。"
+      ],
+      "core_formula": "$$aX+bY \\sim N\\!\\left(a\\mu_1+b\\mu_2,\\; a^2\\sigma_1^2+b^2\\sigma_2^2+2ab\\rho\\sigma_1\\sigma_2\\right) \\quad ((X,Y)\\sim N(\\mu_1,\\mu_2,\\sigma_1^2,\\sigma_2^2,\\rho))$$",
+      "deep_principle": "独立正态线性组合可直接套用 $\\rho=0$ 退化为 $N(\\sum a_i\\mu_i, \\sum a_i^2\\sigma_i^2)$；若二项分布 $p_1\\ne p_2$ 或变量不独立，则不满足可加性。",
+      "good_vs_bad": {
+        "good": "设 $X\\sim N(1,4), Y\\sim N(2,9)$ 独立，则 $2X-Y+3\\sim N(2\\cdot 1-2+3,\\, 4\\cdot 4+1\\cdot 9)=N(3, 25)$。",
+        "bad": "算 $2X-Y$ 的方差时把减号带进去写成 $4D(X)-D(Y)$，或认为 $B(n_1,p_1)+B(n_2,p_2)$ 仍服从二项分布。",
+        "why": "独立变量差与和的方差都是「平方系数的正加和」：$D(aX-bY)=a^2D(X)+b^2D(Y)$；二项可加性要求成功概率 $p$ 相同。"
+      }
+    },
+    {
+      "id": "d_ch3_05",
+      "title": "二维函数分布（卷积公式与极值 max/min）",
+      "stage": "03",
+      "visualizer_id": "v_joint_2d",
+      "one_liner": "和分布 $Z=X+Y$ 用卷积公式分段定限，独立极值 $M=\\max, N=\\min$ 用分布函数直接拆成乘积，指数分布最小值仍是指数分布！",
+      "rules": [
+        "和分布卷积公式（$X\\perp Y$）：$f_Z(z)=\\int_{-\\infty}^{+\\infty} f_X(x)f_Y(z-x)\\,dx$；定限口诀：把 $x$ 的范围与 $z-x$ 的范围联立，按 $z$ 分段求交集。",
+        "一般线性组合 $Z=aX+bY$：先用分布函数法 $F_Z(z)=\\iint_{ax+by\\le z} f(x,y)\\,dxdy$，画直线 $ax+by=z$ 扫过支撑域，再对 $z$ 求导。",
+        "独立极值分布（$X_1,\\dots,X_n$ 独立）：$F_{\\max}(z)=\\prod_{i=1}^n F_i(z)$；$F_{\\min}(z)=1-\\prod_{i=1}^n [1-F_i(z)]$。",
+        "指数最小值秒杀：若 $X_i\\sim E(\\lambda_i)$ 独立，则 $\\min(X_1,\\dots,X_n)\\sim E(\\sum \\lambda_i)$。"
+      ],
+      "core_formula": "$$f_{X+Y}(z)=\\int_{-\\infty}^{+\\infty} f_X(x)f_Y(z-x)\\,dx, \\quad F_{\\max}(z)=\\prod F_i(z), \\quad F_{\\min}(z)=1-\\prod[1-F_i(z)]$$",
+      "deep_principle": "最大值 $\\le z$ 等价于「全部变量都 $\\le z$」，最小值 $> z$ 等价于「全部变量都 $> z$」——借助独立性化为乘积即可避免二重积分；均匀+指数卷积需把 $0<x<1$ 与 $z-x>0$（即 $x<z$）联立，分 $z\\le 0, 0<z<1, z\\ge 1$ 三段积分。",
+      "good_vs_bad": {
+        "good": "求 $X\\sim U(0,1)$ 与 $Y\\sim E(\\lambda)$ 独立之和 $Z=X+Y$ 时，联立 $0<x<1$ 与 $x<z$，分 $0<z<1$（积 $0\\to z$）和 $z\\ge 1$（积 $0\\to 1$）两段。",
+        "bad": "做卷积时不联立被积函数两个因子的非零定义域，直接把上下限一律写成 $0$ 到 $z$。",
+        "why": "当 $z>1$ 时 $x$ 不能超过 $U(0,1)$ 的上界 $1$，否则会把 $f_X(x)=0$ 处当成 $1$ 积分进去。"
+      }
+    },
+    {
+      "id": "d_ch4_01",
+      "title": "数学期望、线性性与实际建模（报童/混检）",
+      "stage": "04",
+      "visualizer_id": "v_distributions",
+      "one_liner": "数学期望是概率加权平均，满足无条件线性性 $E(aX+bY)=aE(X)+bE(Y)$；求 $E[g(X)]$ 无需先求 $g(X)$ 的分布！",
+      "rules": [
+        "函数期望捷径（无意识统计学家法则）：$E[g(X)]=\\sum g(x_k)p_k$ 或 $\\int_{-\\infty}^{+\\infty} g(x)f(x)\\,dx$，二维同理。",
+        "线性性与独立乘积：$E(\\sum a_i X_i + b)=\\sum a_i E(X_i)+b$ 恒成立（无需独立！）；若 $X\\perp Y$，则 $E(XY)=E(X)E(Y)$。",
+        "经典应用建模：① 报童模型：利润是需求 $X$ 的分段函数 $g(X)$，分段积分求期望再求导找最优进货量；② 分组混检：每组 $k$ 人检验次数 $Y$ 服从两点分布（全阴 $1$ 次，否则 $k+1$ 次），用线性性算总期望并与逐个检验比较。"
+      ],
+      "core_formula": "$$E[g(X)]=\\int_{-\\infty}^{+\\infty} g(x)f(x)\\,dx, \\qquad E(aX+bY+c)=aE(X)+bE(Y)+c$$",
+      "deep_principle": "期望的线性性不要求随机变量独立，因此在复杂计数题中常把目标变量拆成若干 0-1 示性变量之和 $X=I_1+\\dots+I_n$，再逐项求 $E(I_k)=P(A_k)$ 即可化繁为简。",
+      "good_vs_bad": {
+        "good": "求分组混检的期望检测次数：记每组检测次数 $Y$，当全阴（概率 $q^k$）时 $Y=1$，否则 $Y=k+1$，得 $E(Y)=1+k(1-q^k)$。",
+        "bad": "先费力求出 $Y=e^X$ 或分段利润 $g(X)$ 的概率密度，再积分求 $E(Y)$；或在变量不独立时滥用 $E(XY)=E(X)E(Y)$。",
+        "why": "直接套用 $E[g(X)]=\\int g(x)f(x)\\,dx$ 又快又不易错；乘积期望拆开必须以不相关（或独立）为前提。"
+      }
+    },
+    {
+      "id": "d_ch4_02",
+      "title": "方差性质、二阶矩公式与常见分布数字特征",
+      "stage": "04",
+      "visualizer_id": "v_distributions",
+      "one_liner": "方差衡量偏离均值的离散程度，计算必用 $D(X)=E(X^2)-[E(X)]^2$；熟背 8 大常见分布的 $E(X)$ 与 $D(X)$ 是考场提速关键。",
+      "rules": [
+        "核心计算与转换：$D(X)=E(X^2)-[E(X)]^2$，反推二阶原点矩 $E(X^2)=D(X)+[E(X)]^2$（泊松/正态/卡方高频考法！）。",
+        "缩放与平移：$D(aX+b)=a^2D(X)$，$D(c)=0$；常数平移不改变方差，系数提出来必须平方。",
+        "8 大分布速背：$B(n,p)\\to(np,npq)$；$P(\\lambda)\\to(\\lambda,\\lambda)$；$G(p)\\to(\\frac{1}{p},\\frac{1-p}{p^2})$；$U(a,b)\\to(\\frac{a+b}{2},\\frac{(b-a)^2}{12})$；$E(\\lambda)\\to(\\frac{1}{\\lambda},\\frac{1}{\\lambda^2})$；$N(\\mu,\\sigma^2)\\to(\\mu,\\sigma^2)$；$\\chi^2(n)\\to(n,2n)$。"
+      ],
+      "core_formula": "$$D(X)=E(X^2)-[E(X)]^2, \\quad E(X^2)=D(X)+[E(X)]^2, \\quad D(aX+b)=a^2D(X)$$",
+      "deep_principle": "方差本质是中心二阶矩 $E[(X-E(X))^2]\\ge 0$，当且仅当 $P(X=c)=1$ 时 $D(X)=0$；遇到 $D(e^X)$ 等函数方差时，先分别用 $\\int e^{2x}f(x)dx$ 算 $E(e^{2X})$ 和 $E(e^X)$，再相减。",
+      "good_vs_bad": {
+        "good": "已知 $X\\sim P(\\lambda)$ 求 $E(X^2)$，直接用 $E(X^2)=D(X)+[E(X)]^2=\\lambda+\\lambda^2$ 秒杀。",
+        "bad": "把 $U(a,b)$ 的方差分母 $12$ 错记成 $6$ 或 $4$，或算 $D(2X-3)$ 时错写成 $2D(X)-3$。",
+        "why": "方差对常数平移不变、对数乘按平方缩放；均匀分布方差 $\\frac{(b-a)^2}{12}$ 可通过 $U(0,1)$ 的 $\\int_0^1 x^2dx - (\\frac{1}{2})^2=\\frac{1}{3}-\\frac{1}{4}=\\frac{1}{12}$ 随时验算。"
+      }
+    },
+    {
+      "id": "d_ch4_03",
+      "title": "协方差、线性组合方差与相关系数",
+      "stage": "04",
+      "visualizer_id": "v_joint_2d",
+      "one_liner": "协方差 $\\mathrm{Cov}(X,Y)=E(XY)-E(X)E(Y)$ 刻画线性关联，线性组合方差切记加上交叉项 $2ab\\mathrm{Cov}(X,Y)$！",
+      "rules": [
+        "协方差双线性性：$\\mathrm{Cov}(aX+b, cY+d)=ac\\mathrm{Cov}(X,Y)$，$\\mathrm{Cov}(X_1+X_2,Y)=\\mathrm{Cov}(X_1,Y)+\\mathrm{Cov}(X_2,Y)$，$\\mathrm{Cov}(X,X)=D(X)$。",
+        "线性组合方差：$D(aX+bY)=a^2D(X)+b^2D(Y)+2ab\\mathrm{Cov}(X,Y)$，注意 $b$ 带符号（如 $D(X-Y)=D(X)+D(Y)-2\\mathrm{Cov}(X,Y)$）。",
+        "相关系数：$\\rho_{XY}=\\frac{\\mathrm{Cov}(X,Y)}{\\sqrt{D(X)}\\sqrt{D(Y)}}$，满足 $|\\rho_{XY}|\\le 1$；$|\\rho_{XY}|=1 \\iff$ 存在 $a\\ne 0,b$ 使 $P(Y=aX+b)=1$（$a>0$ 时 $\\rho=1$，$a<0$ 时 $\\rho=-1$）。"
+      ],
+      "core_formula": "$$\\mathrm{Cov}(X,Y)=E(XY)-E(X)E(Y), \\quad D(aX+bY)=a^2D(X)+b^2D(Y)+2ab\\mathrm{Cov}(X,Y), \\quad \\rho_{XY}=\\frac{\\mathrm{Cov}(X,Y)}{\\sqrt{D(X)D(Y)}}$$",
+      "deep_principle": "由柯西-施瓦茨不等式 $|\\mathrm{Cov}(X,Y)|^2 \\le D(X)D(Y)$ 直接导出 $|\\rho_{XY}|\\le 1$；相关系数无量纲，对同号线性变换 $aX+b, cY+d\\;(ac>0)$ 完全不变。",
+      "good_vs_bad": {
+        "good": "求 $\\mathrm{Cov}(2X-Y, X+3Y)$ 时直接按双线性展开为 $2D(X)+5\\mathrm{Cov}(X,Y)-3D(Y)$。",
+        "bad": "在 $X,Y$ 相关时漏写交叉项 $2ab\\mathrm{Cov}(X,Y)$，或算相关系数时分母忘了开平方根写成 $\\frac{\\mathrm{Cov}(X,Y)}{D(X)D(Y)}$。",
+        "why": "协方差的量纲是 $X$ 与 $Y$ 量纲的乘积，必须除以标准差之积 $\\sqrt{D(X)D(Y)}$ 才能归一化到 $[-1,1]$。"
+      }
+    },
+    {
+      "id": "d_ch4_04",
+      "title": "不相关与独立性辨析及经典反例",
+      "stage": "04",
+      "visualizer_id": "v_joint_2d",
+      "one_liner": "独立必不相关，但不相关未必独立！「不相关」只排除线性相关，完全可能存在 $Y=X^2$ 或圆域对称等强非线性依赖。",
+      "rules": [
+        "不相关的 4 个等价表述：$\\rho_{XY}=0 \\iff \\mathrm{Cov}(X,Y)=0 \\iff E(XY)=E(X)E(Y) \\iff D(X\\pm Y)=D(X)+D(Y)$。",
+        "经典反例库：① $X\\sim U(-1,1)$ 或 $N(0,1)$ 偶对称分布，令 $Y=X^2$，则 $E(XY)=E(X^3)=0=E(X)E(Y)$（不相关），但 $Y$ 由 $X$ 完全决定（极不独立）；② 圆盘 $x^2+y^2\\le 1$ 均匀分布；③ 单位圆周 $(\\cos\\Theta,\\sin\\Theta)$。",
+        "唯一常见可逆特例：二维正态分布 $(X,Y)$ 中，不相关 $\\iff$ 相互独立；另外，0-1 两点分布对 $(X,Y)$ 中不相关也等价于独立。"
+      ],
+      "core_formula": "$$X \\perp Y \\implies \\mathrm{Cov}(X,Y)=0 \\quad (\\text{一般不可逆}; \\; \\text{二维正态下可逆})$$",
+      "deep_principle": "奇函数在对称区间上的积分为 $0$ 是构造「不相关但不独立」反例的通用机制；判断不独立只需找一组事件（如 $P(|X|<\\frac{1}{2}, Y>\\frac{1}{2})=0 \\ne P(|X|<\\frac{1}{2})P(Y>\\frac{1}{2})$）举反例即可。",
+      "good_vs_bad": {
+        "good": "证明 $X\\sim N(0,1)$ 与 $Y=X^2$ 不相关但不独立：先用奇函数对称性算 $\\mathrm{Cov}(X,X^2)=E(X^3)-0=0$，再举事件 $P(X>2, Y<1)=0\\ne P(X>2)P(Y<1)$ 证不独立。",
+        "bad": "算出 $\\mathrm{Cov}(X,Y)=0$ 或 $D(X+Y)=D(X)+D(Y)$ 后，直接下结论「因此 $X$ 与 $Y$ 相互独立」。",
+        "why": "$\\mathrm{Cov}(X,Y)=0$ 仅说明无线性相关关系，不能推出联合分布可分解为边缘分布之积。"
+      }
+    },
+    {
+      "id": "d_ch4_05",
+      "title": "二维正态数字特征与离散联合表综合",
+      "stage": "04",
+      "visualizer_id": "v_joint_2d",
+      "one_liner": "二维正态由期望、方差与 $\\rho$ 决定一切线性组合分布；二维离散表综合题按「补全表→边缘→$E(X),E(Y),E(XY)$→$\\mathrm{Cov},\\rho$」流水线求解。",
+      "rules": [
+        "二维正态线性组合独立判定：若 $(X,Y)$ 服从二维正态，则 $U=aX+bY$ 与 $V=cX+dY$ 仍联合正态，故 $U\\perp V \\iff \\mathrm{Cov}(U,V)=0$！",
+        "离散联合表求 $E(XY)$：只需把 $x_i\\ne 0$ 且 $y_j\\ne 0$ 且 $p_{ij}>0$ 的非零格点 $x_i y_j p_{ij}$ 相加，省去大量含 $0$ 项。",
+        "同时求 $Z=X+Y$ 或 $M=\\max(X,Y)$ 分布律时，在联合表旁标出每格对应的 $Z$ 值，合并同类项并核对概率和是否为 $1$。"
+      ],
+      "core_formula": "$$E(XY)=\\sum_i\\sum_j x_i y_j p_{ij}, \\qquad \\mathrm{Cov}(X,Y)=\\rho\\sigma_1\\sigma_2$$",
+      "deep_principle": "二维正态分布的线性变换保持联合正态性，因此把「判断两线性组合独立」转化为纯代数方程 $\\mathrm{Cov}(aX+bY,cX+dY)=0$，是期末高频压轴套路。",
+      "good_vs_bad": {
+        "good": "设 $X,Y\\sim N(0,\\sigma^2)$ 独立，判 $X+Y$ 与 $X-Y$ 是否独立：先说明二者联合正态，再算 $\\mathrm{Cov}(X+Y,X-Y)=D(X)-D(Y)=0$，故独立。",
+        "bad": "对非正态的独立变量也用 $\\mathrm{Cov}(X+Y,X-Y)=0$ 直接断定 $X+Y$ 与 $X-Y$ 独立。",
+        "why": "由 $\\mathrm{Cov}=0$ 推独立必须有「联合正态」作前提，不能省去说明联合正态性的步骤。"
+      }
+    },
+    {
+      "id": "d_ch5_01",
+      "title": "切比雪夫不等式及其证明与应用",
+      "stage": "05",
+      "visualizer_id": "v_clt_lln",
+      "one_liner": "未知分布具体形式、仅知均值 $\\mu$ 与方差 $\\sigma^2$ 时，用切比雪夫不等式给出偏离均值的概率上界或落入区间的下界。",
+      "rules": [
+        "两种等价形式：$P(|X-\\mu|\\ge \\varepsilon)\\le \\frac{\\sigma^2}{\\varepsilon^2}$ 与 $P(|X-\\mu|<\\varepsilon)\\ge 1-\\frac{\\sigma^2}{\\varepsilon^2}$（对任意 $\\varepsilon>0$ 成立）。",
+        "样本均值特例：若 $X_1,\\dots,X_n$ i.i.d.，$E(X_i)=\\mu, D(X_i)=\\sigma^2$，则 $D(\\bar{X})=\\frac{\\sigma^2}{n}$，故 $P(|\\bar{X}-\\mu|<\\varepsilon)\\ge 1-\\frac{\\sigma^2}{n\\varepsilon^2}$。",
+        "证明套路（必背）：$D(X)=\\int_{-\\infty}^{+\\infty}(x-\\mu)^2 f(x)\\,dx \\ge \\int_{|x-\\mu|\\ge\\varepsilon}(x-\\mu)^2 f(x)\\,dx \\ge \\varepsilon^2 \\int_{|x-\\mu|\\ge\\varepsilon} f(x)\\,dx = \\varepsilon^2 P(|X-\\mu|\\ge\\varepsilon)$。"
+      ],
+      "core_formula": "$$P(|X-\\mu|\\ge \\varepsilon) \\le \\frac{D(X)}{\\varepsilon^2}, \\qquad P(|X-\\mu|<\\varepsilon) \\ge 1 - \\frac{D(X)}{\\varepsilon^2}$$",
+      "deep_principle": "切比雪夫不等式只需二阶矩存在，不依赖任何分布假设，因此估计界通常较松（不如正态近似精确），但它是证明大数定律的理论基石。",
+      "good_vs_bad": {
+        "good": "求 $P(|X-E(X)|<3\\sigma)$ 的切比雪夫下界：令 $\\varepsilon=3\\sigma$，直接得 $\\ge 1-\\frac{\\sigma^2}{9\\sigma^2}=\\frac{8}{9}$。",
+        "bad": "把分子错写成标准差 $\\sigma$ 而不是方差 $\\sigma^2$，或把不等号方向写反成 $P(|X-\\mu|\\ge\\varepsilon)\\ge \\frac{\\sigma^2}{\\varepsilon^2}$。",
+        "why": "记住量纲一致：分子是方差 $\\sigma^2$，分母是 $\\varepsilon^2$；偏离越远（$\\varepsilon$ 越大）概率上界越小。"
+      }
+    },
+    {
+      "id": "d_ch5_02",
+      "title": "依概率收敛的定义与判定性质",
+      "stage": "05",
+      "visualizer_id": "v_clt_lln",
+      "one_liner": "随机变量序列 $X_n \\xrightarrow{P} a$ 是指「落在 $a$ 的任意 $\\varepsilon$-邻域外的概率趋于 $0$」，常用切比雪夫判定法验证。",
+      "rules": [
+        "严格定义：对任意 $\\varepsilon>0$，有 $\\lim_{n\\to\\infty} P(|X_n-a|<\\varepsilon)=1$（等价于 $\\lim_{n\\to\\infty} P(|X_n-a|\\ge\\varepsilon)=0$）。",
+        "最实用充分条件：若 $\\lim_{n\\to\\infty} E(X_n)=a$ 且 $\\lim_{n\\to\\infty} D(X_n)=0$，则必有 $X_n \\xrightarrow{P} a$（证明相合估计量的核心工具！）。",
+        "运算保持性：若 $X_n\\xrightarrow{P} a, Y_n\\xrightarrow{P} b$ 且 $g(x,y)$ 在 $(a,b)$ 处连续，则 $g(X_n,Y_n)\\xrightarrow{P} g(a,b)$。"
+      ],
+      "core_formula": "$$X_n \\xrightarrow{P} a \\iff \\forall\\varepsilon>0,\\; \\lim_{n\\to\\infty} P(|X_n - a| < \\varepsilon) = 1$$",
+      "deep_principle": "依概率收敛比逐点收敛弱，允许小概率极端偏差存在，只要其概率随 $n\\to\\infty$ 趋于 $0$ 即可；注意 $X_n \\xrightarrow{P} a$ 并不意味着 $E(X_n)\\to a$（除非额外有界或一致可积）。",
+      "good_vs_bad": {
+        "good": "要证统计量 $\\hat{\\theta}_n \\xrightarrow{P} \\theta$，直接验证 $E(\\hat{\\theta}_n)\\to\\theta$ 且 $D(\\hat{\\theta}_n)\\to 0$，引用切比雪夫不等式一步得证。",
+        "bad": "把依概率收敛的定义漏写「$\\forall \\varepsilon>0$」或把 $\\lim$ 放进 $P(\\cdot)$ 里面写成 $P(\\lim X_n = a)=1$。",
+        "why": "$P(\\lim X_n=a)=1$ 是更强的「几乎必然收敛」，而依概率收敛是先算概率再取极限 $\\lim_{n\\to\\infty} P(|X_n-a|<\\varepsilon)=1$。"
+      }
+    },
+    {
+      "id": "d_ch5_03",
+      "title": "三大数定律（伯努利、切比雪夫、辛钦）",
+      "stage": "05",
+      "visualizer_id": "v_clt_lln",
+      "one_liner": "大数定律揭示「大量随机变量的算术平均稳定于数学期望」：辛钦只需 i.i.d.+期望存在，切比雪夫允许不同分布但需方差一致有界。",
+      "rules": [
+        "辛钦大数定律（最常用）：$X_1,X_2,\\dots$ i.i.d. 且 $E(X_i)=\\mu$ 存在（不要求方差存在！），则 $\\frac{1}{n}\\sum_{i=1}^n X_i \\xrightarrow{P} \\mu$。",
+        "切比雪夫大数定律：$X_1,X_2,\\dots$ 两两独立（或相互独立），$E(X_i)=\\mu_i$ 且方差一致有界 $D(X_i)\\le C$，则 $\\frac{1}{n}\\sum X_i - \\frac{1}{n}\\sum \\mu_i \\xrightarrow{P} 0$。",
+        "伯努利大数定律：$n$ 重伯努利试验中事件发生频率 $\\frac{n_A}{n} \\xrightarrow{P} p$（频率稳定性的数学证明）。",
+        "高阶样本矩收敛：若 $X_i$ i.i.d. 且 $E(X_i^k)$ 存在，令 $Y_i=X_i^k$，由辛钦定律立得 $\\frac{1}{n}\\sum_{i=1}^n X_i^k \\xrightarrow{P} E(X_1^k)$。"
+      ],
+      "core_formula": "$$\\frac{1}{n}\\sum_{i=1}^n X_i \\xrightarrow{P} \\mu \\;\\; (\\text{辛钦}), \\qquad \\frac{n_A}{n} \\xrightarrow{P} p \\;\\; (\\text{伯努利})$$",
+      "deep_principle": "大数定律为数理统计中的「矩估计法」与「样本矩相合性」提供理论保证：用样本均值 $\\bar{X}$ 估计总体均值 $\\mu$、用样本二阶矩 $A_2$ 估计 $E(X^2)$，在大样本下皆依概率收敛于真值。",
+      "good_vs_bad": {
+        "good": "求 $\\frac{1}{n}\\sum_{i=1}^n X_i^2$ 依概率收敛于何值时，指出 $X_i^2$ 也 i.i.d.，由辛钦大数定律直接收敛到 $E(X_1^2)=D(X_1)+[E(X_1)]^2$。",
+        "bad": "误以为辛钦大数定律也必须验证方差存在，或把 $\\frac{1}{n}\\sum X_i^2$ 错写成收敛到 $[E(X_1)]^2$。",
+        "why": "辛钦大数定律用特征函数证明，仅需一阶矩存在；$E(X^2)\\ne [E(X)]^2$，差了一个方差 $D(X)$。"
+      }
+    },
+    {
+      "id": "d_ch5_04",
+      "title": "独立同分布中心极限定理（Lévy-Lindeberg CLT）",
+      "stage": "05",
+      "visualizer_id": "v_clt_lln",
+      "one_liner": "无论单个变量服从何种分布，只要 i.i.d. 且均值 $\\mu$、方差 $\\sigma^2>0$ 有限，$n$ 充分大时其和与均值都近似服从正态分布！",
+      "rules": [
+        "标准和形式：$\\sum_{i=1}^n X_i \\approx N(n\\mu,\\, n\\sigma^2)$，标准化变量 $Z_n=\\frac{\\sum_{i=1}^n X_i - n\\mu}{\\sqrt{n}\\sigma} \\xrightarrow{d} N(0,1)$。",
+        "样本均值形式：$\\bar{X} \\approx N(\\mu,\\, \\sigma^2/n)$，标准化变量 $\\frac{\\bar{X}-\\mu}{\\sigma/\\sqrt{n}} \\xrightarrow{d} N(0,1)$。",
+        "4 步解题套路：① 算单个变量的 $\\mu=E(X_i)$ 与 $\\sigma^2=D(X_i)$；② 写出总和均值 $n\\mu$ 与总和标准差 $\\sqrt{n}\\sigma$；③ 标准化化为 $\\Phi(z)$；④ 查标准正态表计算或反查分位点求 $n$。"
+      ],
+      "core_formula": "$$\\lim_{n\\to\\infty} P\\!\\left(\\frac{\\sum_{i=1}^n X_i - n\\mu}{\\sqrt{n}\\sigma} \\le x\\right) = \\Phi(x)$$",
+      "deep_principle": "中心极限定理刻画的是「依分布收敛」（收敛到正态分布），解释了自然界中大量微小独立误差叠加后为何普遍呈现钟形正态曲线。",
+      "good_vs_bad": {
+        "good": "$100$ 个独立同分布 $U(0,1)$ 变量之和 $S$：先算 $\\mu=\\frac{1}{2}, \\sigma^2=\\frac{1}{12}$，故 $E(S)=50, \\sqrt{D(S)}=\\sqrt{\\frac{100}{12}}=\\frac{5}{\\sqrt{3}}$，再标准化查 $\\Phi$。",
+        "bad": "标准化分母误除以 $n\\sigma^2$（总方差）或 $n\\sigma$，漏掉对 $n$ 开平方根。",
+        "why": "总和方差是 $n\\sigma^2$，标准化必须除以总和的标准差 $\\sqrt{n}\\sigma$。"
+      }
+    },
+    {
+      "id": "d_ch5_05",
+      "title": "棣莫弗-拉普拉斯定理（二项分布正态近似）",
+      "stage": "05",
+      "visualizer_id": "v_clt_lln",
+      "one_liner": "二项分布 $X\\sim B(n,p)$ 是 $n$ 个 0-1 分布之和，当 $n$ 较大时直接用 $N(np, np(1-p))$ 近似，轻松应对大样本概率与样本量反求。",
+      "rules": [
+        "核心标准化：$X\\sim B(n,p) \\implies \\frac{X - np}{\\sqrt{np(1-p)}} \\approx N(0,1)$（通常 $np\\ge 5$ 且 $n(1-p)\\ge 5$ 即可适用）。",
+        "区间近似公式：$P(a\\le X\\le b) \\approx \\Phi\\!\\left(\\frac{b-np}{\\sqrt{np(1-p)}}\\right) - \\Phi\\!\\left(\\frac{a-np}{\\sqrt{np(1-p)}}\\right)$（高校期末常规不强制 $\\pm 0.5$ 连续性修正，除非题干指明）。",
+        "反求样本容量/备货量：已知 $P(X\\le m)\\ge 1-\\alpha$，令 $\\frac{m-np}{\\sqrt{np(1-p)}}\\ge z_\\alpha$，解出 $m$ 后向上取整。"
+      ],
+      "core_formula": "$$X\\sim B(n,p) \\implies P(a\\le X\\le b) \\approx \\Phi\\!\\left(\\frac{b-np}{\\sqrt{np(1-p)}}\\right) - \\Phi\\!\\left(\\frac{a-np}{\\sqrt{np(1-p)}}\\right)$$",
+      "deep_principle": "棣莫弗-拉普拉斯定理是 Lévy-Lindeberg 中心极限定理在 0-1 两点分布上的特例，巧妙避开了计算大组合数 $C_n^k$ 的溢出难题。",
+      "good_vs_bad": {
+        "good": "$400$ 次独立试验每次成功概率 $p=0.2$，先算 $np=80$，$\\sqrt{np(1-p)}=\\sqrt{64}=8$，再算 $P(64\\le X\\le 96)\\approx \\Phi(2)-\\Phi(-2)=2\\Phi(2)-1$。",
+        "bad": "算标准差时漏乘 $(1-p)$ 写成 $\\sqrt{np}$，或忘记开根号直接除以 $np(1-p)$。",
+        "why": "二项分布方差是 $np(1-p)$，标准差是 $\\sqrt{np(1-p)}$，漏掉 $(1-p)$ 或根号都会使 $z$ 值完全失真。"
+      }
+    },
+    {
+      "id": "d_ch6_01",
+      "title": "统计量定义与样本均值/方差的数字特征",
+      "stage": "06",
+      "visualizer_id": "v_stat_tables",
+      "one_liner": "统计量是「绝对不含任何未知参数」的样本函数；无论总体是什么分布，只要均值 $\\mu$、方差 $\\sigma^2$ 存在，必有 $E(\\bar{X})=\\mu, D(\\bar{X})=\\frac{\\sigma^2}{n}, E(S^2)=\\sigma^2$。",
+      "rules": [
+        "统计量秒判铁律：检查表达式里出现的每个符号，凡是题目声明「未知」的总体参数（如未知 $\\mu,\\sigma^2,\\theta$）只要出现就不是统计量！若某参数「已知」（如已知 $\\mu=0$）则允许出现。",
+        "修正样本方差：$S^2=\\frac{1}{n-1}\\sum_{i=1}^n (X_i-\\bar{X})^2 = \\frac{1}{n-1}\\left(\\sum_{i=1}^n X_i^2 - n\\bar{X}^2\\right)$（分母是 $n-1$ 才无偏！）。",
+        "通用数字特征（无需正态假设！）：$E(\\bar{X})=\\mu$，$D(\\bar{X})=\\frac{\\sigma^2}{n}$，$E(S^2)=\\sigma^2$，$E(A_2)=E(\\frac{1}{n}\\sum X_i^2)=\\mu^2+\\sigma^2$。"
+      ],
+      "core_formula": "$$E(\\bar{X})=\\mu, \\quad D(\\bar{X})=\\frac{\\sigma^2}{n}, \\quad S^2=\\frac{1}{n-1}\\sum_{i=1}^n(X_i-\\bar{X})^2, \\quad E(S^2)=\\sigma^2$$",
+      "deep_principle": "因为 $\\sum_{i=1}^n (X_i-\\bar{X})=0$ 消耗了 $1$ 个自由度，$\\sum(X_i-\\bar{X})^2$ 的期望为 $(n-1)\\sigma^2$，故除以 $n-1$ 才得到总体方差 $\\sigma^2$ 的无偏估计 $S^2$。",
+      "good_vs_bad": {
+        "good": "已知总体 $N(\\mu,\\sigma^2)$ 中 $\\mu$ 已知、$\\sigma^2$ 未知，则 $\\sum (X_i-\\mu)^2$ 是统计量，而 $\\frac{\\bar{X}-\\mu}{\\sigma}$ 含未知 $\\sigma$ 不是统计量。",
+        "bad": "看到表达式里出现 $\\mu$ 就一概说「不是统计量」，忽略了题干写着「$\\mu$ 已知」；或误把样本方差分母当成 $n$。",
+        "why": "统计量的核心是「可由观测样本完全算出」，已知常数当然可以参与计算，只有未知参数才禁止出现。"
+      }
+    },
+    {
+      "id": "d_ch6_02",
+      "title": "卡方分布 χ²(n) 的构造、自由度与数字特征",
+      "stage": "06",
+      "visualizer_id": "v_stat_tables",
+      "one_liner": "$n$ 个相互独立的标准正态变量平方和服从 $\\chi^2(n)$；记住 $E=n, D=2n$、可加性，以及「独立正态线性组合标准化后再平方」的定系数套路。",
+      "rules": [
+        "构造定义：若 $Z_1,\\dots,Z_n \\overset{\\text{i.i.d.}}{\\sim} N(0,1)$，则 $\\sum_{i=1}^n Z_i^2 \\sim \\chi^2(n)$。",
+        "数字特征与可加性：若 $Y\\sim\\chi^2(n)$，则 $E(Y)=n, D(Y)=2n$；若 $Y_1\\sim\\chi^2(n_1)$ 与 $Y_2\\sim\\chi^2(n_2)$ 独立，则 $Y_1+Y_2\\sim\\chi^2(n_1+n_2)$。",
+        "定系数构造套路：把分组独立和（如 $(X_1+X_2)^2 + (X_3-X_4)^2$）先各自除以自身方差变成标准正态平方，再求公共系数 $c$ 使每个独立块系数均为 $1$，自由度等于独立块的个数！"
+      ],
+      "core_formula": "$$Y=\\sum_{i=1}^n Z_i^2 \\sim \\chi^2(n), \\qquad E(Y)=n, \\qquad D(Y)=2n$$",
+      "deep_principle": "卡方分布是非负右偏分布（自由度越大越接近正态），其本质是 Gamma 分布 $Ga(n/2, 1/2)$ 的特例；在自由度识别题中，先确认各平方项之间是否相互独立再数个数。",
+      "good_vs_bad": {
+        "good": "设 $X_1,\\dots,X_4 \\overset{\\text{i.i.d.}}{\\sim} N(0,1)$，求 $c$ 使 $c[(X_1+X_2)^2+(X_3-X_4)^2]\\sim\\chi^2(k)$：因 $X_1+X_2, X_3-X_4$ 独立且均服从 $N(0,2)$，除以方差 $2$ 得 $c=\\frac{1}{2}, k=2$。",
+        "bad": "误把自由度数成样本个数 $4$，或忘了除以 $X_1+X_2$ 的方差 $2$。",
+        "why": "卡方分布要求每一项都是方差为 $1$ 的标准正态平方，且各项之间相互独立；这里只有 $2$ 个独立线性组合，故 $k=2$。"
+      }
+    },
+    {
+      "id": "d_ch6_03",
+      "title": "t 分布的构造、对称性与分位点性质",
+      "stage": "06",
+      "visualizer_id": "v_stat_tables",
+      "one_liner": "$t(n)$ 分布由「分子标准正态、分母独立卡方除以自由度再开根号」构成；其密度关于 $0$ 偶对称，故 $t_{1-\\alpha}(n)=-t_\\alpha(n)$。",
+      "rules": [
+        "标准构造 3 要素：设 $X\\sim N(0,1)$，$Y\\sim\\chi^2(n)$，且 $X$ 与 $Y$ 相互独立，则 $T=\\frac{X}{\\sqrt{Y/n}}\\sim t(n)$。",
+        "对称性与分位点：$t(n)$ 密度是偶函数（比标准正态尾更厚），故 $P(T>t_\\alpha(n))=\\alpha$ 且 $t_{1-\\alpha}(n)=-t_\\alpha(n)$，$P(|T|\\le t_{\\alpha/2}(n))=1-\\alpha$。",
+        "常见构造检查：从正态样本中拆出分子 $X$ 与分母 $Y$ 时，务必验证两者使用的样本下标无交集（或由 Fisher 定理独立），并配平系数使分子方差为 $1$、分母为 $\\chi^2(n)/n$。"
+      ],
+      "core_formula": "$$T = \\frac{X}{\\sqrt{Y/n}} \\sim t(n) \\; (X\\sim N(0,1),\\; Y\\sim\\chi^2(n),\\; X\\perp Y), \\quad t_{1-\\alpha}(n) = -t_\\alpha(n)$$",
+      "deep_principle": "当 $n\\to\\infty$ 时 $t(n)\\to N(0,1)$；若 $T\\sim t(n)$，则 $T^2 = \\frac{X^2/1}{Y/n} \\sim F(1, n)$，这是沟通 $t$ 分布与 $F$ 分布的桥梁。",
+      "good_vs_bad": {
+        "good": "设 $X_1,\\dots,X_5 \\overset{\\text{i.i.d.}}{\\sim} N(0,\\sigma^2)$，构造 $\\frac{X_1}{\\sqrt{(X_2^2+X_3^2+X_4^2+X_5^2)/4}}$：分子分母同除 $\\sigma$ 消去未知参数，且下标分离独立，立得 $t(4)$。",
+        "bad": "分母直接放 $\\sqrt{\\sum_{i=2}^5 X_i^2}$ 而忘记除以自由度 $4$，或分子分母共用同一个 $X_1$ 破坏独立性。",
+        "why": "卡方项在根号内必须先除以自身自由度 $n$，且分子与分母严格独立，$t$ 分布定义才成立。"
+      }
+    },
+    {
+      "id": "d_ch6_04",
+      "title": "F 分布的构造、倒数性质与上分位点公式",
+      "stage": "06",
+      "visualizer_id": "v_stat_tables",
+      "one_liner": "$F(n_1,n_2)$ 是两个独立卡方各自除以自由度之比；倒数交换自由度，查不到下侧分位点时用倒数公式 $F_{1-\\alpha}(n_1,n_2)=\\frac{1}{F_\\alpha(n_2,n_1)}$！",
+      "rules": [
+        "标准构造：若 $U\\sim\\chi^2(n_1)$，$V\\sim\\chi^2(n_2)$ 且 $U\\perp V$，则 $F=\\frac{U/n_1}{V/n_2}\\sim F(n_1,n_2)$（注意第一自由度在分子、第二自由度在分母，顺序不可颠倒！）。",
+        "倒数与分位点公式：若 $F\\sim F(n_1,n_2)$，则 $\\frac{1}{F}\\sim F(n_2,n_1)$，由此推出必考下侧分位点公式 $F_{1-\\alpha}(n_1,n_2)=\\frac{1}{F_\\alpha(n_2,n_1)}$。",
+        "独立性陷阱：分母分子必须用互不相交（或正交独立）的样本构成，如 $\\frac{X_1^2}{X_1^2+X_2^2}$ 不服从 $F$ 分布！"
+      ],
+      "core_formula": "$$F=\\frac{U/n_1}{V/n_2}\\sim F(n_1,n_2), \\qquad \\frac{1}{F}\\sim F(n_2,n_1), \\qquad F_{1-\\alpha}(n_1,n_2)=\\frac{1}{F_\\alpha(n_2,n_1)}$$",
+      "deep_principle": "附表通常只给出小 $\\alpha$（如 $0.05, 0.025, 0.01$）的上侧分位点，当区间估计或双侧 $F$ 检验需要 $F_{1-\\alpha/2}(n_1,n_2)$ 时，必须先取倒数同时交换两个自由度 $(n_1,n_2)\\to(n_2,n_1)$。",
+      "good_vs_bad": {
+        "good": "求 $F_{0.975}(9, 12)$：套用倒数公式并交换自由度，得 $\\frac{1}{F_{0.025}(12, 9)}$，再查表得数值。",
+        "bad": "套倒数公式时忘记交换两个自由度，错写成 $\\frac{1}{F_{0.025}(9, 12)}$。",
+        "why": "由 $P(F>F_{1-\\alpha}(n_1,n_2))=1-\\alpha \\iff P(\\frac{1}{F}<\\frac{1}{F_{1-\\alpha}(n_1,n_2)})=1-\\alpha \\iff P(\\frac{1}{F}>\\frac{1}{F_{1-\\alpha}(n_1,n_2)})=\\alpha$，而 $\\frac{1}{F}\\sim F(n_2,n_1)$，故自由度必互换。"
+      }
+    },
+    {
+      "id": "d_ch6_05",
+      "title": "正态总体抽样分布定理（Fisher 定理）",
+      "stage": "06",
+      "visualizer_id": "v_stat_tables",
+      "one_liner": "正态总体下 $\\bar{X}$ 与 $S^2$ 相互独立，这是导出 $t$ 枢轴量与 $\\chi^2$ 枢轴量的全部基石（整个第 7、8 章的发动机）！",
+      "rules": [
+        "四大核心结论（$X_1,\\dots,X_n \\overset{\\text{i.i.d.}}{\\sim} N(\\mu,\\sigma^2)$）：① $\\bar{X}\\sim N(\\mu, \\sigma^2/n)$；② $\\frac{(n-1)S^2}{\\sigma^2}\\sim\\chi^2(n-1)$；③ $\\bar{X}$ 与 $S^2$ 相互独立；④ $\\frac{\\bar{X}-\\mu}{S/\\sqrt{n}}\\sim t(n-1)$。",
+        "方差已知 vs 未知自由度对比：$\\frac{1}{\\sigma^2}\\sum_{i=1}^n (X_i-\\mu)^2 \\sim \\chi^2(n)$（自由度 $n$），把 $\\mu$ 换成 $\\bar{X}$ 后 $\\frac{1}{\\sigma^2}\\sum_{i=1}^n (X_i-\\bar{X})^2 = \\frac{(n-1)S^2}{\\sigma^2}\\sim\\chi^2(n-1)$（少 $1$ 个自由度！）。",
+        "样本方差的方差（高频小题）：由 $\\frac{(n-1)S^2}{\\sigma^2}\\sim\\chi^2(n-1)$ 得 $D\\left(\\frac{(n-1)S^2}{\\sigma^2}\\right)=2(n-1)$，从而 $D(S^2)=\\frac{2\\sigma^4}{n-1}$！"
+      ],
+      "core_formula": "$$\\bar{X}\\sim N\\!\\left(\\mu,\\frac{\\sigma^2}{n}\\right), \\quad \\frac{(n-1)S^2}{\\sigma^2}\\sim\\chi^2(n-1), \\quad \\bar{X}\\perp S^2, \\quad \\frac{\\bar{X}-\\mu}{S/\\sqrt{n}}\\sim t(n-1)$$",
+      "deep_principle": "Fisher 定理通过构造第一行为 $(\\frac{1}{\\sqrt{n}},\\dots,\\frac{1}{\\sqrt{n}})$ 的正交矩阵 $A$ 将样本正交变换为 $Y=AX$，使 $Y_1=\\sqrt{n}\\bar{X}$ 与 $\\sum_{i=2}^n Y_i^2=(n-1)S^2$ 严格分离并独立；正态样本均值概率 $P(|\\bar{X}-\\mu|<\\varepsilon)=2\\Phi(\\frac{\\sqrt{n}\\varepsilon}{\\sigma})-1$ 随 $n$ 严格单调递增。",
+      "good_vs_bad": {
+        "good": "求正态样本下 $D(S^2)$：直接利用 $S^2=\\frac{\\sigma^2}{n-1}\\cdot\\chi^2(n-1)$，得 $D(S^2)=\\frac{\\sigma^4}{(n-1)^2}\\cdot 2(n-1)=\\frac{2\\sigma^4}{n-1}$。",
+        "bad": "把 $\\frac{nS^2}{\\sigma^2}$ 当成 $\\chi^2(n)$，或误以为任何总体分布下 $\\bar{X}$ 与 $S^2$ 都相互独立。",
+        "why": "$\\bar{X}$ 与 $S^2$ 相互独立是正态总体的特征性质；$(n-1)S^2/\\sigma^2$ 的系数与自由度均为 $n-1$。"
+      }
+    },
+    {
+      "id": "d_ch7_01",
+      "title": "矩估计与常规求导型最大似然估计",
+      "stage": "07",
+      "visualizer_id": "v_ci_hypo",
+      "one_liner": "矩估计令「总体矩 $=$ 样本矩」反解参数（一阶矩为 $0$ 时改用二阶矩）；常规 MLE 取对数求导令零，离散与连续通杀！",
+      "rules": [
+        "矩估计法：单参数解 $E(X)=\\bar{X}$；若总体关于 $0$ 对称导致 $E(X)=0$ 不含参数（如拉普拉斯/对称分布陷阱），立即改用二阶原点矩 $E(X^2)=A_2=\\frac{1}{n}\\sum X_i^2$！双参数联立 $E(X)=A_1, E(X^2)=A_2$。",
+        "常规 MLE 4 步：① 写似然函数 $L(\\theta)=\\prod_{i=1}^n f(x_i;\\theta)$（离散型用 $\\prod p(x_i;\\theta)$）；② 取对数 $\\ln L(\\theta)$；③ 求导 $\\frac{d\\ln L}{d\\theta}=0$；④ 解出 $\\hat{\\theta}_L$ 并换回大写样本 $X_i$。",
+        "高频模板：幂函数 $f(x;\\theta)=(\\theta+1)x^\\theta\\;(0<x<1)$ 的 MLE 为 $\\hat{\\theta}_L=-1-\\frac{n}{\\sum\\ln X_i}$；几何/指数/泊松/0-1 分布的矩估计与 MLE 往往重合（正态方差 MLE 为 $\\frac{1}{n}\\sum(X_i-\\bar{X})^2$，分母是 $n$！）。"
+      ],
+      "core_formula": "$$E(X^k)=\\frac{1}{n}\\sum_{i=1}^n X_i^k \\;\\; (\\text{矩估计}), \\qquad \\frac{\\partial \\ln L(\\theta)}{\\partial \\theta}=0, \\; L(\\theta)=\\prod_{i=1}^n f(x_i;\\theta) \\;\\; (\\text{常规 MLE})$$",
+      "deep_principle": "矩估计用样本矩替代总体矩，计算简便且自动具有相合性（辛钦大数定律）；最大似然估计则最大化已观测样本出现的联合概率（密度），在大样本下渐近有效，并具有函数不变性（若 $\\hat{\\theta}$ 是 $\\theta$ 的 MLE，则 $g(\\hat{\\theta})$ 是 $g(\\theta)$ 的 MLE）。",
+      "good_vs_bad": {
+        "good": "对密度 $f(x;\\theta)=\\frac{1}{2\\theta}e^{-|x|/\\theta}\\;(-\\infty<x<+\\infty)$，发现 $E(X)=0$ 后立即算 $E(X^2)=2\\theta^2=A_2$ 得矩估计 $\\sqrt{\\frac{1}{2n}\\sum X_i^2}$，再对 $\\ln L=-n\\ln(2\\theta)-\\frac{1}{\\theta}\\sum|x_i|$ 求导得 MLE 为 $\\frac{1}{n}\\sum|X_i|$。",
+        "bad": "写似然函数时漏写连乘号 $\\prod$ 或漏写常数项的 $n$ 次方，或者把正态方差的 MLE 分母错写成 $n-1$。",
+        "why": "样本有 $n$ 个独立观测值，似然函数是 $n$ 个密度的乘积；对 $\\sigma^2$ 求导 $\\frac{\\partial\\ln L}{\\partial\\sigma^2}=-\\frac{n}{2\\sigma^2}+\\frac{\\sum(x_i-\\bar{x})^2}{2\\sigma^4}=0$ 严格给出分母 $n$。"
+      }
+    },
+    {
+      "id": "d_ch7_02",
+      "title": "边界单调型最大似然估计（含支集边界参数）",
+      "stage": "07",
+      "visualizer_id": "v_ci_hypo",
+      "one_liner": "当密度定义域（支撑集）含未知参数 $\\theta$ 时，似然函数往往严格单调无驻点，必须按定义在可行域端点取次序统计量 $X_{(n)}$ 或 $X_{(1)}$！",
+      "rules": [
+        "上界型（如 $0<x<\\theta$，$U(0,\\theta)$ 或 $f(x;\\theta)=\\frac{2x}{\\theta^2}$）：先写指示条件 $\\theta \\ge \\max_i x_i = x_{(n)}$；因 $L(\\theta)\\propto \\theta^{-kn}$ 严格递减，故 $\\theta$ 越小 $L$ 越大，直接得 $\\hat{\\theta}_L = X_{(n)}$。",
+        "下界型（如位移指数 $f(x;\\theta)=e^{-(x-\\theta)}\\;(x\\ge\\theta)$）：指示条件 $\\theta \\le \\min_i x_i = x_{(1)}$；因 $L(\\theta)=e^{-\\sum x_i + n\\theta}$ 严格递增，故 $\\theta$ 越大 $L$ 越大，直接得 $\\hat{\\theta}_L = X_{(1)}$。",
+        "双边界型 $U(\\theta_1,\\theta_2)$：可行域 $\\theta_1\\le x_{(1)}, \\theta_2\\ge x_{(n)}$，$L=(\\theta_2-\\theta_1)^{-n}$ 随区间长度缩短而增大，故 $\\hat{\\theta}_{1L}=X_{(1)}, \\hat{\\theta}_{2L}=X_{(n)}$。"
+      ],
+      "core_formula": "$$L(\\theta)=\\prod_{i=1}^n \\frac{2x_i}{\\theta^2}\\cdot I_{\\{\\theta \\ge x_{(n)}\\}} = \\frac{2^n \\prod x_i}{\\theta^{2n}} \\implies \\hat{\\theta}_L = X_{(n)}$$",
+      "deep_principle": "最大似然原理的本质是在参数空间内找使 $L(\\theta)$ 最大的点，求导令零仅适用于内点极值；边界单调型 MLE 常与无偏性结合考查（如 $U(0,\\theta)$ 中 $E(X_{(n)})=\\frac{n}{n+1}\\theta$ 有偏，修正为 $\\frac{n+1}{n}X_{(n)}$ 才无偏）。",
+      "good_vs_bad": {
+        "good": "对 $f(x;\\theta)=\\frac{1}{\\theta}e^{-(x-\\mu)/\\theta}\\;(x\\ge\\mu)$，先由 $x_i\\ge\\mu$ 与 $L$ 关于 $\\mu$ 递增定出 $\\hat{\\mu}_L=X_{(1)}$，再对 $\\theta$ 求导得 $\\hat{\\theta}_L=\\bar{X}-X_{(1)}$。",
+        "bad": "对 $0<x<\\theta$ 盲目求导令 $-\\frac{2n}{\\theta}=0$ 得出无解，或者硬套 $\\bar{X}$ 当作 MLE。",
+        "why": "导数恒负（或恒正）恰好证明函数单调，极大值必定落在由样本极值决定的可行域边界上。"
+      }
+    },
+    {
+      "id": "d_ch7_03",
+      "title": "估计量评选标准：无偏性、有效性、相合性与 C-R 下界",
+      "stage": "07",
+      "visualizer_id": "v_ci_hypo",
+      "one_liner": "无偏看期望 $E(\\hat{\\theta})=\\theta$，有效比方差（越小越有效），相合看 $\\hat{\\theta}_n\\xrightarrow{P}\\theta$，达到 C-R 下界即为最小方差无偏估计！",
+      "rules": [
+        "无偏性与函数陷阱：$E(\\hat{\\theta})=\\theta$；无偏估计一般不唯一，且非线性函数不保无偏性（由 Jensen 不等式，若 $E(S^2)=\\sigma^2$，则 $E(S)<\\sigma$，$S$ 不是 $\\sigma$ 的无偏估计！）。",
+        "有效性比较与线性优化：若 $\\hat{\\theta}_1,\\hat{\\theta}_2$ 皆无偏，且 $D(\\hat{\\theta}_1)\\le D(\\hat{\\theta}_2)$，则 $\\hat{\\theta}_1$ 更有效；求线性组合 $\\sum c_i X_i$ 的最小方差无偏估计时，约束 $\\sum c_i=1$ 下由柯西不等式得各系数反比于各自方差 $D(X_i)$（同方差时等权 $\\bar{X}$ 最优）。",
+        "相合性（一致性）：$\\hat{\\theta}_n \\xrightarrow{P} \\theta$，最快捷判定法是验证 $\\lim E(\\hat{\\theta}_n)=\\theta$ 且 $\\lim D(\\hat{\\theta}_n)=0$（或直接用辛钦大数定律）。",
+        "C-R 下界（压轴证明）：任何无偏估计量满足 $D(\\hat{\\theta})\\ge \\frac{1}{n I(\\theta)}$，其中 Fisher 信息量 $I(\\theta)=E\\!\\left[\\left(\\frac{\\partial\\ln f(X;\\theta)}{\\partial\\theta}\\right)^2\\right] = -E\\!\\left[\\frac{\\partial^2\\ln f(X;\\theta)}{\\partial\\theta^2}\\right]$。"
+      ],
+      "core_formula": "$$E(\\hat{\\theta})=\\theta, \\quad D(\\hat{\\theta}_1) < D(\\hat{\\theta}_2), \\quad D(\\hat{\\theta}) \\ge \\frac{1}{n\\,I(\\theta)} = \\frac{1}{-n E\\!\\left[\\frac{\\partial^2\\ln f}{\\partial\\theta^2}\\right]}$$",
+      "deep_principle": "无偏性保证「平均不偏」，有效性保证「波动最小」，相合性保证「样本越多越准」；当且仅当 $\\hat{\\theta}$ 达到 C-R 下界时，不存在方差更小的无偏估计量（如正态总体下的 $\\bar{X}$ 与指数分布下的 $\\bar{X}$）。",
+      "good_vs_bad": {
+        "good": "求 $\\hat{\\mu}=aX_1+bX_2+cX_3$（$X_i$ i.i.d.）的最小方差无偏估计：由无偏得 $a+b+c=1$，由均值不等式 $a^2+b^2+c^2\\ge \\frac{1}{3}(a+b+c)^2=\\frac{1}{3}$，当 $a=b=c=\\frac{1}{3}$ 取最小。",
+        "bad": "因为 $E(S^2)=\\sigma^2$ 就误以为 $E(S)=\\sigma$；或比较有效性时未先验证两个估计量都无偏。",
+        "why": "$D(S)=E(S^2)-[E(S)]^2 > 0 \\implies E(S) < \\sqrt{E(S^2)} = \\sigma$；有效性只在无偏估计量之间比较方差。"
+      }
+    },
+    {
+      "id": "d_ch7_04",
+      "title": "单正态总体均值与方差的双侧置信区间及样本量",
+      "stage": "07",
+      "visualizer_id": "v_ci_hypo",
+      "one_liner": "枢轴量法 3 步出区间：均值方差已知用 $Z$、未知用 $t$，方差均值未知用 $\\chi^2$；置信度越高区间越宽，加大 $n$ 才能兼顾精度与可靠度。",
+      "rules": [
+        "均值 $\\mu$（$\\sigma^2$ 已知，$Z$ 区间）：$\\bar{X} \\pm \\frac{\\sigma}{\\sqrt{n}} z_{\\alpha/2}$；区间长度 $L=\\frac{2\\sigma}{\\sqrt{n}} z_{\\alpha/2}$，给定最大长度 $L_0$ 反求最小样本量 $n \\ge \\left(\\frac{2\\sigma z_{\\alpha/2}}{L_0}\\right)^2$（向上取整）。",
+        "均值 $\\mu$（$\\sigma^2$ 未知，$t$ 区间）：$\\bar{X} \\pm \\frac{S}{\\sqrt{n}} t_{\\alpha/2}(n-1)$（注意自由度是 $n-1$，分位点下标是 $\\alpha/2$！）。",
+        "方差 $\\sigma^2$（$\\mu$ 未知，$\\chi^2$ 区间）：$\\left(\\frac{(n-1)S^2}{\\chi^2_{\\alpha/2}(n-1)},\\; \\frac{(n-1)S^2}{\\chi^2_{1-\\alpha/2}(n-1)}\\right)$（切记大数在左分母、小数在右分母！）。",
+        "概念辨析：置信区间是随机区间（端点随机，真值固定），且不唯一；样本量 $n$ 固定时，置信度 $1-\\alpha$ 提高必然导致区间变宽（精度下降）。"
+      ],
+      "core_formula": "$$\\mu:\\; \\bar{X}\\pm \\frac{S}{\\sqrt{n}}t_{\\alpha/2}(n-1); \\qquad \\sigma^2:\\; \\left(\\frac{(n-1)S^2}{\\chi^2_{\\alpha/2}(n-1)},\\; \\frac{(n-1)S^2}{\\chi^2_{1-\\alpha/2}(n-1)}\\right)$$",
+      "deep_principle": "置信水平 $1-\\alpha$ 的频率解释是：重复独立抽样构造大量随机区间，约有 $1-\\alpha$ 的比例覆盖真参数 $\\theta$；一旦代入具体观测值得到数字区间，参数要么在里面要么不在，不能说「$\\theta$ 落在该具体数区间内的概率是 $0.95$」。",
+      "good_vs_bad": {
+        "good": "求 $\\sigma^2$ 的 $95\\%$ 置信区间时，查 $\\chi^2_{0.025}(n-1)$（较大）放左下界分母，查 $\\chi^2_{0.975}(n-1)$（较小）放右上界分母，检查算出的下限 $<$ 上限。",
+        "bad": "把 $\\chi^2_{1-\\alpha/2}$ 和 $\\chi^2_{\\alpha/2}$ 位置写反导致下限大于上限，或在双侧区间中误查 $t_\\alpha(n-1)$ 忘了把 $\\alpha$ 除以 $2$。",
+        "why": "取倒数时不等号反向：$\\chi^2_{1-\\alpha/2} < \\frac{(n-1)S^2}{\\sigma^2} < \\chi^2_{\\alpha/2}$ 倒过来后，$\\chi^2_{\\alpha/2}$ 必在左端分母。"
+      }
+    },
+    {
+      "id": "d_ch7_05",
+      "title": "单侧置信区间、比例大样本区间与双总体区间",
+      "stage": "07",
+      "visualizer_id": "v_ci_hypo",
+      "one_liner": "单侧置信限把全部显著性 $\\alpha$ 放一端（不除以 $2$！）；比例区间用大样本正态近似，双总体均值差/方差比靠合并方差 $S_w^2$ 与 $F$ 枢轴量。",
+      "rules": [
+        "单侧置信限（$\\alpha$ 不除以 2！）：$\\mu$ 的置信下限 $\\bar{X}-\\frac{S}{\\sqrt{n}}t_\\alpha(n-1)$、上限 $\\bar{X}+\\frac{S}{\\sqrt{n}}t_\\alpha(n-1)$；$\\sigma^2$ 的置信上限 $\\frac{(n-1)S^2}{\\chi^2_{1-\\alpha}(n-1)}$、下限 $\\frac{(n-1)S^2}{\\chi^2_\\alpha(n-1)}$。",
+        "(0-1) 分布比例 $p$ 的大样本区间：设样本比例 $\\hat{p}=\\bar{X}$，近似枢轴量 $\\frac{\\hat{p}-p}{\\sqrt{\\hat{p}(1-\\hat{p})/n}}\\approx N(0,1)$，得双侧区间 $\\hat{p}\\pm z_{\\alpha/2}\\sqrt{\\frac{\\hat{p}(1-\\hat{p})}{n}}$。",
+        "双正态总体均值差 $\\mu_1-\\mu_2$（方差未知但相等）：合并样本方差 $S_w^2=\\frac{(n_1-1)S_1^2+(n_2-1)S_2^2}{n_1+n_2-2}$，区间 $(\\bar{X}-\\bar{Y})\\pm S_w\\sqrt{\\frac{1}{n_1}+\\frac{1}{n_2}}\\,t_{\\alpha/2}(n_1+n_2-2)$。",
+        "双正态总体方差比 $\\sigma_1^2/\\sigma_2^2$：由 $\\frac{S_1^2/\\sigma_1^2}{S_2^2/\\sigma_2^2}\\sim F(n_1-1,n_2-1)$ 得 $\\left(\\frac{S_1^2/S_2^2}{F_{\\alpha/2}(n_1-1,n_2-1)},\\; \\frac{S_1^2/S_2^2}{F_{1-\\alpha/2}(n_1-1,n_2-1)}\\right)$。"
+      ],
+      "core_formula": "$$S_w^2=\\frac{(n_1-1)S_1^2+(n_2-1)S_2^2}{n_1+n_2-2}, \\quad \\frac{\\sigma_1^2}{\\sigma_2^2}\\in\\left(\\frac{S_1^2/S_2^2}{F_{\\alpha/2}(n_1-1,n_2-1)},\\; \\frac{S_1^2}{S_2^2}F_{\\alpha/2}(n_2-1,n_1-1)\\right)$$",
+      "deep_principle": "单侧置信限关注「至少不低于多少」（下限，如寿命、强度）或「至多不超过多少」（上限，如误差、方差）；双总体方差比区间右侧分母 $F_{1-\\alpha/2}(n_1-1,n_2-1)$ 用倒数公式化为乘以 $F_{\\alpha/2}(n_2-1,n_1-1)$ 查表最省事。",
+      "good_vs_bad": {
+        "good": "求元件平均寿命的 $95\\%$ 单侧置信下限时，直接查 $t_{0.05}(n-1)$ 而非 $t_{0.025}(n-1)$，写出 $(\\bar{X}-\\frac{S}{\\sqrt{n}}t_{0.05}(n-1),\\, +\\infty)$。",
+        "bad": "单侧置信区间仍习惯性把 $\\alpha$ 除以 $2$，或双总体合并方差分母漏减 $2$ 错写成 $n_1+n_2-1$。",
+        "why": "单侧区间只在一边留出 $\\alpha$ 的尾概率；两样本合并方差各自失去 $1$ 个自由度，总自由度为 $(n_1-1)+(n_2-1)=n_1+n_2-2$。"
+      }
+    },
+    {
+      "id": "d_ch8_01",
+      "title": "假设检验基本原理、拒绝域与两类错误",
+      "stage": "08",
+      "visualizer_id": "v_ci_hypo",
+      "one_liner": "假设检验基于「小概率事件在一次试验中几乎不发生」的反证思想；控制第一类错误 $\\alpha$（弃真），但 $\\alpha+\\beta$ 一般不等于 $1$！",
+      "rules": [
+        "两类错误口诀：第一类错误（弃真）$\\alpha=P(\\text{拒绝 } H_0 \\mid H_0 \\text{ 真})$；第二类错误（取伪）$\\beta=P(\\text{接受 } H_0 \\mid H_0 \\text{ 假})$。",
+        "$\\alpha$ 与 $\\beta$ 的关系（高频坑点）：① $n$ 固定时，$\\alpha$ 与 $\\beta$ 此消彼长（缩小 $\\alpha$ 会增大 $\\beta$）；② $0<\\alpha+\\beta<1$ 并非必然成立（实际上 $0\\le\\alpha+\\beta\\le 2$，常见误区是误以为 $\\alpha+\\beta=1$！）；③ 要同时减小 $\\alpha$ 与 $\\beta$，唯一办法是增大样本容量 $n$。",
+        "单双边拒绝域方向：拒绝域永远顺着备择假设 $H_1$ 的不等号方向！$H_1:\\theta>\\theta_0$ 选右侧拒绝域，$H_1:\\theta<\\theta_0$ 选左侧拒绝域，$H_1:\\theta\\ne\\theta_0$ 选双侧拒绝域。"
+      ],
+      "core_formula": "$$\\alpha = P(\\text{拒绝 } H_0 \\mid H_0\\text{ 真}), \\qquad \\beta = P(\\text{不拒绝 } H_0 \\mid H_1\\text{ 真})$$",
+      "deep_principle": "显著性检验是「不对称」的保护机制：把不愿轻易推翻的现状或有等号的一方放在 $H_0$，严格限定弃真概率 $\\le\\alpha$；因此统计结论表述为「拒绝 $H_0$」或「没有充分理由拒绝 $H_0$」，而非绝对证明 $H_0$ 为真。",
+      "good_vs_bad": {
+        "good": "检验新工艺是否「提高了」平均强度：把想证实的「提高」放入备择假设 $H_1:\\mu>\\mu_0$，原假设 $H_0:\\mu\\le\\mu_0$，拒绝域取右侧 $T\\ge t_\\alpha(n-1)$。",
+        "bad": "认为 $\\alpha+\\beta=1$，或认为减小 $\\alpha$ 的同时 $\\beta$ 也会跟着变小。",
+        "why": "$\\alpha$ 与 $\\beta$ 是在不同真实参数（$H_0$ vs $H_1$）下的条件概率，不在同一分布下，故二者之和不等于 $1$；样本量不变时压低 $\\alpha$ 会收窄拒绝域、放宽接受域，反而增大 $\\beta$。"
+      }
+    },
+    {
+      "id": "d_ch8_02",
+      "title": "单正态总体均值的 Z 检验与 t 检验",
+      "stage": "08",
+      "visualizer_id": "v_ci_hypo",
+      "one_liner": "检验单个正态总体均值 $\\mu$：方差已知用 $Z(U)$ 检验，方差未知用 $t$ 检验；严格按「设假设→算统计量→定拒绝域→下结论」4 步作答！",
+      "rules": [
+        "$\\sigma^2$ 已知（$Z$ 检验）：$Z=\\frac{\\bar{X}-\\mu_0}{\\sigma/\\sqrt{n}}\\sim N(0,1)$；双侧 $|Z|\\ge z_{\\alpha/2}$，右侧 $Z\\ge z_\\alpha$，左侧 $Z\\le -z_\\alpha$。",
+        "$\\sigma^2$ 未知（$t$ 检验）：$T=\\frac{\\bar{X}-\\mu_0}{S/\\sqrt{n}}\\sim t(n-1)$；双侧 $|T|\\ge t_{\\alpha/2}(n-1)$，右侧 $T\\ge t_\\alpha(n-1)$，左侧 $T\\le -t_\\alpha(n-1)$。",
+        "双侧检验与置信区间对偶：双侧检验在水平 $\\alpha$ 下不拒绝 $H_0:\\mu=\\mu_0$ $\\iff$ $\\mu_0$ 落在 $1-\\alpha$ 双侧置信区间内！"
+      ],
+      "core_formula": "$$Z=\\frac{\\bar{X}-\\mu_0}{\\sigma/\\sqrt{n}}\\sim N(0,1), \\qquad T=\\frac{\\bar{X}-\\mu_0}{S/\\sqrt{n}}\\sim t(n-1)$$",
+      "deep_principle": "在 $H_0:\\mu=\\mu_0$ 成立的假设下，检验统计量服从完全已知的标准分布；若代入样本观测值后落入概率仅占 $\\alpha$ 的尾部拒绝域，则依据小概率原理拒绝 $H_0$。",
+      "good_vs_bad": {
+        "good": "方差未知检验 $H_0:\\mu\\le 10, H_1:\\mu>10$（$n=16, \\alpha=0.05$）：算出 $t=\\frac{\\bar{x}-10}{s/4}$，与单侧临界值 $t_{0.05}(15)$ 比较，若 $t\\ge t_{0.05}(15)$ 则拒绝 $H_0$。",
+        "bad": "单侧检验误查 $t_{\\alpha/2}(n-1)$，或把自由度错写成 $n$ 而非 $n-1$。",
+        "why": "单侧检验的全部拒绝概率 $\\alpha$ 集中在单边尾部，用 $t_\\alpha(n-1)$；用样本方差 $S^2$ 替代 $\\sigma^2$ 损失 $1$ 个自由度。"
+      }
+    },
+    {
+      "id": "d_ch8_03",
+      "title": "单正态总体方差的 χ² 检验与区间-检验综合",
+      "stage": "08",
+      "visualizer_id": "v_ci_hypo",
+      "one_liner": "检验单正态方差 $\\sigma^2$ 使用卡方统计量 $\\chi^2=\\frac{(n-1)S^2}{\\sigma_0^2}\\sim\\chi^2(n-1)$，切记 $\\chi^2$ 非对称，左右临界值须分别查表！",
+      "rules": [
+        "检验统计量（$\\mu$ 未知）：$\\chi^2=\\frac{(n-1)S^2}{\\sigma_0^2}\\sim\\chi^2(n-1)$；注意题干若给出样本标准差 $s$ 与要求标准差 $\\sigma_0$，务必先平方再代入！",
+        "三种拒绝域：① 双侧 $H_1:\\sigma^2\\ne\\sigma_0^2$：$\\chi^2\\le\\chi^2_{1-\\alpha/2}(n-1)$ 或 $\\chi^2\\ge\\chi^2_{\\alpha/2}(n-1)$；② 右侧 $H_1:\\sigma^2>\\sigma_0^2$：$\\chi^2\\ge\\chi^2_\\alpha(n-1)$；③ 左侧 $H_1:\\sigma^2<\\sigma_0^2$：$\\chi^2\\le\\chi^2_{1-\\alpha}(n-1)$。",
+        "期末高频综合大题：第 (1) 问求均值 $t$ 置信区间，第 (2) 问作方差 $\\chi^2$ 单/双侧检验——共用同一批 $\\bar{x}, s^2$，注意核对 $s^2$ 是否已除以 $n-1$！"
+      ],
+      "core_formula": "$$\\chi^2 = \\frac{(n-1)S^2}{\\sigma_0^2} \\sim \\chi^2(n-1) \\quad (\\text{在 } H_0:\\sigma^2=\\sigma_0^2 \\text{ 下})$$",
+      "deep_principle": "卡方分布支集在 $(0,+\\infty)$ 且右偏，因此左侧拒绝域下临界值是正数 $\\chi^2_{1-\\alpha}(n-1)$ 而绝非 $-\\chi^2_\\alpha(n-1)$；若题目给出原始数据，先用 $\\sum x_i^2 - n\\bar{x}^2$ 算出 $(n-1)s^2$ 可直接代入分子，减少舍入误差。",
+      "good_vs_bad": {
+        "good": "已知 $n=10, s=0.42$ 检验 $H_0:\\sigma\\le 0.3, H_1:\\sigma>0.3$：先把标准差化为方差 $\\sigma_0^2=0.09$，算 $\\chi^2=\\frac{9\\times 0.42^2}{0.09}=17.64$，与 $\\chi^2_{0.05}(9)=16.919$ 比较，故拒绝 $H_0$。",
+        "bad": "直接用 $\\frac{(n-1)s}{\\sigma_0}$ 忘记平方，或在左侧方差检验中把临界值误写成 $-\\chi^2_\\alpha(n-1)$。",
+        "why": "卡方统计量是「方差之比」不是标准差之比，且卡方分布恒正，下侧分位点是 $\\chi^2_{1-\\alpha}(n-1)>0$。"
+      }
+    },
+    {
+      "id": "d_ch8_04",
+      "title": "双正态总体均值差（Z/t）与方差比（F）检验",
+      "stage": "08",
+      "visualizer_id": "v_ci_hypo",
+      "one_liner": "两独立正态总体比较：均值差看方差是否已知/相等选 $Z$ 或合并 $t$ 检验，方差比用 $F=S_1^2/S_2^2$ 检验并善用倒数分位点公式！",
+      "rules": [
+        "均值差 $Z$ 检验（$\\sigma_1^2,\\sigma_2^2$ 已知）：$Z=\\frac{\\bar{X}-\\bar{Y}}{\\sqrt{\\sigma_1^2/n_1 + \\sigma_2^2/n_2}}\\sim N(0,1)$。",
+        "均值差两样本 $t$ 检验（$\\sigma_1^2=\\sigma_2^2$ 未知）：$T=\\frac{\\bar{X}-\\bar{Y}}{S_w\\sqrt{\\frac{1}{n_1}+\\frac{1}{n_2}}}\\sim t(n_1+n_2-2)$，其中 $S_w^2=\\frac{(n_1-1)S_1^2+(n_2-1)S_2^2}{n_1+n_2-2}$。",
+        "方差比 $F$ 检验（$H_0:\\sigma_1^2=\\sigma_2^2$）：$F=\\frac{S_1^2}{S_2^2}\\sim F(n_1-1,n_2-1)$；双侧拒绝域 $F\\ge F_{\\alpha/2}(n_1-1,n_2-1)$ 或 $F\\le F_{1-\\alpha/2}(n_1-1,n_2-1)=\\frac{1}{F_{\\alpha/2}(n_2-1,n_1-1)}$。"
+      ],
+      "core_formula": "$$T=\\frac{\\bar{X}-\\bar{Y}}{S_w\\sqrt{\\frac{1}{n_1}+\\frac{1}{n_2}}}\\sim t(n_1+n_2-2), \\qquad F=\\frac{S_1^2}{S_2^2}\\sim F(n_1-1,n_2-1)$$",
+      "deep_principle": "实际统计流程中常先做方差齐性 $F$ 检验确认 $\\sigma_1^2=\\sigma_2^2$，再做两样本合并 $t$ 检验比较均值；双侧 $F$ 检验的小技巧是把较大的样本方差放分子，只需与对应自由度的上侧分位点 $F_{\\alpha/2}$ 比较一次即可。",
+      "good_vs_bad": {
+        "good": "两样本 $n_1=10, n_2=12$ 作 $F$ 检验，$s_1^2<s_2^2$ 时用 $F_{0.975}(9,11)=\\frac{1}{F_{0.025}(11,9)}$ 算出下临界值，准确判断 $F=s_1^2/s_2^2$ 是否落入左侧拒绝域。",
+        "bad": "两样本 $t$ 检验把 $S_w^2$ 算成简单平均 $\\frac{S_1^2+S_2^2}{2}$（当 $n_1\\ne n_2$ 时错误），或把自由度错写成 $n_1+n_2-1$。",
+        "why": "$S_w^2$ 必须按各自自由度 $(n_1-1)$ 与 $(n_2-1)$ 加权平均，总自由度为 $n_1+n_2-2$。"
+      }
+    },
+    {
+      "id": "d_ch8_05",
+      "title": "分布拟合优度检验（Pearson χ² 检验）",
+      "stage": "08",
+      "visualizer_id": "v_stat_tables",
+      "one_liner": "检验总体是否服从某指定分布（泊松、正态、均匀等），用 Pearson $\\chi^2=\\sum \\frac{(f_i-n\\hat{p}_i)^2}{n\\hat{p}_i}$ 右侧检验，切记「理论频数 $<5$ 必须合并」且自由度减 $r+1$！",
+      "rules": [
+        "4 步流程：① 分成 $k$ 组并算理论概率 $\\hat{p}_i$（若含未知参数，先用样本极大似然估计出 $r$ 个参数）；② 算理论频数 $n\\hat{p}_i$；③ 检查合并：凡 $n\\hat{p}_i < 5$ 的尾部小组必须向邻组合并，合并后记新组数为 $k$；④ 算 $\\chi^2=\\sum_{i=1}^k \\frac{(f_i - n\\hat{p}_i)^2}{n\\hat{p}_i}$。",
+        "自由度铁律：$df = k - r - 1$，其中 $k$ 是「合并后」的组数，$r$ 是从样本中估计的未知参数个数（分布完全已知 $r=0$；泊松估 $\\lambda$ 则 $r=1$；正态估 $\\mu,\\sigma^2$ 则 $r=2$）。",
+        "永远是右侧拒绝域：偏差越大 $\\chi^2$ 统计量越大，故拒绝域恒为 $\\chi^2 \\ge \\chi^2_\\alpha(k-r-1)$（不除以 $2$！）。"
+      ],
+      "core_formula": "$$\\chi^2 = \\sum_{i=1}^k \\frac{(f_i - n\\hat{p}_i)^2}{n\\hat{p}_i} \\;\\dot{\\sim}\\; \\chi^2(k - r - 1), \\qquad \\text{拒绝域: } \\chi^2 \\ge \\chi^2_\\alpha(k-r-1)$$",
+      "deep_principle": "Pearson 定理指出在大样本（$n\\ge 50$ 且各组期望频数 $n\\hat{p}_i\\ge 5$）下，实际频数与理论频数的标准化平方偏差和渐近服从 $\\chi^2(k-r-1)$：减 $1$ 是因 $\\sum f_i=n$ 约束，每估计 $1$ 个未知参数再消耗 $1$ 个自由度。",
+      "good_vs_bad": {
+        "good": "泊松分布拟合检验原分 $6$ 组，发现最后两组理论频数分别为 $3.1$ 和 $1.4$，合并为一组（新 $n\\hat{p}=4.5$ 若仍 $<5$ 再与前组合并）后剩 $k=4$ 组，因估计了 $\\hat{\\lambda}=\\bar{x}\\;(r=1)$，查 $\\chi^2_\\alpha(4-1-1)=\\chi^2_\\alpha(2)$。",
+        "bad": "不合并理论频数 $<5$ 的小组直接算，或忘记减去估计参数个数 $r$ 错用 $k-1$ 作自由度，或误作双侧检验查 $\\chi^2_{\\alpha/2}$。",
+        "why": "小理论频数放在分母会剧烈放大随机波动破坏卡方近似；拟合检验只拒绝拟合太差（$\\chi^2$ 过大）的情况，故恒为右侧单边检验。"
+      }
+    }
+  ],
+  "question_map": {
+    "2010-2011-冬-A-Q1-01": "d_ch1_03",
+    "2010-2011-冬-A-Q1-02": "d_ch2_01",
+    "2010-2011-冬-A-Q1-03": "d_ch3_01",
+    "2010-2011-冬-A-Q1-04": "d_ch4_03",
+    "2010-2011-冬-A-Q1-05": "d_ch6_01",
+    "2010-2011-冬-A-Q2-01": "d_ch1_04",
+    "2010-2011-冬-A-Q2-02": "d_ch2_01",
+    "2010-2011-冬-A-Q2-03": "d_ch3_04",
+    "2010-2011-冬-A-Q2-04": "d_ch7_03",
+    "2010-2011-冬-A-Q2-05": "d_ch8_01",
+    "2010-2011-冬-A-Q3-01": "d_ch1_01",
+    "2010-2011-冬-A-Q3-02": "d_ch2_01",
+    "2010-2011-冬-A-Q3-03": "d_ch2_04",
+    "2010-2011-冬-A-Q3-04": "d_ch7_03",
+    "2010-2011-冬-A-Q3-05": "d_ch8_01",
+    "2010-2011-冬-A-Q4-01": "d_ch1_05",
+    "2010-2011-冬-A-Q5-01": "d_ch2_02",
+    "2010-2011-冬-A-Q6-01": "d_ch3_01",
+    "2010-2011-冬-A-Q7-01": "d_ch7_02",
+    "2010-2011-冬-A-Q8-01": "d_ch8_03",
+    "2012-2013-秋-A-Q1-01": "d_ch1_01",
+    "2012-2013-秋-A-Q1-02": "d_ch1_02",
+    "2012-2013-秋-A-Q1-03": "d_ch6_05",
+    "2012-2013-秋-A-Q1-04": "d_ch1_02",
+    "2012-2013-秋-A-Q1-05": "d_ch7_03",
+    "2012-2013-秋-A-Q2-01": "d_ch1_04",
+    "2012-2013-秋-A-Q2-02": "d_ch4_03",
+    "2012-2013-秋-A-Q2-03": "d_ch2_03",
+    "2012-2013-秋-A-Q2-04": "d_ch7_01",
+    "2012-2013-秋-A-Q3-01": "d_ch3_03",
+    "2012-2013-秋-A-Q3-02": "d_ch3_03",
+    "2012-2013-秋-A-Q3-03": "d_ch6_03",
+    "2012-2013-秋-A-Q3-04": "d_ch5_05",
+    "2012-2013-秋-A-Q3-05": "d_ch2_05",
+    "2012-2013-秋-A-Q4-01": "d_ch1_05",
+    "2012-2013-秋-A-Q4-02": "d_ch3_02",
+    "2012-2013-秋-A-Q4-03": "d_ch8_03",
+    "2012-2013-秋-A-Q4-04": "d_ch4_01",
+    "2012-2013-秋-A-Q4-05": "d_ch7_01",
+    "2012-2013-秋-A-Q5-01": "d_ch1_05",
+    "2014-2015-冬-A-Q1-01": "d_ch1_04",
+    "2014-2015-冬-A-Q1-02": "d_ch3_04",
+    "2014-2015-冬-A-Q1-03": "d_ch1_02",
+    "2014-2015-冬-A-Q1-04": "d_ch6_05",
+    "2014-2015-冬-A-Q1-05": "d_ch7_03",
+    "2014-2015-冬-A-Q2-01": "d_ch1_02",
+    "2014-2015-冬-A-Q2-02": "d_ch7_04",
+    "2014-2015-冬-A-Q2-03": "d_ch1_05",
+    "2014-2015-冬-A-Q2-04": "d_ch7_03",
+    "2014-2015-冬-A-Q3-01": "d_ch4_04",
+    "2014-2015-冬-A-Q3-02": "d_ch6_04",
+    "2014-2015-冬-A-Q3-03": "d_ch6_01",
+    "2014-2015-冬-A-Q3-04": "d_ch5_05",
+    "2014-2015-冬-A-Q3-05": "d_ch2_01",
+    "2014-2015-冬-A-Q4-01": "d_ch1_05",
+    "2014-2015-冬-A-Q4-02": "d_ch3_02",
+    "2014-2015-冬-A-Q4-03": "d_ch8_03",
+    "2014-2015-冬-A-Q4-04": "d_ch3_01",
+    "2014-2015-冬-A-Q4-05": "d_ch7_01",
+    "2014-2015-冬-A-Q5-01": "d_ch1_04",
+    "2015-2016-冬-A-Q1-01": "d_ch1_04",
+    "2015-2016-冬-A-Q1-02": "d_ch1_02",
+    "2015-2016-冬-A-Q1-03": "d_ch7_03",
+    "2015-2016-冬-A-Q1-04": "d_ch2_02",
+    "2015-2016-冬-A-Q1-05": "d_ch8_01",
+    "2015-2016-冬-A-Q2-01": "d_ch1_04",
+    "2015-2016-冬-A-Q2-02": "d_ch2_02",
+    "2015-2016-冬-A-Q2-03": "d_ch2_03",
+    "2015-2016-冬-A-Q2-04": "d_ch5_01",
+    "2015-2016-冬-A-Q2-05": "d_ch6_02",
+    "2015-2016-冬-A-Q3-01": "d_ch1_01",
+    "2015-2016-冬-A-Q3-02": "d_ch3_03",
+    "2015-2016-冬-A-Q3-03": "d_ch7_03",
+    "2015-2016-冬-A-Q3-04": "d_ch5_05",
+    "2015-2016-冬-A-Q3-05": "d_ch2_04",
+    "2015-2016-冬-A-Q4-01": "d_ch1_05",
+    "2015-2016-冬-A-Q4-02": "d_ch2_05",
+    "2015-2016-冬-A-Q4-03": "d_ch4_05",
+    "2015-2016-冬-A-Q4-04": "d_ch3_02",
+    "2015-2016-冬-A-Q4-05": "d_ch7_01",
+    "2015-2016-冬-A-Q4-06": "d_ch7_04",
+    "2015-2016-冬-A-Q4-07": "d_ch8_02",
+    "2015-2016-春-A-Q1-01": "d_ch1_04",
+    "2015-2016-春-A-Q1-02": "d_ch2_05",
+    "2015-2016-春-A-Q1-03": "d_ch3_04",
+    "2015-2016-春-A-Q1-04": "d_ch4_03",
+    "2015-2016-春-A-Q1-05": "d_ch7_03",
+    "2015-2016-春-A-Q1-06": "d_ch7_04",
+    "2015-2016-春-A-Q1-07": "d_ch8_01",
+    "2015-2016-春-A-Q2-01": "d_ch1_03",
+    "2015-2016-春-A-Q2-02": "d_ch2_03",
+    "2015-2016-春-A-Q2-03": "d_ch3_04",
+    "2015-2016-春-A-Q2-04": "d_ch4_03",
+    "2015-2016-春-A-Q2-05": "d_ch6_02",
+    "2015-2016-春-A-Q2-06": "d_ch7_01",
+    "2015-2016-春-A-Q2-07": "d_ch5_02",
+    "2015-2016-春-A-Q3-01": "d_ch5_01",
+    "2015-2016-春-A-Q3-02": "d_ch7_03",
+    "2015-2016-春-A-Q4-01": "d_ch1_05",
+    "2015-2016-春-A-Q4-02": "d_ch2_05",
+    "2015-2016-春-A-Q4-03": "d_ch6_01",
+    "2015-2016-春-A-Q4-04": "d_ch3_05",
+    "2015-2016-春-A-Q4-05": "d_ch4_05",
+    "2015-2016-春-A-Q4-06": "d_ch7_01",
+    "2015-2016-春-B-Q1-01": "d_ch1_04",
+    "2015-2016-春-B-Q1-02": "d_ch2_04",
+    "2015-2016-春-B-Q1-03": "d_ch3_02",
+    "2015-2016-春-B-Q1-04": "d_ch5_03",
+    "2015-2016-春-B-Q1-05": "d_ch6_03",
+    "2015-2016-春-B-Q1-06": "d_ch7_01",
+    "2015-2016-春-B-Q1-07": "d_ch8_01",
+    "2015-2016-春-B-Q2-01": "d_ch1_04",
+    "2015-2016-春-B-Q2-02": "d_ch2_04",
+    "2015-2016-春-B-Q2-03": "d_ch3_02",
+    "2015-2016-春-B-Q2-04": "d_ch4_03",
+    "2015-2016-春-B-Q2-05": "d_ch6_04",
+    "2015-2016-春-B-Q2-06": "d_ch7_01",
+    "2015-2016-春-B-Q2-07": "d_ch5_02",
+    "2015-2016-春-B-Q3-01": "d_ch5_01",
+    "2015-2016-春-B-Q3-02": "d_ch7_03",
+    "2015-2016-春-B-Q4-01": "d_ch2_03",
+    "2015-2016-春-B-Q4-02": "d_ch2_05",
+    "2015-2016-春-B-Q4-03": "d_ch2_01",
+    "2015-2016-春-B-Q4-04": "d_ch3_02",
+    "2015-2016-春-B-Q4-05": "d_ch7_01",
+    "2016-2017-冬-A-Q1-01": "d_ch1_04",
+    "2016-2017-冬-A-Q1-02": "d_ch1_01",
+    "2016-2017-冬-A-Q1-03": "d_ch7_01",
+    "2016-2017-冬-A-Q1-04": "d_ch2_03",
+    "2016-2017-冬-A-Q1-05": "d_ch6_04",
+    "2016-2017-冬-A-Q2-01": "d_ch1_04",
+    "2016-2017-冬-A-Q2-02": "d_ch4_02",
+    "2016-2017-冬-A-Q2-03": "d_ch7_04",
+    "2016-2017-冬-A-Q2-04": "d_ch7_03",
+    "2016-2017-冬-A-Q3-01": "d_ch1_01",
+    "2016-2017-冬-A-Q3-02": "d_ch7_03",
+    "2016-2017-冬-A-Q3-03": "d_ch5_05",
+    "2016-2017-冬-A-Q3-04": "d_ch2_04",
+    "2016-2017-冬-A-Q3-05": "d_ch6_03",
+    "2016-2017-冬-A-Q4-01": "d_ch1_05",
+    "2016-2017-冬-A-Q4-02": "d_ch2_05",
+    "2016-2017-冬-A-Q4-03": "d_ch3_03",
+    "2016-2017-冬-A-Q4-04": "d_ch7_01",
+    "2016-2017-冬-A-Q4-05": "d_ch8_02",
+    "2016-2017-冬-B-Q1-01": "d_ch1_01",
+    "2016-2017-冬-B-Q1-02": "d_ch3_03",
+    "2016-2017-冬-B-Q1-03": "d_ch6_03",
+    "2016-2017-冬-B-Q1-04": "d_ch5_03",
+    "2016-2017-冬-B-Q1-05": "d_ch7_03",
+    "2016-2017-冬-B-Q1-06": "d_ch7_01",
+    "2016-2017-冬-B-Q1-07": "d_ch8_01",
+    "2016-2017-冬-B-Q2-01": "d_ch1_04",
+    "2016-2017-冬-B-Q2-02": "d_ch2_04",
+    "2016-2017-冬-B-Q2-03": "d_ch2_04",
+    "2016-2017-冬-B-Q2-04": "d_ch4_02",
+    "2016-2017-冬-B-Q2-05": "d_ch4_03",
+    "2016-2017-冬-B-Q2-06": "d_ch6_04",
+    "2016-2017-冬-B-Q2-07": "d_ch7_04",
+    "2016-2017-冬-B-Q3-01": "d_ch1_05",
+    "2016-2017-冬-B-Q3-02": "d_ch2_05",
+    "2016-2017-冬-B-Q3-03": "d_ch3_03",
+    "2016-2017-冬-B-Q3-04": "d_ch7_01",
+    "2016-2017-冬-B-Q3-05": "d_ch8_02",
+    "2017-2018-冬-A-Q1-01": "d_ch1_01",
+    "2017-2018-冬-A-Q1-02": "d_ch1_02",
+    "2017-2018-冬-A-Q1-03": "d_ch6_05",
+    "2017-2018-冬-A-Q1-04": "d_ch1_02",
+    "2017-2018-冬-A-Q1-05": "d_ch7_03",
+    "2017-2018-冬-A-Q2-01": "d_ch1_04",
+    "2017-2018-冬-A-Q2-02": "d_ch4_04",
+    "2017-2018-冬-A-Q2-03": "d_ch2_03",
+    "2017-2018-冬-A-Q2-04": "d_ch6_02",
+    "2017-2018-冬-A-Q3-01": "d_ch2_02",
+    "2017-2018-冬-A-Q3-02": "d_ch2_05",
+    "2017-2018-冬-A-Q3-03": "d_ch6_03",
+    "2017-2018-冬-A-Q3-04": "d_ch5_05",
+    "2017-2018-冬-A-Q3-05": "d_ch2_01",
+    "2017-2018-冬-A-Q4-01": "d_ch1_05",
+    "2017-2018-冬-A-Q4-02": "d_ch3_02",
+    "2017-2018-冬-A-Q4-03": "d_ch2_02",
+    "2017-2018-冬-A-Q4-04": "d_ch8_03",
+    "2017-2018-冬-A-Q4-05": "d_ch7_01",
+    "2017-2018-冬-A-Q5-01": "d_ch3_03",
+    "2017-2018-冬-B-Q1-01": "d_ch1_01",
+    "2017-2018-冬-B-Q1-02": "d_ch1_02",
+    "2017-2018-冬-B-Q1-03": "d_ch3_04",
+    "2017-2018-冬-B-Q1-04": "d_ch7_04",
+    "2017-2018-冬-B-Q1-05": "d_ch7_03",
+    "2017-2018-冬-B-Q2-01": "d_ch1_02",
+    "2017-2018-冬-B-Q2-02": "d_ch1_03",
+    "2017-2018-冬-B-Q2-03": "d_ch4_02",
+    "2017-2018-冬-B-Q2-04": "d_ch3_04",
+    "2017-2018-冬-B-Q3-01": "d_ch1_04",
+    "2017-2018-冬-B-Q3-02": "d_ch2_02",
+    "2017-2018-冬-B-Q3-03": "d_ch6_04",
+    "2017-2018-冬-B-Q3-04": "d_ch1_04",
+    "2017-2018-冬-B-Q3-05": "d_ch3_03",
+    "2017-2018-冬-B-Q4-01": "d_ch1_05",
+    "2017-2018-冬-B-Q4-02": "d_ch3_05",
+    "2017-2018-冬-B-Q4-03": "d_ch8_02",
+    "2017-2018-冬-B-Q4-04": "d_ch3_03",
+    "2017-2018-冬-B-Q4-05": "d_ch7_01",
+    "2017-2018-冬-B-Q5-01": "d_ch3_03",
+    "2018-2019-冬-A-Q1-01": "d_ch1_03",
+    "2018-2019-冬-A-Q1-02": "d_ch2_03",
+    "2018-2019-冬-A-Q1-03": "d_ch3_01",
+    "2018-2019-冬-A-Q1-04": "d_ch4_05",
+    "2018-2019-冬-A-Q1-05": "d_ch6_01",
+    "2018-2019-冬-A-Q2-01": "d_ch1_01",
+    "2018-2019-冬-A-Q2-02": "d_ch2_01",
+    "2018-2019-冬-A-Q2-03": "d_ch3_02",
+    "2018-2019-冬-A-Q2-04": "d_ch4_04",
+    "2018-2019-冬-A-Q2-05": "d_ch7_03",
+    "2018-2019-冬-A-Q3-01": "d_ch1_01",
+    "2018-2019-冬-A-Q3-02": "d_ch2_04",
+    "2018-2019-冬-A-Q3-03": "d_ch4_03",
+    "2018-2019-冬-A-Q3-04": "d_ch5_04",
+    "2018-2019-冬-A-Q3-05": "d_ch8_01",
+    "2018-2019-冬-A-Q4-01": "d_ch1_05",
+    "2018-2019-冬-A-Q5-01": "d_ch2_02",
+    "2018-2019-冬-A-Q6-01": "d_ch3_03",
+    "2018-2019-冬-A-Q7-01": "d_ch7_01",
+    "2018-2019-冬-A-Q8-01": "d_ch8_03",
+    "2018-2019-冬-B-Q1-01": "d_ch1_03",
+    "2018-2019-冬-B-Q1-02": "d_ch1_04",
+    "2018-2019-冬-B-Q1-03": "d_ch2_03",
+    "2018-2019-冬-B-Q1-04": "d_ch5_04",
+    "2018-2019-冬-B-Q1-05": "d_ch6_03",
+    "2018-2019-冬-B-Q2-01": "d_ch1_04",
+    "2018-2019-冬-B-Q2-02": "d_ch2_01",
+    "2018-2019-冬-B-Q2-03": "d_ch3_04",
+    "2018-2019-冬-B-Q2-04": "d_ch4_04",
+    "2018-2019-冬-B-Q2-05": "d_ch7_04",
+    "2018-2019-冬-B-Q3-01": "d_ch1_04",
+    "2018-2019-冬-B-Q3-02": "d_ch3_01",
+    "2018-2019-冬-B-Q3-03": "d_ch3_04",
+    "2018-2019-冬-B-Q3-04": "d_ch6_01",
+    "2018-2019-冬-B-Q3-05": "d_ch8_01",
+    "2018-2019-冬-B-Q4-01": "d_ch1_05",
+    "2018-2019-冬-B-Q5-01": "d_ch2_05",
+    "2018-2019-冬-B-Q6-01": "d_ch3_03",
+    "2018-2019-冬-B-Q7-01": "d_ch7_01",
+    "2018-2019-冬-B-Q8-01": "d_ch8_03",
+    "2019-2020-冬-A-Q1-01": "d_ch1_04",
+    "2019-2020-冬-A-Q1-02": "d_ch3_03",
+    "2019-2020-冬-A-Q1-03": "d_ch5_03",
+    "2019-2020-冬-A-Q1-04": "d_ch2_04",
+    "2019-2020-冬-A-Q1-05": "d_ch2_01",
+    "2019-2020-冬-A-Q1-06": "d_ch2_04",
+    "2019-2020-冬-A-Q1-07": "d_ch1_04",
+    "2019-2020-冬-A-Q1-08": "d_ch4_04",
+    "2019-2020-冬-A-Q2-01": "d_ch1_02",
+    "2019-2020-冬-A-Q2-02": "d_ch2_03",
+    "2019-2020-冬-A-Q2-03": "d_ch2_03",
+    "2019-2020-冬-A-Q2-04": "d_ch2_04",
+    "2019-2020-冬-A-Q2-05": "d_ch2_04",
+    "2019-2020-冬-A-Q2-06": "d_ch2_03",
+    "2019-2020-冬-A-Q2-07": "d_ch3_04",
+    "2019-2020-冬-A-Q2-08": "d_ch3_04",
+    "2019-2020-冬-A-Q3-01": "d_ch1_05",
+    "2019-2020-冬-A-Q3-02": "d_ch3_03",
+    "2019-2020-冬-A-Q3-03": "d_ch4_05",
+    "2019-2020-冬-A-Q3-04": "d_ch4_04",
+    "2019-2020-冬-A-Q4-01": "d_ch3_01",
+    "2020-2021-冬-A-Q1-01": "d_ch1_04",
+    "2020-2021-冬-A-Q1-02": "d_ch4_01",
+    "2020-2021-冬-A-Q1-03": "d_ch2_04",
+    "2020-2021-冬-A-Q1-04": "d_ch2_05",
+    "2020-2021-冬-A-Q1-05": "d_ch7_04",
+    "2020-2021-冬-A-Q2-01": "d_ch1_01",
+    "2020-2021-冬-A-Q2-02": "d_ch2_01",
+    "2020-2021-冬-A-Q2-03": "d_ch3_01",
+    "2020-2021-冬-A-Q2-04": "d_ch2_04",
+    "2020-2021-冬-A-Q2-05": "d_ch6_05",
+    "2020-2021-冬-A-Q3-01": "d_ch1_04",
+    "2020-2021-冬-A-Q3-02": "d_ch2_01",
+    "2020-2021-冬-A-Q3-03": "d_ch7_03",
+    "2020-2021-冬-A-Q3-04": "d_ch5_03",
+    "2020-2021-冬-A-Q3-05": "d_ch4_05",
+    "2020-2021-冬-A-Q4-01": "d_ch4_01",
+    "2020-2021-冬-A-Q4-02": "d_ch1_05",
+    "2020-2021-冬-A-Q4-03": "d_ch3_05",
+    "2020-2021-冬-A-Q4-04": "d_ch7_01",
+    "2020-2021-冬-A-Q4-05": "d_ch8_03",
+    "2020-2021-冬-A-Q4-06": "d_ch7_03",
+    "2021-2022-冬-A-Q1-01": "d_ch1_05",
+    "2021-2022-冬-A-Q1-02": "d_ch3_05",
+    "2021-2022-冬-A-Q1-03": "d_ch2_04",
+    "2021-2022-冬-A-Q1-04": "d_ch2_05",
+    "2021-2022-冬-A-Q1-05": "d_ch1_03",
+    "2021-2022-冬-A-Q2-01": "d_ch1_01",
+    "2021-2022-冬-A-Q2-02": "d_ch2_01",
+    "2021-2022-冬-A-Q2-03": "d_ch4_02",
+    "2021-2022-冬-A-Q2-04": "d_ch6_05",
+    "2021-2022-冬-A-Q2-05": "d_ch7_03",
+    "2021-2022-冬-A-Q3-01": "d_ch1_02",
+    "2021-2022-冬-A-Q3-02": "d_ch3_01",
+    "2021-2022-冬-A-Q3-03": "d_ch7_03",
+    "2021-2022-冬-A-Q3-04": "d_ch5_05",
+    "2021-2022-冬-A-Q3-05": "d_ch4_04",
+    "2021-2022-冬-A-Q4-01": "d_ch4_02",
+    "2021-2022-冬-A-Q4-02": "d_ch2_03",
+    "2021-2022-冬-A-Q4-03": "d_ch3_05",
+    "2021-2022-冬-A-Q4-04": "d_ch7_01",
+    "2021-2022-冬-A-Q4-05": "d_ch7_04",
+    "2021-2022-冬-A-Q4-06": "d_ch3_03",
+    "2022-2023-春-A-Q1-01": "d_ch1_03",
+    "2022-2023-春-A-Q1-02": "d_ch4_02",
+    "2022-2023-春-A-Q1-03": "d_ch3_04",
+    "2022-2023-春-A-Q1-04": "d_ch4_05",
+    "2022-2023-春-A-Q1-05": "d_ch6_02",
+    "2022-2023-春-A-Q2-01": "d_ch1_04",
+    "2022-2023-春-A-Q2-02": "d_ch1_04",
+    "2022-2023-春-A-Q2-03": "d_ch6_05",
+    "2022-2023-春-A-Q2-04": "d_ch7_04",
+    "2022-2023-春-A-Q2-05": "d_ch6_04",
+    "2022-2023-春-A-Q3-01": "d_ch1_02",
+    "2022-2023-春-A-Q3-02": "d_ch3_01",
+    "2022-2023-春-A-Q3-03": "d_ch5_05",
+    "2022-2023-春-A-Q3-04": "d_ch6_02",
+    "2022-2023-春-A-Q3-05": "d_ch7_03",
+    "2022-2023-春-A-Q4-01": "d_ch1_05",
+    "2022-2023-春-A-Q4-02": "d_ch2_05",
+    "2022-2023-春-A-Q4-03": "d_ch8_03",
+    "2022-2023-春-A-Q4-04": "d_ch3_03",
+    "2022-2023-春-A-Q4-05": "d_ch7_02",
+    "2022-2023-春-A-Q5-01": "d_ch6_05",
+    "SUPP-01": "d_ch8_05",
+    "SUPP-02": "d_ch8_05",
+    "SUPP-03": "d_ch8_05",
+    "SUPP-04": "d_ch8_05",
+    "SUPP-05": "d_ch8_04",
+    "SUPP-06": "d_ch8_04",
+    "SUPP-07": "d_ch7_05",
+    "SUPP-08": "d_ch8_04",
+    "SUPP-09": "d_ch7_05",
+    "SUPP-10": "d_ch7_05",
+    "SUPP-11": "d_ch7_05",
+    "SUPP-12": "d_ch7_05",
+    "SUPP-13": "d_ch7_02",
+    "SUPP-14": "d_ch7_02",
+    "SUPP-15": "d_ch3_03",
+    "SUPP-16": "d_ch3_03",
+    "SUPP-17": "d_ch2_01",
+    "SUPP-18": "d_ch7_03"
+  }
+}
