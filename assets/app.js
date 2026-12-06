@@ -74,16 +74,6 @@ const EXAM_PDF_FILES = [
   '2018-2019', '2019-2020', '2020-2021', '2021-2022',
 ];
 
-const HANDWRITING_PDFS = [
-  { name: '01_冲刺总规划与考频报告.pdf', label: '01 冲刺总规划与考频报告 (15P)' },
-  { name: '02_知识点救命手册合集(8讲全).pdf', label: '02 知识点救命手册合集 8讲全 (53P)' },
-  { name: '03_四大题型刷题_空白自测卷(手写版).pdf', label: '03 四大题型刷题·空白自测卷 (142P)' },
-  { name: '04_四大题型刷题_全解答案册(分屏核对版).pdf', label: '04 四大题型刷题·全解答案册 (209P)' },
-  { name: '05A_近5年真题模考_空白卷(2017-2022).pdf', label: '05A 近5年真题模考·空白卷 (45P)' },
-  { name: '05B_近5年真题模考_全解答案(2017-2022).pdf', label: '05B 近5年真题模考·全解答案 (69P)' },
-  { name: '06_万能类模板与核心大题代码手册.pdf', label: '06 万能类模板与核心大题代码手册 (57P)' },
-];
-
 const TYPE_LABELS = {
   true_false: '判断题',
   choice: '选择题',
@@ -550,7 +540,7 @@ function getCurrentAskAiContext(anchorEl) {
   }
   if (qid) {
     const q = app.data.questionById.get(qid);
-    const typeLbl = q ? (TYPE_LABELS[q.type] || q.type || '') : '';
+    const typeLbl = q ? (TYPE_LABELS[q.question_type] || q.question_type || '') : '';
     return typeLbl ? `真题 ${qid} · ${typeLbl}` : `真题 ${qid}`;
   }
 
@@ -611,7 +601,7 @@ function normalizeState(raw) {
   const base = createEmptyState();
   if (!raw || typeof raw !== 'object') return base;
   base.updatedAt = Number(raw.updatedAt) || 0;
-  if (['paper', 'warm', 'dark'].includes(raw.theme)) base.theme = raw.theme;
+  if (VALID_THEMES.has(raw.theme)) base.theme = raw.theme;
   if (['sm', 'md', 'lg'].includes(raw.font)) base.font = raw.font;
   for (const bucket of PROGRESS_BUCKETS) {
     if (raw[bucket] && typeof raw[bucket] === 'object' && !Array.isArray(raw[bucket])) {
@@ -966,7 +956,7 @@ async function loadAllDatasets() {
       banner.innerHTML = `<div class="boot-title">FILE:// PROTOCOL BLOCKED</div>
         <div class="boot-sub">当前通过 <code>file://</code> 直接打开，浏览器阻止读取 <code>data/*.json</code>。请双击 <code>start_pc.bat</code> 或 Termux 运行 <code>bash start_termux.sh</code> 打开。</div>`;
     } else {
-      banner.innerHTML = `<div class="boot-title">部分数据文件尚未就绪 (${missing.length}/7)</div>
+      banner.innerHTML = `<div class="boot-title">部分数据文件尚未就绪 (${missing.length}/${targets.length})</div>
         <div class="boot-sub">${missing.map(escHtml).join('<br>')}</div>`;
     }
   }
@@ -1511,9 +1501,9 @@ async function runLessonWorkedExampleCpp(lid) {
         compiled: Boolean(data.compiled),
         stdout: data.stdout || '',
         stderr: data.stderr || '',
-        compileStderr: data.compile_stderr || '',
-        exitCode: data.run_exit_code ?? data.exit_code ?? 0,
-        elapsedMs: data.elapsed_ms,
+        compileStderr: data.compileStderr ?? data.compile_stderr ?? '',
+        exitCode: data.exitCode ?? data.run_exit_code ?? data.exit_code ?? 0,
+        elapsedMs: data.elapsedMs ?? data.elapsed_ms,
         compiler: data.compiler || 'g++',
         error: data.error || '',
         isUserCode: false,
@@ -3630,20 +3620,6 @@ function renderLibrary() {
           `).join('')}
         </div>
       </div>
-
-      <div class="card">
-        <h3 class="card-title" style="margin-bottom:10px;">7 份平板手写批注精排 PDF（593 页）</h3>
-        <div class="doc-grid">
-          ${HANDWRITING_PDFS.map((h) => `
-            <button type="button" class="btn pdf-chip" style="justify-content:flex-start;"
-              data-pdf-file="pdfs/handwriting/${h.name}"
-              data-pdf-page="1"
-              data-pdf-label="${escHtml(h.label)}">
-              ${escHtml(h.label)}
-            </button>
-          `).join('')}
-        </div>
-      </div>
     `;
   }
 
@@ -3651,7 +3627,7 @@ function renderLibrary() {
     <div class="chip-rail" style="margin-bottom:12px;">
       <button type="button" class="chip-btn ${sub === 'slides' ? 'active' : ''}" data-lib-sub="slides">课件全文检索 (937页)</button>
       <button type="button" class="chip-btn ${sub === 'toc' ? 'active' : ''}" data-lib-sub="toc">李青教材目录 (${tocCount}条)</button>
-      <button type="button" class="chip-btn ${sub === 'exams' ? 'active' : ''}" data-lib-sub="exams">历年原卷 & 手写版 (23份)</button>
+      <button type="button" class="chip-btn ${sub === 'exams' ? 'active' : ''}" data-lib-sub="exams">历年原卷 (${EXAM_PDF_FILES.length}份)</button>
     </div>
     ${contentHtml}
   `;

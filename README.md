@@ -38,21 +38,22 @@ python server.py --host 127.0.0.1 --port 8765
 启动后浏览器访问 `http://127.0.0.1:8765/`（若本机已安装 `g++`，自动开启在线 C++ 实测运行功能）。
 
 ### Android 平板 / 手机（Termux）
-首次运行初始化后启动本地服务：
+在 `大二下期末考试\同步内容` 同步到平板/手机后，首次运行顶层一键初始化脚本：
 ```bash
-bash termux_setup.sh
-bash start_termux.sh
+bash /sdcard/Documents/*/*/setup_termux.sh
 ```
-浏览器打开 `http://127.0.0.1:8765/` 即可使用。
+然后点击桌面 Termux:Widget 中的 **`面向对象学习.sh`**（或运行 `bash start_termux.sh`），浏览器打开 `http://127.0.0.1:8765/` 即可使用。
 
 ## 目录结构
 
 ```text
-ObjectOrient/
-├── index.html               # 主界面与右侧双 Tab 抽屉
-├── server.py                # 零依赖本地 HTTP 服务、多端进度同步与 /api/run_cpp 接口
-├── start_pc.bat             # Windows 一键启动脚本
-├── start_termux.sh          # Android Termux 启动脚本
+大二下期末考试/同步内容/面向对象/
+├── index.html               # 主界面与右侧双 Tab 抽屉（教材课件角标 55）
+├── server.py                # 零依赖本地 HTTP 服务、透明 .parts/ 8 MiB 分片流式服务与 /api/run_cpp
+├── start_pc.bat             # Windows 一键启动脚本（端口 8765 + 按端口精准杀进程）
+├── start_preview_tunnel.bat # 远程平板 HTTPS 预览隧道脚本（端口 8765）
+├── start_termux.sh          # Android Termux 启动脚本（端口 8765，纯净 LF）
+├── termux_setup.sh          # 单科兜底初始化脚本（纯净 LF）
 ├── assets/
 │   ├── app.js               # 核心学习、刷题交互、快捷键与同步逻辑
 │   ├── app.css              # 多端学习主题样式（经典朱红 / 文档白 / 护眼绿 / 柔米纸 / 深夜灰）
@@ -68,13 +69,20 @@ ObjectOrient/
 │   ├── manuals.json         # 知识点救命手册
 │   ├── templates.json       # 万能类模板代码库
 │   ├── textbook_toc.json    # 李青教材 241 条精准页码目录（已校准原书印刷目录与课程双向映射）
-│   └── slides_index.json    # 62 份课件全文索引
-└── pdfs/                    # （已加入 .gitignore，不提交至 GitHub）教材、课件与原卷 PDF
+│   └── slides_index.json    # 38 份课件全文索引
+└── pdfs/                    # 共 55 份（1 教材 + 38 课件 + 16 原卷；>8.5 MiB 大文件采用 .parts/ 8 MiB 分片，手写版已移至 本地资料/01_面向对象/07_平板手写批注PDF/）
 ```
 
-> **说明**：`pdfs/`（约 190MB 静态教材与课件）及 `sync/devices/*.json`（个人多端刷题进度）已通过 `.gitignore` 排除，避免仓库体积过大或污染代码提交记录。
+> **说明**：`同步内容/面向对象/` 严格遵循全文件 ≤ 8.5 MiB 且零 `.git/` 规范，大体积教材与扫描真题已拆分为 `.parts/` 8 MiB 分片，由 `server.py` 透明流式拼接（前端零改动）；Git 裸仓与 bundle 备份统一存放于 `本地资料/00_版本控制_Git/`。
 
 ## 更新日志
+
+- **2026-12-06（迁徙至 `大二下期末考试/同步内容/面向对象/` · 多科协同与 `.parts/` 8 MiB 分片升级）**：
+  - 迁徙至 `大二下期末考试/同步内容/面向对象/`，固定独立端口 `8765`（与《概率论》`8766` 等科目并行互不干扰），按端口精准管理进程；
+  - 移出 7 份平板手写批注 PDF 至 `本地资料/01_面向对象/07_平板手写批注PDF/`，侧栏教材课件角标更新为 `55`，移除 404 手写入口；
+  - 升级 `server.py` 支持透明 `.parts/` 8 MiB 虚拟分片流式服务（支持 HTTP 206 单段/多段跨分片、`?download=1` 流式拼装与 HTTP 503 半同步保护），将李青教材、`2020-2021.pdf`、`2021-2022.pdf` 拆分为 ≤ 8 MiB 分片，彻底突破 DriveSync 免费版单文件体积限制；
+  - 修复主题白名单漏项（`word`/`sage` 刷新回退）、讲义 `g++` 实测字段名兼容、划词问 Gemini 题型上下文丢失及数据加载分母提示 4 处细节问题；
+  - 源码 Git 历史与 bundle 备份统一归档至 `本地资料/00_版本控制_Git/ObjectOrient.git`，同步目录保持零 `.git/`、零 `__pycache__/`。
 
 - **2026-12-06（`appearance` 分支合并至 `main` · 全面视觉与交互升级）**：
   - **一级推拉侧栏 & 品牌图标精修**：修复侧栏左上角 `{}` SVG 模糊问题，更换为像素对齐的清晰 `</>` 图标；取消中等视口（`900px–1179px`）的遮罩浮层二级抽屉，全面改为一级推拉布局——展开侧栏时主界面正文平滑右移且全程可直接阅读交互，不再遮挡内容。

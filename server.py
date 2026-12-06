@@ -4,6 +4,9 @@
 from __future__ import annotations
 
 import argparse
+import bisect
+from dataclasses import dataclass
+from typing import Literal
 import email.utils
 import http.server
 import json
@@ -210,7 +213,9 @@ def sanitize_device_id(raw: Any) -> str:
 
 def detect_default_device() -> str:
     """Infer default device ID from env, Termux getprop, or platform.system()."""
-    env_dev = sanitize_device_id(os.environ.get("OO_DEVICE_ID"))
+    env_dev = sanitize_device_id(
+        os.environ.get("OO_DEVICE_ID") or os.environ.get("EXAM_DEVICE_ID")
+    )
     if env_dev:
         return env_dev
 
@@ -476,6 +481,117 @@ def parse_range_header(header_value: str, file_size: int) -> tuple[str, list[tup
     return "ok", parsed
 
 
+@dataclass(frozen=True)
+class StaticAsset:
+    kind: Literal["file", "parts"]
+    virtual_path: Path
+    size: int
+    mtime: float
+    mtime_ns: int
+    etag: str
+    parts: tuple[tuple[Path, int, int], ...] = ()
+    part_ends: tuple[int, ...] = ()
+
+
+_MANIFEST_CACHE_LOCK = threading.Lock()
+# key: manifest_path -> (manifest_mtime_ns, manifest_size, StaticAsset)
+_MANIFEST_CACHE: dict[Path, tuple[int, int, StaticAsset]] = {}
+
+
+def _load_parts_asset(virtual_path: Path, parts_dir: Path) -> tuple[str, StaticAsset | None]:
+    """
+    解析 <file>.parts/manifest.json。
+    返回 ("ok", StaticAsset) | ("syncing", None) | ("missing", None)。
+    """
+    manifest_path = parts_dir / "manifest.json"
+    if not manifest_path.is_file():
+        return "missing", None
+
+    try:
+        m_stat = manifest_path.stat()
+    except OSError:
+        return "syncing", None
+
+    with _MANIFEST_CACHE_LOCK:
+        cached = _MANIFEST_CACHE.get(manifest_path)
+        if cached and cached[0] == m_stat.st_mtime_ns and cached[1] == m_stat.st_size:
+            asset = cached[2]
+            # 全量复核所有分片存在且字节大小精确匹配（3–10 片，耗时 < 0.1 ms），杜绝中间分片缺失延迟报错
+            try:
+                if asset.parts and all(
+                    p.is_file() and p.stat().st_size == sz
+                    for p, _, sz in asset.parts
+                ):
+                    return "ok", asset
+            except OSError:
+                pass
+
+    try:
+        meta = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return "syncing", None
+
+    raw_parts = meta.get("parts")
+    total_size = meta.get("totalSize")
+    if not isinstance(raw_parts, list) or not raw_parts or not isinstance(total_size, int) or total_size < 0:
+        return "syncing", None
+
+    entries: list[tuple[Path, int, int]] = []
+    ends: list[int] = []
+    offset = 0
+    max_mtime = m_stat.st_mtime
+    max_mtime_ns = m_stat.st_mtime_ns
+
+    for item in raw_parts:
+        if not isinstance(item, dict):
+            return "syncing", None
+        fname = item.get("file")
+        expected_sz = item.get("size")
+        if (
+            not isinstance(fname, str)
+            or not fname
+            or Path(fname).name != fname
+            or not isinstance(expected_sz, int)
+            or expected_sz <= 0
+        ):
+            return "syncing", None
+
+        p_path = (parts_dir / fname).resolve()
+        try:
+            p_path.relative_to(parts_dir.resolve())
+            p_stat = p_path.stat()
+        except (ValueError, OSError):
+            return "syncing", None
+
+        if p_stat.st_size != expected_sz:
+            return "syncing", None
+
+        entries.append((p_path, offset, expected_sz))
+        offset += expected_sz
+        ends.append(offset)
+        if p_stat.st_mtime_ns > max_mtime_ns:
+            max_mtime_ns = p_stat.st_mtime_ns
+            max_mtime = p_stat.st_mtime
+
+    if offset != total_size:
+        return "syncing", None
+
+    etag = f'"{int(max_mtime_ns):x}-{total_size:x}-p{len(entries)}"'
+    asset = StaticAsset(
+        kind="parts",
+        virtual_path=virtual_path,
+        size=total_size,
+        mtime=max_mtime,
+        mtime_ns=max_mtime_ns,
+        etag=etag,
+        parts=tuple(entries),
+        part_ends=tuple(ends),
+    )
+    with _MANIFEST_CACHE_LOCK:
+        _MANIFEST_CACHE[manifest_path] = (m_stat.st_mtime_ns, m_stat.st_size, asset)
+    return "ok", asset
+
+
 class ObjectOrientHandler(http.server.BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
     default_device_id = "pc"
@@ -526,7 +642,7 @@ class ObjectOrientHandler(http.server.BaseHTTPRequestHandler):
             except SILENT_NET_ERRORS:
                 self.close_connection = True
 
-    def _resolve_static_path(self, url_path: str) -> Path | None:
+    def _resolve_static_asset(self, url_path: str) -> tuple[str, StaticAsset | None]:
         decoded = urllib.parse.unquote(url_path)
         norm = posixpath.normpath(decoded)
         if norm in ("/", "."):
@@ -534,15 +650,58 @@ class ObjectOrientHandler(http.server.BaseHTTPRequestHandler):
         else:
             rel = norm.lstrip("/")
         if rel.startswith("..") or "/.." in rel or "\\.." in rel:
-            return None
+            return "missing", None
+
         candidate = (ROOT_DIR / rel).resolve()
         try:
             candidate.relative_to(ROOT_DIR)
         except ValueError:
-            return None
+            return "missing", None
+
+        # 禁止直接浏览 .parts 内部目录本身
+        if candidate.name.endswith(".parts") and candidate.is_dir():
+            return "missing", None
+
+        # 1) 优先命中单文件（100% 向后兼容未拆分文件）
+        if candidate.is_file():
+            try:
+                st = candidate.stat()
+            except OSError:
+                return "missing", None
+            etag = f'"{int(st.st_mtime_ns):x}-{st.st_size:x}"'
+            return "ok", StaticAsset(
+                kind="file",
+                virtual_path=candidate,
+                size=st.st_size,
+                mtime=st.st_mtime,
+                mtime_ns=st.st_mtime_ns,
+                etag=etag,
+            )
+
+        # 2) 回退命中同级 <name>.parts/ 虚拟分片资产
+        parts_dir = candidate.parent / f"{candidate.name}.parts"
+        if parts_dir.is_dir():
+            return _load_parts_asset(candidate, parts_dir)
+
+        # 3) 普通目录回退至 index.html
         if candidate.is_dir():
-            candidate = candidate / "index.html"
-        return candidate
+            idx_file = candidate / "index.html"
+            if idx_file.is_file():
+                try:
+                    st = idx_file.stat()
+                except OSError:
+                    return "missing", None
+                etag = f'"{int(st.st_mtime_ns):x}-{st.st_size:x}"'
+                return "ok", StaticAsset(
+                    kind="file",
+                    virtual_path=idx_file,
+                    size=st.st_size,
+                    mtime=st.st_mtime,
+                    mtime_ns=st.st_mtime_ns,
+                    etag=etag,
+                )
+
+        return "missing", None
 
     def _cache_control_for(self, url_path: str) -> str:
         if url_path.startswith("/pdfs/") or url_path.startswith("/assets/pdfjs/"):
@@ -634,8 +793,23 @@ class ObjectOrientHandler(http.server.BaseHTTPRequestHandler):
             self._send_json(404, {"ok": False, "error": "Unknown API endpoint"}, send_body=send_body)
             return
 
-        file_path = self._resolve_static_path(path)
-        if file_path is None or not file_path.is_file():
+        asset_status, asset = self._resolve_static_asset(path)
+        if asset_status == "syncing":
+            self.send_response(503)
+            msg = b"503 File parts are still syncing via DriveSync, please retry shortly."
+            self.send_header("Content-Type", "text/plain; charset=utf-8")
+            self.send_header("Retry-After", "5")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(msg)))
+            self.end_headers()
+            if send_body:
+                try:
+                    self.wfile.write(msg)
+                except SILENT_NET_ERRORS:
+                    self.close_connection = True
+            return
+
+        if asset_status != "ok" or asset is None:
             self.send_response(404)
             msg = b"404 Not Found"
             self.send_header("Content-Type", "text/plain; charset=utf-8")
@@ -648,20 +822,15 @@ class ObjectOrientHandler(http.server.BaseHTTPRequestHandler):
                     self.close_connection = True
             return
 
-        try:
-            stat = file_path.stat()
-        except OSError:
-            self.send_error(404, "File not accessible")
-            return
-
         query_params = urllib.parse.parse_qs(parsed.query, keep_blank_values=True)
         is_download = "1" in query_params.get("download", [])
 
-        file_size = stat.st_size
+        file_path = asset.virtual_path
+        file_size = asset.size
         mime_type = self._mime_for(file_path)
         cache_control = self._cache_control_for(path)
-        last_modified = email.utils.formatdate(stat.st_mtime, usegmt=True)
-        etag = f'"{int(stat.st_mtime_ns):x}-{file_size:x}"'
+        last_modified = email.utils.formatdate(asset.mtime, usegmt=True)
+        etag = asset.etag
 
         range_header = self.headers.get("Range", "")
         if_range = self.headers.get("If-Range", "").strip()
@@ -693,7 +862,7 @@ class ObjectOrientHandler(http.server.BaseHTTPRequestHandler):
             self._send_disposition_header(file_path, is_download)
             self.end_headers()
             if send_body:
-                self._stream_range(file_path, start, content_len)
+                self._stream_asset_range(asset, start, content_len)
             return
 
         if range_status == "ok" and len(ranges) > 1:
@@ -724,19 +893,18 @@ class ObjectOrientHandler(http.server.BaseHTTPRequestHandler):
             self.end_headers()
             if send_body:
                 try:
-                    with open(file_path, "rb") as fh:
-                        for part_header, start, part_len in parts_meta:
-                            self.wfile.write(part_header)
-                            self._copy_exact(fh, start, part_len)
-                            if self.close_connection:
-                                return
-                            self.wfile.write(b"\r\n")
-                        self.wfile.write(closing)
+                    for part_header, start, part_len in parts_meta:
+                        self.wfile.write(part_header)
+                        self._stream_asset_range(asset, start, part_len)
+                        if self.close_connection:
+                            return
+                        self.wfile.write(b"\r\n")
+                    self.wfile.write(closing)
                 except SILENT_NET_ERRORS:
                     self.close_connection = True
             return
 
-        # Full 200 OK response
+        # Full 200 OK response (含 ?download=1 完整单文件下载)
         self.send_response(200)
         self.send_header("Content-Type", mime_type)
         self.send_header("Accept-Ranges", "bytes")
@@ -750,7 +918,7 @@ class ObjectOrientHandler(http.server.BaseHTTPRequestHandler):
             self.close_connection = True
         self.end_headers()
         if send_body and file_size > 0:
-            self._stream_range(file_path, 0, file_size)
+            self._stream_asset_range(asset, 0, file_size)
 
     def _copy_exact(self, fh: Any, start: int, length: int) -> None:
         try:
@@ -769,6 +937,31 @@ class ObjectOrientHandler(http.server.BaseHTTPRequestHandler):
         try:
             with open(file_path, "rb") as fh:
                 self._copy_exact(fh, start, length)
+        except SILENT_NET_ERRORS:
+            self.close_connection = True
+
+    def _stream_asset_range(self, asset: StaticAsset, start: int, length: int) -> None:
+        if length <= 0:
+            return
+        if asset.kind == "file":
+            self._stream_range(asset.virtual_path, start, length)
+            return
+
+        cur = start
+        remaining = length
+        idx = bisect.bisect_right(asset.part_ends, cur)
+        try:
+            while remaining > 0 and idx < len(asset.parts):
+                p_path, p_start, p_size = asset.parts[idx]
+                local_off = cur - p_start
+                take = min(remaining, p_size - local_off)
+                with open(p_path, "rb") as fh:
+                    self._copy_exact(fh, local_off, take)
+                if self.close_connection:
+                    return
+                cur += take
+                remaining -= take
+                idx += 1
         except SILENT_NET_ERRORS:
             self.close_connection = True
 

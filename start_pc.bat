@@ -1,14 +1,16 @@
 @echo off
 setlocal EnableExtensions EnableDelayedExpansion
 
+set "APP_TAG=OOP"
 set "HOST=127.0.0.1"
 set "PORT=8765"
 set "URL=http://%HOST%:%PORT%/"
+set "PYTHONDONTWRITEBYTECODE=1"
 
 :: Switch into script directory BEFORE changing codepage so Chinese paths (e.g. 我的云端硬盘) never break
 pushd "%~dp0" >nul 2>nul
 if errorlevel 1 (
-    echo [ObjectOrient] Error: Failed to enter directory "%~dp0"
+    echo [%APP_TAG%] Error: Failed to enter directory "%~dp0"
     pause
     exit /b 1
 )
@@ -19,7 +21,7 @@ chcp 65001 >nul 2>nul
 set "PY_CMD="
 call :find_python
 if not defined PY_CMD (
-    echo [ObjectOrient] Error: Working Python 3 not found.
+    echo [%APP_TAG%] Error: Working Python 3 not found.
     echo Please install Python 3 from https://www.python.org/downloads/ and check "Add Python to PATH".
     popd >nul 2>nul
     pause
@@ -29,7 +31,7 @@ if not defined PY_CMD (
 :: Probe /api/ping directly via http.client (bypasses Windows/Clash system proxy completely)
 call :check_ping
 if not errorlevel 1 (
-    echo [ObjectOrient] Local server is already healthy on %URL%
+    echo [%APP_TAG%] Local server is already healthy on %URL%
     start "" "%URL%"
     popd >nul 2>nul
     exit /b 0
@@ -38,13 +40,13 @@ if not errorlevel 1 (
 :: If port is bound but /api/ping failed, clean up stale ObjectOrient server.py process
 netstat -ano -p TCP | findstr /R /C:":%PORT% .*LISTENING" >nul 2>nul
 if not errorlevel 1 (
-    echo [ObjectOrient] Port %PORT% is occupied but /api/ping failed. Cleaning up stale server.py ...
-    powershell -NoProfile -Command "$procs = Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -and $_.CommandLine -match 'server\.py' }; foreach ($p in $procs) { Stop-Process -Id $p.ProcessId -Force -ErrorAction SilentlyContinue }" >nul 2>nul
+    echo [%APP_TAG%] Port %PORT% is occupied but /api/ping failed. Cleaning up stale server.py ...
+    powershell -NoProfile -Command "$port = %PORT%; $pids = @(Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue | Select-Object -ExpandProperty OwningProcess -Unique); $procs = Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -and $_.CommandLine -match 'server\.py' -and (($pids -contains $_.ProcessId) -or ($_.CommandLine -match ('--port\s+' + $port + '\b'))) }; foreach ($p in $procs) { Stop-Process -Id $p.ProcessId -Force -ErrorAction SilentlyContinue }" >nul 2>nul
     timeout /t 1 /nobreak >nul 2>nul
 )
 
-echo [ObjectOrient] Starting local server on %URL% using %PY_CMD% ...
-start "ObjectOrient Server (%PORT%)" /min %PY_CMD% server.py --host %HOST% --port %PORT% --device pc
+echo [%APP_TAG%] Starting local server on %URL% using %PY_CMD% ...
+start "%APP_TAG% Server (%PORT%)" /min %PY_CMD% server.py --host %HOST% --port %PORT% --device pc
 
 :: Wait up to ~8 seconds for /api/ping readiness
 set /a WAIT_COUNT=0
@@ -57,13 +59,13 @@ if !WAIT_COUNT! GEQ 32 goto start_failed
 goto wait_loop
 
 :open_browser
-echo [ObjectOrient] Server is ready. Opening %URL% ...
+echo [%APP_TAG%] Server is ready. Opening %URL% ...
 start "" "%URL%"
 popd >nul 2>nul
 exit /b 0
 
 :start_failed
-echo [ObjectOrient] Error: Server did not respond on %URL% within 8 seconds.
+echo [%APP_TAG%] Error: Server did not respond on %URL% within 8 seconds.
 echo Running server.py in foreground to show diagnostic error:
 %PY_CMD% server.py --host %HOST% --port %PORT% --device pc
 popd >nul 2>nul
