@@ -23,7 +23,7 @@ const STORAGE_STATE_KEY = 'oo_sprint_state_v2';
 const STORAGE_DEVICE_KEY = 'oo_sprint_device_id';
 const STORAGE_SIDEBAR_KEY = 'oo_sidebar_collapsed';
 const SIDEBAR_DOCK_MIN_WIDTH = 1180;
-const VALID_THEMES = new Set(['paper', 'sage', 'warm', 'dark']);
+const VALID_THEMES = new Set(['paper', 'word', 'sage', 'warm', 'dark']);
 const PROGRESS_BUCKETS = ['questions', 'flashcards', 'lessons', 'checklist', 'notes'];
 
 function getInitialSidebarCollapsed() {

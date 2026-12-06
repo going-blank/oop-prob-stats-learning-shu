@@ -1,11 +1,41 @@
 /* ==========================================================================
-   C++ OOP Study Workspace — Calm Academic Document Style (Word-Inspired)
-   4 eye-care reading palettes (Document White / Sage Green / Soft Ivory / Slate Dark),
+   C++ OOP Study Workspace — Classic Swiss + Word-Inspired Study Palettes
+   5 reading palettes (Classic Swiss Red / Word White / Sage Green / Soft Ivory / Slate Dark),
    clean 1px hairlines, tabular numerals, 48px topbar, zero external fonts/CDNs.
    ========================================================================== */
 
 :root,
 html[data-theme="paper"] {
+  --bg: #F7F7F5;
+  --surface: #FFFFFF;
+  --surface-2: #EFEFE9;
+  --surface-hover: #E6E6DE;
+  --ink: #111111;
+  --muted: #595954;
+  --border: #D2D2CA;
+  --border-strong: #111111;
+  --accent: #E1251B;
+  --accent-soft: #FBE9E7;
+  --accent-ink: #B71C14;
+  --ok: #136F3A;
+  --ok-soft: #E5F3EA;
+  --warn: #9A5500;
+  --warn-soft: #FDF2DF;
+  --bad: #C41E1E;
+  --bad-soft: #FCE8E8;
+  --code-bg: #F3F3EE;
+  --code-border: #D5D5CC;
+  --radius: 4px;
+  --base-fs: 15.5px;
+  --sidebar-w: 212px;
+  --drawer-w: 48vw;
+  --topbar-h: 48px;
+  --bottombar-h: 56px;
+  --font-sans: "Inter", "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+html[data-theme="word"] {
   --bg: #F3F5F8;
   --surface: #FFFFFF;
   --surface-2: #EEF1F6;
@@ -25,14 +55,6 @@ html[data-theme="paper"] {
   --bad-soft: #FDECEC;
   --code-bg: #F6F8FB;
   --code-border: #DCE3EC;
-  --radius: 4px;
-  --base-fs: 15.5px;
-  --sidebar-w: 212px;
-  --drawer-w: 48vw;
-  --topbar-h: 48px;
-  --bottombar-h: 56px;
-  --font-sans: "Inter", "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
-  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
 }
 
 html[data-theme="sage"] {
@@ -486,6 +508,7 @@ a:hover { text-decoration: underline; }
 @media (min-width: 900px) and (max-width: 1179px) {
   :root,
   html[data-theme="paper"],
+  html[data-theme="word"],
   html[data-theme="sage"],
   html[data-theme="warm"],
   html[data-theme="dark"] {
@@ -755,6 +778,9 @@ html[data-theme="dark"] .appearance-popover {
   background: var(--accent-soft);
   box-shadow: inset 0 0 0 1px var(--accent);
 }
+.theme-card-wide {
+  grid-column: 1 / -1;
+}
 
 .theme-swatch {
   width: 24px;
@@ -773,8 +799,10 @@ html[data-theme="dark"] .appearance-popover {
   width: 50%;
   height: 100%;
 }
-.theme-swatch-paper { background: #FFFFFF; }
-.theme-swatch-paper::after { background: #2B579A; }
+.theme-swatch-paper { background: #F7F7F5; }
+.theme-swatch-paper::after { background: #E1251B; }
+.theme-swatch-word { background: #FFFFFF; }
+.theme-swatch-word::after { background: #2B579A; }
 .theme-swatch-sage { background: #E9F3EC; }
 .theme-swatch-sage::after { background: #2B6D56; }
 .theme-swatch-warm { background: #FAF6EE; }
@@ -962,6 +990,16 @@ html[data-theme="dark"] .appearance-popover {
 .btn-danger { color: var(--bad); border-color: var(--border); }
 .btn-danger:hover { background: var(--bad); border-color: var(--bad); color: #fff; }
 .btn-star.active { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }
+
+/* Preserve authentic Swiss ink+vermilion contrast in the Classic Red (paper) theme */
+html[data-theme="paper"] .btn-primary { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+html[data-theme="paper"] .btn-primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; filter: none; }
+html[data-theme="paper"] .seg-btn.active,
+html[data-theme="paper"] .chip-btn.active,
+html[data-theme="paper"] .topic-tab.active { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+html[data-theme="paper"] .stage-pill.active { background: var(--ink); border-color: var(--ink); color: var(--surface); box-shadow: inset 0 -2px 0 var(--accent); }
+html[data-theme="paper"] .stage-pill.active .stage-pill-code { color: var(--accent); }
+html[data-theme="paper"] .brand-mark { background: var(--bg); color: var(--ink); border-color: var(--border); }
 
 /* Horizontal Scrollable Chip Rail (Progressive Disclosure) */
 .chip-rail {
