@@ -13,15 +13,17 @@ import { VISUALIZERS, mountVisualizer } from './visualizers.js';
 
 const STORAGE_STATE_KEY = 'oo_sprint_state_v2';
 const STORAGE_DEVICE_KEY = 'oo_sprint_device_id';
+const STORAGE_SIDEBAR_KEY = 'oo_sidebar_collapsed';
+const SIDEBAR_DOCK_MIN_WIDTH = 1180;
 const PROGRESS_BUCKETS = ['questions', 'flashcards', 'lessons', 'checklist', 'notes'];
 
 const TAB_META = {
-  curriculum: { num: '01', name: '通关课程' },
+  curriculum: { num: '01', name: '课程讲义' },
   visualizers: { num: '02', name: '交互图解' },
-  quiz: { num: '03', name: '真题刷题' },
-  library: { num: '04', name: '原书与课件' },
-  flashcards: { num: '05', name: '闪卡与资料' },
-  sync: { num: '06', name: '同步与设置' },
+  quiz: { num: '03', name: '习题练习' },
+  library: { num: '04', name: '教材课件' },
+  flashcards: { num: '05', name: '速记卡片' },
+  sync: { num: '06', name: '同步设置' },
 };
 
 const STAGE_SHORT_NAMES = {
@@ -99,6 +101,9 @@ const app = {
 
   ui: {
     appearanceOpen: false,
+    sidebarCollapsed: localStorage.getItem(STORAGE_SIDEBAR_KEY) === '1',
+    sidebarDrawerOpen: false,
+    sidebarAutoCollapsedForPdf: false,
     activeStageIdx: 0,
     activeVizId: 'v_ptr_mem',
     quizFilter: {
@@ -200,13 +205,13 @@ function pushViewHistory(snapshot) {
 }
 
 function isAtRootView() {
-  if (isTocOpen() || isPdfOpen() || app.ui.appearanceOpen || app.ui.quizAdvOpen) return false;
+  if (isTocOpen() || isPdfOpen() || app.ui.sidebarDrawerOpen || app.ui.appearanceOpen || app.ui.quizAdvOpen) return false;
   if (app.tab !== 'curriculum') return false;
   return true;
 }
 
 function updateTopbarChrome() {
-  const meta = TAB_META[app.tab] || { num: '01', name: '通关课程' };
+  const meta = TAB_META[app.tab] || { num: '01', name: '课程讲义' };
   const numEl = document.getElementById('topbarNum');
   const nameEl = document.getElementById('topbarName');
   const backBtn = document.getElementById('topbarBackBtn');
@@ -264,7 +269,12 @@ function performLayeredBack({ fromPopstate = false, popEventState = null } = {})
     return true;
   }
 
-  // Priority 3: Appearance popover or Quiz Advanced Filter drawer
+  // Priority 3: Sidebar overlay drawer, Appearance popover, or Quiz Advanced Filter drawer
+  if (app.ui.sidebarDrawerOpen) {
+    setSidebarDrawerOpen(false, { fromPopstate: true });
+    if (fromPopstate && popEventState?.__oo === 'guard') pushNavState('view');
+    return true;
+  }
   if (app.ui.appearanceOpen) {
     setAppearanceOpen(false, { fromPopstate: true });
     if (fromPopstate && popEventState?.__oo === 'guard') pushNavState('view');
@@ -346,6 +356,76 @@ function initHistoryGuard() {
     }
     performLayeredBack({ fromPopstate: true, popEventState: e.state });
   });
+}
+
+/* ---------------- Collapsible Sidebar & Split-Screen Drawer ---------------- */
+function isSidebarOverlayMode() {
+  return window.innerWidth >= 900 && window.innerWidth < SIDEBAR_DOCK_MIN_WIDTH;
+}
+
+function syncSidebarUI() {
+  const overlay = isSidebarOverlayMode();
+  const drawerOpen = overlay && app.ui.sidebarDrawerOpen;
+  document.body.classList.toggle('sidebar-collapsed', app.ui.sidebarCollapsed);
+  document.body.classList.toggle('sidebar-drawer-open', drawerOpen);
+
+  const openBtn = document.getElementById('btnOpenSidebar');
+  if (openBtn) {
+    const expanded = overlay ? drawerOpen : !app.ui.sidebarCollapsed;
+    openBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+  }
+  const backdrop = document.getElementById('sidebarBackdrop');
+  if (backdrop) {
+    backdrop.setAttribute('aria-hidden', drawerOpen ? 'false' : 'true');
+  }
+}
+
+function setSidebarDrawerOpen(open, { fromPopstate = false } = {}) {
+  const next = Boolean(open) && isSidebarOverlayMode();
+  if (app.ui.sidebarDrawerOpen === next) {
+    syncSidebarUI();
+    return;
+  }
+  app.ui.sidebarDrawerOpen = next;
+  syncSidebarUI();
+  if (next) {
+    pushNavState('sidebar');
+  } else if (!fromPopstate && window.history.state?.layer === 'sidebar') {
+    nav.suppressNextPop = true;
+    window.history.back();
+  }
+}
+
+function setSidebarCollapsed(collapsed, { persist = true } = {}) {
+  app.ui.sidebarCollapsed = Boolean(collapsed);
+  if (persist) {
+    try {
+      localStorage.setItem(STORAGE_SIDEBAR_KEY, app.ui.sidebarCollapsed ? '1' : '0');
+    } catch {
+      // ignore storage quota errors
+    }
+  }
+  syncSidebarUI();
+}
+
+function toggleSidebar() {
+  if (window.innerWidth < 900) return;
+  if (isSidebarOverlayMode()) {
+    setSidebarDrawerOpen(!app.ui.sidebarDrawerOpen);
+    return;
+  }
+  app.ui.sidebarAutoCollapsedForPdf = false;
+  setSidebarCollapsed(!app.ui.sidebarCollapsed, { persist: true });
+}
+
+function collapseSidebar() {
+  if (window.innerWidth < 900) return;
+  if (isSidebarOverlayMode()) {
+    setSidebarDrawerOpen(false);
+    return;
+  }
+  app.ui.sidebarAutoCollapsedForPdf = false;
+  setSidebarCollapsed(true, { persist: true });
 }
 
 /* ---------------- Appearance Popover ---------------- */
@@ -565,10 +645,10 @@ function updateSyncUI() {
     else if (app.syncStatus === 'offline') dot.classList.add('offline');
   }
   if (txt) {
-    if (app.syncStatus === 'online') txt.textContent = `已连接同步 (${app.devices.length || 1} 端)`;
-    else if (app.syncStatus === 'syncing') txt.textContent = '正在同步进度...';
-    else if (app.syncStatus === 'offline') txt.textContent = '离线本地模式';
-    else txt.textContent = '检测本地服务...';
+    if (app.syncStatus === 'online') txt.textContent = `已同步 · ${app.devices.length || 1} 端`;
+    else if (app.syncStatus === 'syncing') txt.textContent = '同步中...';
+    else if (app.syncStatus === 'offline') txt.textContent = '离线本地';
+    else txt.textContent = '检测服务...';
   }
   if (nb) nb.textContent = app.syncStatus === 'online' ? 'ON' : 'LOC';
 }
@@ -856,6 +936,7 @@ function syncTabActiveClasses(tabName) {
 }
 
 function switchTab(tabName, { recordHistory = true } = {}) {
+  if (app.ui.sidebarDrawerOpen) setSidebarDrawerOpen(false, { fromPopstate: true });
   if (app.ui.appearanceOpen) setAppearanceOpen(false, { fromPopstate: true });
   if (app.ui.quizAdvOpen) setQuizAdvOpen(false, { fromPopstate: true });
 
@@ -4129,8 +4210,28 @@ function renderSync() {
 
 /* ---------------- Shell Events & Boot ---------------- */
 function bindShellEvents() {
-  document.querySelectorAll('.nav-btn[data-tab], .bnav-btn[data-tab]').forEach((btn) => {
+  document.querySelectorAll('.nav-btn[data-tab], .bnav-btn[data-tab], .sidebar-status-row[data-tab]').forEach((btn) => {
     btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+
+  document.getElementById('btnOpenSidebar')?.addEventListener('click', () => {
+    toggleSidebar();
+  });
+  document.getElementById('btnCollapseSidebar')?.addEventListener('click', () => {
+    collapseSidebar();
+  });
+  document.getElementById('sidebarBackdrop')?.addEventListener('click', () => {
+    setSidebarDrawerOpen(false);
+  });
+  document.querySelector('.sidebar-book-btn')?.addEventListener('click', () => {
+    if (app.ui.sidebarDrawerOpen) setSidebarDrawerOpen(false, { fromPopstate: true });
+  });
+
+  window.addEventListener('resize', () => {
+    if (!isSidebarOverlayMode() && app.ui.sidebarDrawerOpen) {
+      app.ui.sidebarDrawerOpen = false;
+    }
+    syncSidebarUI();
   });
 
   document.getElementById('topbarBackBtn')?.addEventListener('click', () => {
@@ -4169,8 +4270,18 @@ function bindShellEvents() {
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      if (app.ui.appearanceOpen) setAppearanceOpen(false);
+      if (app.ui.sidebarDrawerOpen) setSidebarDrawerOpen(false);
+      else if (app.ui.appearanceOpen) setAppearanceOpen(false);
       else if (app.ui.quizAdvOpen) setQuizAdvOpen(false);
+      return;
+    }
+    if (e.key === '[' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      const tag = (e.target?.tagName || '').toUpperCase();
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target?.isContentEditable) return;
+      if (window.innerWidth >= 900) {
+        e.preventDefault();
+        toggleSidebar();
+      }
     }
   });
 }
@@ -4178,6 +4289,7 @@ function bindShellEvents() {
 async function boot() {
   loadLocalState();
   applyThemeAndFont();
+  syncSidebarUI();
   initHistoryGuard();
   bindShellEvents();
   bindCurriculumDelegation();
@@ -4193,10 +4305,21 @@ async function boot() {
       const btn = document.getElementById('btnToggleLastPdf');
       if (btn) btn.classList.toggle('btn-primary', isOpen);
       if (isOpen) {
+        if (app.ui.sidebarDrawerOpen) setSidebarDrawerOpen(false, { fromPopstate: true });
+        if (window.innerWidth >= SIDEBAR_DOCK_MIN_WIDTH && window.innerWidth < 1400 && !app.ui.sidebarCollapsed) {
+          app.ui.sidebarAutoCollapsedForPdf = true;
+          setSidebarCollapsed(true, { persist: false });
+        }
         pushNavState('pdf');
-      } else if (!meta.fromPopstate && window.history.state?.layer === 'pdf') {
-        nav.suppressNextPop = true;
-        window.history.back();
+      } else {
+        if (app.ui.sidebarAutoCollapsedForPdf) {
+          app.ui.sidebarAutoCollapsedForPdf = false;
+          setSidebarCollapsed(false, { persist: false });
+        }
+        if (!meta.fromPopstate && window.history.state?.layer === 'pdf') {
+          nav.suppressNextPop = true;
+          window.history.back();
+        }
       }
     },
     onTocChange: (tocOpen) => {
