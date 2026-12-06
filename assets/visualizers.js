@@ -75,12 +75,14 @@ function mountBayesTree(container) {
     for (let i = 0; i < k; i++) {
       const y = ys[i];
       const hi = i === st.target;
-      const stroke = hi ? 'var(--accent)' : 'var(--ink-muted)';
+      const stroke = hi ? 'var(--accent)' : 'var(--muted)';
       const sw = hi ? 2.6 : 1.3;
+      const lblX = y === 120 ? 88 : 80;
+      const lblY = y < 120 ? (120 + y) / 2 - 9 : (y > 120 ? (120 + y) / 2 + 17 : 113);
       treeSvg += `
         <line x1="36" y1="120" x2="145" y2="${y}" stroke="${stroke}" stroke-width="${sw}"/>
-        <text x="85" y="${(120 + y) / 2 - 5}" font-size="10.5" fill="var(--ink)" text-anchor="middle">P(B${i + 1})=${fmt(P[i], 2)}</text>
-        <rect x="145" y="${y - 13}" width="34" height="26" rx="5" fill="${hi ? 'var(--accent-soft)' : 'var(--bg-soft)'}" stroke="${stroke}" stroke-width="${sw}"/>
+        <text x="${lblX}" y="${lblY}" font-size="10.5" fill="var(--ink)" text-anchor="middle" paint-order="stroke" stroke="var(--surface)" stroke-width="3" stroke-linejoin="round">P(B${i + 1})=${fmt(P[i], 2)}</text>
+        <rect x="145" y="${y - 13}" width="34" height="26" rx="5" fill="${hi ? 'var(--accent-soft)' : 'var(--surface-2)'}" stroke="${stroke}" stroke-width="${sw}"/>
         <text x="162" y="${y + 4}" font-size="11.5" font-weight="600" fill="var(--ink)" text-anchor="middle">B${i + 1}</text>
         <line x1="179" y1="${y}" x2="275" y2="${y}" stroke="${stroke}" stroke-width="${sw}"/>
         <text x="227" y="${y - 6}" font-size="10.5" fill="var(--ink)" text-anchor="middle">${fmt(L[i], 3)}</text>
@@ -99,7 +101,7 @@ function mountBayesTree(container) {
       const hA = Math.min(totalH, L[i] * totalH * (Math.max(...L) < 0.25 ? 3 : 1));
       const hi = i === st.target;
       mosaicSvg += `
-        <rect x="${curX}" y="30" width="${w}" height="${totalH}" fill="var(--bg-soft)" stroke="var(--line)" stroke-width="1"/>
+        <rect x="${curX}" y="30" width="${w}" height="${totalH}" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1"/>
         <rect x="${curX}" y="${30 + totalH - hA}" width="${w}" height="${hA}" fill="${hi ? 'var(--accent)' : colors[i]}" fill-opacity="${hi ? '0.82' : '0.35'}" stroke="${hi ? 'var(--accent)' : colors[i]}" stroke-width="1.2"/>
         <text x="${curX + w / 2}" y="226" font-size="10.5" fill="var(--ink)" text-anchor="middle">B${i + 1}</text>
       `;
@@ -110,7 +112,7 @@ function mountBayesTree(container) {
       <div class="chip-rail" style="margin-bottom:10px;">
         <button type="button" class="chip-btn ${k === 2 ? 'active' : ''}" data-bn="2">2 组划分 (B1, B2)</button>
         <button type="button" class="chip-btn ${k === 3 ? 'active' : ''}" data-bn="3">3 组划分 (B1, B2, B3)</button>
-        <span style="margin-left:8px;font-size:12px;color:var(--ink-muted);">反推目标：</span>
+        <span style="margin-left:8px;font-size:12px;color:var(--muted);">反推目标：</span>
         ${Array.from({ length: k }, (_, i) => `
           <button type="button" class="chip-btn ${st.target === i ? 'active' : ''}" data-bt="${i}">B${i + 1}</button>
         `).join('')}
@@ -201,7 +203,7 @@ function mountDistributions(container) {
         const cx = padL + ((k + 0.5) / (st.n + 1)) * plotW;
         const bh = (v / yMax) * plotH;
         const inRange = k >= ia && k <= ib;
-        svgBody += `<rect x="${cx - bw / 2}" y="${padT + plotH - bh}" width="${bw}" height="${bh}" fill="${inRange ? 'var(--accent)' : 'var(--ink-muted)'}" fill-opacity="${inRange ? '0.8' : '0.32'}" rx="2"/>`;
+        svgBody += `<rect x="${cx - bw / 2}" y="${padT + plotH - bh}" width="${bw}" height="${bh}" fill="${inRange ? 'var(--accent)' : 'var(--muted)'}" fill-opacity="${inRange ? '0.8' : '0.32'}" rx="2"/>`;
       });
     } else if (d === 'pois') {
       xMin = 0; xMax = Math.max(15, Math.ceil(st.lam + 4 * Math.sqrt(st.lam)));
@@ -220,7 +222,7 @@ function mountDistributions(container) {
         const cx = padL + ((k + 0.5) / (xMax + 1)) * plotW;
         const bh = (v / yMax) * plotH;
         const inRange = k >= ia && k <= ib;
-        svgBody += `<rect x="${cx - bw / 2}" y="${padT + plotH - bh}" width="${bw}" height="${bh}" fill="${inRange ? 'var(--accent)' : 'var(--ink-muted)'}" fill-opacity="${inRange ? '0.8' : '0.32'}" rx="2"/>`;
+        svgBody += `<rect x="${cx - bw / 2}" y="${padT + plotH - bh}" width="${bw}" height="${bh}" fill="${inRange ? 'var(--accent)' : 'var(--muted)'}" fill-opacity="${inRange ? '0.8' : '0.32'}" rx="2"/>`;
       });
     } else {
       let pdfFn, cdfFn;
@@ -294,11 +296,11 @@ function mountDistributions(container) {
 
     // Axes
     svgBody += `
-      <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="var(--ink-muted)" stroke-width="1"/>
-      <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="var(--ink-muted)" stroke-width="1"/>
-      <text x="${padL}" y="${H - 8}" font-size="10.5" fill="var(--ink-muted)">${fmt(xMin, 1)}</text>
-      <text x="${W - padR}" y="${H - 8}" font-size="10.5" fill="var(--ink-muted)" text-anchor="end">${fmt(xMax, 1)}</text>
-      <text x="${padL + plotW / 2}" y="${H - 8}" font-size="10.5" fill="var(--ink-muted)" text-anchor="middle">${fmt((xMin + xMax) / 2, 1)}</text>
+      <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="var(--muted)" stroke-width="1"/>
+      <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="var(--muted)" stroke-width="1"/>
+      <text x="${padL}" y="${H - 8}" font-size="10.5" fill="var(--muted)">${fmt(xMin, 1)}</text>
+      <text x="${W - padR}" y="${H - 8}" font-size="10.5" fill="var(--muted)" text-anchor="end">${fmt(xMax, 1)}</text>
+      <text x="${padL + plotW / 2}" y="${H - 8}" font-size="10.5" fill="var(--muted)" text-anchor="middle">${fmt((xMin + xMax) / 2, 1)}</text>
     `;
 
     const paramControls = (() => {
@@ -365,8 +367,8 @@ function mountJoint2D(container) {
     const sx = (x) => ox + x * sc;
     const sy = (y) => oy - y * sc;
     let svg = `
-      <line x1="35" y1="${oy}" x2="265" y2="${oy}" stroke="var(--ink-muted)" stroke-width="1.2"/>
-      <line x1="${ox}" y1="230" x2="${ox}" y2="25" stroke="var(--ink-muted)" stroke-width="1.2"/>
+      <line x1="35" y1="${oy}" x2="265" y2="${oy}" stroke="var(--muted)" stroke-width="1.2"/>
+      <line x1="${ox}" y1="230" x2="${ox}" y2="25" stroke="var(--muted)" stroke-width="1.2"/>
       <text x="260" y="${oy + 14}" font-size="11" fill="var(--ink)">x</text>
       <text x="${ox - 12}" y="32" font-size="11" fill="var(--ink)">y</text>
     `;
@@ -374,7 +376,7 @@ function mountJoint2D(container) {
 
     if (p === 'rect_sum') {
       zMin = 0; zMax = 2;
-      svg += `<rect x="${sx(0)}" y="${sy(1)}" width="${sc}" height="${sc}" fill="var(--bg-soft)" stroke="var(--ink)" stroke-width="1.4"/>`;
+      svg += `<rect x="${sx(0)}" y="${sy(1)}" width="${sc}" height="${sc}" fill="var(--surface-2)" stroke="var(--ink)" stroke-width="1.4"/>`;
       let poly = [];
       if (z <= 1) {
         poly = [[0, 0], [z, 0], [0, z]];
@@ -390,7 +392,7 @@ function mountJoint2D(container) {
     } else if (p === 'tri_marg') {
       zMin = 0.05; zMax = 0.95;
       const x0 = Math.min(0.95, Math.max(0.05, z));
-      svg += `<polygon points="${sx(0)},${sy(0)} ${sx(0)},${sy(1)} ${sx(1)},${sy(1)}" fill="var(--bg-soft)" stroke="var(--ink)" stroke-width="1.4"/>`;
+      svg += `<polygon points="${sx(0)},${sy(0)} ${sx(0)},${sy(1)} ${sx(1)},${sy(1)}" fill="var(--surface-2)" stroke="var(--ink)" stroke-width="1.4"/>`;
       svg += `<line x1="${sx(x0)}" y1="${sy(x0)}" x2="${sx(x0)}" y2="${sy(1)}" stroke="var(--accent)" stroke-width="3"/>`;
       svg += `<circle cx="${sx(x0)}" cy="${sy(x0)}" r="4" fill="var(--accent)"/><circle cx="${sx(x0)}" cy="${sy(1)}" r="4" fill="var(--accent)"/>`;
       formula = `D=\\{0<x<y<1\\},\\ f(x,y)=2:\\quad f_X(x)=\\int_x^1 2\\,dy = 2(1-x),\\quad f_{Y\\mid X}(y\\mid x)=\\frac{1}{1-x}\\ (x<y<1)`;
@@ -400,9 +402,9 @@ function mountJoint2D(container) {
       const r = Math.min(1, Math.max(0.1, z));
       const cx = 145, cy = 130, R = 85;
       svg = `
-        <line x1="35" y1="${cy}" x2="255" y2="${cy}" stroke="var(--ink-muted)" stroke-width="1"/>
-        <line x1="${cx}" y1="230" x2="${cx}" y2="30" stroke="var(--ink-muted)" stroke-width="1"/>
-        <circle cx="${cx}" cy="${cy}" r="${R}" fill="var(--bg-soft)" stroke="var(--ink)" stroke-width="1.4"/>
+        <line x1="35" y1="${cy}" x2="255" y2="${cy}" stroke="var(--muted)" stroke-width="1"/>
+        <line x1="${cx}" y1="230" x2="${cx}" y2="30" stroke="var(--muted)" stroke-width="1"/>
+        <circle cx="${cx}" cy="${cy}" r="${R}" fill="var(--surface-2)" stroke="var(--ink)" stroke-width="1.4"/>
         <circle cx="${cx}" cy="${cy}" r="${(r * R).toFixed(1)}" fill="var(--accent)" fill-opacity="0.32" stroke="var(--accent)" stroke-width="2"/>
       `;
       formula = `D=\\{x^2+y^2\\le 1\\},\\ f(x,y)=\\frac{1}{\\pi}:\\quad P(X^2+Y^2\\le r^2)=r^2,\\quad f_X(x)=\\frac{2}{\\pi}\\sqrt{1-x^2}\\ (|x|\\le 1)`;
@@ -410,7 +412,7 @@ function mountJoint2D(container) {
     } else {
       zMin = 0; zMax = 1;
       const zm = Math.min(1, Math.max(0, z));
-      svg += `<rect x="${sx(0)}" y="${sy(1)}" width="${sc}" height="${sc}" fill="var(--bg-soft)" stroke="var(--ink)" stroke-width="1.4"/>`;
+      svg += `<rect x="${sx(0)}" y="${sy(1)}" width="${sc}" height="${sc}" fill="var(--surface-2)" stroke="var(--ink)" stroke-width="1.4"/>`;
       svg += `<rect x="${sx(0)}" y="${sy(zm)}" width="${zm * sc}" height="${zm * sc}" fill="var(--accent)" fill-opacity="0.35" stroke="var(--accent)" stroke-width="2"/>`;
       formula = `X,Y\\overset{\\text{i.i.d.}}{\\sim}U(0,1):\\quad F_{\\max}(z)=z^2,\\ f_{\\max}(z)=2z;\\quad F_{\\min}(z)=1-(1-z)^2,\\ f_{\\min}(z)=2(1-z)`;
       valText = `当前 $z=${fmt(zm, 2)}$：$P(\\max\\le z)=${fmt(zm * zm, 4)}$，$P(\\min\\le z)=${fmt(1 - (1 - zm) ** 2, 4)}$`;
@@ -494,7 +496,7 @@ function mountCltLln(container) {
     const normPeak = S.normPdf(0) / se;
     const yMax = Math.max(normPeak, ...densities, 0.1) * 1.15;
 
-    const W = 560, H = 220, padL = 44, padR = 16, padT = 18, padB = 28;
+    const W = 560, H = 230, padL = 46, padR = 18, padT = 20, padB = 34;
     const plotW = W - padL - padR, plotH = H - padT - padB;
     const mapX = (x) => padL + ((x - xMin) / (xMax - xMin)) * plotW;
     const mapY = (y) => padT + plotH - (y / yMax) * plotH;
@@ -504,7 +506,7 @@ function mountCltLln(container) {
       const bx = padL + (i / bins) * plotW;
       const bw = (plotW / bins) - 1;
       const bh = (d / yMax) * plotH;
-      svg += `<rect x="${bx}" y="${padT + plotH - bh}" width="${Math.max(1, bw)}" height="${bh}" fill="var(--ink-muted)" fill-opacity="0.35" stroke="var(--line)" stroke-width="0.6"/>`;
+      svg += `<rect x="${bx}" y="${padT + plotH - bh}" width="${Math.max(1, bw)}" height="${bh}" fill="var(--muted)" fill-opacity="0.35" stroke="var(--border)" stroke-width="0.6"/>`;
     });
     const pts = [];
     for (let i = 0; i <= 120; i++) {
@@ -513,7 +515,26 @@ function mountCltLln(container) {
       pts.push(`${i === 0 ? 'M' : 'L'} ${mapX(x).toFixed(1)} ${mapY(y).toFixed(1)}`);
     }
     svg += `<path d="${pts.join(' ')}" fill="none" stroke="var(--accent)" stroke-width="2.4"/>`;
-    svg += `<line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="var(--ink-muted)"/>`;
+    // Axes, mean reference line, and ticks
+    const tickVals = [xMin, mu - 2 * se, mu, mu + 2 * se, xMax];
+    const xTicksSvg = tickVals.map((tv, idx) => {
+      const tx = mapX(tv);
+      const anchor = idx === 0 ? 'start' : (idx === tickVals.length - 1 ? 'end' : 'middle');
+      const lbl = idx === 2 ? `μ=${fmt(tv, 2)}` : fmt(tv, 2);
+      return `<line x1="${tx.toFixed(1)}" y1="${padT + plotH}" x2="${tx.toFixed(1)}" y2="${padT + plotH + 4}" stroke="var(--muted)" stroke-width="1"/>
+        <text x="${tx.toFixed(1)}" y="${padT + plotH + 16}" font-size="10" fill="${idx === 2 ? 'var(--ink)' : 'var(--muted)'}" font-weight="${idx === 2 ? '600' : '400'}" text-anchor="${anchor}">${lbl}</text>`;
+    }).join('');
+    svg += `
+      <line x1="${mapX(mu).toFixed(1)}" y1="${padT}" x2="${mapX(mu).toFixed(1)}" y2="${padT + plotH}" stroke="var(--accent)" stroke-width="1" stroke-dasharray="3 3" opacity="0.6"/>
+      <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="var(--muted)" stroke-width="1"/>
+      <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="var(--muted)" stroke-width="1"/>
+      <text x="${padL - 6}" y="${padT + 8}" font-size="9.5" fill="var(--muted)" text-anchor="end">${fmt(yMax, 1)}</text>
+      <text x="${padL - 6}" y="${padT + plotH}" font-size="9.5" fill="var(--muted)" text-anchor="end">0</text>
+      <text x="${padL + 6}" y="${padT + 10}" font-size="10" fill="var(--muted)">密度</text>
+      <text x="${W - padR}" y="${padT + 10}" font-size="10" fill="var(--accent)" text-anchor="end">红线 = 正态包络 N(μ, σ²/n)</text>
+      ${xTicksSvg}
+      <text x="${padL + plotW / 2}" y="${H - 3}" font-size="10" fill="var(--muted)" text-anchor="middle">样本均值 X̄_n</text>
+    `;
 
     const empMean = st.samples.reduce((a, b) => a + b, 0) / st.samples.length;
     const empSd = Math.sqrt(st.samples.reduce((a, b) => a + (b - empMean) ** 2, 0) / st.samples.length);
@@ -528,7 +549,7 @@ function mountCltLln(container) {
         <button type="button" class="btn btn-primary" style="margin-left:auto;" data-credraw>重新抽样 500 组</button>
       </div>
       <div class="chip-rail" style="margin-bottom:10px;">
-        <span style="font-size:12px;color:var(--ink-muted);">样本量 $n$：</span>
+        <span style="font-size:12px;color:var(--muted);">样本量 $n$：</span>
         ${[1, 2, 5, 10, 30, 50, 100].map((nv) => `<button type="button" class="chip-btn ${st.n === nv ? 'active' : ''}" data-cn="${nv}">n=${nv}</button>`).join('')}
       </div>
       <div class="viz-svg-box">
@@ -598,7 +619,7 @@ function mountCiHypo(container) {
         <path d="${line0}" fill="none" stroke="var(--ink)" stroke-width="2"/>
         <path d="${line1}" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="5 3"/>
         <line x1="${mapX(zCrit).toFixed(1)}" y1="${padT}" x2="${mapX(zCrit).toFixed(1)}" y2="${padT + plotH}" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="3 2"/>
-        <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="var(--ink-muted)"/>
+        <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="var(--muted)"/>
         <text x="${mapX(0)}" y="${padT + 10}" font-size="11" fill="var(--ink)" text-anchor="middle">H₀</text>
         <text x="${mapX(shift)}" y="${padT + 10}" font-size="11" fill="#d97706" text-anchor="middle">H₁</text>
         <text x="${mapX(zCrit)}" y="${H - 8}" font-size="10.5" fill="var(--accent)" text-anchor="middle">z=${fmt(zCrit, 2)}</text>
@@ -621,7 +642,7 @@ function mountCiHypo(container) {
         <div class="viz-svg-box"><svg viewBox="0 0 ${W} ${H}" aria-label="假设检验两类错误">${svg}</svg></div>
         <div class="viz-readout">
           <div><strong>第一类错误（弃真，红阴影）：</strong>$\\alpha = \\mathbf{${fmt(st.alpha, 3)}}$ &nbsp;|&nbsp; <strong>第二类错误（取伪，橙阴影）：</strong>$\\beta = \\mathbf{${fmt(beta, 4)}}$ &nbsp;|&nbsp; <strong>检验功效：</strong>$1-\\beta = \\mathbf{${fmt(power, 4)}}$</div>
-          <div style="margin-top:4px;">规律：固定 $n$ 时减小 $\\alpha$ 会使 $\\beta$ 增大；**同时减小 $\\alpha$ 和 $\\beta$ 的唯一办法是增大样本量 $n$**。</div>
+          <div style="margin-top:4px;">规律：固定 $n$ 时减小 $\\alpha$ 会使 $\\beta$ 增大；<strong>同时减小 $\\alpha$ 和 $\\beta$ 的唯一办法是增大样本量 $n$</strong>。</div>
         </div>
       `;
     } else {
@@ -731,7 +752,7 @@ function mountStatTables(container) {
           </div>
         </div>
         <div class="chip-rail" style="margin-bottom:10px;">
-          <span style="font-size:12px;color:var(--ink-muted);">常用上侧 $\\alpha$：</span>
+          <span style="font-size:12px;color:var(--muted);">常用上侧 $\\alpha$：</span>
           ${[0.10, 0.05, 0.025, 0.01, 0.005, 0.95, 0.975].map((a) => `
             <button type="button" class="chip-btn ${Math.abs(st.alpha - a) < 1e-6 ? 'active' : ''}" data-qa="${a}">${a}</button>
           `).join('')}
@@ -740,7 +761,7 @@ function mountStatTables(container) {
           <div><strong>查分布函数（给定 $x=${st.xVal}$）：</strong>左侧 $F(x)=P(X\\le ${st.xVal}) = \\mathbf{${fmt(cdfVal, 6)}}$ &nbsp;|&nbsp; 右侧 $P(X > ${st.xVal}) = \\mathbf{${fmt(upperProb, 6)}}$</div>
           <div style="margin-top:6px;"><strong>查中文教材上侧分位点（$P(X > ${quantLabel}) = ${st.alpha}$）：</strong>
             <span style="font-size:1.15em;color:var(--accent);font-weight:700;">$${quantLabel} = ${fmt(upperQuant, 4)}$</span>
-            <span style="font-size:12px;color:var(--ink-muted);">（精确值 ${fmt(upperQuant, 6)}）</span>
+            <span style="font-size:12px;color:var(--muted);">（精确值 ${fmt(upperQuant, 6)}）</span>
           </div>
         </div>
       `;
@@ -773,7 +794,7 @@ function mountStatTables(container) {
       } else {
         const d1s = [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 24];
         const d2s = [2, 4, 5, 6, 8, 10, 12, 15, 20, 24, 30, 60];
-        tableHtml = `<div style="font-size:12px;color:var(--ink-muted);margin-bottom:6px;">当前附表 $\\alpha=${st.alpha}$（点击上方 α 芯片切换 0.05 / 0.025 / 0.01；点击单元格复制数值）</div>
+        tableHtml = `<div style="font-size:12px;color:var(--muted);margin-bottom:6px;">当前附表 $\\alpha=${st.alpha}$（点击上方 α 芯片切换 0.05 / 0.025 / 0.01；点击单元格复制数值）</div>
           <div class="chip-rail" style="margin-bottom:8px;">${[0.10, 0.05, 0.025, 0.01].map((a) => `<button type="button" class="chip-btn ${Math.abs(st.alpha - a) < 1e-6 ? 'active' : ''}" data-qa="${a}">α=${a}</button>`).join('')}</div>` +
           `<table class="stat-table"><thead><tr><th>$n_2 \\backslash n_1$</th>${d1s.map((n1) => `<th>${n1}</th>`).join('')}</tr></thead><tbody>` +
           d2s.map((n2) => `<tr><th>${n2}</th>${d1s.map((n1) => {

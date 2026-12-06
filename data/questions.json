@@ -688,7 +688,7 @@
       "answer_key": "T",
       "hint1": "当 $A\\subset B$ 时，交事件 $AB$ 等于什么？",
       "hint2": "写出 $P(A\\mid B)=\\frac{P(AB)}{P(B)}$，并利用 $0<P(B)\\le 1$ 放缩。",
-      "explanation_html": "<p>因为 $A\\subset B$，所以 $AB=A$。由条件概率定义及 $0<P(B)\\le 1$，有：</p>$$P(A\\mid B)=\\frac{P(AB)}{P(B)}=\\frac{P(A)}{P(B)}\\ge P(A)$$ <p>故命题必然成立，判为<b>正确</b>。</p>",
+      "explanation_html": "<p>因为 $A\\subset B$，所以 $AB=A$。由条件概率定义及 $0&lt;P(B)\\le 1$，有：</p>$$P(A\\mid B)=\\frac{P(AB)}{P(B)}=\\frac{P(A)}{P(B)}\\ge P(A)$$ <p>故命题必然成立，判为<b>正确</b>。</p>",
       "refs": [
         {
           "kind": "exam",
@@ -19004,7 +19004,7 @@
       "answer_key": null,
       "hint1": "$f(x)=\\frac{1}{2}e^{-|x|}$ 是偶函数，乘以奇函数（如 $x$ 或 $x|x|$）在对称区间上积分为 $0$（先确认绝对可积）。",
       "hint2": "说明不独立时，只需找一对事件（例如 $\\{X<a\\}$ 与 $\\{|X|<a\\}$，$a>0$）破坏乘法公式。",
-      "explanation_html": "<p><strong>解：</strong></p><p>① $f(x)$ 为偶函数且绝对可积，故 $E(X)=\\int_{-\\infty}^{+\\infty}x\\cdot\\frac{1}{2}e^{-|x|}\\,dx=0$。</p><p>$D(X)=E(X^2)-[E(X)]^2=\\int_{-\\infty}^{+\\infty}x^2\\cdot\\frac{1}{2}e^{-|x|}\\,dx=2\\int_0^{+\\infty}x^2\\cdot\\frac{1}{2}e^{-x}\\,dx=\\Gamma(3)=2!=2$。</p><p>② $\\mathrm{Cov}(X,|X|)=E(X|X|)-E(X)E(|X|)=\\int_{-\\infty}^{+\\infty}x|x|\\cdot\\frac{1}{2}e^{-|x|}\\,dx - 0 = 0$（被积函数为奇函数且绝对可积）。</p><p>因此 $\\rho_{X,|X|}=\\frac{\\mathrm{Cov}(X,|X|)}{\\sqrt{D(X)D(|X|)}}=0$，所以 $X$ 与 $|X|$ 不相关。</p><p>③ $X$ 与 $|X|$ 不相互独立。理由：任取常数 $a>0$，事件 $\\{|X|&lt;a\\}\\subset\\{X&lt;a\\}$，且 $0<P(|X|<a)<1$，$0<P(X<a)<1$。于是</p><p>$$P(X&lt;a,|X|&lt;a)=P(|X|&lt;a)>P(X&lt;a)P(|X|&lt;a)$$</p><p>故 $X$ 与 $|X|$ 不相互独立。</p>",
+      "explanation_html": "<p><strong>解：</strong></p><p>① $f(x)$ 为偶函数且绝对可积，故 $E(X)=\\int_{-\\infty}^{+\\infty}x\\cdot\\frac{1}{2}e^{-|x|}\\,dx=0$。</p><p>$D(X)=E(X^2)-[E(X)]^2=\\int_{-\\infty}^{+\\infty}x^2\\cdot\\frac{1}{2}e^{-|x|}\\,dx=2\\int_0^{+\\infty}x^2\\cdot\\frac{1}{2}e^{-x}\\,dx=\\Gamma(3)=2!=2$。</p><p>② $\\mathrm{Cov}(X,|X|)=E(X|X|)-E(X)E(|X|)=\\int_{-\\infty}^{+\\infty}x|x|\\cdot\\frac{1}{2}e^{-|x|}\\,dx - 0 = 0$（被积函数为奇函数且绝对可积）。</p><p>因此 $\\rho_{X,|X|}=\\frac{\\mathrm{Cov}(X,|X|)}{\\sqrt{D(X)D(|X|)}}=0$，所以 $X$ 与 $|X|$ 不相关。</p><p>③ $X$ 与 $|X|$ 不相互独立。理由：任取常数 $a>0$，事件 $\\{|X|&lt;a\\}\\subset\\{X&lt;a\\}$，且 $0&lt;P(|X|&lt;a)&lt;1$，$0&lt;P(X&lt;a)&lt;1$。于是</p><p>$$P(X&lt;a,|X|&lt;a)=P(|X|&lt;a)>P(X&lt;a)P(|X|&lt;a)$$</p><p>故 $X$ 与 $|X|$ 不相互独立。</p>",
       "refs": [
         {
           "type": "exam_pdf",
@@ -21725,7 +21725,7 @@
       "cluster_id": "C07_mom_mle_1p",
       "cluster_label": "单参数矩估计与最大似然估计",
       "needs_table": false,
-      "stem_html": "<p>设 $X_1,\\dots,X_n$ 是总体 $X$ 的一个简单样本，$X$ 的分布律为 $$P(X=k)=p(1-p)^{k-1}, \\quad k=1,2,\\cdots,$$ 其中 $0<p<1$ 是未知参数。</p><p>（1）（+5 分）确定参数 $p$ 的矩估计；</p><p>（2）（+5 分）确定参数 $p$ 的最大似然估计。</p>",
+      "stem_html": "<p>设 $X_1,\\dots,X_n$ 是总体 $X$ 的一个简单样本，$X$ 的分布律为 $$P(X=k)=p(1-p)^{k-1}, \\quad k=1,2,\\cdots,$$ 其中 $0&lt;p&lt;1$ 是未知参数。</p><p>（1）（+5 分）确定参数 $p$ 的矩估计；</p><p>（2）（+5 分）确定参数 $p$ 的最大似然估计。</p>",
       "options": [],
       "blanks": [],
       "rubric_steps": [
@@ -22516,7 +22516,7 @@
       "answer_key": "D",
       "hint1": "注意 $P(A)+P(B)=1$ 并不意味着 $A$ 与 $B$ 互不相容！",
       "hint2": "若 $A,B$ 独立，则 $P(AB)=0.24\\ne 0$，且 $A$ 与 $B$ 无包含关系，可同时否定 A、B、C。",
-      "explanation_html": "<p>仅由 $P(A)=0.6, P(B)=0.4$ 无法判断 $A$ 与 $B$ 的交集情况：例如令 $A,B$ 相互独立，则 $P(AB)=0.24\\ne 0$，此时 B、C 不成立，且 $P(AB)<P(B)$ 说明 $A\\not\\supset B$，A 也不成立。故选 <strong>D</strong>。</p>",
+      "explanation_html": "<p>仅由 $P(A)=0.6, P(B)=0.4$ 无法判断 $A$ 与 $B$ 的交集情况：例如令 $A,B$ 相互独立，则 $P(AB)=0.24\\ne 0$，此时 B、C 不成立，且 $P(AB)&lt;P(B)$ 说明 $A\\not\\supset B$，A 也不成立。故选 <strong>D</strong>。</p>",
       "refs": {
         "exam_page": 2,
         "textbook_pages": [

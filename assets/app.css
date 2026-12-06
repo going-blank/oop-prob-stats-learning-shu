@@ -1,5 +1,5 @@
 /* ==========================================================================
-   C++ OOP Study Workspace — Classic Swiss + Word-Inspired Study Palettes
+   ProbStat Study Workspace — Classic Swiss + Word-Inspired Study Palettes
    5 reading palettes (Classic Swiss Red / Word White / Sage Green / Soft Ivory / Slate Dark),
    clean 1px hairlines, tabular numerals, 48px topbar, zero external fonts/CDNs.
    ========================================================================== */
@@ -25,6 +25,10 @@ html[data-theme="paper"] {
   --bad-soft: #FCE8E8;
   --code-bg: #F3F3EE;
   --code-border: #D5D5CC;
+  --bg-soft: var(--surface-2);
+  --ink-muted: var(--muted);
+  --line: var(--border);
+  --line-soft: var(--border);
   --radius: 4px;
   --base-fs: 15.5px;
   --sidebar-w: 212px;
@@ -1005,14 +1009,22 @@ html[data-theme="paper"] .brand-mark { background: var(--bg); color: var(--ink);
 .chip-rail {
   display: flex;
   flex-wrap: nowrap;
+  align-items: center;
   gap: 6px;
   overflow-x: auto;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
   scroll-snap-type: x proximity;
-  padding-bottom: 2px;
+  padding: 0 2px 2px;
 }
 .chip-rail::-webkit-scrollbar { display: none; }
+
+@media (min-width: 900px) {
+  .chip-rail {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}
 
 .chip-btn {
   display: inline-flex;
@@ -1116,6 +1128,13 @@ html[data-theme="paper"] .brand-mark { background: var(--bg); color: var(--ink);
   padding-bottom: 2px;
 }
 .stage-rail::-webkit-scrollbar { display: none; }
+
+@media (min-width: 900px) {
+  .stage-rail {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}
 
 .stage-pill {
   display: inline-flex;
@@ -1657,7 +1676,7 @@ html[data-theme="paper"] .brand-mark { background: var(--bg); color: var(--ink);
 /* Fill-in-the-blank Per-Blank Input Grid */
 .blank-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   gap: 8px;
   margin-bottom: 10px;
 }
@@ -3536,7 +3555,7 @@ button.lesson-status-pill:hover { border-color: var(--border-strong); color: var
 .prob-formula-title {
   font-size: 11.5px;
   font-weight: 600;
-  color: var(--ink-muted);
+  color: var(--muted);
   margin-bottom: 4px;
   letter-spacing: 0.02em;
 }
@@ -3544,7 +3563,7 @@ button.lesson-status-pill:hover { border-color: var(--border-strong); color: var
 .stat-table-wrap {
   overflow-x: auto;
   max-width: 100%;
-  border: 1px solid var(--line);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
   margin: 8px 0;
   -webkit-overflow-scrolling: touch;
@@ -3557,13 +3576,13 @@ button.lesson-status-pill:hover { border-color: var(--border-strong); color: var
 }
 .stat-table th, .stat-table td {
   padding: 5px 8px;
-  border-bottom: 1px solid var(--line-soft);
-  border-right: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
   text-align: center;
   white-space: nowrap;
 }
 .stat-table th {
-  background: var(--bg-soft);
+  background: var(--surface-2);
   font-weight: 600;
   color: var(--ink);
   position: sticky;
@@ -3589,8 +3608,8 @@ button.lesson-status-pill:hover { border-color: var(--border-strong); color: var
   flex-direction: column;
   gap: 4px;
   padding: 8px 10px;
-  background: var(--bg-soft);
-  border: 1px solid var(--line-soft);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
   font-size: 12.5px;
 }
@@ -3608,7 +3627,7 @@ button.lesson-status-pill:hover { border-color: var(--border-strong); color: var
 .viz-svg-box {
   width: 100%;
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 8px;
   overflow-x: auto;
@@ -3622,8 +3641,8 @@ button.lesson-status-pill:hover { border-color: var(--border-strong); color: var
 .viz-readout {
   margin-top: 10px;
   padding: 10px 12px;
-  background: var(--bg-soft);
-  border: 1px solid var(--line);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
   font-size: 13px;
   line-height: 1.65;
@@ -3640,8 +3659,8 @@ button.lesson-status-pill:hover { border-color: var(--border-strong); color: var
   align-items: flex-start;
   gap: 8px;
   padding: 8px 10px;
-  background: var(--bg-soft);
-  border: 1px solid var(--line-soft);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
   cursor: pointer;
   font-size: 13px;
@@ -3674,7 +3693,7 @@ button.lesson-status-pill:hover { border-color: var(--border-strong); color: var
   gap: 8px;
   padding: 8px 10px;
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
   margin: 8px 0;
   font-size: 13px;
@@ -3686,7 +3705,7 @@ button.lesson-status-pill:hover { border-color: var(--border-strong); color: var
 }
 .blank-eval-hint {
   font-size: 11.5px;
-  color: var(--ink-muted);
+  color: var(--muted);
   margin-top: 3px;
 }
 .official-badge {

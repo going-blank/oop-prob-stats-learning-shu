@@ -2093,7 +2093,7 @@ function renderSubjectiveWorkspace(q, rec, showAns) {
           <div class="blank-item-row">
             <span class="blank-num">${escHtml(b.label)}</span>
             <input type="text" class="blank-input" data-blank-qid="${escHtml(qid)}" data-blank-idx="${idx}"
-              value="${escHtml(val)}" placeholder="支持分数(3/8)、小数(0.375)或表达式(1-e^(-2))..." autocomplete="off" spellcheck="false">
+              value="${escHtml(val)}" placeholder="如 3/8、0.375 或 1-e^(-2)" autocomplete="off" spellcheck="false">
           </div>
           ${checked ? `<div class="blank-ref">${res.status === 'ok' ? '✓ 数值/表达式匹配' : `标答：${renderInlineMd(b.display)}`}</div>${evalHint}` : ''}
         </div>`;
@@ -2526,6 +2526,7 @@ function renderQuizListOnly() {
   host.querySelectorAll('[data-viz-mount]').forEach((el) => {
     mountVisualizer(el, el.dataset.vizId);
   });
+  renderMathIn(host);
 }
 
 function syncQuizFilterControls() {
@@ -2552,7 +2553,6 @@ function syncQuizFilterControls() {
     btn.classList.toggle('active', btn.dataset.studyMode === app.ui.quizStudyMode);
   });
   renderActiveFilterPills();
-  renderMathIn(host);
 }
 
 function renderQuiz() {
