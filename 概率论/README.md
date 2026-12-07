@@ -2,6 +2,11 @@
 
 面向上海大学（SHU）《概率论与数理统计 A》（浙大第五版，仅前 8 章及附表 1–6）期末冲刺打造的离线三端 Web 学习系统，与《面向对象》（端口 `8765`）同源架构、独立运行于端口 **`8766`**，支持 **PC（Windows） / 小米 Pad 7 / 小米 17 Max（Termux）** 零冲突双向进度同步。
 
+> **AI 与开发者必读（公用规范提示）**：本项目与《面向对象》同处于 `大二下期末考试/同步内容/` 多科同步目录下。为避免被 DriveSync 同步，全项目**统一的说明与协作规范文档**存放在上两级目录 `大二下期末考试/` 中（若当前工作区仅打开了 `同步内容/`，请务必主动读取）：
+> - [../../GEMINI.md](../../GEMINI.md)：**全项目 AI 协作规范与防踩坑手册**（修改代码、`.sh` 脚本、端口或增删文件前必读，含单文件 ≤ 8.5 MiB、零 `.git/` / `__pycache__/`、纯 LF 行尾及 Termux 规范）。
+> - [../../README.md](../../README.md)：**多科三端离线学习与同步总导航**（含全科目端口、启动入口与 `localStorage` 前缀隔离总表）。
+> - 架构与底层协议细节（如 `.parts/` 8 MiB 分片规范）可参阅 [../../总迁徙与多科同步执行指南.md](../../总迁徙与多科同步执行指南.md)；本科目完整工程规范见 [概率论学习系统全量建设说明书.md](概率论学习系统全量建设说明书.md)。
+
 ---
 
 ## 核心特性
@@ -28,16 +33,18 @@ python server.py --host 127.0.0.1 --port 8766 --device pc
 浏览器打开 `http://127.0.0.1:8766/`（可与 `http://127.0.0.1:8765/` 面向对象同时运行）。如需平板远程 HTTPS 预览，双击 `start_preview_tunnel.bat`。
 
 ### Android 平板 / 手机（Termux）
-在 DriveSync 同步完 `大二下期末考试/同步内容` 后，在 Termux 运行顶层初始化脚本：
+在 DriveSync 同步完 `大二下期末考试/同步内容` 后，在 Termux 运行顶层初始化命令（免输中文，兼容任意目录深度）：
 ```bash
-bash /sdcard/Documents/*/*/setup_termux.sh
+ls /sdcard/Documents
+f=$(find /sdcard -maxdepth 4 -name 'setup_termux.sh' 2>/dev/null | head -n 1); echo "Found: ${f:-none}"; [ -n "$f" ] && bash "$f"
 ```
-点击桌面 Termux:Widget 的 **`概率论学习.sh`**（或运行 `prob-start`）即可自动保活启动并打开 `http://127.0.0.1:8766/`。
+回桌面刷新 **Termux:Widget** 并点击 **`概率论学习.sh`**（或运行 `prob-start`）即可自动保活启动并打开 `http://127.0.0.1:8766/`（小米澎湃 OS 需开启 Termux 省电策略「无限制」、多任务锁定、所有文件访问权限与「后台弹出界面」）。
 
 ---
 
 ## 更新日志
 
+- **2026-12-07（v1.2.2 双科同步加固 Termux 启动链路与项目规范）**：与《面向对象》同步升级 `start_termux.sh`、`termux_setup.sh` 及 `server.py` `/api/ping`（新增 `course`/`root`/`pid` 身份校验）：采用 Termux 原生 Bash Shebang 与 `PREFIX`/`PATH` 兜底、改用 `http.client` 直连探活绕过 VPN/Clash 代理干扰、改用纯 Python `/proc` 按端口精准 `SIGTERM`→`SIGKILL` 清理（零 `procps`/`pkill` 依赖）、改用独立会话脱离 PTY 拉起后台服务，并补全 `am start --user 0` 与失败日志回显。
 - **2026-12-07（v1.2.1 修复安卓端「问 Gemini」误跳 Google Play 商店）**：移除 `assets/ask_ai.js` 中无回退地址的 `package=com.google.android.apps.bard` Android `intent://` 跳转，全端统一改为独立复用标签页打开标准 `https://gemini.google.com/app`（含弹窗拦截兜底打开），彻底解决已安装 Gemini 仍跳 Play 商店的问题，并同步更新设置页提示文案。
 - **2026-12-06（v1.2 浏览器端到端体检与渲染修复）**：修复「习题练习」列表模式未触发 KaTeX 渲染及切换背题/筛选时报 `host is not defined` 的问题；补齐 5 套主题缺失的 CSS 变量（`--bg-soft` / `--ink-muted` / `--line` / `--line-soft`）并修复交互图解 01/03 树状图黑块、隐形坐标轴及 `P(B3)` 文字重叠，为图解 04 补全双轴刻度与图例，修复图解 05 原始 Markdown 粗体泄漏；修复桌面端阶段栏与图解栏横向静默裁剪及填空输入框占位符截断；全量转义题库、闪卡与套路模板中残余的 20 处 HTML 公式内裸 `<p`/`<P`（防止 `<p>` 吞标签）；全部 13 项自动化门禁与内置浏览器复检通过。
 - **2026-12-06（v1.1 全面审计与体验加固）**：完成全量题库与前端深度排查修复——规范化 79 空数学填空 Schema 与 178 条计算/证明大题分步踩分点，修复 17 处 KaTeX 公式 HTML 实体转义问题；改造刷题筛选芯片为「近5年核心卷 / 官方答案」并彻底清零 OOP/C++ 残留文案与死状态，防御性加固填空判题与踩分点解析；修复同步教材附表区（P.236–246）非书签页码非线性偏移（`+158`）；通过 13 项全自动门禁与真实浏览器端到端验收。

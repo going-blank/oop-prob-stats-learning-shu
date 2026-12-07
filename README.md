@@ -42,11 +42,12 @@ python server.py --host 127.0.0.1 --port 8766 --device pc
 ### 2. Android 平板 / 手机（Termux + DriveSync）
 
 1. 使用 DriveSync 将运行目录双向同步至设备本地（**注意**：设备同步区仅存放运行文件，**严禁**放入 `.git/` 目录，详见 [GEMINI.md](GEMINI.md)）。
-2. 在 Termux 中运行顶层一键初始化脚本（自动扫描所有科目并生成 Termux:Widget 桌面图标与快捷命令）：
+2. 在 Termux 中运行顶层一键初始化命令（免输中文、兼容任意目录深度，自动扫描所有科目并生成带 Termux 原生 Bash Shebang 与 `PATH` 兜底的 Termux:Widget 桌面图标与快捷命令；升级启动脚本后请重跑一次刷新 `$HOME/.shortcuts/`）：
    ```bash
+   ls /sdcard/Documents
    f=$(find /sdcard -maxdepth 4 -name 'setup_termux.sh' 2>/dev/null | head -n 1); echo "Found: ${f:-none}"; [ -n "$f" ] && bash "$f"
    ```
-3. 回到桌面刷新 **Termux:Widget**，点击对应图标即可一键启动并自动保活：
+3. 回到桌面刷新 **Termux:Widget**（小米澎湃 OS 请开启省电策略「无限制」、多任务锁定、「所有文件访问权限」与「后台弹出界面」），点击对应图标即可一键启动并自动保活：
    - `面向对象学习.sh`（或命令 `oo-start`）→ `http://127.0.0.1:8765/`
    - `概率论学习.sh`（或命令 `prob-start`）→ `http://127.0.0.1:8766/`
 
@@ -81,6 +82,11 @@ oop-prob-stats-learning-shu/
 
 ## 四、更新日志
 
+- **2026-12-07（双科同步加固 Termux 启动链路、解决更新后点击「面向对象」打不开并完善项目规范文档）**：
+  - 全部 5 份 Termux 源码脚本（`setup_termux.sh`、双科 `start_termux.sh` 与 `termux_setup.sh`）统一采用 Termux 原生 Bash Shebang（`#!/data/data/com.termux/files/usr/bin/bash`），并在脚本与生成的快捷方式中显式兜底 `PREFIX` 与 `PATH`，消除 `Termux:Widget` 非登录环境 `code 127` 或找不到命令的隐患；
+  - 双科 `server.py` `/api/ping` 补充 `course`、`root`、`pid` 身份字段（《面向对象》`/api/info` 补齐 `course: "oop"`）；`start_termux.sh` 探活改用 `http.client.HTTPConnection` 直连 `127.0.0.1`（彻底绕过 VPN/Clash 代理干扰）并校验工作目录，彻底杜绝旧目录服务占端口误判；
+  - 僵死进程清理改为纯 Python 扫描 `/api/ping` + 新旧 PID 文件 + `/proc/[0-9]*/cmdline` 按端口精准 `SIGTERM` → `SIGKILL`（摆脱 `procps`/`pkill` 缺失及 Toybox 正则不兼容问题）；后台启动升级为 `start_new_session=True` + `stdin=DEVNULL` 脱离 PTY 会话，新增进程早退快速失败、日志尾部回显与 `am start --user 0` 浏览器唤起兜底；
+  - 全面补齐 `GEMINI.md`（新增 §2.5 Termux 五项启动可靠性规范、§2.6 自动化验收门禁清单与扩展排障表），并统一修正各文档中过时的 `#!/usr/bin/env bash` 与脆弱 `*/*` 通配符命令，新增 `verify_termux_scripts.py` 自动化测试套件。
 - **2026-12-07（双科同步修复安卓端「问 Gemini」误跳 Google Play 商店）**：
   - 修复《面向对象》与《概率论》两科 `assets/ask_ai.js` 在安卓 Chrome 点击「问 Gemini / 前往 ↗」时错误跳转 Google Play 商店的问题：移除硬编码 `package=com.google.android.apps.bard` 且缺少 `S.browser_fallback_url` 的 `intent://` 跳转，统一改为独立复用标签页打开标准 `https://gemini.google.com/app`（并增加弹窗拦截时的 `<a>` 兜底打开逻辑），在开启系统 App Links 时平滑切入 Gemini App、未开启时直接打开网页版且不覆盖学习页；同步更新两科同步设置页提示文案与单元测试用例。
 - **2026-12-06（仓库更名为 `oop-prob-stats-learning-shu` 并升级为双科统一仓库）**：

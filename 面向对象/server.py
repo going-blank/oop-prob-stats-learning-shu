@@ -751,6 +751,9 @@ class ObjectOrientHandler(http.server.BaseHTTPRequestHandler):
                 200,
                 {
                     "ok": True,
+                    "course": "oop",
+                    "root": str(ROOT_DIR),
+                    "pid": os.getpid(),
                     "ts": int(time.time() * 1000),
                     "device": self.default_device_id,
                 },
@@ -766,6 +769,7 @@ class ObjectOrientHandler(http.server.BaseHTTPRequestHandler):
                 {
                     "ok": True,
                     "mode": "server",
+                    "course": "oop",
                     "defaultDeviceId": self.default_device_id,
                     "devices": devices,
                     "cppRunner": bool(compiler_exe),

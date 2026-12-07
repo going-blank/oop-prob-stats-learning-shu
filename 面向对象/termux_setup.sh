@@ -1,5 +1,8 @@
-#!/usr/bin/env bash
+#!/data/data/com.termux/files/usr/bin/bash
 set -euo pipefail
+
+export PREFIX="${PREFIX:-/data/data/com.termux/files/usr}"
+export PATH="${PREFIX}/bin:/system/bin:/system/xbin:${PATH:-}"
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 APP_TAG="面向对象"
@@ -8,7 +11,7 @@ BIN_ALIAS="oo-start"
 
 detect_device() {
   if [ -n "${1:-}" ]; then printf '%s' "$1"; return; fi
-  if [ -n "${OO_DEVICE_ID:-}" ]; then printf '%s' "$OO_DEVICE_ID"; return; fi
+  if [ -n "${OO_DEVICE_ID:-}" ]; then printf '%s' "${OO_DEVICE_ID}"; return; fi
   if [ -n "${EXAM_DEVICE_ID:-}" ]; then printf '%s' "$EXAM_DEVICE_ID"; return; fi
   local model lowered
   model="$(getprop ro.product.model 2>/dev/null || true)"
@@ -48,10 +51,12 @@ chmod +x "$SCRIPT_DIR/start_termux.sh" 2>/dev/null || true
 
 echo "[4/4] 生成桌面快捷方式与命令行入口..."
 mkdir -p "$HOME/.shortcuts" "$HOME/bin"
-BASH_BIN="$(command -v bash || printf '%s' "${PREFIX:-/data/data/com.termux/files/usr}/bin/bash")"
+BASH_BIN="$(command -v bash || printf '%s' "${PREFIX}/bin/bash")"
 
 cat > "$HOME/.shortcuts/$SHORTCUT_NAME" <<EOF
 #!${BASH_BIN}
+export PREFIX="\${PREFIX:-/data/data/com.termux/files/usr}"
+export PATH="\${PREFIX}/bin:/system/bin:/system/xbin:\${PATH:-}"
 export EXAM_DEVICE_ID="$DEV_ID"
 export OO_DEVICE_ID="$DEV_ID"
 exec "${BASH_BIN}" "$SCRIPT_DIR/start_termux.sh"
@@ -60,6 +65,8 @@ chmod +x "$HOME/.shortcuts/$SHORTCUT_NAME"
 
 cat > "$HOME/bin/$BIN_ALIAS" <<EOF
 #!${BASH_BIN}
+export PREFIX="\${PREFIX:-/data/data/com.termux/files/usr}"
+export PATH="\${PREFIX}/bin:/system/bin:/system/xbin:\${PATH:-}"
 export EXAM_DEVICE_ID="$DEV_ID"
 export OO_DEVICE_ID="$DEV_ID"
 exec "${BASH_BIN}" "$SCRIPT_DIR/start_termux.sh" "\$@"
@@ -70,3 +77,4 @@ if command -v termux-fix-shebang >/dev/null 2>&1; then
 fi
 
 echo "初始化完成！图标: ~/.shortcuts/$SHORTCUT_NAME | 命令: ~/bin/$BIN_ALIAS"
+echo "提示: 小米澎湃 OS 请确认已开启 Termux 的「省电策略: 无限制」「多任务锁定」「所有文件访问权限」与「后台弹出界面」。"

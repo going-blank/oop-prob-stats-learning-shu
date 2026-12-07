@@ -2,6 +2,11 @@
 
 面向上海大学（SHU）《面向对象程序设计（C++）》期末复习打造的零基础通关与三端同步刷题系统，支持 **PC（Windows） / 平板（Pad） / 手机（Termux）** 本地零依赖运行与进度同步。
 
+> **AI 与开发者必读（公用规范提示）**：本项目（端口 `8765`）与《概率论》（端口 `8766`）同处于 `大二下期末考试/同步内容/` 多科同步目录下。为避免被 DriveSync 同步，全项目**统一的说明与协作规范文档**存放在上两级目录 `大二下期末考试/` 中（若当前工作区仅打开了 `同步内容/`，请务必主动读取）：
+> - [../../GEMINI.md](../../GEMINI.md)：**全项目 AI 协作规范与防踩坑手册**（修改代码、`.sh` 脚本、端口或增删文件前必读，含单文件 ≤ 8.5 MiB、零 `.git/` / `__pycache__/`、纯 LF 行尾及 Termux 规范）。
+> - [../../README.md](../../README.md)：**多科三端离线学习与同步总导航**（含全科目端口、启动入口与 `localStorage` 前缀隔离总表）。
+> - 架构与底层协议细节（如 `.parts/` 8 MiB 分片规范）可参阅 [../../总迁徙与多科同步执行指南.md](../../总迁徙与多科同步执行指南.md)；本科目三端同步实操见 [三端同步与使用指南.md](三端同步与使用指南.md)。
+
 ## 核心功能
 
 - **一级可折叠侧栏与平板分屏推拉布局**：
@@ -38,11 +43,12 @@ python server.py --host 127.0.0.1 --port 8765
 启动后浏览器访问 `http://127.0.0.1:8765/`（若本机已安装 `g++`，自动开启在线 C++ 实测运行功能）。
 
 ### Android 平板 / 手机（Termux）
-在 `大二下期末考试\同步内容` 同步到平板/手机后，首次运行顶层一键初始化脚本：
+在 `大二下期末考试\同步内容` 同步到平板/手机后，首次运行或升级启动脚本后运行顶层一键初始化命令（免输中文，兼容任意目录深度）：
 ```bash
-bash /sdcard/Documents/*/*/setup_termux.sh
+ls /sdcard/Documents
+f=$(find /sdcard -maxdepth 4 -name 'setup_termux.sh' 2>/dev/null | head -n 1); echo "Found: ${f:-none}"; [ -n "$f" ] && bash "$f"
 ```
-然后点击桌面 Termux:Widget 中的 **`面向对象学习.sh`**（或运行 `bash start_termux.sh`），浏览器打开 `http://127.0.0.1:8765/` 即可使用。
+然后回桌面刷新 **Termux:Widget** 并点击 **`面向对象学习.sh`**（或运行 `oo-start`），浏览器打开 `http://127.0.0.1:8765/` 即可使用（小米澎湃 OS 需开启 Termux 省电策略「无限制」、多任务锁定、所有文件访问权限与「后台弹出界面」）。
 
 ## 目录结构
 
@@ -76,6 +82,13 @@ bash /sdcard/Documents/*/*/setup_termux.sh
 > **说明**：`同步内容/面向对象/` 严格遵循全文件 ≤ 8.5 MiB 且零 `.git/` 规范，大体积教材与扫描真题已拆分为 `.parts/` 8 MiB 分片，由 `server.py` 透明流式拼接（前端零改动）；Git 裸仓与 bundle 备份统一存放于 `本地资料/00_版本控制_Git/`。
 
 ## 更新日志
+
+- **2026-12-07（加固 Termux 启动链路、解决更新后点击「面向对象」打不开并补全项目规范文档）**：
+  - 全部 Termux 脚本（`setup_termux.sh`、`start_termux.sh`、`termux_setup.sh`）改用 Termux 原生 Bash Shebang（`#!/data/data/com.termux/files/usr/bin/bash`），并在脚本与生成的快捷方式中显式兜底 `PREFIX` 与 `PATH`，彻底根除 Termux:Widget 非登录 Shell 缺少 `termux-exec` 或 `PATH` 导致的 `code 127` / 找不到命令问题；
+  - `server.py` 的 `/api/ping` 新增 `course`、`root`、`pid` 身份字段（`/api/info` 同步补齐 `course: "oop"`），`start_termux.sh` 探活改用 `http.client.HTTPConnection` 直连 `127.0.0.1`（彻底绕过 VPN/Clash 系统代理干扰）并核验目录一致，自动替换旧目录残留进程；
+  - 僵死进程清理移除对 Termux 未必安装/兼容的 `pkill -f` 扩展正则的强依赖，改为纯 Python 扫描 `/api/ping` + 新旧 PID 文件（兼容旧 `oo_server_8765.pid`）+ `/proc/[0-9]*/cmdline` 按端口精准 `SIGTERM` → `SIGKILL`；
+  - 后台启动由裸 `nohup ... &` 升级为 `subprocess.Popen(..., start_new_session=True, stdin=DEVNULL)` 彻底脱离 PTY 会话，补齐启动失败日志尾部回显与 `am start --user 0` 浏览器唤起兜底；
+  - 同步补齐 `GEMINI.md`、`三端同步与使用指南.md` 与 `README.md` 中的 Termux 工程规范、澎湃 OS 3 步权限清单与排障指引。
 
 - **2026-12-07（修复安卓端「问 Gemini」误跳 Google Play 商店）**：
   - 移除 `assets/ask_ai.js` 中硬编码 `package=com.google.android.apps.bard` 且无 `S.browser_fallback_url` 的 Android `intent://` 跳转（该包为轻量壳入口，不响应 `https://gemini.google.com/app` 的 `BROWSABLE` `ACTION_VIEW`，导致 Chrome 即使在已安装 Gemini 时也固定回退至 Play 商店）；

@@ -1,5 +1,8 @@
-#!/usr/bin/env bash
+#!/data/data/com.termux/files/usr/bin/bash
 set -euo pipefail
+
+export PREFIX="${PREFIX:-/data/data/com.termux/files/usr}"
+export PATH="${PREFIX}/bin:/system/bin:/system/xbin:${PATH:-}"
 
 SYNC_ROOT="$(cd "$(dirname "$0")" && pwd)"
 
@@ -46,14 +49,17 @@ else
   echo "[2/4] Python 已就绪: $(command -v python3 || command -v python)"
 fi
 
-# [3/4] 精准清理旧版/失效快捷方式（绝不误删用户无关脚本）
+# [3/4] 精准清理旧版/失效快捷方式（覆盖 ~/.shortcuts、~/.shortcuts/tasks 与 ~/bin，绝不误删用户无关脚本）
 mkdir -p "$HOME/.shortcuts" "$HOME/bin"
 echo "[3/4] 清理指向旧目录或已失效的快捷方式..."
-for f in "$HOME/.shortcuts"/*.sh "$HOME/bin"/*-start; do
+for f in "$HOME/.shortcuts"/*.sh "$HOME/.shortcuts/tasks"/*.sh "$HOME/bin"/*-start; do
   [ -f "$f" ] || continue
   if grep -q "start_termux\.sh" "$f" 2>/dev/null; then
     target="$(grep -oE '"[^"]*start_termux\.sh"' "$f" | head -n 1 | tr -d '"' || true)"
-    if [ -z "$target" ] || [ ! -f "$target" ] || printf '%s' "$target" | grep -q "ExaminationFinal"; then
+    if [ -z "$target" ]; then
+      target="$(grep -oE '[^[:space:]"]+start_termux\.sh' "$f" | head -n 1 || true)"
+    fi
+    if [ -z "$target" ] || [ ! -f "$target" ] || printf '%s' "$target" | grep -q "ExaminationFinal" || [ "${target#"$SYNC_ROOT"/}" = "$target" ]; then
       echo "  - 移除失效旧入口: $f -> ${target:-unknown}"
       rm -f "$f"
     fi
@@ -62,7 +68,7 @@ done
 
 # [4/4] 自动扫描所有含 start_termux.sh 的科目子目录并批量注册
 echo "[4/4] 扫描科目并生成桌面小部件与命令入口..."
-BASH_BIN="$(command -v bash || printf '%s' "${PREFIX:-/data/data/com.termux/files/usr}/bin/bash")"
+BASH_BIN="$(command -v bash || printf '%s' "${PREFIX}/bin/bash")"
 FOUND_COUNT=0
 
 read_var() {
@@ -106,6 +112,8 @@ for subj_dir in "$SYNC_ROOT"/*; do
 
   cat > "$HOME/.shortcuts/$shortcut_name" <<EOF
 #!${BASH_BIN}
+export PREFIX="\${PREFIX:-/data/data/com.termux/files/usr}"
+export PATH="\${PREFIX}/bin:/system/bin:/system/xbin:\${PATH:-}"
 export EXAM_DEVICE_ID="$DEV_ID"
 ${subj_env_line}
 exec "${BASH_BIN}" "$start_sh"
@@ -114,6 +122,8 @@ EOF
 
   cat > "$HOME/bin/$bin_alias" <<EOF
 #!${BASH_BIN}
+export PREFIX="\${PREFIX:-/data/data/com.termux/files/usr}"
+export PATH="\${PREFIX}/bin:/system/bin:/system/xbin:\${PATH:-}"
 export EXAM_DEVICE_ID="$DEV_ID"
 ${subj_env_line}
 exec "${BASH_BIN}" "$start_sh" "\$@"
@@ -136,13 +146,14 @@ if command -v termux-fix-shebang >/dev/null 2>&1; then
 fi
 
 echo ""
-echo "初始化完成！共注册 $FOUND_COUNT 个科目。"
-echo "1. 回到桌面刷新 Termux:Widget 小部件，即可一键点击各科图标启动（支持多科同时后台运行）。"
-echo "2. 未来新增科目后，只需再次执行本脚本即可自动识别注册。"
+echo "初始化完成！共注册 $FOUND_COUNT 个科目 (Shebang: #!${BASH_BIN})。"
+echo "1. 回到桌面刷新 Termux:Widget 小部件（若仍点不开，长按删除旧小部件重新添加一次）。"
+echo "2. 未来新增科目或升级启动脚本后，只需再次执行本脚本即可自动同步更新快捷方式。"
 echo ""
 echo "=========================================="
-echo " 【小米澎湃 OS 后台保活必做检查】"
+echo " 【小米澎湃 OS 后台保活与权限必做 3 步】"
 echo "=========================================="
-echo " 1. 设置 -> 应用设置 -> 应用管理 -> Termux -> 省电策略 -> 选择「无限制」"
+echo " 1. 设置 -> 应用管理 -> Termux -> 省电策略 -> 选择「无限制」"
 echo " 2. 多任务界面长按/下拉 Termux 卡片 -> 点击「锁定」"
+echo " 3. 设置 -> 应用管理 -> Termux -> 权限管理 -> 开启「所有文件访问权限」与「后台弹出界面」"
 echo "=========================================="
