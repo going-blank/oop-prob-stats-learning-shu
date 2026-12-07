@@ -4032,7 +4032,7 @@ function renderSync() {
   const askPrefs = getAskAiPrefs(app.deviceId);
   const askActive = isAskAiActiveOnDevice(askPrefs, app.deviceId);
   const askJumpHint = isAndroidDevice()
-    ? '复制后直接切至 Gemini App（不弹白屏空标签）；若未安装 App 则保留剪贴板内容。'
+    ? '复制后在独立标签页打开 Gemini（如系统开启「打开支持的链接」将自动切入 Gemini App，不再误跳 Play 商店）；分屏使用建议选「仅复制」。'
     : '复制后复用单个 Gemini 网页标签页，避免重复弹出空白页。';
   const askModeHint = askPrefs.action === 'copy'
     ? '点击后立即复制带上下文的提问，不跳转不白屏，适合平板分屏直接粘贴到右侧 Gemini。'

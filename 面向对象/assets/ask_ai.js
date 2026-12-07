@@ -2,11 +2,13 @@ const STORAGE_ASK_AI_KEY = 'oo_ask_ai_prefs_v2';
 const LEGACY_ASK_AI_KEY = 'oo_ask_ai_prefs_v1';
 
 const GEMINI_WEB_URL = 'https://gemini.google.com/app';
-// Direct Android package intent without target="_blank" or same-tab fallback URL:
-// Android Chrome hands off directly to the Gemini App without spawning a white blank tab
-// or unloading the current study page.
-const GEMINI_ANDROID_APP_INTENT =
-  'intent://gemini.google.com/app#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.google.android.apps.bard;end';
+const GEMINI_TAB_NAME = 'oo_gemini_tab';
+// Open standard HTTPS URL in a reusable tab across all platforms (including Android).
+// Avoid `intent://...package=com.google.android.apps.bard`: `apps.bard` is a thin launcher
+// shell without a BROWSABLE ACTION_VIEW filter for `https://gemini.google.com/app`, causing
+// Chromium's ExternalNavigationHandler to redirect to Google Play Store (`market://`).
+// Standard HTTPS lets Android App Links hand off to Gemini when enabled, and cleanly opens
+// Gemini Web otherwise without ever hitting Play Store or unloading the current study page.
 
 const MIN_CHARS = 2;
 const MAX_CHARS = 1500;
@@ -273,30 +275,13 @@ async function writeClipboard(text) {
   return fallbackCopyText(text);
 }
 
-function triggerAndroidAppIntentNoFlash() {
-  let leftPage = false;
-  const onVis = () => {
-    if (document.hidden) leftPage = true;
-  };
-  document.addEventListener('visibilitychange', onVis);
-
-  const link = document.createElement('a');
-  link.href = GEMINI_ANDROID_APP_INTENT;
-  link.style.display = 'none';
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-
-  setTimeout(() => {
-    document.removeEventListener('visibilitychange', onVis);
-    if (!leftPage && !document.hidden) {
-      runtime.showToast('已复制提问，可直接切到分屏或 Gemini 粘贴');
-    }
-  }, 900);
-}
-
 function openGeminiReusableTab() {
-  const win = window.open(GEMINI_WEB_URL, 'oo_gemini_tab');
+  let win = null;
+  try {
+    win = window.open(GEMINI_WEB_URL, GEMINI_TAB_NAME);
+  } catch {
+    win = null;
+  }
   if (win) {
     try {
       win.opener = null;
@@ -304,6 +289,21 @@ function openGeminiReusableTab() {
     } catch {
       // ignore cross-origin restrictions
     }
+    return true;
+  }
+
+  try {
+    const link = document.createElement('a');
+    link.href = GEMINI_WEB_URL;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.style.display = 'none';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    return true;
+  } catch {
+    return false;
   }
 }
 
@@ -335,14 +335,16 @@ async function executeAction(mode) {
     return;
   }
 
-  if (isAndroidDevice()) {
-    runtime.showToast(copied ? '已复制提问，正在切换至 Gemini…' : '正在切换至 Gemini…');
-    triggerAndroidAppIntentNoFlash();
-    return;
+  const opened = openGeminiReusableTab();
+  if (opened) {
+    runtime.showToast(
+      copied
+        ? (isAndroidDevice() ? '已复制提问，正在打开 Gemini…' : '已复制提问，已打开 Gemini 标签页')
+        : (isAndroidDevice() ? '正在打开 Gemini…' : '已打开 Gemini 标签页')
+    );
+  } else {
+    runtime.showToast(copied ? '已复制提问，请手动切至 Gemini 粘贴' : '未能打开 Gemini，请手动前往粘贴');
   }
-
-  runtime.showToast(copied ? '已复制提问，已打开 Gemini 标签页' : '已打开 Gemini 标签页');
-  openGeminiReusableTab();
 }
 
 function updateViewportOffset() {

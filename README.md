@@ -81,6 +81,8 @@ oop-prob-stats-learning-shu/
 
 ## 四、更新日志
 
+- **2026-12-07（双科同步修复安卓端「问 Gemini」误跳 Google Play 商店）**：
+  - 修复《面向对象》与《概率论》两科 `assets/ask_ai.js` 在安卓 Chrome 点击「问 Gemini / 前往 ↗」时错误跳转 Google Play 商店的问题：移除硬编码 `package=com.google.android.apps.bard` 且缺少 `S.browser_fallback_url` 的 `intent://` 跳转，统一改为独立复用标签页打开标准 `https://gemini.google.com/app`（并增加弹窗拦截时的 `<a>` 兜底打开逻辑），在开启系统 App Links 时平滑切入 Gemini App、未开启时直接打开网页版且不覆盖学习页；同步更新两科同步设置页提示文案与单元测试用例。
 - **2026-12-06（仓库更名为 `oop-prob-stats-learning-shu` 并升级为双科统一仓库）**：
   - 将原单科仓库 `oop-learning` 正式更名为 `oop-prob-stats-learning-shu`，无损保留《面向对象》全部历史提交，并将《面向对象》源码归位至 `面向对象/` 子目录（同步纳入一级推拉侧栏、5 套学习主题、划词问 Gemini、8 MiB 透明分片流式服务、端口隔离与 Termux 原生 Bash Shebang 修复）。
   - 完整合并《概率论与数理统计》三端离线学习系统（v1.0 → v1.2 全量历史）至 `概率论/` 子目录，包含 345 道双验算真题、离线 KaTeX、6 大交互图解、高精度查表器及最新浏览器端到端渲染修复。
