@@ -35,8 +35,8 @@ python server.py --host 127.0.0.1 --port 8766 --device pc
 ### Android 平板 / 手机（Termux）
 在 DriveSync 同步完 `大二下期末考试/同步内容` 后，在 Termux 运行顶层初始化命令（免输中文，兼容任意目录深度）：
 ```bash
-ls /sdcard/Documents
-f=$(find /sdcard -maxdepth 4 -name 'setup_termux.sh' 2>/dev/null | head -n 1); echo "Found: ${f:-none}"; [ -n "$f" ] && bash "$f"
+ls /storage/emulated/0 >/dev/null 2>&1 || echo "无存储权限: 请先执行 termux-setup-storage 或在系统设置开启所有文件访问权限"
+f=$(find /storage/emulated/0 -maxdepth 6 -name 'setup_termux.sh' 2>/dev/null | head -n 1); echo "Found: ${f:-none}"; [ -n "$f" ] && bash "$f"
 ```
 回桌面刷新 **Termux:Widget** 并点击 **`概率论学习.sh`**（或运行 `prob-start`）即可自动保活启动并打开 `http://127.0.0.1:8766/`（小米澎湃 OS 需开启 Termux 省电策略「无限制」、多任务锁定、所有文件访问权限与「后台弹出界面」）。
 

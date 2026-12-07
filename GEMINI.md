@@ -44,18 +44,17 @@
     ```
   - 若旧设备仍残留旧版 `#!/usr/bin/env bash` 快捷方式，重跑 `setup_termux.sh`（或直接执行 `termux-fix-shebang ~/.shortcuts/*.sh ~/bin/*-start`）即可一次性修复。
 
-### 2.2 避免脆弱的固定层级通配符，先查权限再动态定位
-- **踩过的坑**：在文档或命令中写死 `bash /sdcard/Documents/*/*/setup_termux.sh` 时，在三种情况下都会报同一句 `No such file or directory`，极易误判：
-  1. Termux 无权读取 `/sdcard/Documents`（Bash 通配符展开失败会静默保留字面量 `*/*`，误报文件不存在而非 `Permission denied`）；
-  2. DriveSync 本地文件夹建错层级（多一层或少一层）；
-  3. 电脑端 Google Drive 或设备端 DriveSync 尚未把根目录 `setup_termux.sh` 同步到位。
+### 2.2 避免脆弱的固定层级通配符与 `/sdcard` 软链接陷阱，先查权限再用真实路径定位
+- **踩过的坑**：
+  1. 在文档或命令中写死 `bash /sdcard/Documents/*/*/setup_termux.sh` 时，在三种情况下都会报同一句 `No such file or directory`，极易误判：Termux 无权读取存储（Bash 通配符展开失败会静默保留字面量 `*/*`）、DriveSync 本地文件夹建错层级、或同步尚未到位；
+  2. **Android `/sdcard` 软链接陷阱（2026-12-07 实测踩坑）**：在 Android 中 `/sdcard` 是指向 `/storage/emulated/0` 的符号链接，GNU `find /sdcard -maxdepth 4 ...`（起点路径末尾未带 `/`）默认不穿透起点软链接，会直接跳过整个存储目录并静默返回 `Found: none`；且 `2>/dev/null` 会吞掉无存储权限时的 `Permission denied`。
 - **规范**：
-  - 项目内**所有 README、使用指南与执行手册**给移动端提供初始化命令时，**必须以权限探测 + 有限深度 `find` 作为首选命令**（严禁仅给 `*/*` 固定通配符）：
+  - 项目内**所有 README、使用指南与执行手册**给移动端提供初始化命令时，**严禁写 `*/*` 固定通配符，也严禁写裸 `find /sdcard`**，必须先探测真实路径 `/storage/emulated/0` 权限，再用 `/storage/emulated/0 -maxdepth 6` 动态定位执行：
     ```bash
-    ls /sdcard/Documents
-    f=$(find /sdcard -maxdepth 4 -name 'setup_termux.sh' 2>/dev/null | head -n 1); echo "Found: ${f:-none}"; [ -n "$f" ] && bash "$f"
+    ls /storage/emulated/0 >/dev/null 2>&1 || echo "无存储权限: 请先执行 termux-setup-storage 或在系统设置开启所有文件访问权限"
+    f=$(find /storage/emulated/0 -maxdepth 6 -name 'setup_termux.sh' 2>/dev/null | head -n 1); echo "Found: ${f:-none}"; [ -n "$f" ] && bash "$f"
     ```
-  - **存储权限修复**：若 `ls /sdcard/Documents` 报 `Permission denied`，先执行 `termux-setup-storage` 点允许；小米澎湃 OS 需额外在「设置 → 应用设置 → 应用管理 → Termux → 权限管理」开启**所有文件访问权限**。
+  - **存储权限修复**：若提示无存储权限或 `Permission denied`，先执行 `termux-setup-storage` 点允许；小米澎湃 OS 需额外在「设置 → 应用设置 → 应用管理 → Termux → 权限管理」开启**所有文件访问权限**。
 
 ### 2.3 给交互式 Bash 复制的命令严禁在双引号内放 `!`
 - **踩过的坑**：粘贴 `sed -i "1s|^#!/usr/bin/env bash|..."` 时，交互式 Bash 的历史展开（`histexpand`）会把双引号里的 `!` 当作历史引用，直接报错 `bash: !/usr/bin/env: event not found`。
@@ -103,7 +102,7 @@
 
 | 报错 / 异常现象 | 优先排查步骤 | 一键修复命令 / 动作 |
 | :--- | :--- | :--- |
-| `bash: /sdcard/Documents/*/*/setup_termux.sh: No such file or directory` | 1. 跑 `ls /sdcard/Documents` 看是否 `Permission denied`<br>2. 用 `find` 看真实同步路径 | 授权存储权限，或执行：<br>`f=$(find /sdcard -maxdepth 4 -name 'setup_termux.sh' 2>/dev/null \| head -n 1); echo "Found: ${f:-none}"; [ -n "$f" ] && bash "$f"` |
+| `find /sdcard ...` 返回 `Found: none` 或 `bash: /sdcard/Documents/*/*/setup_termux.sh: No such file or directory` | 1. `/sdcard` 是软链接，裸 `find /sdcard`（无尾斜杠）不会穿透进入存储目录<br>2. 跑 `ls /storage/emulated/0` 看是否无权限<br>3. 检查 DriveSync 是否已同步 `setup_termux.sh` | 授权存储权限，并改用真实路径 `/storage/emulated/0` 执行：<br>`ls /storage/emulated/0 >/dev/null 2>&1 \|\| echo "无存储权限"; f=$(find /storage/emulated/0 -maxdepth 6 -name 'setup_termux.sh' 2>/dev/null \| head -n 1); echo "Found: ${f:-none}"; [ -n "$f" ] && bash "$f"` |
 | `env: '.../.shortcuts/xxx.sh': No such file or directory (code 127)` | 1. 跑 `ls -la ~/.shortcuts/` 看脚本是否已生成<br>2. 跑 `head -n 5 ~/.shortcuts/面向对象学习.sh` 看首行是否为 `#!/usr/bin/env bash` | 重跑 `setup_termux.sh` → 执行 `termux-fix-shebang ~/.shortcuts/*.sh ~/bin/*-start` → 回桌面刷新/删除重建 **Termux:Widget** |
 | 更新后点击「面向对象学习.sh」打不开 / 闪退 / 超时 | 1. 在 Termux 手动执行 `bash ~/.shortcuts/面向对象学习.sh` 看报错与日志尾部<br>2. 检查是否仍是旧快捷方式、旧目录进程占 8765 端口或代理干扰探活 | 先确认 DriveSync 已同步最新 `同步内容/` → 重跑 `setup_termux.sh` 更新快捷方式 → 再次点击即可自动清理旧进程并重启新版 |
 | 点击图标显示服务已就绪，但浏览器没有自动弹出来 | 小米澎湃 OS 拦截了后台弹出界面，或 `termux-open-url` / `am start` 权限受限 | 「设置 → 应用管理 → Termux → 权限管理」开启 **后台弹出界面**；也可直接在 Chrome 打开 `http://127.0.0.1:8765/`（面向对象）或 `http://127.0.0.1:8766/`（概率论） |

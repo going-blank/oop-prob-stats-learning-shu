@@ -44,8 +44,8 @@ python server.py --host 127.0.0.1 --port 8766 --device pc
 1. 使用 DriveSync 将运行目录双向同步至设备本地（**注意**：设备同步区仅存放运行文件，**严禁**放入 `.git/` 目录，详见 [GEMINI.md](GEMINI.md)）。
 2. 在 Termux 中运行顶层一键初始化命令（免输中文、兼容任意目录深度，自动扫描所有科目并生成带 Termux 原生 Bash Shebang 与 `PATH` 兜底的 Termux:Widget 桌面图标与快捷命令；升级启动脚本后请重跑一次刷新 `$HOME/.shortcuts/`）：
    ```bash
-   ls /sdcard/Documents
-   f=$(find /sdcard -maxdepth 4 -name 'setup_termux.sh' 2>/dev/null | head -n 1); echo "Found: ${f:-none}"; [ -n "$f" ] && bash "$f"
+   ls /storage/emulated/0 >/dev/null 2>&1 || echo "无存储权限: 请先执行 termux-setup-storage 或在系统设置开启所有文件访问权限"
+   f=$(find /storage/emulated/0 -maxdepth 6 -name 'setup_termux.sh' 2>/dev/null | head -n 1); echo "Found: ${f:-none}"; [ -n "$f" ] && bash "$f"
    ```
 3. 回到桌面刷新 **Termux:Widget**（小米澎湃 OS 请开启省电策略「无限制」、多任务锁定、「所有文件访问权限」与「后台弹出界面」），点击对应图标即可一键启动并自动保活：
    - `面向对象学习.sh`（或命令 `oo-start`）→ `http://127.0.0.1:8765/`
@@ -82,6 +82,8 @@ oop-prob-stats-learning-shu/
 
 ## 四、更新日志
 
+- **2026-12-07（修正全套文档中 Termux `/sdcard` 软链接 `find` 穿透陷阱）**：
+  - 修复文档内对 `/sdcard` 软链接直接执行 `find`（末尾未带 `/`）在 Android 上不穿透目录、静默返回 `Found: none` 的问题：统一升级为先检测 `/storage/emulated/0` 存储权限，再使用真实路径 `find /storage/emulated/0 -maxdepth 6 -name 'setup_termux.sh'` 定位执行，并同步补齐 `GEMINI.md` 踩坑记录、排障对照表及 `verify_termux_scripts.py` 文档合规门禁。
 - **2026-12-07（双科同步加固 Termux 启动链路、解决更新后点击「面向对象」打不开并完善项目规范文档）**：
   - 全部 5 份 Termux 源码脚本（`setup_termux.sh`、双科 `start_termux.sh` 与 `termux_setup.sh`）统一采用 Termux 原生 Bash Shebang（`#!/data/data/com.termux/files/usr/bin/bash`），并在脚本与生成的快捷方式中显式兜底 `PREFIX` 与 `PATH`，消除 `Termux:Widget` 非登录环境 `code 127` 或找不到命令的隐患；
   - 双科 `server.py` `/api/ping` 补充 `course`、`root`、`pid` 身份字段（《面向对象》`/api/info` 补齐 `course: "oop"`）；`start_termux.sh` 探活改用 `http.client.HTTPConnection` 直连 `127.0.0.1`（彻底绕过 VPN/Clash 代理干扰）并校验工作目录，彻底杜绝旧目录服务占端口误判；

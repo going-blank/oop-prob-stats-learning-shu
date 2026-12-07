@@ -45,8 +45,8 @@ python server.py --host 127.0.0.1 --port 8765
 ### Android 平板 / 手机（Termux）
 在 `大二下期末考试\同步内容` 同步到平板/手机后，首次运行或升级启动脚本后运行顶层一键初始化命令（免输中文，兼容任意目录深度）：
 ```bash
-ls /sdcard/Documents
-f=$(find /sdcard -maxdepth 4 -name 'setup_termux.sh' 2>/dev/null | head -n 1); echo "Found: ${f:-none}"; [ -n "$f" ] && bash "$f"
+ls /storage/emulated/0 >/dev/null 2>&1 || echo "无存储权限: 请先执行 termux-setup-storage 或在系统设置开启所有文件访问权限"
+f=$(find /storage/emulated/0 -maxdepth 6 -name 'setup_termux.sh' 2>/dev/null | head -n 1); echo "Found: ${f:-none}"; [ -n "$f" ] && bash "$f"
 ```
 然后回桌面刷新 **Termux:Widget** 并点击 **`面向对象学习.sh`**（或运行 `oo-start`），浏览器打开 `http://127.0.0.1:8765/` 即可使用（小米澎湃 OS 需开启 Termux 省电策略「无限制」、多任务锁定、所有文件访问权限与「后台弹出界面」）。
 
