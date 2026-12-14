@@ -1,0 +1,7 @@
+name = "prob-study-bridge"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+workers_dev = true
+preview_urls = false
+
+# For OAuth, add the DB binding described in README.md.

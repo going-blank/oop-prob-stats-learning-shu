@@ -24,7 +24,7 @@ const STORAGE_DEVICE_KEY = 'oo_sprint_device_id';
 const STORAGE_SIDEBAR_KEY = 'oo_sidebar_collapsed';
 const SIDEBAR_DOCK_MIN_WIDTH = 1180;
 const VALID_THEMES = new Set(['paper', 'word', 'sage', 'warm', 'dark']);
-const PROGRESS_BUCKETS = ['questions', 'flashcards', 'lessons', 'checklist', 'notes'];
+const PROGRESS_BUCKETS = ['questions', 'flashcards', 'lessons', 'checklist', 'notes', 'chatSessions'];
 
 function getInitialSidebarCollapsed() {
   try {
@@ -445,6 +445,8 @@ function createEmptyState() {
     lessons: {},
     checklist: {},
     notes: {},
+    chatSessions: {},
+    prefsUpdatedAt: 0,
   };
 }
 
@@ -601,6 +603,7 @@ function normalizeState(raw) {
   const base = createEmptyState();
   if (!raw || typeof raw !== 'object') return base;
   base.updatedAt = Number(raw.updatedAt) || 0;
+  base.prefsUpdatedAt = Number(raw.prefsUpdatedAt ?? base.updatedAt) || 0;
   if (VALID_THEMES.has(raw.theme)) base.theme = raw.theme;
   if (['sm', 'md', 'lg'].includes(raw.font)) base.font = raw.font;
   for (const bucket of PROGRESS_BUCKETS) {
@@ -617,8 +620,12 @@ function mergeStates(localRaw, remoteRaw) {
   const out = createEmptyState();
 
   out.updatedAt = Math.max(a.updatedAt, b.updatedAt);
-  out.theme = b.updatedAt > a.updatedAt ? b.theme : a.theme;
-  out.font = b.updatedAt > a.updatedAt ? b.font : a.font;
+  const newer = b.prefsUpdatedAt > a.prefsUpdatedAt;
+  const hasTheme = VALID_THEMES.has(remoteRaw?.theme);
+  const hasFont = ['sm', 'md', 'lg'].includes(remoteRaw?.font);
+  out.theme = newer && hasTheme ? b.theme : a.theme;
+  out.font = newer && hasFont ? b.font : a.font;
+  out.prefsUpdatedAt = newer && (hasTheme || hasFont) ? b.prefsUpdatedAt : a.prefsUpdatedAt;
 
   for (const bucket of PROGRESS_BUCKETS) {
     const keys = new Set([...Object.keys(a[bucket]), ...Object.keys(b[bucket])]);
@@ -4025,6 +4032,85 @@ function bindFlashcardDelegation() {
 }
 
 /* ---------------- 06 Sync & Settings ---------------- */
+function chatHistoryHtml() {
+  const records = Object.values(app.state.chatSessions).filter(Boolean).sort((a,b) => b.updatedAt - a.updatedAt);
+  function entry(r) {
+    const tags = (items, label) => Array.isArray(items) ? items.map(x =>
+      `<span class="tag">${label} · ${escHtml(x)}</span>`).join(' ') : '';
+    const links = (items, attr) => Array.isArray(items) ? items.map(id =>
+      `<button type="button" class="btn btn-sm" data-chat-${attr}="${escHtml(id)}">${escHtml(id)} ↗</button>`).join(' ') : '';
+    return `<article class="chat-entry">
+      <strong>${escHtml(r.title)}</strong> <small class="muted">${escHtml(formatTs(r.updatedAt))}</small>
+      <p>${escHtml(r.summary)}</p>
+      ${tags(r.masteredPoints, '掌握')} ${tags(r.weakPoints, '待巩固')}
+      ${r.nextRecommendation ? `<p>下次建议 · ${escHtml(r.nextRecommendation)}</p>` : ''}
+      <div>${links(r.linkedLessons, 'lesson')} ${links(r.linkedQuestions, 'question')}</div>
+    </article>`;
+  }
+  return `<div class="card chat-history">
+    <h3 class="card-title">ChatGPT 自由学习记录</h3>
+    ${records.slice(0,3).map(entry).join('') || '<p class="muted">同步后，这里会显示学习摘要和待巩固的知识点。</p>'}
+    ${records.length > 3 ? `<details><summary>查看更早的 ${records.length-3} 条记录</summary>${records.slice(3).map(entry).join('')}</details>` : ''}
+    <details><summary>离线 / 手动同步</summary>
+      <p>请先完成云盘同步，并暂停 ChatGPT 云端写入。导入仅更新本机同步目录中的 chatgpt.json。</p>
+      <button class="btn btn-sm" id="chatCopy">复制当前进度摘要给 ChatGPT</button>
+      <textarea class="f-input" id="chatDelta" rows="5" aria-label="ChatGPT 同步 JSON" placeholder="在此粘贴 ChatGPT 返回的 JSON 增量"></textarea>
+      <button class="btn btn-accent" id="chatImport">导入 ChatGPT 同步 JSON</button>
+      <span role="status" id="chatMessage"></span>
+    </details>
+  </div>`;
+}
+
+function bindChatHistory(pane, stages) {
+  const input = pane.querySelector('#chatDelta');
+  const message = pane.querySelector('#chatMessage');
+  pane.querySelector('#chatCopy').onclick = async () => {
+    try {
+      const text = JSON.stringify(await fetchJsonSafe('./api/chatgpt/summary'));
+      try { await navigator.clipboard.writeText(text); message.textContent = '已复制进度摘要'; }
+      catch { window.prompt('请手动复制进度摘要', text); }
+    } catch { message.textContent = '请先启动本地同步服务'; }
+  };
+  pane.querySelector('#chatImport').onclick = async e => {
+    const btn = e.currentTarget;
+    btn.disabled = true;
+    try {
+      const delta = JSON.parse(input.value);
+      const res = await fetch('./api/chatgpt/merge_delta', {
+        method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(delta)
+      });
+      const data = await res.json();
+      if (!data.ok) throw Error(data.error);
+      app.state = mergeStates(app.state, data.merged);
+      app.devices = data.devices;
+      saveLocalState();
+      applyThemeAndFont();
+      updateTopStats();
+      updateSyncUI();
+      renderSync();
+      showToast('已导入本地同步目录');
+    } catch (err) {
+      message.textContent = err instanceof SyntaxError ? '请粘贴纯 JSON，并检查格式' : err.message;
+    } finally { btn.disabled = false; }
+  };
+  pane.querySelectorAll('[data-chat-lesson]').forEach(btn => btn.onclick = () => {
+    const id = btn.dataset.chatLesson;
+    const idx = stages.findIndex(s => s.lessons.some(l => l.id === id));
+    if (idx < 0) return;
+    pushViewHistory(captureCurrentViewSnapshot());
+    app.ui.activeStageIdx = idx;
+    switchTab('curriculum', {recordHistory:false});
+    requestAnimationFrame(() => document.getElementById('lesson-' + id)?.scrollIntoView());
+  });
+  pane.querySelectorAll('[data-chat-question]').forEach(btn => btn.onclick = () => {
+    pushViewHistory(captureCurrentViewSnapshot());
+    app.ui.quizFilter = {topic:'all', era:'all', qtype:'all', exam:'all', status:'all',
+      search:'', qids:[btn.dataset.chatQuestion], stageLabel:'ChatGPT 关联真题'};
+    Object.assign(app.ui, {quizMode:'focus', quizPage:1, quizFocusIdx:0});
+    switchTab('quiz', {recordHistory:false});
+  });
+}
+
 function renderSync() {
   const pane = document.getElementById('pane-sync');
   if (!pane) return;
@@ -4071,7 +4157,7 @@ function renderSync() {
   const devRows = app.devices.length
     ? app.devices.map((d) => `
       <tr>
-        <td class="tabular"><strong>${escHtml(d.id)}</strong>${d.id === app.deviceId ? ' <span class="tag tag-accent">本机</span>' : ''}</td>
+        <td class="tabular"><strong>${escHtml(d.id)}</strong>${d.id === 'chatgpt' ? ' <span class="tag">ChatGPT 端</span>' : ''}${d.id === app.deviceId ? ' <span class="tag tag-accent">本机</span>' : ''}</td>
         <td class="tabular">${escHtml(formatTs(d.updatedAt))}</td>
       </tr>`).join('')
     : '<tr><td colspan="2" class="muted">暂无服务端设备记录（本地修改会自动同步到 sync/devices/&lt;deviceId&gt;.json）</td></tr>';
@@ -4149,6 +4235,8 @@ function renderSync() {
       </div>
     </div>
 
+    ${chatHistoryHtml()}
+
     <div class="card">
       <div class="ask-ai-card-head">
         <div>
@@ -4205,6 +4293,7 @@ function renderSync() {
     </div>
   `;
 
+  bindChatHistory(pane, stages);
   pane.querySelectorAll('[data-diag-study]').forEach((btn) => {
     btn.addEventListener('click', () => {
       pushViewHistory(captureCurrentViewSnapshot());
@@ -4253,6 +4342,7 @@ function renderSync() {
   document.getElementById('btnSaveDev')?.addEventListener('click', () => {
     const val = (document.getElementById('customDevInput')?.value || '').replace(/[^A-Za-z0-9_-]/g, '');
     if (!val) { showToast('设备名仅允许字母、数字、下划线或连字符'); return; }
+    if (val.toLowerCase() === 'chatgpt') return showToast('ChatGPT 为保留设备名');
     app.deviceId = val;
     localStorage.setItem(STORAGE_DEVICE_KEY, val);
     refreshAskAi();
@@ -4363,6 +4453,7 @@ function bindShellEvents() {
 
   document.querySelectorAll('[data-theme-set]').forEach((btn) => {
     btn.addEventListener('click', () => {
+      app.state.prefsUpdatedAt = Date.now();
       app.state.theme = btn.dataset.themeSet;
       applyThemeAndFont();
       markStateChanged(true);
@@ -4371,6 +4462,7 @@ function bindShellEvents() {
 
   document.querySelectorAll('[data-font-set]').forEach((btn) => {
     btn.addEventListener('click', () => {
+      app.state.prefsUpdatedAt = Date.now();
       app.state.font = btn.dataset.fontSet;
       applyThemeAndFont();
       markStateChanged(true);
@@ -4396,6 +4488,42 @@ function bindShellEvents() {
       }
     }
   });
+}
+
+// DriveSync delivers files independently of browser activity. Never POST on a timer.
+function watchChatUpdates() {
+  if (location.protocol === 'file:') return;
+  let pending = false;
+  async function check() {
+    if (document.hidden || pending || app.syncStatus === 'syncing') return;
+    pending = true;
+    try {
+      const response = await fetch('./api/progress', {cache: 'no-store'});
+      if (!response.ok) return;
+      const data = await response.json();
+      const chatTime = devices => devices?.find(d => d.id === 'chatgpt')?.updatedAt;
+      const stamp = chatTime(data.devices);
+      if (!data.ok || !data.merged || !stamp || stamp <= (chatTime(app.devices) || 0)
+          || app.syncStatus === 'syncing') return;
+      app.state = mergeStates(app.state, data.merged);
+      app.devices = data.devices;
+      saveLocalState();
+      applyThemeAndFont();
+      updateTopStats();
+      updateSyncUI();
+      // Preserve any draft in the manual import panel.
+      if (app.tab === 'sync' && !document.querySelector('#chatDelta')?.value
+          && !document.querySelector('#chatImport')?.disabled) renderSync();
+      showToast('已同步 ChatGPT 学习进度，可在同步设置中查看');
+    } catch (error) {
+      console.debug('ChatGPT 同步检查稍后重试', error);
+    } finally {
+      pending = false;
+    }
+  }
+  document.addEventListener('visibilitychange', check);
+  window.addEventListener('pageshow', check);
+  setInterval(check, 20000);
 }
 
 async function boot() {
@@ -4453,6 +4581,7 @@ async function boot() {
 
   updateTopbarChrome();
   await Promise.all([loadAllDatasets(), probeAndSyncInitial()]);
+  watchChatUpdates();
   renderCurrentTab();
   updateTopbarChrome();
 }

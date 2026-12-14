@@ -26,6 +26,9 @@ import urllib.parse
 from pathlib import Path
 from typing import Any
 
+sys.dont_write_bytecode = True
+from chatgpt_bridge import local
+
 ROOT_DIR = Path(__file__).resolve().parent
 SYNC_DEVICES_DIR = ROOT_DIR / "sync" / "devices"
 DEFAULT_PORT = 8766
@@ -68,7 +71,7 @@ MIME_TYPES: dict[str, str] = {
     ".csv": "text/csv; charset=utf-8",
 }
 
-PROGRESS_BUCKETS = ("questions", "flashcards", "lessons", "checklist", "notes")
+PROGRESS_BUCKETS = ("questions", "flashcards", "lessons", "checklist", "notes", "chatSessions")
 WRITE_LOCK = threading.Lock()
 
 
@@ -174,7 +177,7 @@ def list_and_load_devices() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]
             raw.get("updatedAt"),
             to_ms_timestamp(state.get("updatedAt") if isinstance(state, dict) else 0, file_mtime_ms),
         )
-        device_id = sanitize_device_id(raw.get("deviceId")) or safe_id
+        device_id = safe_id
         loaded.append(
             {
                 "id": device_id,
@@ -193,6 +196,7 @@ def merge_device_states(loaded: list[dict[str, Any]]) -> dict[str, Any]:
     """Merge per-item entries across all devices by latest updatedAt (ms)."""
     merged: dict[str, Any] = {bucket: {} for bucket in PROGRESS_BUCKETS}
     bucket_ts: dict[str, dict[str, tuple[int, int]]] = {bucket: {} for bucket in PROGRESS_BUCKETS}
+    drafts = {}
     extra_ts: dict[str, int] = {}
     max_updated_at = 0
 
@@ -220,15 +224,28 @@ def merge_device_states(loaded: list[dict[str, Any]]) -> dict[str, Any]:
                     item_ts = to_ms_timestamp(val.get("updatedAt"), state_ts)
                 else:
                     item_ts = state_ts
+                max_updated_at = max(max_updated_at, item_ts)
                 candidate_rank = (item_ts, dev_ts)
+                if bucket == "questions" and isinstance(val, dict) and "userDraft" in val:
+                    if key_str not in drafts or candidate_rank >= drafts[key_str][0]:
+                        drafts[key_str] = (candidate_rank, val["userDraft"])
                 prev_rank = target_ts.get(key_str)
                 if prev_rank is None or candidate_rank >= prev_rank:
                     target_bucket[key_str] = val
                     target_ts[key_str] = candidate_rank
 
+        if dev["id"].lower() == "chatgpt":
+            continue
+        pref_ts = to_ms_timestamp(state.get("prefsUpdatedAt"), state_ts)
+        if ("theme" in state or "font" in state) and pref_ts >= merged.get("prefsUpdatedAt", -1):
+            for name in ("theme", "font"):
+                if name in state:
+                    merged[name] = state[name]
+            merged["prefsUpdatedAt"] = pref_ts
+
         # Preserve any extra top-level state keys cleanly (e.g., settings/prefs)
         for key, val in state.items():
-            if key in PROGRESS_BUCKETS or key == "updatedAt":
+            if key in PROGRESS_BUCKETS or key in ("updatedAt", "theme", "font", "prefsUpdatedAt"):
                 continue
             if isinstance(val, dict):
                 existing = merged.get(key)
@@ -256,6 +273,11 @@ def merge_device_states(loaded: list[dict[str, Any]]) -> dict[str, Any]:
                     merged[key] = val
                     extra_ts[key] = state_ts
 
+    # A missing draft is not a deletion. An explicit empty string is a reset.
+    for qid, (_, draft) in drafts.items():
+        rec = merged["questions"][qid]
+        if isinstance(rec, dict) and "userDraft" not in rec:
+            merged["questions"][qid] = dict(rec, userDraft=draft)
     merged["updatedAt"] = max_updated_at
     return merged
 
@@ -266,6 +288,8 @@ def atomic_write_json(target_path: Path, payload: dict[str, Any]) -> None:
     tmp_name = f".{target_path.stem}.{os.getpid()}.{threading.get_ident()}.tmp"
     tmp_path = target_path.parent / tmp_name
     data = json.dumps(payload, ensure_ascii=False, indent=2)
+    if len(data.encode("utf8")) + 1 > 8.5 * 1024 * 1024:
+        raise OSError("Device file exceeds 8.5 MiB")
     try:
         with open(tmp_path, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(data)
@@ -486,7 +510,8 @@ class ProbStatHandler(http.server.BaseHTTPRequestHandler):
             pass
 
     def end_headers(self) -> None:
-        self.send_header("Access-Control-Allow-Origin", "*")
+        if not self.path.startswith(("/api/", "/sync/")):
+            self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header(
             "Access-Control-Expose-Headers",
             "Accept-Ranges, Content-Range, Content-Length, ETag",
@@ -522,7 +547,8 @@ class ProbStatHandler(http.server.BaseHTTPRequestHandler):
 
         candidate = (ROOT_DIR / rel).resolve()
         try:
-            candidate.relative_to(ROOT_DIR)
+            if any(part.startswith(".") for part in candidate.relative_to(ROOT_DIR).parts):
+                return "missing", None
         except ValueError:
             return "missing", None
 
@@ -621,12 +647,18 @@ class ProbStatHandler(http.server.BaseHTTPRequestHandler):
                     "ok": True,
                     "course": "prob",
                     "root": str(ROOT_DIR),
+                    "chatSyncVersion": 1,
                     "pid": os.getpid(),
                     "ts": int(time.time() * 1000),
                     "device": self.default_device_id,
                 },
                 send_body=send_body,
             )
+            return
+
+        if path == "/api/chatgpt/summary":
+            loaded, devices = list_and_load_devices()
+            self._send_json(200, local.summary(merge_device_states(loaded), devices), send_body)
             return
 
         if path == "/api/info":
@@ -838,7 +870,7 @@ class ProbStatHandler(http.server.BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:
         parsed = urllib.parse.urlparse(self.path)
-        if parsed.path != "/api/progress":
+        if parsed.path not in ("/api/progress", "/api/chatgpt/merge_delta"):
             self._send_json(404, {"ok": False, "error": "Unknown API endpoint"})
             return
 
@@ -847,6 +879,15 @@ class ProbStatHandler(http.server.BaseHTTPRequestHandler):
         except ValueError:
             self._send_json(400, {"ok": False, "error": "Invalid Content-Length"})
             return
+
+        if parsed.path in ("/api/progress", "/api/chatgpt/merge_delta"):
+            origin = self.headers.get("Origin")
+            if (self.headers.get_content_type() != "application/json" or (parsed.path != "/api/progress" and content_length > 65536)
+                    or (origin and origin not in ("http://" + self.headers.get("Host", ""),
+                                                 "https://" + self.headers.get("Host", "")))):
+                self.close_connection = True
+                self._send_json(400, {"ok": False, "error": "需要同源 JSON，增量最大 64 KiB"})
+                return
 
         if content_length <= 0 or content_length > MAX_POST_BYTES:
             self._send_json(400, {"ok": False, "error": "Invalid payload size"})
@@ -868,6 +909,26 @@ class ProbStatHandler(http.server.BaseHTTPRequestHandler):
             self._send_json(400, {"ok": False, "error": "JSON body must be an object"})
             return
 
+        if parsed.path == "/api/chatgpt/merge_delta":
+            try:
+                with WRITE_LOCK:
+                    loaded, _ = list_and_load_devices()
+                    target = SYNC_DEVICES_DIR / "chatgpt.json"
+                    old = next((d["state"] for d in loaded if d["id"] == "chatgpt"), None)
+                    if target.is_symlink() or (target.exists() and (old is None or "state" in old)):
+                        raise ValueError("已有 ChatGPT 记录异常，请检查后重试")
+                    merged = merge_device_states(loaded)
+                    stamp = max(int(time.time() * 1000), merged["updatedAt"] + 1)
+                    doc = local.apply_delta(body, merged, old or {}, stamp)
+                    atomic_write_json(target, doc)
+                    loaded, devices = list_and_load_devices()
+                self._send_json(200, dict(ok=True, merged=merge_device_states(loaded), devices=devices))
+            except ValueError as exc:
+                self._send_json(400, dict(ok=False, error=str(exc)))
+            except OSError:
+                self._send_json(500, dict(ok=False, error="写入失败，请检查同步目录"))
+            return
+
         raw_dev = body.get("deviceId")
         if raw_dev is None:
             raw_dev = body.get("device_id")
@@ -879,6 +940,10 @@ class ProbStatHandler(http.server.BaseHTTPRequestHandler):
             if not safe_dev:
                 self._send_json(400, {"ok": False, "error": "Invalid deviceId"})
                 return
+
+        if safe_dev.lower() == "chatgpt":
+            self._send_json(400, {"ok": False, "error": "ChatGPT 为保留设备名"})
+            return
 
         state = body.get("state")
         if state is None:
@@ -902,7 +967,11 @@ class ProbStatHandler(http.server.BaseHTTPRequestHandler):
 
         target_file = SYNC_DEVICES_DIR / f"{safe_dev}.json"
         with WRITE_LOCK:
-            atomic_write_json(target_file, record)
+            try:
+                atomic_write_json(target_file, record)
+            except OSError:
+                self._send_json(500, {"ok": False, "error": "写入失败，请检查同步目录及 8.5 MiB 文件上限"})
+                return
             loaded, devices = list_and_load_devices()
             merged = merge_device_states(loaded)
 

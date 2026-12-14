@@ -97,6 +97,8 @@ try:
     payload = json.loads(raw)
     if payload.get("ok") is not True:
         sys.exit(1)
+    if payload.get("chatSyncVersion") != 1:
+        sys.exit(1)
     course = payload.get("course")
     if course is not None and course != expected_slug:
         sys.exit(1)
@@ -307,6 +309,11 @@ mkdir -p "$LOG_DIR"
 LOG_FILE="$LOG_DIR/${APP_SLUG}_server_${PORT}.log"
 PID_FILE="$LOG_DIR/${APP_SLUG}_server_${PORT}.pid"
 LEGACY_PID_FILE="$LOG_DIR/oo_server_${PORT}.pid"
+
+if [ ! -s "$SCRIPT_DIR/chatgpt_bridge/local.py" ] || ! grep -q 'chatSyncVersion' "$SCRIPT_DIR/server.py"; then
+  echo "[${APP_TAG}] 同步文件尚未到齐，请完成 DriveSync 同步后重试。"
+  exit 1
+fi
 
 if is_server_alive; then
   echo "[${APP_TAG}] 本地服务健康运行中 ($URL)，直接打开浏览器..."

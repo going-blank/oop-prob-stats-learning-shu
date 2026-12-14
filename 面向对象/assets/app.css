@@ -3510,3 +3510,10 @@ button.lesson-status-pill:hover { border-color: var(--border-strong); color: var
 .topic-book-txt strong {
   color: var(--ink);
 }
+
+.chat-history summary { cursor: pointer; padding: 12px 0; font-weight: 600; }
+.chat-entry, .chat-history details { border-top: 1px solid var(--line, #8884); }
+.chat-entry { padding: 14px 0; overflow-wrap: anywhere; }
+.chat-entry p { margin: 6px 0; }
+.chat-entry .tag, .chat-entry .btn { white-space: normal; margin: 4px 0; max-width: 100%; }
+.chat-history textarea { display: block; width: 100%; height: auto; margin: 12px 0; resize: vertical; }
