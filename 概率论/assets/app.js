@@ -1,5 +1,11 @@
-import { COURSE_CONFIG } from './course_config.js';
+import { COURSE_CONFIG, getMappedPrintedPage } from './course_config.js';
 import { escHtml as mathEscHtml, renderInlineMd as mathRenderInlineMd, renderMathIn } from './math_render.js';
+import {
+  buildSearchPlan,
+  normalizeSearchCore,
+  matchNormalizedText,
+  highlightSearchSnippet,
+} from './search_utils.js';
 import {
   initPdfDrawer,
   openPdf,
@@ -481,7 +487,7 @@ function buildQuestionDigestPayload(qid, clickedRef = null) {
   const refs = normalizePdfRefs(q.refs);
   const defaultPdfRef = clickedRef ||
     refs.find((r) => String(r.file || '').includes('/textbook/')) ||
-    refs.find((r) => String(r.file || '').includes('/slides/')) ||
+    refs.find((r) => String(r.file || '').includes('/guides/') || String(r.file || '').includes('/slides/')) ||
     refs[0] || null;
 
   // Build crisp 1-sentence applyTip connecting this digest directly to this question
@@ -854,17 +860,39 @@ async function fetchJsonSafe(path) {
   return resp.json();
 }
 
+function normalizeSinglePdfRef(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const file = raw.file || raw.pdf_file || (raw.type === 'textbook' || raw.kind === 'textbook' ? COURSE_CONFIG.textbook.file : '');
+  if (!file) return null;
+  const page = Number(raw.page ?? raw.pdf_page ?? 1) || 1;
+  let printed = raw.printed_page ?? null;
+  if (printed == null) {
+    if (String(file).includes('/textbook/')) {
+      printed = getMappedPrintedPage(page, app.data.toc?.entries || [], COURSE_CONFIG.textbook.pageZones);
+    } else if (COURSE_CONFIG.guide?.file && file === COURSE_CONFIG.guide.file) {
+      printed = getMappedPrintedPage(page, [], COURSE_CONFIG.guide.pageZones);
+    }
+  }
+  return { ...raw, file, page, printed_page: printed };
+}
+
 function normalizePdfRefs(rawRefs) {
   if (!rawRefs) return [];
-  if (Array.isArray(rawRefs)) return rawRefs.filter((r) => r && r.file);
+  if (Array.isArray(rawRefs)) {
+    return rawRefs.map(normalizeSinglePdfRef).filter(Boolean);
+  }
   if (typeof rawRefs === 'object') {
     const list = [];
     for (const key of Object.keys(rawRefs)) {
       const val = rawRefs[key];
       if (Array.isArray(val)) {
-        val.forEach((item) => { if (item && item.file) list.push(item); });
-      } else if (val && typeof val === 'object' && val.file) {
-        list.push(val);
+        val.forEach((item) => {
+          const n = normalizeSinglePdfRef(item);
+          if (n) list.push(n);
+        });
+      } else if (val && typeof val === 'object') {
+        const n = normalizeSinglePdfRef(val);
+        if (n) list.push(n);
       }
     }
     return list;
@@ -944,8 +972,73 @@ async function loadAllDatasets() {
     }
   }
 
+  buildSearchCaches();
   updateTopStats();
   renderCurrentTab();
+}
+
+function buildSearchCaches() {
+  const qCache = new Map();
+  for (const q of app.data.questions || []) {
+    const optText = Array.isArray(q.options)
+      ? q.options.map((o) => (typeof o === 'string' ? o : `${o.key || ''} ${o.text || o.html || ''}`)).join(' ')
+      : '';
+    const rubricText = Array.isArray(q.rubric_steps)
+      ? q.rubric_steps.map((r) => (typeof r === 'string' ? r : r.step || '')).join(' ')
+      : '';
+    const coreRaw = `${q.id || ''} ${q.exam_id || ''} ${q.cluster_label || ''} ${(q.topics || []).join(' ')} ${(q.subtopics || []).join(' ')} ${q.stem_html || ''} ${optText}`;
+    const solRaw = `${q.hint1 || ''} ${q.hint2 || ''} ${q.answer || ''} ${q.answer_html || ''} ${q.explanation_html || ''} ${rubricText}`;
+    qCache.set(q.id, {
+      core: normalizeSearchCore(coreRaw),
+      sol: normalizeSearchCore(solRaw),
+    });
+  }
+  app.data.searchCache = {
+    questions: qCache,
+    slides: (app.data.slides?.pages || []).map((p) => ({
+      item: p,
+      norm: normalizeSearchCore(`${p.name || ''} ${p.title || ''} ${(p.keywords || []).join(' ')} ${p.text || ''}`),
+      titleKwNorm: normalizeSearchCore(`${p.name || ''} ${p.title || ''} ${(p.keywords || []).join(' ')}`),
+    })),
+    toc: (app.data.toc?.entries || app.data.toc?.toc || []).map((it) => {
+      const pdfP = Number(it.pdf_page ?? it.page ?? 1);
+      const prP = getMappedPrintedPage(pdfP, app.data.toc?.entries || [], COURSE_CONFIG.textbook.pageZones);
+      return {
+        item: it,
+        norm: normalizeSearchCore(`${it.title || ''} P.${prP ?? ''} ${prP ?? ''} PDF${pdfP} ${pdfP} s${it.stage || ''}`),
+      };
+    }),
+    lessons: (app.data.curriculum?.stages || []).flatMap((st, sIdx) =>
+      (st.lessons || []).map((les) => {
+        const topicText = (les.topics || []).map((t) => `${t.title || ''} ${t.intro || ''} ${t.body || ''} ${(t.hooks || []).map((h) => `${h.q || ''} ${h.a || ''}`).join(' ')}`).join(' ');
+        return {
+          stageCode: st.code,
+          stageIdx: sIdx,
+          lesson: les,
+          norm: normalizeSearchCore(`${st.title || ''} ${les.id || ''} ${les.title || ''} ${les.summary || ''} ${topicText}`),
+        };
+      })
+    ),
+    digests: Array.from(app.data.digests?.values?.() || []).map((d) => ({
+      digest: d,
+      norm: normalizeSearchCore(`${d.id || ''} ${d.title || ''} ${d.one_liner || ''} ${(d.rules || []).join(' ')} ${d.core_formula || ''} ${d.deep_principle || ''}`),
+    })),
+    manuals: (app.data.manuals || []).map((m, idx) => ({
+      idx,
+      manual: m,
+      norm: normalizeSearchCore(`${m.title || ''} ${m.subtitle || ''} ${m.html || ''}`),
+    })),
+    flashcards: (app.data.flashcards || []).map((c, idx) => ({
+      idx,
+      card: c,
+      norm: normalizeSearchCore(`${c.deck_label || ''} ${c.front_html || c.front || ''} ${c.back_html || c.back || ''}`),
+    })),
+    templates: (app.data.templates || []).map((t, idx) => ({
+      idx,
+      tpl: t,
+      norm: normalizeSearchCore(`${t.title || ''} ${t.category_label || ''} ${t.summary || ''} ${t.content_html || t.code_raw || ''}`),
+    })),
+  };
 }
 
 /* ---------------- Tab Routing ---------------- */
@@ -1102,6 +1195,13 @@ function renderTopicBlockHtml(les, topic, tidx, totalTopics, showAll) {
     : '';
 
   const bg = topic.book_guide || null;
+  const bgPdfPg = bg ? (Number(bg.pdf_page ?? bg.page) || 1) : 1;
+  const bgDispPg = bg
+    ? (bg.printed_page != null
+      ? Number(bg.printed_page)
+      : getMappedPrintedPage(bgPdfPg, app.data.toc?.entries || [], COURSE_CONFIG.textbook.pageZones))
+    : null;
+  const bgBtnText = bgDispPg != null ? `打开原书 P.${bgDispPg}` : `打开原书 PDF P.${bgPdfPg}`;
   const bookGuideHtml = bg
     ? `<div class="topic-book-fallback">
         <div class="topic-book-txt">
@@ -1109,10 +1209,10 @@ function renderTopicBlockHtml(les, topic, tidx, totalTopics, showAll) {
         </div>
         <button type="button" class="btn btn-sm pdf-chip" style="flex-shrink:0;"
           data-pdf-file="${escHtml(tbFile)}"
-          data-pdf-page="${Number(bg.page) || 1}"
-          data-pdf-printed-page="${Number(bg.page) || 1}"
-          data-pdf-label="${escHtml(bg.label || `浙大五版 P.${bg.page} · ${bg.section || ''}`)}">
-          打开原书 P.${Number(bg.page) || 1}
+          data-pdf-page="${bgPdfPg}"
+          data-pdf-printed-page="${bgDispPg != null ? bgDispPg : ''}"
+          data-pdf-label="${escHtml(bg.label || `${COURSE_CONFIG.textbook.shortName} P.${bgDispPg ?? bgPdfPg} · ${bg.section || ''}`)}">
+          ${escHtml(bgBtnText)}
         </button>
       </div>`
     : '';
@@ -1717,28 +1817,46 @@ function renderVisualizers() {
 function getFilteredQuestions() {
   const all = app.data.questions || [];
   const f = app.ui.quizFilter;
-  const kw = (f.search || '').trim().toLowerCase();
+  const plan = buildSearchPlan(f.search || '');
+  const qCache = app.data.searchCache?.questions;
 
-  return all.filter((q) => {
-    if (Array.isArray(f.qids) && f.qids.length > 0 && !f.qids.includes(q.id)) return false;
-    if (f.topic !== 'all' && !(q.topics || []).includes(f.topic)) return false;
-    if (f.era !== 'all' && q.era !== f.era) return false;
-    if (f.qtype !== 'all' && q.question_type !== f.qtype) return false;
-    if (f.exam !== 'all' && q.exam_id !== f.exam) return false;
+  const matched = [];
+  for (const q of all) {
+    if (Array.isArray(f.qids) && f.qids.length > 0 && !f.qids.includes(q.id)) continue;
+    if (f.topic !== 'all' && !(q.topics || []).includes(f.topic)) continue;
+    if (f.era !== 'all' && q.era !== f.era) continue;
+    if (f.qtype !== 'all' && q.question_type !== f.qtype) continue;
+    if (f.exam !== 'all' && q.exam_id !== f.exam) continue;
 
     const rec = app.state.questions[q.id];
-    if (f.status === 'todo' && rec?.done) return false;
-    if (f.status === 'wrong' && !rec?.wrong) return false;
-    if (f.status === 'starred' && !rec?.starred) return false;
-    if (f.status === 'high_freq' && q.importance !== 'high' && (q.frequency_count?.total || 0) < 2) return false;
-    if (f.status === 'official' && !q.has_official_answer) return false;
+    if (f.status === 'todo' && rec?.done) continue;
+    if (f.status === 'wrong' && !rec?.wrong) continue;
+    if (f.status === 'starred' && !rec?.starred) continue;
+    if (f.status === 'high_freq' && q.importance !== 'high' && (q.frequency_count?.total || 0) < 2) continue;
+    if (f.status === 'official' && !q.has_official_answer) continue;
 
-    if (kw) {
-      const hay = `${q.id} ${q.stem || ''} ${q.stem_html || ''} ${q.cluster_label || ''} ${(q.topics || []).join(' ')} ${(q.subtopics || []).join(' ')}`.toLowerCase();
-      if (!hay.includes(kw)) return false;
+    if (plan) {
+      const entry = qCache?.get(q.id);
+      const coreNorm = entry ? entry.core : normalizeSearchCore(`${q.id} ${q.exam_id || ''} ${q.cluster_label || ''} ${(q.topics || []).join(' ')} ${(q.subtopics || []).join(' ')} ${q.stem_html || ''}`);
+      const solNorm = entry ? entry.sol : normalizeSearchCore(`${q.hint1 || ''} ${q.hint2 || ''} ${q.answer || ''} ${q.answer_html || ''} ${q.explanation_html || ''}`);
+      const coreTier = matchNormalizedText(coreNorm, plan, { allowRelated: false });
+      const solTier = coreTier ? 0 : matchNormalizedText(solNorm, plan, { allowRelated: false });
+      const relTier = (coreTier || solTier) ? 0 : matchNormalizedText(`${coreNorm} ${solNorm}`, plan, { allowRelated: true });
+      let rank = 0;
+      if (coreTier === 1) rank = 1;
+      else if (solTier === 1) rank = 2;
+      else if (relTier === 2) rank = 3;
+      if (!rank) continue;
+      matched.push({ q, rank });
+    } else {
+      matched.push({ q, rank: 0 });
     }
-    return true;
-  });
+  }
+
+  if (plan) {
+    matched.sort((a, b) => a.rank - b.rank);
+  }
+  return matched.map((m) => m.q);
 }
 
 function isQuickChipActive(kind) {
@@ -2609,7 +2727,7 @@ function renderQuiz() {
       </div>
 
       <div class="quiz-search-row">
-        <input id="qfSearch" type="search" class="f-input quiz-search-input" placeholder="搜索题干 / 知识点 / 年份..." value="${escHtml(f.search)}">
+        <input id="qfSearch" type="search" class="f-input quiz-search-input" placeholder="${escHtml(COURSE_CONFIG.searchPlaceholders.quiz)}" value="${escHtml(f.search)}">
         <button type="button" class="btn btn-sm ${app.ui.quizAdvOpen ? 'btn-primary' : ''}" id="btnToggleQuizAdv">
           ${advCnt > 0 ? `筛选 (${advCnt})` : '筛选'}
         </button>
@@ -3403,52 +3521,243 @@ function bindQuizKeyboardShortcuts() {
   });
 }
 
-/* ---------------- 04 Library (Partial Search Results Update -> Zero Keyboard Drop) ---------------- */
+/* ---------------- 04 Library (Unified Multi-Source Search + Normalized TOC) ---------------- */
 function highlightSnippet(text, kw) {
-  const clean = String(text || '').replace(/\s+/g, ' ').trim();
-  if (!kw) return escHtml(clean.slice(0, 180));
-  const lower = clean.toLowerCase();
-  const idx = lower.indexOf(kw.toLowerCase());
-  const start = Math.max(0, idx - 45);
-  const slice = clean.slice(start, start + 180);
-  const safeKw = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const re = new RegExp(`(${safeKw})`, 'gi');
-  return (start > 0 ? '...' : '') + escHtml(slice).replace(re, '<mark>$1</mark>') + (start + 180 < clean.length ? '...' : '');
+  return highlightSearchSnippet(text, kw, escHtml, 180);
+}
+
+function getGuidePrintedPage(slidePage) {
+  if (!slidePage) return null;
+  if (slidePage.printed_page !== undefined) return slidePage.printed_page;
+  const isGuide = COURSE_CONFIG.guide?.file && slidePage.file === COURSE_CONFIG.guide.file;
+  if (isGuide) {
+    return getMappedPrintedPage(slidePage.page, [], COURSE_CONFIG.guide.pageZones);
+  }
+  return null;
 }
 
 function renderSlideSearchResultsOnly() {
   const host = document.getElementById('libSlideResultsHost');
   if (!host) return;
-  const slidesData = app.data.slides || { files: [], pages: [] };
   const kw = (app.ui.slideSearch || '').trim();
   if (!kw) {
     host.innerHTML = '';
     return;
   }
-  const kwLower = kw.toLowerCase();
-  const hits = [];
-  for (const p of slidesData.pages || []) {
-    const hay = `${p.title || ''} ${p.text || ''} ${p.name || ''}`.toLowerCase();
-    if (hay.includes(kwLower)) {
-      hits.push(p);
-      if (hits.length >= 60) break;
+  const plan = buildSearchPlan(kw);
+  if (!plan) {
+    host.innerHTML = '';
+    return;
+  }
+
+  const cache = app.data.searchCache || {};
+  const tbFile = app.data.toc?.pdf_file || COURSE_CONFIG.textbook.file;
+  const tocEntries = app.data.toc?.entries || app.data.toc?.toc || [];
+
+  // 1. Slides & Guides PDF pages (direct hits first, then related hits)
+  const slideHits = [];
+  for (const entry of cache.slides || []) {
+    const tTitle = matchNormalizedText(entry.titleKwNorm, plan, { allowRelated: false });
+    const tBody = tTitle ? 1 : matchNormalizedText(entry.norm, plan, { allowRelated: true });
+    if (tBody > 0) {
+      const score = tTitle === 1 ? 0 : (tBody === 1 ? 1 : 2);
+      slideHits.push({ page: entry.item, score, isRelated: tBody === 2 });
     }
   }
-  host.innerHTML = `
-    <div style="margin:10px 0 8px;font-weight:800;" class="tabular">匹配结果：${hits.length}${hits.length >= 60 ? '+' : ''} 页（点击直跳 PDF 对应页）</div>
-    ${hits.length ? hits.map((h) => `
-      <div class="search-result-item pdf-chip-wrap"
-        data-pdf-file="${escHtml(h.file)}"
-        data-pdf-page="${Number(h.page) || 1}"
-        data-pdf-label="${escHtml(`${h.name.replace('.pdf', '')} · P.${h.page}`)}">
-        <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
-          <strong style="font-size:0.92em;">${escHtml(h.name.replace('.pdf', ''))}</strong>
-          <span class="tag tag-accent tabular">P.${Number(h.page) || 1}</span>
-        </div>
-        ${h.title ? `<div style="font-size:0.86em;font-weight:700;">${escHtml(h.title)}</div>` : ''}
-        <div class="muted" style="font-size:0.84em;">${highlightSnippet(h.text, kw)}</div>
+  slideHits.sort((a, b) => a.score - b.score || (a.page.file === b.page.file ? a.page.page - b.page.page : a.page.file.localeCompare(b.page.file)));
+
+  // 2. Textbook TOC & Appendix Tables
+  const tocHits = [];
+  for (const entry of cache.toc || []) {
+    const tier = matchNormalizedText(entry.norm, plan, { allowRelated: true });
+    if (tier > 0) tocHits.push({ item: entry.item, tier });
+  }
+  tocHits.sort((a, b) => a.tier - b.tier);
+
+  // 3. Questions (direct core -> direct solution -> related)
+  const qHits = [];
+  for (const q of app.data.questions || []) {
+    const qEntry = cache.questions?.get(q.id);
+    if (!qEntry) continue;
+    const cTier = matchNormalizedText(qEntry.core, plan, { allowRelated: false });
+    const sTier = cTier ? 0 : matchNormalizedText(qEntry.sol, plan, { allowRelated: false });
+    const rTier = (cTier || sTier) ? 0 : matchNormalizedText(`${qEntry.core} ${qEntry.sol}`, plan, { allowRelated: true });
+    const rank = cTier ? 1 : (sTier ? 2 : (rTier ? 3 : 0));
+    if (rank) qHits.push({ q, rank });
+  }
+  qHits.sort((a, b) => a.rank - b.rank);
+
+  // 4. Curriculum Lessons & Digests (direct first, then related)
+  const lessonHits = (cache.lessons || [])
+    .map((e) => ({ ...e, tier: matchNormalizedText(e.norm, plan, { allowRelated: true }) }))
+    .filter((e) => e.tier > 0)
+    .sort((a, b) => a.tier - b.tier);
+  const digestHits = (cache.digests || [])
+    .map((e) => ({ ...e, tier: matchNormalizedText(e.norm, plan, { allowRelated: true }) }))
+    .filter((e) => e.tier > 0)
+    .sort((a, b) => a.tier - b.tier);
+
+  // 5. Manuals, Flashcards, Templates (direct first, then related)
+  const manualHits = (cache.manuals || [])
+    .map((e) => ({ ...e, tier: matchNormalizedText(e.norm, plan, { allowRelated: true }) }))
+    .filter((e) => e.tier > 0)
+    .sort((a, b) => a.tier - b.tier);
+  const fcHits = (cache.flashcards || [])
+    .map((e) => ({ ...e, tier: matchNormalizedText(e.norm, plan, { allowRelated: true }) }))
+    .filter((e) => e.tier > 0)
+    .sort((a, b) => a.tier - b.tier);
+  const tplHits = (cache.templates || [])
+    .map((e) => ({ ...e, tier: matchNormalizedText(e.norm, plan, { allowRelated: true }) }))
+    .filter((e) => e.tier > 0)
+    .sort((a, b) => a.tier - b.tier);
+
+  const totalCount = slideHits.length + tocHits.length + qHits.length + lessonHits.length + digestHits.length + manualHits.length + fcHits.length + tplHits.length;
+
+  if (totalCount === 0) {
+    host.innerHTML = `<div class="card" style="margin-top:10px;">${escHtml(COURSE_CONFIG.searchPlaceholders.slidesEmpty)}</div>`;
+    return;
+  }
+
+  const summaryParts = [];
+  if (slideHits.length) summaryParts.push(`提纲与全解 ${slideHits.length} 页`);
+  if (tocHits.length) summaryParts.push(`教材目录 ${tocHits.length} 条`);
+  if (qHits.length) summaryParts.push(`真题 ${qHits.length} 题`);
+  if (lessonHits.length + digestHits.length) summaryParts.push(`讲义/精摘 ${lessonHits.length + digestHits.length} 处`);
+  if (manualHits.length + fcHits.length + tplHits.length) summaryParts.push(`手册/闪卡/套路 ${manualHits.length + fcHits.length + tplHits.length} 处`);
+
+  const slidesHtml = slideHits.length ? `
+    <details open style="margin-top:10px;">
+      <summary style="cursor:pointer;font-weight:800;padding:4px 0;">提纲与习题全解 PDF（${slideHits.length} 页 · 点击直跳）</summary>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px;">
+        ${slideHits.slice(0, 40).map(({ page: h, isRelated }) => {
+          const pdfP = Number(h.page) || 1;
+          const prP = getGuidePrintedPage(h);
+          const isGuide = COURSE_CONFIG.guide?.file && h.file === COURSE_CONFIG.guide.file;
+          const badge = isGuide && prP ? `书 P.${prP} (PDF ${pdfP})` : `P.${pdfP}`;
+          const lbl = isGuide && prP
+            ? `${h.name.replace('.pdf', '')} · 书P.${prP}`
+            : `${h.name.replace('.pdf', '')} · P.${pdfP}`;
+          return `
+            <div class="search-result-item pdf-chip-wrap"
+              data-pdf-file="${escHtml(h.file)}"
+              data-pdf-page="${pdfP}"
+              data-pdf-printed-page="${prP ?? ''}"
+              data-pdf-label="${escHtml(lbl)}">
+              <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
+                <strong style="font-size:0.9em;">${escHtml(h.name.replace('.pdf', ''))}${isRelated ? ' <span class="tag" style="font-weight:600;">关联</span>' : ''}</strong>
+                <span class="tag tag-accent tabular">${escHtml(badge)}</span>
+              </div>
+              ${h.title ? `<div style="font-size:0.86em;font-weight:700;">${escHtml(h.title)}</div>` : ''}
+              <div class="muted" style="font-size:0.83em;">${highlightSnippet(h.text, kw)}</div>
+            </div>`;
+        }).join('')}
       </div>
-    `).join('') : '<div class="card">未搜到匹配的课件内容，试试更换关键词（如 virtual / 深拷贝 / operator / template）。</div>'}
+    </details>` : '';
+
+  const tocHtml = tocHits.length ? `
+    <details open style="margin-top:10px;">
+      <summary style="cursor:pointer;font-weight:800;padding:4px 0;">浙大五版教材目录与附表（${tocHits.length} 条）</summary>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px;">
+        ${tocHits.slice(0, 12).map(({ item: it }) => {
+          const pdfP = Number(it.pdf_page ?? it.page ?? 1);
+          const prP = getMappedPrintedPage(pdfP, tocEntries, COURSE_CONFIG.textbook.pageZones);
+          const pageTxt = prP ? `P.${prP}` : `PDF ${pdfP}`;
+          return `
+            <div class="search-result-item pdf-chip-wrap"
+              data-pdf-file="${escHtml(tbFile)}"
+              data-pdf-page="${pdfP}"
+              data-pdf-printed-page="${prP ?? ''}"
+              data-pdf-label="${escHtml(`浙大五版 ${pageTxt} · ${String(it.title || '').trim()}`)}">
+              <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
+                <strong style="font-size:0.9em;">${escHtml(it.title || '')}</strong>
+                <span class="tag tag-accent tabular">${escHtml(pageTxt)}</span>
+              </div>
+            </div>`;
+        }).join('')}
+      </div>
+    </details>` : '';
+
+  const quizHtml = qHits.length ? `
+    <details open style="margin-top:10px;">
+      <summary style="cursor:pointer;font-weight:800;padding:4px 0;">历年真题与补漏题（${qHits.length} 题）</summary>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px;">
+        ${qHits.slice(0, 6).map(({ q, rank }) => {
+          const plainStem = String(q.stem_html || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+          const rankTag = rank === 1 ? '题干/考点' : (rank === 2 ? '解析命中' : '关联应用');
+          return `
+            <div class="search-result-item" data-search-open-quiz-id="${escHtml(q.id)}">
+              <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
+                <strong style="font-size:0.88em;" class="tabular">${escHtml(q.id)} · ${escHtml(q.cluster_label || (q.topics || [])[0] || '')}</strong>
+                <span class="tag tabular">${escHtml(rankTag)}</span>
+              </div>
+              <div class="muted" style="font-size:0.82em;">${escHtml(plainStem.slice(0, 110))}${plainStem.length > 110 ? '...' : ''}</div>
+            </div>`;
+        }).join('')}
+        <button type="button" class="btn btn-sm btn-primary" data-search-jump-quiz="${escHtml(kw)}" style="align-self:flex-start;margin-top:2px;">
+          在习题练习中查看全部 ${qHits.length} 题 →
+        </button>
+      </div>
+    </details>` : '';
+
+  const studyCount = lessonHits.length + digestHits.length + manualHits.length + fcHits.length + tplHits.length;
+  const studyHtml = studyCount ? `
+    <details ${slideHits.length + tocHits.length < 4 ? 'open' : ''} style="margin-top:10px;">
+      <summary style="cursor:pointer;font-weight:800;padding:4px 0;">课程讲义、精摘、手册与闪卡（${studyCount} 处）</summary>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px;">
+        ${lessonHits.slice(0, 6).map((e) => `
+          <div class="search-result-item" data-search-jump-lesson="${escHtml(e.lesson.id)}" data-search-stage-idx="${e.stageIdx}">
+            <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
+              <strong style="font-size:0.88em;">[讲义 S${escHtml(e.stageCode)}] ${escHtml(e.lesson.title || '')}</strong>
+              <span class="tag">去讲义 →</span>
+            </div>
+            ${e.lesson.summary ? `<div class="muted" style="font-size:0.82em;">${escHtml(String(e.lesson.summary).slice(0, 100))}</div>` : ''}
+          </div>
+        `).join('')}
+        ${manualHits.slice(0, 5).map((e) => `
+          <div class="search-result-item" data-search-jump-manual="${e.idx}">
+            <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
+              <strong style="font-size:0.88em;">[救命手册] ${escHtml(e.manual.title || '')}</strong>
+              <span class="tag">去手册 →</span>
+            </div>
+            ${e.manual.subtitle ? `<div class="muted" style="font-size:0.82em;">${escHtml(String(e.manual.subtitle).slice(0, 100))}</div>` : ''}
+          </div>
+        `).join('')}
+        ${tplHits.slice(0, 5).map((e) => `
+          <div class="search-result-item" data-search-jump-tpl="${escHtml(e.tpl.category || 'all')}">
+            <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
+              <strong style="font-size:0.88em;">[解题套路] ${escHtml(e.tpl.title || '')}</strong>
+              <span class="tag">去套路 →</span>
+            </div>
+          </div>
+        `).join('')}
+        ${fcHits.slice(0, 6).map((e) => {
+          const frontTxt = String(e.card.front_html || e.card.front || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+          return `
+            <div class="search-result-item" data-search-jump-fc="${e.idx}">
+              <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
+                <strong style="font-size:0.88em;">[记忆闪卡] ${escHtml(frontTxt.slice(0, 60))}${frontTxt.length > 60 ? '...' : ''}</strong>
+                <span class="tag">去闪卡 →</span>
+              </div>
+            </div>`;
+        }).join('')}
+        ${digestHits.slice(0, 6).map((e) => `
+          <div class="search-result-item" data-search-jump-stage="${escHtml(e.digest.stage || '01')}">
+            <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
+              <strong style="font-size:0.88em;">[考点精摘 S${escHtml(e.digest.stage || '--')}] ${escHtml(e.digest.title || '')}</strong>
+              <span class="tag">去对应关 →</span>
+            </div>
+            <div class="muted" style="font-size:0.82em;">${escHtml(String(e.digest.one_liner || '').slice(0, 100))}</div>
+          </div>
+        `).join('')}
+      </div>
+    </details>` : '';
+
+  host.innerHTML = `
+    <div style="margin:10px 0 6px;font-weight:800;font-size:0.9em;" class="tabular">全库命中：${escHtml(summaryParts.join(' · '))}</div>
+    ${slidesHtml}
+    ${tocHtml}
+    ${quizHtml}
+    ${studyHtml}
   `;
 }
 
@@ -3456,11 +3765,12 @@ function renderTocListOnly() {
   const host = document.getElementById('libTocListHost');
   if (!host) return;
   const tocEntries = app.data.toc?.entries || app.data.toc?.toc || [];
-  const tbFile = app.data.toc?.pdf_file || 'pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf';
-  const kw = (app.ui.tocSearch || '').trim().toLowerCase();
+  const tbFile = app.data.toc?.pdf_file || COURSE_CONFIG.textbook.file;
+  const plan = buildSearchPlan(app.ui.tocSearch || '');
   const stFilter = app.ui.tocStageFilter || 'all';
+  const tocCache = app.data.searchCache?.toc;
 
-  const filteredToc = tocEntries.filter((it) => {
+  const filteredToc = tocEntries.filter((it, idx) => {
     if (stFilter === 'core') {
       if (!it.core) return false;
     } else if (stFilter !== 'all') {
@@ -3468,15 +3778,18 @@ function renderTocListOnly() {
       const matchExtra = Array.isArray(it.extra_stages) && it.extra_stages.includes(stFilter);
       if (!matchPrimary && !matchExtra) return false;
     }
-    if (!kw) return true;
-    return `${it.title || ''} ${it.printed_page ?? ''} ${it.pdf_page ?? ''} s${it.stage || ''}`.toLowerCase().includes(kw);
+    if (!plan) return true;
+    const norm = tocCache?.[idx]?.norm
+      || normalizeSearchCore(`${it.title || ''} P.${it.printed_page ?? ''} ${it.printed_page ?? ''} PDF${it.pdf_page ?? ''} ${it.pdf_page ?? ''} s${it.stage || ''}`);
+    return matchNormalizedText(norm, plan, { allowRelated: true }) > 0;
   });
 
   host.innerHTML = filteredToc.length
     ? filteredToc.map((it) => {
         const lvl = Math.min(3, Math.max(1, Number(it.level) || 1));
         const pdfP = Number(it.pdf_page ?? it.page ?? 1);
-        const prP = it.printed_page ?? pdfP;
+        const prP = getMappedPrintedPage(pdfP, tocEntries, COURSE_CONFIG.textbook.pageZones);
+        const pageTxt = prP != null ? `P.${prP}` : `PDF ${pdfP}`;
         const stBadges = [];
         if (it.core && it.stage) {
           const sn = STAGE_SHORT_NAMES[it.stage] || '';
@@ -3493,10 +3806,10 @@ function renderTocListOnly() {
           <button type="button" class="toc-main-btn"
             data-pdf-file="${escHtml(tbFile)}"
             data-pdf-page="${pdfP}"
-            data-pdf-printed-page="${prP}"
-            data-pdf-label="${escHtml(`浙大五版 P.${prP} · ${String(it.title || '').trim()}`)}">
+            data-pdf-printed-page="${prP ?? ''}"
+            data-pdf-label="${escHtml(`浙大五版 ${pageTxt} · ${String(it.title || '').trim()}`)}">
             <span class="toc-title-txt">${escHtml(it.title || '')}</span>
-            <span class="toc-page tabular">P.${prP}</span>
+            <span class="toc-page tabular">${escHtml(pageTxt)}</span>
           </button>
           ${stBadges.length ? `<span class="toc-stage-actions">${stBadges.join('')}</span>` : ''}
         </div>`;
@@ -3512,36 +3825,44 @@ function renderLibrary() {
   const slidesData = app.data.slides || { files: [], pages: [] };
   const tocEntries = app.data.toc?.entries || app.data.toc?.toc || [];
   const tocCount = tocEntries.length;
-  const pageOffset = Number(app.data.toc?.page_offset || 0);
+  const pageOffset = Number(app.data.toc?.page_offset || COURSE_CONFIG.textbook.pageOffset || 15);
+  const bodyFirstPdf = COURSE_CONFIG.textbook.bodyFirstPdfPage || (pageOffset + 1);
 
   let contentHtml = '';
   if (sub === 'slides') {
-    const decksHtml = (slidesData.files || []).map((f) => `
+    const decksHtml = (slidesData.files || []).map((f) => {
+      const fOffset = Number(f.page_offset || 0);
+      const openPg = fOffset > 0 ? fOffset + 1 : 1;
+      const openPrinted = fOffset > 0 ? 1 : '';
+      const btnLbl = fOffset > 0 ? '打开正文 P.1' : '打开文档 P.1';
+      return `
       <div class="card" style="margin-bottom:0;padding:12px;">
         <div class="tag-row" style="margin-bottom:6px;">
           <span class="tag tag-dark tabular">STAGE ${escHtml(f.stage || '--')}</span>
-          <span class="tag tabular">${f.pages || 0} 页</span>
+          <span class="tag tabular">${f.pages || 0} 页${fOffset > 0 ? ` · 正文偏移+${fOffset}` : ''}</span>
         </div>
         <div style="font-weight:700;font-size:0.9em;margin-bottom:8px;">${escHtml(f.name.replace('.pdf', ''))}</div>
         <button type="button" class="btn btn-sm pdf-chip"
           data-pdf-file="${escHtml(f.file)}"
-          data-pdf-page="1"
-          data-pdf-label="${escHtml(f.name.replace('.pdf', ''))}">
-          打开文档 P.1
+          data-pdf-page="${openPg}"
+          data-pdf-printed-page="${openPrinted}"
+          data-pdf-label="${escHtml(`${f.name.replace('.pdf', '')} · P.1`)}">
+          ${escHtml(btnLbl)}
         </button>
       </div>
-    `).join('');
+    `;
+    }).join('');
 
     contentHtml = `
       <div class="card">
-        <label class="f-label" for="libSlideSearch">全库检索复习提纲与习题全解 · ${slidesData.total_pages || 202} 页全文</label>
-        <input id="libSlideSearch" type="search" class="f-input" placeholder="输入关键词秒搜提纲与习题全解（如：贝叶斯、二维正态、最大似然、假设检验、卡方）..." value="${escHtml(app.ui.slideSearch)}">
+        <label class="f-label" for="libSlideSearch">全库聚合检索 · 提纲/习题全解 (${slidesData.total_pages || 202}页) + 教材目录 + 讲义/精摘/手册/闪卡 + 历年真题</label>
+        <input id="libSlideSearch" type="search" class="f-input" placeholder="${escHtml(COURSE_CONFIG.searchPlaceholders.slides)}" value="${escHtml(app.ui.slideSearch)}">
         <div id="libSlideResultsHost"></div>
       </div>
       <div class="doc-grid">${decksHtml}</div>
     `;
   } else if (sub === 'toc') {
-    const tbFile = app.data.toc?.pdf_file || 'pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf';
+    const tbFile = app.data.toc?.pdf_file || COURSE_CONFIG.textbook.file;
     const stFilter = app.ui.tocStageFilter || 'all';
     const stageFilters = [
       { key: 'all', label: '全部章节' },
@@ -3553,11 +3874,14 @@ function renderLibrary() {
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
           <div>
             <strong>《概率论与数理统计》（浙大第五版 · 前8章及附表）· ${tocCount} 条精确目录</strong>
-            <div class="muted" style="font-size:0.82em;">已与原书印刷目录 1:1 校准 (page_offset=${pageOffset})；点章节开原书，点右侧 S0X 徽章直达对应课程</div>
+            <div class="muted" style="font-size:0.82em;">已与原书印刷页 1:1 校准（正文偏移 +${pageOffset} / 附表 +158）；点章节直达原书对应页，阅读器支持直接输入书页码跳转</div>
           </div>
-          <button type="button" class="btn btn-sm pdf-chip" data-pdf-file="${escHtml(tbFile)}" data-pdf-page="1" data-pdf-label="浙大五版教材 · 第1页">打开第 1 页</button>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm btn-primary pdf-chip" data-pdf-file="${escHtml(tbFile)}" data-pdf-page="${bodyFirstPdf}" data-pdf-printed-page="1" data-pdf-label="浙大五版教材 · P.1 正文首页">打开正文 P.1</button>
+            <button type="button" class="btn btn-sm pdf-chip" data-pdf-file="${escHtml(tbFile)}" data-pdf-page="${COURSE_CONFIG.textbook.tocPdfPage || 11}" data-pdf-label="浙大五版教材 · 原书目录">原书目录</button>
+          </div>
         </div>
-        <input id="libTocSearch" type="search" class="f-input" placeholder="搜索章节、页码或关卡（如：第3章、正态、附表5、S07）..." value="${escHtml(app.ui.tocSearch)}">
+        <input id="libTocSearch" type="search" class="f-input" placeholder="${escHtml(COURSE_CONFIG.searchPlaceholders.toc)}" value="${escHtml(app.ui.tocSearch)}">
         <div class="chip-rail" style="margin-top:8px;" id="libTocStageRail" aria-label="按课程阶段筛选教材目录">
           ${stageFilters.map((f) => `<button type="button" class="chip-btn ${stFilter === f.key ? 'active' : ''}" data-toc-stage-filter="${escHtml(f.key)}">${escHtml(f.label)}</button>`).join('')}
         </div>
@@ -3616,6 +3940,89 @@ function renderLibrary() {
           app.ui.slideSearch = val;
           renderSlideSearchResultsOnly();
         }, 180);
+      });
+    }
+    const resHost = document.getElementById('libSlideResultsHost');
+    if (resHost) {
+      resHost.addEventListener('click', (e) => {
+        const qAll = e.target.closest('[data-search-jump-quiz]');
+        if (qAll) {
+          pushViewHistory(captureCurrentViewSnapshot());
+          app.ui.quizFilter = {
+            topic: 'all', era: 'all', qtype: 'all', status: 'all', exam: 'all',
+            search: qAll.dataset.searchJumpQuiz || '', qids: null, stageLabel: '',
+          };
+          app.ui.quizFocusIdx = 0;
+          switchTab('quiz', { recordHistory: false });
+          return;
+        }
+        const qOne = e.target.closest('[data-search-open-quiz-id]');
+        if (qOne) {
+          pushViewHistory(captureCurrentViewSnapshot());
+          app.ui.quizFilter = {
+            topic: 'all', era: 'all', qtype: 'all', status: 'all', exam: 'all',
+            search: qOne.dataset.searchOpenQuizId || '', qids: null, stageLabel: '',
+          };
+          app.ui.quizFocusIdx = 0;
+          switchTab('quiz', { recordHistory: false });
+          return;
+        }
+        const lesEl = e.target.closest('[data-search-jump-lesson]');
+        if (lesEl) {
+          const sIdx = Number(lesEl.dataset.searchStageIdx);
+          const lid = lesEl.dataset.searchJumpLesson;
+          if (Number.isFinite(sIdx) && sIdx >= 0) {
+            pushViewHistory(captureCurrentViewSnapshot());
+            app.ui.activeStageIdx = sIdx;
+            switchTab('curriculum', { recordHistory: false });
+            requestAnimationFrame(() => {
+              const card = document.getElementById(`lesson-${lid}`);
+              if (card) {
+                card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                card.classList.add('lesson-flash');
+                setTimeout(() => card.classList.remove('lesson-flash'), 1200);
+              }
+            });
+          }
+          return;
+        }
+        const stEl = e.target.closest('[data-search-jump-stage]');
+        if (stEl) {
+          const code = stEl.dataset.searchJumpStage;
+          const sIdx = (app.data.curriculum?.stages || []).findIndex((s) => s.code === code);
+          if (sIdx >= 0) {
+            pushViewHistory(captureCurrentViewSnapshot());
+            app.ui.activeStageIdx = sIdx;
+            switchTab('curriculum', { recordHistory: false });
+          }
+          return;
+        }
+        const manEl = e.target.closest('[data-search-jump-manual]');
+        if (manEl) {
+          pushViewHistory(captureCurrentViewSnapshot());
+          app.ui.fcSubTab = 'manuals';
+          app.ui.manualIdx = Number(manEl.dataset.searchJumpManual) || 0;
+          switchTab('flashcards', { recordHistory: false });
+          return;
+        }
+        const fcEl = e.target.closest('[data-search-jump-fc]');
+        if (fcEl) {
+          pushViewHistory(captureCurrentViewSnapshot());
+          app.ui.fcSubTab = 'cards';
+          app.ui.fcDeck = 'all';
+          app.ui.fcFilter = 'all';
+          app.ui.fcIdx = Number(fcEl.dataset.searchJumpFc) || 0;
+          app.ui.fcFlipped = false;
+          switchTab('flashcards', { recordHistory: false });
+          return;
+        }
+        const tplEl = e.target.closest('[data-search-jump-tpl]');
+        if (tplEl) {
+          pushViewHistory(captureCurrentViewSnapshot());
+          app.ui.fcSubTab = 'templates';
+          app.ui.tplCategory = tplEl.dataset.searchJumpTpl || 'all';
+          switchTab('flashcards', { recordHistory: false });
+        }
       });
     }
   } else if (sub === 'toc') {

@@ -21,6 +21,28 @@ export const COURSE_CONFIG = {
     tocTitle: '浙大五版教材目录',
     fullTitle: '《概率论与数理统计》（浙大第五版 · 前8章及附表）',
     pagesLabel: '246P',
+    pageOffset: 15,
+    bodyFirstPdfPage: 16,
+    tocPdfPage: 11,
+    pageZones: [
+      { pdfStart: 16, pdfEnd: 235, delta: -15 },
+      { pdfStart: 236, pdfEnd: 246, delta: 158 },
+    ],
+  },
+  guide: {
+    file: 'pdfs/guides/概率论与数理统计习题全解_前8章.pdf',
+    shortName: '习题全解',
+    pageOffset: 5,
+    bodyFirstPdfPage: 6,
+    pageZones: [
+      { pdfStart: 6, pdfEnd: 191, delta: -5 },
+    ],
+  },
+  searchPlaceholders: {
+    quiz: '搜索题干、解析、考点或题号（如：t分布、贝叶斯、卡方、极大似然、2022）...',
+    slides: '全库秒搜：提纲/全解/讲义/精摘/手册/闪卡/目录/真题（如：t分布、卡方、贝叶斯、极大似然）...',
+    slidesEmpty: '未搜到匹配内容，试试更换关键词（如：t分布 / 卡方 / 贝叶斯 / 最大似然 / 正态分布 / 假设检验）。',
+    toc: '搜索章节、附表或页码（如：第3章、t分布、附表4、卡方、S07）...',
   },
   stageShortNames: {
     '01': '随机事件',
@@ -55,7 +77,7 @@ export const COURSE_CONFIG = {
     badTag: '✗ 常见误区 / 反例',
   },
   libraryLabels: {
-    slidesTab: '提纲与习题解检索',
+    slidesTab: '全库检索与提纲',
     tocTab: '浙大五版教材目录',
     examsTab: '历年真题原卷',
   },
@@ -68,3 +90,45 @@ export const COURSE_CONFIG = {
     { key: 'exam_solution', label: '压轴大题满分范例' },
   ],
 };
+
+export function getMappedPrintedPage(pdfPage, tocEntries = [], zones = COURSE_CONFIG.textbook.pageZones) {
+  const p = Number(pdfPage);
+  if (!Number.isFinite(p) || p < 1) return null;
+  if (Array.isArray(tocEntries) && tocEntries.length) {
+    const exact = tocEntries.find((it) => Number(it.pdf_page ?? it.page) === p && it.printed_page !== undefined);
+    if (exact) {
+      if (exact.printed_page === null) return null;
+      const pr = Number(exact.printed_page);
+      if (Number.isFinite(pr) && pr > 0) return pr;
+    }
+  }
+  if (Array.isArray(zones)) {
+    for (const z of zones) {
+      const start = Number(z.pdfStart);
+      const end = Number(z.pdfEnd);
+      const delta = Number(z.delta);
+      if (Number.isFinite(start) && Number.isFinite(end) && Number.isFinite(delta) && p >= start && p <= end) {
+        const mapped = p + delta;
+        return mapped > 0 ? mapped : null;
+      }
+    }
+  }
+  return null;
+}
+
+export function getMappedPdfPage(printedPage, zones = COURSE_CONFIG.textbook.pageZones) {
+  const pr = Number(printedPage);
+  if (!Number.isFinite(pr) || pr < 1 || !Array.isArray(zones)) return null;
+  for (const z of zones) {
+    const start = Number(z.pdfStart);
+    const end = Number(z.pdfEnd);
+    const delta = Number(z.delta);
+    if (!Number.isFinite(start) || !Number.isFinite(end) || !Number.isFinite(delta)) continue;
+    const prStart = start + delta;
+    const prEnd = end + delta;
+    if (pr >= prStart && pr <= prEnd) {
+      return pr - delta;
+    }
+  }
+  return null;
+}

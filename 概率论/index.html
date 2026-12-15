@@ -111,8 +111,9 @@
       <div class="sidebar-foot">
         <button type="button" class="sidebar-book-btn"
           data-pdf-file="pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf"
-          data-pdf-page="1"
-          data-pdf-label="浙大五版教材 · 封面目录">
+          data-pdf-page="16"
+          data-pdf-printed-page="1"
+          data-pdf-label="浙大五版教材 · P.1 正文首页">
           <span class="sidebar-book-icon" aria-hidden="true">
             <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
               <path d="M3.5 2.5h7.2L13 4.8v8.7H3.5v-11Z"/>
@@ -319,7 +320,7 @@
           <button type="button" class="btn btn-sm" id="pdfBtnFullscreen" title="切换全屏沉浸阅读">全屏</button>
           <a class="btn btn-sm" id="pdfBtnDownload" href="#" download title="下载原 PDF 用系统/WPS 打开">下载</a>
           <div class="pdf-page-jump-mini">
-            <input type="number" id="pdfPageInput" class="pdf-page-input tabular" min="1" value="1" aria-label="输入页码跳转">
+            <input type="text" inputmode="numeric" id="pdfPageInput" class="pdf-page-input tabular" value="1" aria-label="输入书页码跳转（加 p 前缀可按 PDF 页跳）" title="教材/全解直接输入原书页码（如 15、399）；加 p 前缀（如 p11）按 PDF 页跳">
             <span class="pdf-page-total tabular" id="pdfPageTotal">/ --</span>
           </div>
         </div>
@@ -391,6 +392,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script defer src="./assets/katex/katex.min.js"></script>
   <script defer src="./assets/katex/contrib/auto-render.min.js"></script>
-  <script type="module" src="./assets/app.js?v=prob4"></script>
+  <script type="module" src="./assets/app.js?v=prob5"></script>
 </body>
 </html>

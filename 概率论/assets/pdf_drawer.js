@@ -1,6 +1,7 @@
 import * as pdfjsLib from './pdfjs/pdf.min.mjs';
-import { COURSE_CONFIG } from './course_config.js';
+import { COURSE_CONFIG, getMappedPrintedPage, getMappedPdfPage } from './course_config.js';
 import { renderInlineMd, renderMathIn } from './math_render.js';
+import { buildSearchPlan, normalizeSearchCore, matchNormalizedText } from './search_utils.js';
 
 const WORKER_SRC = new URL('./pdfjs/pdf.worker.min.mjs', import.meta.url).href;
 const CMAP_URL = new URL('./pdfjs/cmaps/', import.meta.url).href;
@@ -120,32 +121,49 @@ function isTextbookFile(filePath) {
   return f.includes(COURSE_CONFIG.textbook.shortName) || f.includes('textbook/');
 }
 
+function isGuideFile(filePath) {
+  const f = String(filePath || '');
+  const gShort = COURSE_CONFIG.guide?.shortName;
+  return Boolean(gShort && f.includes(gShort)) || (COURSE_CONFIG.guide?.file && f === COURSE_CONFIG.guide.file);
+}
+
+function getActivePageZones(filePath) {
+  if (isTextbookFile(filePath)) return COURSE_CONFIG.textbook.pageZones || [];
+  if (isGuideFile(filePath)) return COURSE_CONFIG.guide?.pageZones || [];
+  return null;
+}
+
 function getTocInfo() {
   const raw = typeof state.getTextbookToc === 'function' ? state.getTextbookToc() : null;
-  if (!raw) return { pageOffset: 0, items: [] };
+  if (!raw) return { pageOffset: COURSE_CONFIG.textbook.pageOffset || 15, items: [] };
   const items = Array.isArray(raw.entries)
     ? raw.entries
     : (Array.isArray(raw.items) ? raw.items : (Array.isArray(raw.toc) ? raw.toc : []));
   const pageOffset = Number.isFinite(Number(raw.pageOffset))
     ? Number(raw.pageOffset)
-    : (Number.isFinite(Number(raw.page_offset)) ? Number(raw.page_offset) : 0);
+    : (Number.isFinite(Number(raw.page_offset)) ? Number(raw.page_offset) : (COURSE_CONFIG.textbook.pageOffset || 15));
   return { pageOffset, items };
 }
 
 function computePrintedPage(pdfPage) {
-  if (!isTextbookFile(state.file)) return null;
   const p = Number(pdfPage);
-  if (!Number.isFinite(p)) return null;
-  const { pageOffset, items } = getTocInfo();
-  if (Array.isArray(items) && items.length) {
-    const exact = items.find((it) => Number(it.pdf_page) === p && Number.isFinite(Number(it.printed_page)));
-    if (exact) return Number(exact.printed_page);
+  if (!Number.isFinite(p) || p < 1) return null;
+  if (isTextbookFile(state.file)) {
+    const { items } = getTocInfo();
+    return getMappedPrintedPage(p, items, COURSE_CONFIG.textbook.pageZones);
   }
-  if (p >= 236 && p <= 246) return p + 158; // 同步教材附表 1-6 追加区：orig = new + 173, printed = orig - 15
-  const offset = pageOffset || 15;
-  if (p > offset && p <= 235) return p - offset;
-  if (state.printedPage && p === state.page) return state.printedPage;
+  if (isGuideFile(state.file)) {
+    return getMappedPrintedPage(p, [], COURSE_CONFIG.guide?.pageZones || []);
+  }
   return null;
+}
+
+function formatSlotPlaceholder(pdfPage) {
+  const pr = computePrintedPage(pdfPage);
+  if (pr) return `书 P.${pr} · PDF ${pdfPage}`;
+  const zones = getActivePageZones(state.file);
+  if (zones && zones.length) return `扉页 · PDF ${pdfPage}`;
+  return `P.${pdfPage}`;
 }
 
 function getFitScale(baseWidth = state.basePageWidth) {
@@ -195,8 +213,13 @@ function renderDigestView() {
   const refs = Array.isArray(payload.pdfRefs) ? payload.pdfRefs : [];
 
   const refsHtml = refs.map((r, idx) => {
-    const isExam = r.kind === 'exam' || String(r.file || '').includes('/exams/');
-    const prefix = isExam ? '原卷' : (String(r.file || '').includes('/slides/') ? '课件' : '原书');
+    const f = String(r.file || '');
+    const isExam = r.kind === 'exam' || f.includes('/exams/');
+    const prefix = isExam
+      ? '原卷'
+      : (f.includes('/guides/')
+        ? (isGuideFile(f) ? '习题解' : '提纲')
+        : (f.includes('/slides/') ? '课件' : '原书'));
     return `<button type="button" class="btn btn-sm" data-digest-open-pdf="${idx}">${prefix} · ${escHtml(r.label || getFileName(r.file))}</button>`;
   }).join('');
 
@@ -294,25 +317,53 @@ async function switchDrawerTab(nextTab, specificRef = null) {
 
 function updateHeaderInfo() {
   const isTb = isTextbookFile(state.file);
+  const isGuide = isGuideFile(state.file);
+  const zones = getActivePageZones(state.file);
   const printed = computePrintedPage(state.page);
 
   let titleText = state.label || getFileName(state.file) || 'PDF 文档';
-  if (isTb && printed && printed > 0) {
-    titleText = `浙大五版教材 · P.${printed}`;
+  if (isTb) {
+    titleText = printed && printed > 0
+      ? `${COURSE_CONFIG.textbook.shortName}教材 · P.${printed}`
+      : `${COURSE_CONFIG.textbook.shortName}教材 · 封面/目录`;
+  } else if (isGuide) {
+    titleText = printed && printed > 0
+      ? `${COURSE_CONFIG.guide.shortName} · P.${printed}`
+      : `${COURSE_CONFIG.guide.shortName} · 封面/目录`;
   }
   if (els.infoLabel) els.infoLabel.textContent = titleText;
 
   const zoomPct = Math.round((state.scale || 1) * 100);
-  const totalStr = state.totalPages ? `P.${state.page} / ${state.totalPages}` : `P.${state.page}`;
+  const totalStr = state.totalPages ? `PDF P.${state.page} / ${state.totalPages}` : `PDF P.${state.page}`;
   const modeStr = state.zoomMode === 'fit' ? `适宽 ${zoomPct}%` : `${zoomPct}%`;
   if (els.subLabel) {
-    els.subLabel.textContent = isTb && printed
-      ? `${totalStr} (书P.${printed}) · ${modeStr}`
-      : `${totalStr} · ${modeStr}`;
+    if (zones && zones.length) {
+      els.subLabel.textContent = printed
+        ? `${totalStr} (书P.${printed}) · ${modeStr}`
+        : `${totalStr} (扉页/目录) · ${modeStr}`;
+    } else {
+      els.subLabel.textContent = `${totalStr} · ${modeStr}`;
+    }
   }
 
-  if (els.pageInput) els.pageInput.value = String(state.page);
-  if (els.pageTotal) els.pageTotal.textContent = state.totalPages ? `/ ${state.totalPages}` : '/ --';
+  if (els.pageInput) {
+    if (zones && zones.length) {
+      els.pageInput.value = printed ? String(printed) : `p${state.page}`;
+    } else {
+      els.pageInput.value = String(state.page);
+    }
+  }
+  if (els.pageTotal) {
+    if (isTb) {
+      if (printed && printed >= 394) els.pageTotal.textContent = '附表 / 404';
+      else if (printed) els.pageTotal.textContent = '书页 / 220';
+      else els.pageTotal.textContent = state.totalPages ? `扉页 / ${state.totalPages}` : '/ --';
+    } else if (isGuide) {
+      els.pageTotal.textContent = printed ? '书页 / 186' : (state.totalPages ? `扉页 / ${state.totalPages}` : '/ --');
+    } else {
+      els.pageTotal.textContent = state.totalPages ? `/ ${state.totalPages}` : '/ --';
+    }
+  }
 
   if (els.pageSlider) {
     els.pageSlider.min = '1';
@@ -447,21 +498,31 @@ function setTocVisible(visible, { silent = false } = {}) {
   if (!silent && typeof state.onTocChange === 'function') {
     state.onTocChange(state.tocVisible);
   }
+  if (state.isOpen && state.pdfDoc && state.zoomMode === 'fit') {
+    requestAnimationFrame(() => {
+      if (!state.isOpen || !state.pdfDoc || state.zoomMode !== 'fit') return;
+      const curW = els.canvasWrap ? els.canvasWrap.clientWidth : 0;
+      if (curW > 0 && Math.abs(curW - state.lastFittedWidth) > 8) {
+        state.scale = getFitScale(state.basePageWidth);
+        clearPrerenderCache();
+        renderActiveView({ rebuildSlots: false, jumpToTarget: true });
+      }
+    });
+  }
 }
 
 function renderTocList(filterText = '') {
   if (!els.tocList) return;
-  const { items, pageOffset } = getTocInfo();
+  const { items } = getTocInfo();
   const cntEl = document.getElementById('pdfTocCount');
-  if (cntEl) cntEl.textContent = `浙大五版教材目录 (${items.length})`;
-  const kw = filterText.trim().toLowerCase();
-  const filtered = kw
+  if (cntEl) cntEl.textContent = `${COURSE_CONFIG.textbook.tocTitle} (${items.length})`;
+  const plan = buildSearchPlan(filterText);
+  const filtered = plan
     ? items.filter((it) => {
-        const title = String(it.title || '').toLowerCase();
-        const pp = String(it.printed_page ?? (pageOffset ? it.pdf_page - pageOffset : ''));
-        const pdfp = String(it.pdf_page ?? it.page ?? '');
-        const st = String(it.stage || '').toLowerCase();
-        return title.includes(kw) || pp.includes(kw) || pdfp.includes(kw) || (st && `s${st}`.includes(kw));
+        const pdfp = Number(it.pdf_page ?? it.page ?? 1);
+        const pp = getMappedPrintedPage(pdfp, items, COURSE_CONFIG.textbook.pageZones);
+        const rawHay = `${it.title || ''} P.${pp ?? ''} ${pp ?? ''} PDF${pdfp} ${pdfp} s${it.stage || ''}`;
+        return matchNormalizedText(normalizeSearchCore(rawHay), plan, { allowRelated: true }) > 0;
       })
     : items;
 
@@ -474,8 +535,8 @@ function renderTocList(filterText = '') {
     .map((it) => {
       const lvl = Math.min(3, Math.max(1, Number(it.level) || 1));
       const pdfPage = Number(it.pdf_page ?? it.page ?? 1);
-      const printed = it.printed_page ?? (pageOffset && pdfPage > pageOffset ? pdfPage - pageOffset : null);
-      const pageLabel = printed ? `P.${printed}` : `p.${pdfPage}`;
+      const printed = getMappedPrintedPage(pdfPage, items, COURSE_CONFIG.textbook.pageZones);
+      const pageLabel = printed ? `P.${printed}` : `PDF ${pdfPage}`;
       const stTag = it.core && it.stage
         ? `<span class="toc-stage-tag tabular">S${escHtml(it.stage)}</span>`
         : '';
@@ -581,7 +642,7 @@ function buildScrollSlots() {
     slot.dataset.page = String(p);
     slot.style.width = `${slotW}px`;
     slot.style.height = `${slotH}px`;
-    slot.innerHTML = `<div class="pdf-slot-placeholder tabular">P.${p}</div>`;
+    slot.innerHTML = `<div class="pdf-slot-placeholder tabular">${escHtml(formatSlotPlaceholder(p))}</div>`;
     state.slotElements.set(p, slot);
     frag.appendChild(slot);
   }
@@ -634,7 +695,7 @@ function updateScrollSlotDimensions() {
       c.remove();
     }
     if (!slot.querySelector('.pdf-slot-placeholder')) {
-      slot.innerHTML = `<div class="pdf-slot-placeholder tabular">P.${p}</div>`;
+      slot.innerHTML = `<div class="pdf-slot-placeholder tabular">${escHtml(formatSlotPlaceholder(p))}</div>`;
     }
   }
 
@@ -682,7 +743,7 @@ function evictDistantScrollSlots(centerPage) {
         }
         state.slotRenderedScale.delete(p);
         if (!slot.querySelector('.pdf-slot-placeholder')) {
-          slot.innerHTML = `<div class="pdf-slot-placeholder tabular">P.${p}</div>`;
+          slot.innerHTML = `<div class="pdf-slot-placeholder tabular">${escHtml(formatSlotPlaceholder(p))}</div>`;
         }
       }
     }
@@ -743,8 +804,12 @@ async function renderScrollSlot(pageNum) {
     const wPx = Math.floor(viewport.width);
     const hPx = Math.floor(viewport.height);
     if (Math.abs(slot.offsetWidth - wPx) > 2 || Math.abs(slot.offsetHeight - hPx) > 2) {
+      const oldH = slot.offsetHeight;
       slot.style.width = `${wPx}px`;
       slot.style.height = `${hPx}px`;
+      if (els.canvasWrap && pageNum < state.page && oldH > 0) {
+        els.canvasWrap.scrollTop += (hPx - oldH);
+      }
     }
 
     const canvas = document.createElement('canvas');
@@ -795,7 +860,11 @@ function scrollToPageSlot(pageNum, instant = true) {
   if (!slot || !els.canvasWrap) return;
   state.suppressScrollSyncUntil = Date.now() + 420;
   const top = Math.max(0, slot.offsetTop - 10);
-  els.canvasWrap.scrollTo({ top, behavior: instant ? 'instant' : 'smooth' });
+  if (instant) {
+    els.canvasWrap.scrollTop = top;
+  } else {
+    els.canvasWrap.scrollTo({ top, behavior: 'smooth' });
+  }
 }
 
 function detectCurrentScrollPage() {
@@ -1284,9 +1353,10 @@ export function toggleLastPdf() {
     openPdf({ file: state.file, page: state.page, printedPage: state.printedPage, label: state.label });
   } else {
     openPdf({
-      file: 'pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf',
-      page: 1,
-      label: '浙大五版教材 · 封面与目录',
+      file: COURSE_CONFIG.textbook.file,
+      page: COURSE_CONFIG.textbook.bodyFirstPdfPage || 16,
+      printedPage: 1,
+      label: `${COURSE_CONFIG.textbook.shortName}教材 · P.1 正文首页`,
     });
   }
 }
@@ -1415,8 +1485,26 @@ export function initPdfDrawer(options = {}) {
 
   const doGo = () => {
     if (!els.pageInput) return;
-    const p = parseInt(els.pageInput.value, 10);
-    if (Number.isFinite(p)) jumpPdfPage(p);
+    const raw = String(els.pageInput.value || '').trim();
+    if (!raw) return;
+    // Explicit raw PDF page prefix: e.g. "p11" or "pdf11"
+    const pdfPrefix = raw.match(/^(?:pdf|p)\s*\.?\s*(\d+)$/i);
+    if (pdfPrefix) {
+      const p = parseInt(pdfPrefix[1], 10);
+      if (Number.isFinite(p)) jumpPdfPage(p);
+      return;
+    }
+    const num = parseInt(raw, 10);
+    if (!Number.isFinite(num)) return;
+    const zones = getActivePageZones(state.file);
+    if (zones && zones.length) {
+      const mappedPdf = getMappedPdfPage(num, zones);
+      if (mappedPdf !== null) {
+        jumpPdfPage(mappedPdf, num);
+        return;
+      }
+    }
+    jumpPdfPage(num);
   };
 
   if (els.pageInput) {
@@ -1436,14 +1524,24 @@ export function initPdfDrawer(options = {}) {
       if (!els.scrubBubble) return;
       const p = Number(val) || 1;
       const pr = computePrintedPage(p);
-      els.scrubBubble.textContent = pr
-        ? `P.${p} / ${state.totalPages} (书 P.${pr})`
-        : `P.${p} / ${state.totalPages}`;
+      const zones = getActivePageZones(state.file);
+      if (zones && zones.length) {
+        els.scrubBubble.textContent = pr
+          ? `书 P.${pr} (PDF ${p} / ${state.totalPages})`
+          : `扉页 PDF ${p} / ${state.totalPages}`;
+      } else {
+        els.scrubBubble.textContent = `PDF P.${p} / ${state.totalPages}`;
+      }
       els.scrubBubble.classList.remove('hidden');
     };
     els.pageSlider.addEventListener('input', (e) => {
-      showBubble(e.target.value);
-      if (els.pageInput) els.pageInput.value = String(e.target.value);
+      const p = Number(e.target.value) || 1;
+      showBubble(p);
+      if (els.pageInput) {
+        const zones = getActivePageZones(state.file);
+        const pr = computePrintedPage(p);
+        els.pageInput.value = zones && zones.length ? (pr ? String(pr) : `p${p}`) : String(p);
+      }
     });
     els.pageSlider.addEventListener('change', (e) => {
       if (els.scrubBubble) els.scrubBubble.classList.add('hidden');
@@ -1685,7 +1783,7 @@ export function initPdfDrawer(options = {}) {
     // If clicked a textbook/slide chip on a question card, open Core Digest first (with 1-click 原书PDF tab!)
     const qid = chip.dataset.pdfQid || chip.closest('[data-qid]')?.dataset.qid || '';
     const isExamPdf = file.includes('/exams/') || /原卷/.test(label);
-    const isTextbookOrSlide = file.includes('/textbook/') || file.includes('/slides/');
+    const isTextbookOrSlide = file.includes('/textbook/') || file.includes('/slides/') || file.includes('/guides/');
     if (qid && isTextbookOrSlide && !isExamPdf && typeof state.getQuestionDigest === 'function') {
       const payload = state.getQuestionDigest(qid, { file, page, printed_page: printedPage, label });
       if (payload && payload.digest) {
