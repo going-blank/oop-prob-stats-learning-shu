@@ -1,0 +1,533 @@
+{
+  "total": 10,
+  "items": [
+    {
+      "id": "manual_01",
+      "code": "CH01",
+      "title": "第 1 关 集合论基础与数学证明",
+      "subtitle": "Ch1 幂集嵌套辨析（∈ vs ⊆）、十大集合恒等式、对称差消去律与数学归纳法救命手册",
+      "textbook_refs": [
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 22,
+          "printed_page": 3,
+          "label": "屈婉玲第4版 P.3 · §1.2 集合及其运算"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 30,
+          "printed_page": 11,
+          "label": "屈婉玲第4版 P.11 · §1.3 证明方法概述"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 35,
+          "printed_page": 16,
+          "label": "屈婉玲第4版 P.16 · §1.4 递归定义"
+        }
+      ],
+      "slide_refs": [
+        {
+          "kind": "slide",
+          "file": "pdfs/slides/Ch1 数学语言与证明方法.pdf",
+          "page": 9,
+          "label": "Ch1课件 P.9 · 集合与幂集定义"
+        },
+        {
+          "kind": "slide",
+          "file": "pdfs/slides/Ch1 数学语言与证明方法.pdf",
+          "page": 20,
+          "label": "Ch1课件 P.20 · 基本集合恒等式"
+        },
+        {
+          "kind": "slide",
+          "file": "pdfs/slides/离散数学 总复习.pdf",
+          "page": 6,
+          "label": "总复习课件 P.6 · §1.2 集合及其运算考纲重点"
+        }
+      ],
+      "html": "<h1>第 1 关 救命手册：集合论基础与数学证明（Ch1 · 集合论板块 10%）</h1>\n<blockquote>\n<p><strong>考纲边界与考情速览</strong>：《总复习》明确 <strong>§1.2 集合及其运算</strong> 为紫色必考核心（§1.1/1.3/1.4 为次级基础，归纳法见第 1 周拓展题）。真题常考 1 道选择/判断（$\\in$ 与 $\\subseteq$ 嵌套空集辨析）或 1 道 10 分集合恒等式/笛卡尔积证明题（如旧卷 1 Q8、旧卷 2 Q7）。</p>\n</blockquote>\n\n<h2>一、核心概念与幂集嵌套铁律</h2>\n<table>\n<thead><tr><th>核心对象</th><th>严格定义</th><th>考场速记与高频反例</th></tr></thead>\n<tbody>\n<tr><td><strong>属于 vs 包含</strong></td><td>$x\\in A$（元素对集合）；$B\\subseteq A \\iff \\forall x(x\\in B\\to x\\in A)$</td><td>$\\varnothing \\subseteq \\{\\varnothing\\}$ <strong>且</strong> $\\varnothing \\in \\{\\varnothing\\}$ 同时为真！但 $\\{a\\}\\in \\{a,b\\}$ 为假。</td></tr>\n<tr><td><strong>幂集 $P(A)$</strong></td><td>$P(A)=\\{X \\mid X\\subseteq A\\}$（旧卷记作 $\\rho(A)$）</td><td>有限集 $|A|=n \\implies |P(A)|=2^n$；必有 $\\varnothing \\in P(A)$ 且 $A\\in P(A)$。</td></tr>\n<tr><td><strong>空集幂集递推</strong></td><td>$P(\\varnothing)=\\{\\varnothing\\}$，$P(P(\\varnothing))=\\{\\varnothing,\\{\\varnothing\\}\\}$</td><td>$|P(\\varnothing)|=1$，$|P(P(\\varnothing))|=2$，$|P(P(P(\\varnothing)))|=4$。</td></tr>\n<tr><td><strong>相对补与绝对补</strong></td><td>$A-B=\\{x\\mid x\\in A\\land x\\notin B\\}=A\\cap \\sim B$</td><td>屈婉玲第 4 版绝对补记为 $\\sim A = E - A$（$E$ 为全集）。</td></tr>\n<tr><td><strong>对称差 $A\\oplus B$</strong></td><td>$A\\oplus B=(A-B)\\cup(B-A)=(A\\cup B)-(A\\cap B)$</td><td>满足交换律、结合律；单位元为 $\\varnothing$（$A\\oplus\\varnothing=A$），逆元为自身（$A\\oplus A=\\varnothing$）！</td></tr>\n</tbody>\n</table>\n\n<h2>二、必背集合恒等式与四大等价条件</h2>\n<ul>\n<li><strong>吸收律与德摩根律</strong>：$A\\cup(A\\cap B)=A$，$A\\cap(A\\cup B)=A$；$\\sim(A\\cup B)=\\sim A\\cap\\sim B$，$\\sim(A\\cap B)=\\sim A\\cup\\sim B$；相对形式 $A-(B\\cup C)=(A-B)\\cap(A-C)$。</li>\n<li><strong>包含的四大充要等价式（证明母题）</strong>：\n$$A\\subseteq B \\iff A\\cup B=B \\iff A\\cap B=A \\iff A-B=\\varnothing \\iff \\sim B\\subseteq \\sim A$$</li>\n<li><strong>幂集与笛卡尔积运算律（必辨单向 vs 双向！）</strong>：\n  <ul>\n  <li>交保幂集等号：$P(A\\cap B)=P(A)\\cap P(B)$；<strong>并仅单向包含</strong>：$P(A)\\cup P(B)\\subseteq P(A\\cup B)$（当 $A=\\{1\\},B=\\{2\\}$ 时 $\\{1,2\\}\\notin P(A)\\cup P(B)$）。</li>\n  <li>笛卡尔积对交、并、差均可分配：$A\\times(B\\cap C)=(A\\times B)\\cap(A\\times C)$，$(B\\cup C)\\times A=(B\\times A)\\cup(C\\times A)$，但不满足交换律与结合律！</li>\n  </ul>\n</li>\n</ul>\n\n<h2>三、集合大题标准证明双模板与易错陷阱</h2>\n<ol>\n<li><strong>元素互含法（双向包含证 $X=Y$）</strong>：先证 $X\\subseteq Y$（任取 $x\\in X$，展开定义推至 $x\\in Y$），再证 $Y\\subseteq X$；若含笛卡尔积则任取有序对 $\\langle x,y\\rangle \\in X$。<strong>切忌</strong>在 $X=\\varnothing$ 可能发生时漏掉空集退化讨论（如 $A\\times C=B\\times C$ 推 $A=B$ 必须要求 $C\\ne\\varnothing$！）。</li>\n<li><strong>代数消去陷阱</strong>：$A\\cup B=A\\cup C$ <strong>推不出</strong> $B=C$；$A\\cap B=A\\cap C$ 也<strong>推不出</strong> $B=C$（需两者同时成立才能推出 $B=C$）；唯独<strong>对称差满足消去律</strong>：$A\\oplus B=A\\oplus C \\implies B=C$（两边同做 $A\\oplus$ 即可秒证）。</li>\n<li><strong>第一/第二数学归纳法</strong>：归纳奠基 $n=n_0$ 必验；第二归纳法假设对一切 $n_0\\le k\\lt n$ 成立再推 $n$，常用于斐波那契/递归定义结构证明。</li>\n</ol>\n"
+    },
+    {
+      "id": "manual_02",
+      "code": "CH02",
+      "title": "第 2 关 命题逻辑、主范式与自然推理",
+      "subtitle": "Ch2 联结词陷阱、极小项/极大项下标互补铁律、选派建模与系统 P（直接/CP/归谬）救命手册",
+      "textbook_refs": [
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 41,
+          "printed_page": 22,
+          "label": "屈婉玲第4版 P.22 · §2.1 命题逻辑基本概念"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 52,
+          "printed_page": 33,
+          "label": "屈婉玲第4版 P.33 · §2.2 命题逻辑等值演算"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 58,
+          "printed_page": 39,
+          "label": "屈婉玲第4版 P.39 · §2.3 范式"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 68,
+          "printed_page": 49,
+          "label": "屈婉玲第4版 P.49 · §2.4 自然推理系统 P"
+        }
+      ],
+      "slide_refs": [
+        {
+          "kind": "slide",
+          "file": "pdfs/slides/Ch2-1 命题逻辑的基本概念与等值演算.pdf",
+          "page": 26,
+          "label": "Ch2-1课件 P.26 · 蕴涵联结词与等值演算"
+        },
+        {
+          "kind": "slide",
+          "file": "pdfs/slides/Ch2-2 命题逻辑之范式.pdf",
+          "page": 16,
+          "label": "Ch2-2课件 P.16 · 主析取范式与主合取范式"
+        },
+        {
+          "kind": "slide",
+          "file": "pdfs/slides/Ch2-3 命题逻辑之推理.pdf",
+          "page": 25,
+          "label": "Ch2-3课件 P.25 · 附加前提法(CP)与归谬法"
+        },
+        {
+          "kind": "slide",
+          "file": "pdfs/slides/离散数学 总复习.pdf",
+          "page": 10,
+          "label": "总复习课件 P.10 · §2.3-2.4 范式与推理考纲重点"
+        }
+      ],
+      "html": "<h1>第 2 关 救命手册：命题逻辑、主范式与自然推理（Ch2 · 数理逻辑板块 15%）</h1>\n<blockquote>\n<p><strong>考纲边界与考情速览</strong>：必考核心为 <strong>§2.1 基本概念、§2.2.1 等值演算、§2.3 主范式、§2.4.1–2.4.2 自然推理系统 $P$</strong>（§2.2.2 联结词完备集与 §2.4.3–4 归结法为次级/自学，仅需备 2 行完备集与 $\\uparrow/\\downarrow$ 速查）。每套离散一卷稳占 <strong>25–35 分</strong>（主范式/选派大题 10 分 + 系统 $P$ 推理证明 10 分 + 客观题 4–6 分）。</p>\n</blockquote>\n\n<h2>一、联结词真值陷阱与核心等值式</h2>\n<table>\n<thead><tr><th>名称</th><th>核心公式 / 定义</th><th>考场避坑指南</th></tr></thead>\n<tbody>\n<tr><td><strong>蕴涵联结词 $p\\to q$</strong></td><td>$p\\to q \\Leftrightarrow \\neg p\\lor q$（仅当 $p=1,q=0$ 时为假！）</td><td>“仅当 $q$ 才 $p$” 译为 $p\\to q$（绝非 $q\\to p$！）；前提为假时蕴涵式恒真（善意推定）。</td></tr>\n<tr><td><strong>双条件 $p\\leftrightarrow q$</strong></td><td>$p\\leftrightarrow q \\Leftrightarrow (p\\to q)\\land(q\\to p) \\Leftrightarrow (p\\land q)\\lor(\\neg p\\land\\neg q)$</td><td>$p,q$ 真值相同时为 $1$；否定式 $\\neg(p\\leftrightarrow q)\\Leftrightarrow p\\leftrightarrow \\neg q$。</td></tr>\n<tr><td><strong>公式三分类</strong></td><td>重言式（永真 $1$）、矛盾式（永假 $0$）、可满足式（至少一真）</td><td><strong>重言式必是可满足式</strong>！非重言式 $\\neq$ 矛盾式。</td></tr>\n<tr><td><strong>完备集与旧卷 $\\uparrow,\\downarrow$</strong></td><td>$p\\uparrow q \\Leftrightarrow \\neg(p\\land q)$（与非）；$p\\downarrow q \\Leftrightarrow \\neg(p\\lor q)$（或非）</td><td>单元素极小完备集仅有 $\\{\\uparrow\\}$ 和 $\\{\\downarrow\\}$；双元素极小完备集：$\\{\\neg,\\land\\},\\{\\neg,\\lor\\},\\{\\neg,\\to\\}$。</td></tr>\n</tbody>\n</table>\n\n<h2>二、极小项 $m_i$、极大项 $M_i$ 与主范式秒杀表（必考大题！）</h2>\n<ul>\n<li><strong>编码与符号铁律（背反必丢 10 分！）</strong>：按变元字典序（如 $p,q,r$）：\n  <ul>\n  <li><strong>极小项 $m_i$（合取项 $\\land$，唯一成真赋值为 $i$）</strong>：二进制位为 <strong>$1$ 取原变元，$0$ 取否定</strong>（例：$m_5=m_{101}=p\\land\\neg q\\land r$）。</li>\n  <li><strong>极大项 $M_j$（析取项 $\\lor$，唯一成假赋值为 $j$）</strong>：二进制位为 <strong>$0$ 取原变元，$1$ 取否定</strong>（例：$M_5=M_{101}=\\neg p\\lor q\\lor\\neg r$，满足 $\\neg m_i \\Leftrightarrow M_i$）。</li>\n  </ul>\n</li>\n<li><strong>主析取范式（PDNF）与主合取范式（PCNF）下标绝对互补</strong>：在 $n$ 个变元全集 $U=\\{0,1,\\dots,2^n-1\\}$ 下：\n$$A \\Leftrightarrow \\sum_{i\\in T} m_i \\Leftrightarrow \\prod_{j\\in U\\setminus T} M_j$$\n其中 $T$ 为成真赋值下标集！重言式主合取范式为<strong>空乘积 $1$</strong>（含全部 $2^n$ 个极小项）；矛盾式主析取范式为<strong>空和 $0$</strong>（含全部 $2^n$ 个极大项）。</li>\n<li><strong>逻辑选派应用题四步法</strong>：① 设原子命题；② 将每句约束译为复合命题并取合取 $H_1\\land\\dots\\land H_k$；③ 求主析取范式（或真值表筛成真赋值）；④ 将保留的每个极小项 $m_i$ 翻译回具体人员选派方案（见 20-21 冬 Q19、12-13 秋 三.1）。</li>\n</ul>\n\n<h2>三、自然推理系统 $P$ 三大证明套路（每步必注规则！）</h2>\n<ol>\n<li><strong>直接证明法</strong>：频繁使用前提引入、假言推理 $(A, A\\to B \\Rightarrow B)$、拒取式 $(A\\to B, \\neg B \\Rightarrow \\neg A)$、析取三段论 $(A\\lor B, \\neg A \\Rightarrow B)$、假言三段论与合取拆解。</li>\n<li><strong>附加前提证明法（CP 规则，结论形如 $A\\to B$ 首选！）</strong>：直接将前件 $A$ 作为<strong>附加前提</strong>引入，在前提集 $\\Gamma\\cup\\{A\\}$ 下推出 $B$，即可断言 $\\Gamma \\vdash A\\to B$！（若结论非蕴涵式如 $p\\lor q$，可先化为 $\\neg p\\to q$ 再用 CP 规则！）。</li>\n<li><strong>归谬法（反证法）</strong>：引入<strong>结论的否定 $\\neg C$</strong> 作为附加前提，推导出显式矛盾 $R\\land \\neg R$，从而证得结论 $C$ 有效。</li>\n</ol>\n"
+    },
+    {
+      "id": "manual_03",
+      "code": "CH03",
+      "title": "第 3 关 一阶逻辑符号化与前束范式",
+      "subtitle": "Ch3 特性谓词配对铁律、有限域解释消量词、换名规则与前束范式五步通法（严守考纲不考 3.3 推理）",
+      "textbook_refs": [
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 85,
+          "printed_page": 66,
+          "label": "屈婉玲第4版 P.66 · §3.1 一阶逻辑基本概念"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 95,
+          "printed_page": 76,
+          "label": "屈婉玲第4版 P.76 · §3.2 一阶逻辑等值演算与前束范式"
+        }
+      ],
+      "slide_refs": [
+        {
+          "kind": "slide",
+          "file": "pdfs/slides/Ch3 一阶逻辑.pdf",
+          "page": 17,
+          "label": "Ch3课件 P.17 · 合式公式、辖域与自由/约束变元"
+        },
+        {
+          "kind": "slide",
+          "file": "pdfs/slides/Ch3 一阶逻辑.pdf",
+          "page": 36,
+          "label": "Ch3课件 P.36 · 置换规则与换名规则"
+        },
+        {
+          "kind": "slide",
+          "file": "pdfs/slides/Ch3 一阶逻辑.pdf",
+          "page": 48,
+          "label": "Ch3课件 P.48 · 前束范式存在定理与标准步骤"
+        },
+        {
+          "kind": "slide",
+          "file": "pdfs/slides/离散数学 总复习.pdf",
+          "page": 15,
+          "label": "总复习课件 P.15 · §3.2 一阶逻辑等值演算考纲范围"
+        }
+      ],
+      "html": "<h1>第 3 关 救命手册：一阶逻辑符号化与前束范式（Ch3 · 数理逻辑板块 10%）</h1>\n<blockquote>\n<p><strong>考纲红线（防超纲必读！）</strong>：现行屈婉玲第 4 版教材 Ch3、56 页官方课件及《总复习》P.12–15 <strong>仅考 §3.1 基本概念与 §3.2 等值演算与前束范式，彻底不考 §3.3 一阶逻辑自然推理</strong>（旧卷 1 第 4 题属历史超纲拓展）。期末必考 1 道 10 分大题（有限域解释求值或求前束范式）+ 1–2 道客观题。</p>\n</blockquote>\n\n<h2>一、特性谓词符号化黄金铁律（全称配蕴涵 · 存在配合取！）</h2>\n<p>当论域为<strong>全总个体域</strong>时，必须引入特性谓词 $M(x)$ 限定对象类别，配对联结词严禁混用：</p>\n<table>\n<thead><tr><th>自然语言句式</th><th>标准一阶逻辑符号化</th><th>高频致命错误写法</th></tr></thead>\n<tbody>\n<tr><td><strong>凡 $M$ 皆 $P$（所有 $M$ 都是 $P$）</strong></td><td>$\\forall x\\,(M(x) \\to P(x))$</td><td>误写为 $\\forall x(M(x)\\land P(x))$（断言宇宙万物皆为 $M$ 且 $P$！）</td></tr>\n<tr><td><strong>有些 $M$ 是 $P$（存在 $M$ 具有 $P$）</strong></td><td>$\\exists x\\,(M(x) \\land P(x))$</td><td>误写为 $\\exists x(M(x)\\to P(x))$（只要存在非 $M$ 物体即恒真！）</td></tr>\n<tr><td><strong>没有 $M$ 是 $P$（所有 $M$ 都不是 $P$）</strong></td><td>$\\forall x\\,(M(x) \\to \\neg P(x)) \\Leftrightarrow \\neg\\exists x\\,(M(x)\\land P(x))$</td><td>量词否定后 $\\to$ 与 $\\land$ 转换出错</td></tr>\n<tr><td><strong>并非所有 $M$ 都是 $P$</strong></td><td>$\\neg\\forall x\\,(M(x)\\to P(x)) \\Leftrightarrow \\exists x\\,(M(x)\\land \\neg P(x))$</td><td>误把 $\\neg$ 直接塞进后件而未翻转量词</td></tr>\n</tbody>\n</table>\n\n<h2>二、辖域、有限域消量词与一阶核心等值式</h2>\n<ul>\n<li><strong>辖域与变元身份</strong>：紧接于 $\\forall x$ 或 $\\exists x$ 之后的<strong>最小子公式</strong>为该指导变元的辖域；辖域内 $x$ 为<strong>约束出现</strong>，辖域外为<strong>自由出现</strong>。同一变元在同一公式中既可约束出现又可自由出现（此时<strong>必须换名</strong>消歧！）。</li>\n<li><strong>有限个体域 $D=\\{a_1,a_2,\\dots,a_k\\}$ 消量词公式（必考计算！）</strong>：\n$$\\forall x A(x) \\Leftrightarrow A(a_1)\\land A(a_2)\\land\\dots\\land A(a_k),\\qquad \\exists x A(x) \\Leftrightarrow A(a_1)\\lor A(a_2)\\lor\\dots\\lor A(a_k)$$\n<em>铁律</em>：若含嵌套双量词如 $\\forall x\\exists y P(x,y)$，必须<strong>从外向内（或从内向外）逐层带括号展开</strong>，切勿漏加外层括号改变 $\\land/\\lor$ 优先级！</li>\n<li><strong>量词分配律与蕴涵翻转律（头号陷阱！）</strong>：\n  <ul>\n  <li><strong>同性完美分配</strong>：$\\forall x(A(x)\\land B(x))\\Leftrightarrow \\forall x A(x)\\land\\forall x B(x)$；$\\exists x(A(x)\\lor B(x))\\Leftrightarrow \\exists x A(x)\\lor\\exists x B(x)$（注意：$\\forall$ 对 $\\lor$、$\\exists$ 对 $\\land$ <strong>不满足等值分配</strong>，仅有单向蕴涵！）。</li>\n  <li><strong>量词跨蕴涵前件必翻号！（设 $B$ 不含 $x$ 自由出现）</strong>：\n  $$(\\forall x A(x)\\to B) \\Leftrightarrow \\exists x(A(x)\\to B),\\qquad (\\exists x A(x)\\to B) \\Leftrightarrow \\forall x(A(x)\\to B)$$\n  <em>防错妙招</em>：永远先用 $P\\to Q \\Leftrightarrow \\neg P\\lor Q$ 消去 $\\to$，再用量词否定律 $\\neg\\forall x A \\Leftrightarrow \\exists x\\neg A$，100% 不会背反方向！</li>\n  </ul>\n</li>\n</ul>\n\n<h2>三、求前束范式（$Q_1 x_1\\dots Q_k x_k M$）标准五步通法</h2>\n<ol>\n<li><strong>消联结词</strong>：将全部 $\\to$ 与 $\\leftrightarrow$ 化为 $\\neg,\\land,\\lor$（彻底规避前件量词翻转出错！）。</li>\n<li><strong>否定内移</strong>：反复用德摩根律、双重否定律及量词否定律 $\\neg\\forall x A\\Leftrightarrow\\exists x\\neg A$、$\\neg\\exists x A\\Leftrightarrow\\forall x\\neg A$，将所有 $\\neg$ 移至原子谓词前。</li>\n<li><strong>换名消重（关键踩分点！）</strong>：使用<strong>换名规则</strong>（对约束变元换为全公式未出现的新变元 $z,u,v$）或代替规则，使各量词指导变元互不相同，且与所有自由变元均不重名。</li>\n<li><strong>提取量词</strong>：利用辖域扩张律 $\\forall x A(x)\\ast B \\Leftrightarrow \\forall x(A(x)\\ast B)$（$\\ast\\in\\{\\land,\\lor\\}$，$B$ 不含 $x$）把全部量词提至最前端，确保基式 $M$ 中不含任何量词。</li>\n</ol>\n"
+    },
+    {
+      "id": "manual_04",
+      "code": "CH04",
+      "title": "第 4 关 二元关系、等价偏序与函数",
+      "subtitle": "Ch4+Ch5 五大性质、Warshall 闭包迭代、哈斯图 8 类特定元素与「左到右复合」救命手册",
+      "textbook_refs": [
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 105,
+          "printed_page": 86,
+          "label": "屈婉玲第4版 P.86 · §4.1-4.2 关系的定义与运算"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 115,
+          "printed_page": 96,
+          "label": "屈婉玲第4版 P.96 · §4.3 关系的性质与闭包"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 123,
+          "printed_page": 104,
+          "label": "屈婉玲第4版 P.104 · §4.4 等价关系与偏序关系"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 136,
+          "printed_page": 117,
+          "label": "屈婉玲第4版 P.117 · §5.1-5.2 函数的性质与复合"
+        }
+      ],
+      "slide_refs": [
+        {
+          "kind": "slide",
+          "file": "pdfs/slides/Ch4-2 关系之性质.pdf",
+          "page": 32,
+          "label": "Ch4-2课件 P.32 · 传递闭包与 Warshall 算法"
+        },
+        {
+          "kind": "slide",
+          "file": "pdfs/slides/Ch4-3 等价关系与偏序关系.pdf",
+          "page": 21,
+          "label": "Ch4-3课件 P.21 · 等价类商集与偏序集哈斯图"
+        },
+        {
+          "kind": "slide",
+          "file": "pdfs/slides/Ch5 函数.pdf",
+          "page": 22,
+          "label": "Ch5课件 P.22 · §5.2 函数的复合与反函数"
+        },
+        {
+          "kind": "slide",
+          "file": "pdfs/slides/离散数学 总复习.pdf",
+          "page": 20,
+          "label": "总复习课件 P.20 · Ch4-Ch5 关系与函数考纲重点"
+        }
+      ],
+      "html": "<h1>第 4 关 救命手册：二元关系、等价偏序与函数（Ch4 + Ch5 · 集合论板块 15%）</h1>\n<blockquote>\n<p><strong>全书第一题量霸主（真题 31 题 / 190 分！）</strong>：几乎每套离散一卷必考 3–4 道大题（Warshall 求传递闭包 + 等价关系与商集证明 + 偏序哈斯图 8 类特定元素 + 复合函数单满双射证明），外加多道选择/判断/填空！</p>\n</blockquote>\n\n<h2>一、二元关系五大性质三视图速查表（设 $A$ 非空）</h2>\n<table>\n<thead><tr><th>性质</th><th>集合 / 逻辑定义</th><th>关系矩阵 $M_R$ 特征</th><th>关系图 $G_R$ 特征</th><th>特殊陷阱（$A\\ne\\varnothing$ 下空关系 $\\varnothing$）</th></tr></thead>\n<tbody>\n<tr><td><strong>自反</strong></td><td>$I_A\\subseteq R$（$\\forall x\\in A,\\langle x,x\\rangle\\in R$）</td><td>主对角线<strong>全为 $1$</strong></td><td>每个顶点均有自环</td><td><strong>不自反</strong>（缺自环）</td></tr>\n<tr><td><strong>反自反</strong></td><td>$R\\cap I_A=\\varnothing$</td><td>主对角线<strong>全为 $0$</strong></td><td>所有顶点均无自环</td><td><strong>反自反</strong>（真！）</td></tr>\n<tr><td><strong>对称</strong></td><td>$R^{-1}=R$</td><td>$M_R^T=M_R$（对称阵）</td><td>不同点间有边必成双向对</td><td><strong>对称</strong>（前件恒假！）</td></tr>\n<tr><td><strong>反对称</strong></td><td>$R\\cap R^{-1}\\subseteq I_A$</td><td>若 $i\\ne j$ 且 $m_{ij}=1$ 则 $m_{ji}=0$</td><td>不同点间绝无双向边</td><td><strong>反对称</strong>（故 $I_A$ 与 $\\varnothing$ 既对称又反对称！）</td></tr>\n<tr><td><strong>传递</strong></td><td>$R\\circ R\\subseteq R$</td><td>$M_R^{(2)}$ 为 $1$ 处 $M_R$ 必为 $1$</td><td>两步可达必一步直达</td><td><strong>传递</strong>（前件恒假！）</td></tr>\n</tbody>\n</table>\n\n<h2>二、三大闭包公式与 Warshall 矩阵迭代算法</h2>\n<ul>\n<li><strong>闭包公式</strong>：自反闭包 $r(R)=R\\cup I_A$；对称闭包 $s(R)=R\\cup R^{-1}$；传递闭包 $t(R)=R^+=\\bigcup_{k=1}^{n} R^k$（有限集 $|A|=n$ 最多算到 $R^n$）。</li>\n<li><strong>复合闭包顺序铁律</strong>：$t(s(r(R)))$ 必是包含 $R$ 的最小等价关系；<strong>但 $s(t(R)) \\subseteq t(s(R))$ 未必相等</strong>（先传递再对称可能破坏传递性！必须先 $s$ 后 $t$！）。</li>\n<li><strong>Warshall 算法（考场手算 4 步零失误口诀）</strong>：令 $M^{(0)}=M_R$，对中间点 $k=1,2,\\dots,n$ 依次迭代：\n  <p><strong>“看第 $k$ 列，加第 $k$ 行”</strong>——凡第 $k$ 列中 $m_{ik}=1$ 的行 $i$，将该行与第 $k$ 行做布尔析取（逻辑或）：$M^{(k)}[i,:] = M^{(k-1)}[i,:] \\lor M^{(k-1)}[k,:]$；最终 $M^{(n)}=M_{t(R)}$。</p>\n</li>\n</ul>\n\n<h2>三、等价商集、偏序哈斯图 8 类元素与函数复合方向警示</h2>\n<ol>\n<li><strong>等价关系与商集划分</strong>：自反 + 对称 + 传递 $\\iff$ 等价关系；商集 $A/R=\\{[x]_R\\mid x\\in A\\}$ 构成 $A$ 的唯一<strong>划分</strong>（各块非空、两两不交、并集为 $A$）。有限集上等价关系个数等于划分个数（Bell 数：$B_3=5, B_4=15$）。</li>\n<li><strong>偏序集 $\\langle A,\\preceq\\rangle$ 子集 $B\\subseteq A$ 的 8 类特定元素（铁律区分内外！）</strong>：\n  <ul>\n  <li><strong>必须在 $B$ 内部找</strong>（$\\in B$）：<strong>极小元 / 极大元</strong>（$B$ 内无更小/更大者，$B$ 非空有限时<strong>必存在</strong>，可不唯一）；<strong>最小元 / 最大元</strong>（与 $B$ 内一切元素可比且最小/最大，若存在<strong>必唯一</strong>；$B$ 中孤立不可比点既是极小元又是极大元！）。</li>\n  <li><strong>在全集 $A$ 中找</strong>（$\\in A$，可不在 $B$ 内！）：<strong>下界 / 上界</strong>（小于等于 / 大于等于 $B$ 中<strong>所有</strong>元素的 $a\\in A$）；<strong>下确界 $\\inf B$（最大下界）/ 上确界 $\\sup B$（最小上界）</strong>（所有下界中的最大元 / 所有上界中的最小元，若存在<strong>必唯一</strong>！）。</li>\n  </ul>\n</li>\n<li><strong>【头号红线】函数复合左右方向切换</strong>：\n  <ul>\n  <li><strong>屈婉玲第 4 版（现行标准 &amp; 2012–2021 真题）</strong>：<strong>从左到右</strong>！设 $f:A\\to B,\\; g:B\\to C$，复合记为 $f\\circ g: A\\to C$，且 <strong>$(f\\circ g)(x) = g(f(x))$</strong>（先作用左边的 $f$，再作用右边的 $g$）！在此约定下：<strong>$f\\circ g$ 单射 $\\implies$ 先作用的 $f$ 必单射；$f\\circ g$ 满射 $\\implies$ 后作用的 $g$ 必满射！</strong></li>\n  <li><strong>旧卷 1 / 旧卷 2（早期历史卷）</strong>：采用从右到左 $(g\\circ f)(x)=g(f(x))$，单射旧称“入射”。做题先看时代标签，写证明第一行<strong>先显式声明复合约定</strong>即可稳拿满分！</li>\n  </ul>\n</li>\n</ol>\n"
+    },
+    {
+      "id": "manual_05",
+      "code": "CH05",
+      "title": "第 5 关 图的基本概念、连通矩阵与欧拉二部图",
+      "subtitle": "Ch6.1-6.4.2 握手定理、连通度 κ≤λ≤δ、邻接矩阵幂 A^k 通路计数、二部图与欧拉加边救命手册",
+      "textbook_refs": [
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 152,
+          "printed_page": 133,
+          "label": "屈婉玲第4版 P.133 · §6.1-6.2 图的基本概念与连通性"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 164,
+          "printed_page": 145,
+          "label": "屈婉玲第4版 P.145 · §6.3 图的矩阵表示（关联/邻接/可达）"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 169,
+          "printed_page": 150,
+          "label": "屈婉玲第4版 P.150 · §6.4.1-6.4.2 二部图与欧拉图"
+        }
+      ],
+      "slide_refs": [
+        {
+          "kind": "slide",
+          "file": "pdfs/slides/Ch6-1 图---图的基本概念.pdf",
+          "page": 15,
+          "label": "Ch6-1课件 P.15 · 握手定理与推论"
+        },
+        {
+          "kind": "slide",
+          "file": "pdfs/slides/Ch6-2 图---图的连通性 图的矩阵表示-关联矩阵.pdf",
+          "page": 35,
+          "label": "Ch6-2课件 P.35 · 有向图连通分类与连通度"
+        },
+        {
+          "kind": "slide",
+          "file": "pdfs/slides/Ch6-3 图---图的矩阵表示-邻接矩阵、可达矩阵；二部图；欧拉图.pdf",
+          "page": 6,
+          "label": "Ch6-3课件 P.6 · 邻接矩阵幂通路数与欧拉图定理"
+        },
+        {
+          "kind": "guide",
+          "file": "pdfs/guides/图论_几种特殊的图速记表.pdf",
+          "page": 1,
+          "label": "特殊图速记 · P.1 二部图与欧拉图核心判据"
+        }
+      ],
+      "html": "<h1>第 5 关 救命手册：图的基本概念、连通矩阵与欧拉二部图（Ch6 前半 · 图论板块 13%）</h1>\n<blockquote>\n<p><strong>考情速览</strong>：每套离散二卷必考 <strong>1 道 10 分有向图邻接矩阵幂 $A^k$ 通路/回路计数与可达矩阵 $P$ 大题</strong>（13-14 春 Q8、06-07 秋 A Q3、07-08 秋 A Q8 连续命中！），外加握手定理/欧拉图加边大题及 2–3 道连通度、二部图客观题。</p>\n</blockquote>\n\n<h2>一、握手定理、特殊图边数与连通度不等式</h2>\n<table>\n<thead><tr><th>定理 / 对象</th><th>核心公式与判据</th><th>高频推论与考场陷阱</th></tr></thead>\n<tbody>\n<tr><td><strong>无向/有向握手定理</strong></td><td>$\\sum_{v\\in V} d(v) = 2m$；有向图 $\\sum d^+(v)=\\sum d^-(v)=m$</td><td>任何无向图中<strong>奇度顶点个数必为偶数</strong>！</td></tr>\n<tr><td><strong>完全图与补图</strong></td><td>$|E(K_n)|=\\dfrac{n(n-1)}{2}$，$|E(G)|+|E(\\overline{G})|=\\dfrac{n(n-1)}{2}$</td><td><strong>自补图</strong>存在条件：$n\\equiv 0,1\\pmod 4$（因 $n(n-1)/2$ 须为偶数，即 $4\\mid n(n-1)$）。</td></tr>\n<tr><td><strong>简单连通图边数界</strong></td><td>$n-1 \\le m \\le \\dfrac{n(n-1)}{2}$；若 $m \\gt \\dfrac{(n-1)(n-2)}{2}$ 则必连通！</td><td>非连通 $n$ 阶简单图最多边数为 $K_{n-1}\\cup K_1$ 的 $\\binom{n-1}{2}$ 条边。</td></tr>\n<tr><td><strong>Whitney 连通度链</strong></td><td>点连通度 $\\kappa(G) \\le$ 边连通度 $\\lambda(G) \\le$ 最小度 $\\delta(G)$</td><td>完全图特例：$\\kappa(K_n) = \\lambda(K_n) = \\delta(K_n) = n-1$（$K_n$ 无点割集！）。</td></tr>\n<tr><td><strong>有向图三类连通</strong></td><td>强连通（双向可达）$\\implies$ 单向连通（至少单向可达）$\\implies$ 弱连通（基图连通）</td><td>强连通充要：存在经过每个顶点至少一次的<strong>有向回路</strong>；单向连通充要：存在经过每个顶点至少一次的<strong>有向通路</strong>。</td></tr>\n</tbody>\n</table>\n\n<h2>二、邻接矩阵幂 $A^l$ 通路计数与可达矩阵 $P$（100% 必考计算模板！）</h2>\n<ul>\n<li><strong>邻接矩阵幂元素物理意义</strong>：设 $A=(a_{ij})_{n\\times n}$ 为有向图（或无向图）邻接矩阵，$A^l=(a_{ij}^{(l)})$（<strong>普通矩阵乘法</strong>，非布尔乘法！）：\n  <ul>\n  <li>$a_{ij}^{(l)}$ = 从 $v_i$ 到 $v_j$ 长度为 $l$ 的<strong>通路总数</strong>；对角元 $a_{ii}^{(l)}$ = 过 $v_i$ 长度为 $l$ 的<strong>回路数</strong>。</li>\n  <li>全图长度为 $l$ 的<strong>通路总数</strong> = $\\sum_{i=1}^n\\sum_{j=1}^n a_{ij}^{(l)}$；长度为 $l$ 的<strong>回路总数</strong> = $\\operatorname{tr}(A^l)=\\sum_{i=1}^n a_{ii}^{(l)}$（注意：有向图中一条长 $l$ 的有向简单圈含 $l$ 个不同起点，会在迹中贡献 $l$ 次！）。</li>\n  <li>长度 $\\le k$ 的通路/回路总数：先求<strong>普通加法和矩阵</strong> $B_k = A + A^2 + \\dots + A^k$，再求全部元素和 / 主对角线和。</li>\n  </ul>\n</li>\n<li><strong>可达矩阵 $P=(p_{ij})_{n\\times n}$</strong>：<strong>规定任何点到自身零步可达（主对角线恒置 $1$！）</strong>，即对 $I + A + A^2 + \\dots + A^{n-1}$ 非零元置 $1$（或对 $A$ 做 Warshall 算法后再并上单位阵 $I$！）。强连通 $\\iff P$ 为<strong>全 $1$ 矩阵</strong>。</li>\n</ul>\n\n<h2>三、二部图与欧拉图秒杀判据</h2>\n<ol>\n<li><strong>二部图 $G=\\langle V_1,V_2,E\\rangle$</strong>：充要条件是 <strong>$G$ 中无奇圈</strong>（零图、无圈的树必是二部图！）。完备匹配 <strong>Hall 相异性条件</strong>（$|V_1|\\le |V_2|$）：$\\forall S\\subseteq V_1,\\; |N(S)|\\ge |S|$；充分条件（$t$ 条件）：$\\exists t\\ge 1$ 使 $V_1$ 每点度 $\\ge t$ 且 $V_2$ 每点度 $\\le t$。</li>\n<li><strong>欧拉图与半欧拉图</strong>：\n  <ul>\n  <li><strong>无向图</strong>：欧拉图（含欧拉回路）$\\iff$ 连通（孤立点除外）且<strong>无奇度顶点（全为偶度）</strong>；半欧拉图（含欧拉通路但无欧拉回路）$\\iff$ 连通且<strong>恰有 $2$ 个奇度顶点</strong>。</li>\n  <li><strong>最少加边变欧拉图公式</strong>：若连通无向图有 $2k$（$k\\ge 1$）个奇度顶点，最少需添加 <strong>$k$ 条边</strong>将奇度点两两配对，才能成为欧拉图；或最少用 $k$ 笔画完（06-07 秋 B Q9 经典母题！）。</li>\n  <li><strong>有向图</strong>：有向欧拉图 $\\iff$ 基图连通且 $\\forall v,\\; d^+(v)=d^-(v)$；有向半欧拉图 $\\iff$ 基图连通，恰一点 $d^+-d^-=1$、恰一点 $d^--d^+=1$、其余点入度等于出度。</li>\n  <li><strong>Fleury 擦边法</strong>：“<strong>除非无路可走，绝不先走桥（割边）！</strong>”</li>\n  </ul>\n</li>\n</ol>\n"
+    },
+    {
+      "id": "manual_06",
+      "code": "CH06",
+      "title": "第 6 关 哈密顿图、平面图对偶与无向树",
+      "subtitle": "Ch6.4.3-Ch7.1 非哈密顿割集证法、平面图欧拉公式与对偶图、非同构树与 Kruskal 救命手册（不考着色与 7.2 根树）",
+      "textbook_refs": [
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 173,
+          "printed_page": 154,
+          "label": "屈婉玲第4版 P.154 · §6.4.3 哈密顿图"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 177,
+          "printed_page": 158,
+          "label": "屈婉玲第4版 P.158 · §6.4.4 平面图与对偶图"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 193,
+          "printed_page": 174,
+          "label": "屈婉玲第4版 P.174 · §7.1 无向树与最小生成树"
+        }
+      ],
+      "slide_refs": [
+        {
+          "kind": "slide",
+          "file": "pdfs/slides/Ch6-4 图---几种特殊的图---哈密顿图；平面图.pdf",
+          "page": 8,
+          "label": "Ch6-4课件 P.8 · 哈密顿图必要条件与充分条件"
+        },
+        {
+          "kind": "slide",
+          "file": "pdfs/slides/Ch6-4 图---几种特殊的图---哈密顿图；平面图.pdf",
+          "page": 32,
+          "label": "Ch6-4课件 P.32 · 平面图欧拉公式、Kuratowski 与对偶图"
+        },
+        {
+          "kind": "slide",
+          "file": "pdfs/slides/Ch7 树及其应用.pdf",
+          "page": 4,
+          "label": "Ch7课件 P.4 · 无向树 6 等价条件与 Kruskal 避圈法"
+        },
+        {
+          "kind": "guide",
+          "file": "pdfs/guides/图论_几种特殊的图速记表.pdf",
+          "page": 1,
+          "label": "特殊图速记 · P.1 哈密顿图、平面图与树对比"
+        }
+      ],
+      "html": "<h1>第 6 关 救命手册：哈密顿图、平面图对偶与无向树（Ch6 后半 + Ch7.1 · 图论板块 12%）</h1>\n<blockquote>\n<p><strong>考纲红线（两大明确排除！）</strong>：① <strong>Ch6 不考图着色与色数 $\\chi(G)$</strong>（06-07 秋 A Q7 属旧卷超纲）；② <strong>Ch7 彻底不考 §7.2 根树、最优二叉树（哈夫曼树）与前缀码</strong>，仅考 <strong>§7.1.1 无向树与 §7.1.2 生成树及 Kruskal 避圈法</strong>！每套离散二卷必考 3 道左右大题（非哈密顿证明 + 平面图欧拉公式/对偶图 + 无向树枚举或 Kruskal MST）。</p>\n</blockquote>\n\n<h2>一、哈密顿图判别体系（注意必要 vs 充分绝对不可倒用！）</h2>\n<table>\n<thead><tr><th>条件类别</th><th>严格数学表述（设无向简单图 $n\\ge 3$）</th><th>考场实战用途</th></tr></thead>\n<tbody>\n<tr><td><strong>必要条件（证非哈密顿必杀器！）</strong></td><td>对任意非空点子集 $S\\subset V$：若 $G$ 是哈密顿图，则 <strong>$p(G-S) \\le |S|$</strong>；若 $G$ 是半哈密顿图（含 H 通路），则 <strong>$p(G-S) \\le |S|+1$</strong>。</td><td>构造特定割集 $S$ 使连通分支数 <strong>$p(G-S) \\gt |S|$</strong>，一步证毕非哈密顿图！（有割点即 $|S|=1,p\\ge 2$ 必非哈密顿！）</td></tr>\n<tr><td><strong>二部图特化必要条件</strong></td><td>二部图 $G=\\langle V_1,V_2,E\\rangle$：哈密顿图 $\\implies |V_1|=|V_2|\\ge 2$；半哈密顿图 $\\implies ||V_1|-|V_2||\\le 1$。</td><td>若 $|V_1|-|V_2|\\ge 2$（如 $5$ 黑 $7$ 白），既无哈密顿回路也无哈密顿通路！</td></tr>\n<tr><td><strong>Ore / Dirac 充分条件</strong></td><td><strong>Ore</strong>：任意不相邻两点 $d(u)+d(v)\\ge n \\implies$ 哈密顿图（$\\ge n-1 \\implies$ 半哈密顿）；<strong>Dirac</strong>：$\\delta(G)\\ge n/2 \\implies$ 哈密顿图。</td><td>仅用于正向证存在性！<strong>不满足 Ore/Dirac 仍可能是哈密顿图</strong>（如圈图 $C_6$）！</td></tr>\n<tr><td><strong>Petersen 图（经典反例王）</strong></td><td>10 阶 15 边 3-正则图，无割点且满足常见小割集不等式</td><td><strong>不是哈密顿图，却是半哈密顿图</strong>，且非欧拉图、非平面图（缩外内匹配得 $K_5$）！</td></tr>\n</tbody>\n</table>\n\n<h2>二、平面图欧拉公式、边数上界、Kuratowski 与对偶图</h2>\n<ul>\n<li><strong>次数公式与欧拉公式</strong>：任意平面图所有面次数之和 $\\sum_{i=1}^{r} \\operatorname{deg}(R_i) = 2m$（桥在同一个面边界上计 $2$ 次！）。连通平面图满足 <strong>$n - m + r = 2$</strong>；具有 $p$ 个连通分支的平面图满足 <strong>$n - m + r = p + 1$</strong>！</li>\n<li><strong>简单平面图边数上界（证非平面图首选）</strong>：\n  <ul>\n  <li>一般简单平面图（$n\\ge 3$，每个面度 $\\ge 3$）：<strong>$m \\le 3n - 6$</strong>（取等号 $\\iff$ <strong>极大平面图</strong>，每个面均为三角形 $3r=2m, r=2n-4$！由此秒证 $K_5$：$10 \\gt 3\\times 5-6=9$ 非平面）。</li>\n  <li>若不含三角形（围长 $l\\ge 4$，如二部简单图 $n\\ge 3$）：$2m\\ge l\\cdot r \\implies m \\le \\dfrac{l}{l-2}(n-2)$；特别地 $l=4$ 时 <strong>$m \\le 2n - 4$</strong>（秒证 $K_{3,3}$：$9 \\gt 2\\times 6-4=8$ 非平面！）。</li>\n  </ul>\n</li>\n<li><strong>Kuratowski 定理</strong>：$G$ 是平面图 $\\iff$ $G$ 不含与 <strong>$K_5$ 或 $K_{3,3}$ 同胚（二度点剖分）</strong>的子图 $\\iff$ $G$ 无可边收缩为 $K_5$ 或 $K_{3,3}$ 的子图。</li>\n<li><strong>平面图 $G$ 的对偶图 $G^*$ 参数换算（必考画图+填表！）</strong>：\n  $$n^* = r,\\qquad m^* = m,\\qquad d_{G^*}(v_i^*) = \\operatorname{deg}_G(R_i)$$\n  且 $G^*$ <strong>必是连通平面图</strong>（即使原图 $G$ 不连通！当 $G$ 有 $p$ 个连通分支时，$G^*$ 的面数 $r^* = n - p + 1$；仅当 $G$ 连通时才有 $r^* = n$ 且 $(G^*)^*\\cong G$）。注意：$G$ 中的<strong>桥</strong>对应 $G^*$ 中的<strong>自环</strong>！</li>\n</ul>\n\n<h2>三、无向树 6 大等价定义、树叶公式、非同构树与 Kruskal 避圈法</h2>\n<ol>\n<li><strong>$n$ 阶无向图 $T$ 为树的 6 个等价充要条件</strong>：① 连通无回路；② 无回路且 $m=n-1$；③ 连通且 $m=n-1$；④ 无回路但添任一新边恰得唯一基本回路；⑤ 连通且删任一边即不连通（每条边均为桥）；⑥ 任意不同两点间恰有唯一简单通路。（注：$p$ 个分支的<strong>森林</strong>满足 $m = n - p$！）。</li>\n<li><strong>树叶计算黄金联立方程</strong>：任意非平凡树（$n\\ge 2$）至少有 $2$ 片树叶（度为 $1$ 的顶点）。做树叶应用题永远联立两式：\n$$\\begin{cases} n = n_1 + n_2 + n_3 + \\dots + n_\\Delta \\\\ 1\\cdot n_1 + 2\\cdot n_2 + 3\\cdot n_3 + \\dots + \\Delta\\cdot n_\\Delta = 2(n - 1) \\end{cases} \\implies n_1 = 2 + \\sum_{i\\ge 3}(i-2)n_i$$\n（神级秒算口诀：<strong>树叶数 $n_1 = 2 + \\sum_{i\\ge 3}(i-2)n_i$</strong>，注意 $2$ 度点个数 $n_2$ 不影响树叶数，只影响总阶数 $n$！）。</li>\n<li><strong>$n=1..6$ 非同构无向树个数速记（按最大度 $\\Delta$ 分类画，不重不漏！）</strong>：\n  <ul>\n  <li>$n=1,2,3$：各 <strong>$1$ 棵</strong>；$n=4$：<strong>$2$ 棵</strong>（路 $P_4$ 与星 $K_{1,3}$）；$n=5$：<strong>$3$ 棵</strong>（$\\Delta=2,3,4$ 各 1 棵）；</li>\n  <li><strong>$n=6$（高频真题！共 $6$ 棵）</strong>：$\\Delta=2$（$1$ 棵：路 $P_6$）、$\\Delta=3$（<strong>$3$ 棵</strong>：度序列 <code>3,3,1,1,1,1</code> 双星 $1$ 棵 + 度序列 <code>3,2,2,1,1,1</code> 按 $3$ 度点邻接 <code>(2度,2度,1度)</code> 或 <code>(2度,1度,1度)</code> 各 $1$ 棵）、$\\Delta=4$（$1$ 棵：<code>4,2,1,1,1,1</code>）、$\\Delta=5$（$1$ 棵：星 $K_{1,5}$），合计 $1+3+1+1 = 6$ 棵！</li>\n  </ul>\n</li>\n<li><strong>Kruskal 避圈法求最小生成树（MST）</strong>：将所有边按权值从小到大排序，依次选入<strong>不与已选边构成回路</strong>的最小权边，直至选满 <strong>$n-1$ 条边</strong>停止，最后累加权值 $W(T)=\\sum_{i=1}^{n-1} w(e_i)$。</li>\n</ol>\n"
+    },
+    {
+      "id": "manual_07",
+      "code": "CH07",
+      "title": "第 7 关 二元运算性质与代数系统同态",
+      "subtitle": "Ch14.1-14.2 算律凯莱表判别、左右特异元（单位元/零元/逆元）、消去律与满同态保性质救命手册",
+      "textbook_refs": [
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 205,
+          "printed_page": 307,
+          "label": "屈婉玲第4版 P.307 · §14.1 二元运算及其性质"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 210,
+          "printed_page": 312,
+          "label": "屈婉玲第4版 P.312 · §14.2 代数系统、子代数与同态同构"
+        }
+      ],
+      "slide_refs": [
+        {
+          "kind": "slide",
+          "file": "pdfs/slides/Ch14-1 代数系统---二元运算及其性质.pdf",
+          "page": 4,
+          "label": "Ch14-1课件 P.4 · 二元运算算律与特异元定义"
+        },
+        {
+          "kind": "slide",
+          "file": "pdfs/slides/Ch14-1 代数系统---二元运算及其性质.pdf",
+          "page": 25,
+          "label": "Ch14-1课件 P.25 · 特异元唯一性定理"
+        },
+        {
+          "kind": "slide",
+          "file": "pdfs/slides/Ch14-2 代数系统---代数系统.pdf",
+          "page": 30,
+          "label": "Ch14-2课件 P.30 · 代数系统的同态与同构"
+        },
+        {
+          "kind": "slide",
+          "file": "pdfs/slides/离散数学 总复习.pdf",
+          "page": 32,
+          "label": "总复习课件 P.32 · §14.1-14.2 代数系统考纲重点"
+        }
+      ],
+      "html": "<h1>第 7 关 救命手册：二元运算性质与代数系统同态（Ch14.1–14.2 · 代数系统板块 10%）</h1>\n<blockquote>\n<p><strong>考情速览</strong>：代数系统前半程主打概念客观题与同态证明大题（如 13-14 春一.5/二.3/Q7 同态保性质证明、06-07 秋 A Q08 满同态证明），并为第 8 关群论（15% 压轴大题区）提供全部公理与特异元语言基础。</p>\n</blockquote>\n\n<h2>一、二元运算算律与特异元凯莱表（运算表）秒看表</h2>\n<table>\n<thead><tr><th>性质 / 特异元</th><th>代数定义（设 $\\circ$ 为 $S$ 上二元运算）</th><th>运算表特征与唯一性铁律</th></tr></thead>\n<tbody>\n<tr><td><strong>封闭性 &amp; 计数</strong></td><td>$\\forall x,y\\in S,\\; x\\circ y\\in S$</td><td>$|S|=n$ 时，$S$ 上二元运算共 $n^{n^2}$ 个，交换二元运算共 $n^{n(n+1)/2}$ 个。</td></tr>\n<tr><td><strong>交换律 / 幂等律</strong></td><td>$x\\circ y=y\\circ x$ / $x\\circ x=x$</td><td>交换 $\\iff$ 运算表关于主对角线对称；幂等 $\\iff$ 主对角线元素依次等于表头元素。</td></tr>\n<tr><td><strong>单位元（幺元）$e$</strong></td><td>左幺：$e_l\\circ x=x$；右幺：$x\\circ e_r=x$</td><td>左幺行 = 列头，右幺列 = 行头；<strong>若左幺 $e_l$ 与右幺 $e_r$ 同时存在，必有 $e_l=e_r=e$ 且唯一！</strong></td></tr>\n<tr><td><strong>零元 $\\theta$</strong></td><td>左零：$\\theta_l\\circ x=\\theta_l$；右零：$x\\circ\\theta_r=\\theta_r$</td><td>左零行全为 $\\theta_l$，右零列全为 $\\theta_r$；<strong>左右零元同时存在必相等且唯一</strong>；$|S|\\ge 2$ 时必有 $e\\ne\\theta$！</td></tr>\n<tr><td><strong>逆元 $x^{-1}$</strong></td><td>在有双侧单位元 $e$ 下：$x_l^{-1}\\circ x=e$，$x\\circ x_r^{-1}=e$</td><td><strong>结合律成立时</strong>：若 $x$ 同时有左逆和右逆，则<strong>左右逆必相等且唯一</strong>，且 $(x\\circ y)^{-1}=y^{-1}\\circ x^{-1}$！</td></tr>\n<tr><td><strong>消去律</strong></td><td>$\\forall x\\ne\\theta:\\; x\\circ y=x\\circ z\\implies y=z$（且右消去）</td><td><strong>注意前提 $x\\ne\\theta$（零元不可消去！）</strong>；有限集上消去律（无零元时）$\\iff$ 每行每列均为 $S$ 的排列（拉丁方）。</td></tr>\n</tbody>\n</table>\n\n<h2>二、子代数、积代数与同态保性质定理（证明题高频坑！）</h2>\n<ul>\n<li><strong>子代数判定</strong>：设 $V=\\langle S,f_1,\\dots,f_k\\rangle$，非空子集 $B\\subseteq S$ 构成子代数 $\\iff$ $B$ 对全部运算封闭<strong>且包含 $V$ 的所有代数常数（特异元，如独异点的单位元 $e$）</strong>！（两个子代数的交若非空必是子代数，并集未必是子代数）。</li>\n<li><strong>同态映射 $f:\\langle S_1,\\circ\\rangle \\to \\langle S_2,\\ast\\rangle$</strong>：定义为 $\\forall x,y\\in S_1,\\; f(x\\circ y) = f(x)\\ast f(y)$。分类：单同态（单射）、<strong>满同态</strong>（满射）、<strong>同构 $\\cong$</strong>（双射同态）、自同态/自同构（$S_1=S_2$）。</li>\n<li><strong>【必防大坑】满同态保性质定理（漏掉“满射”直接判错！）</strong>：\n  <p>若 $f:V_1\\to V_2$ 是同态，相关算律（结合/交换/幂等/分配/吸收）和特异元（$f(e_1)$ 为单位元、$f(\\theta_1)$ 为零元、$f(x^{-1})=f(x)^{-1}$）<strong>仅保证在同态像代数 $\\langle f(S_1),\\ast\\rangle$ 上成立</strong>！只有当 $f$ 是<strong>满同态</strong>（$f(S_1)=S_2$）时，才能推广到整个目标代数 $V_2$！此外，<strong>消去律即使在满同态下也未必保持</strong>（例如 $\\langle\\mathbb{Z},+\\rangle\\to\\langle\\{0\\},+\\rangle$ 或模映射产生零因子）。</p>\n</li>\n</ul>\n"
+    },
+    {
+      "id": "manual_08",
+      "code": "CH08",
+      "title": "第 8 关 半群、独异点与群论核心",
+      "subtitle": "Ch14.3.1-2 元素阶、子群判定与群中心、陪集拉格朗日、循环群 Z_n 子群格与置换群 S_n 救命手册",
+      "textbook_refs": [
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 214,
+          "printed_page": 316,
+          "label": "屈婉玲第4版 P.316 · §14.3.1 半群与独异点"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 216,
+          "printed_page": 318,
+          "label": "屈婉玲第4版 P.318 · §14.3.2 群、子群、循环群与置换群"
+        }
+      ],
+      "slide_refs": [
+        {
+          "kind": "slide",
+          "file": "pdfs/slides/Ch14-3 代数系统---几个典型的代数系统--半群与独异点 群的定义.pdf",
+          "page": 4,
+          "label": "Ch14-3课件 P.4 · 半群、独异点与群的定义"
+        },
+        {
+          "kind": "slide",
+          "file": "pdfs/slides/Ch14-4 代数系统---几个典型的代数系统--群.pdf",
+          "page": 31,
+          "label": "Ch14-4课件 P.31 · 子群判定定理、群中心与子群格(P.40)"
+        },
+        {
+          "kind": "slide",
+          "file": "pdfs/slides/Ch14-4 代数系统---几个典型的代数系统--群.pdf",
+          "page": 52,
+          "label": "Ch14-4课件 P.52 · 循环群生成元与子群"
+        },
+        {
+          "kind": "slide",
+          "file": "pdfs/slides/Ch14-4 代数系统---几个典型的代数系统--群.pdf",
+          "page": 62,
+          "label": "Ch14-4课件 P.62 · n元置换轮换分解、奇偶性与乘法"
+        }
+      ],
+      "html": "<h1>第 8 关 救命手册：半群、独异点与群论核心（Ch14.3.1–14.3.2 · 代数系统板块 15%）</h1>\n<blockquote>\n<p><strong>考纲红线与真题统治力</strong>：《总复习》P.31–36 明确<strong>彻底不考 §14.3.3 环与域、§14.3.4 格与布尔代数、§14.4 皮亚诺系统</strong>！但务必注意：<strong>循环群的「子群格」哈斯图属于 §14.3.2 群论核心必考</strong>（见 <code>Ch14-4</code> 课件 P.40、13-14 春压轴 Q9 $\\mathbb{Z}_{42}$、W16 拓展题 #3）！每套离散二卷群论独占 <strong>35–45 分（3–4 道大题）</strong>！</p>\n</blockquote>\n\n<h2>一、代数层级、群基本性质与元素的阶必背公式</h2>\n<table>\n<thead><tr><th>核心主题</th><th>严格结论与公式</th><th>高频证明母题与陷阱</th></tr></thead>\n<tbody>\n<tr><td><strong>四级递进定义</strong></td><td>广群（封闭）$\\supset$ 半群（+结合律）$\\supset$ 独异点（+单位元 $e$）$\\supset$ 群（+每元可逆）</td><td>群中<strong>绝无零元</strong>（$|G|\\ge 2$ 时，若有零元则零元不可逆，矛盾！）；群中左右消去律无条件成立。</td></tr>\n<tr><td><strong>有限半群升群判据</strong></td><td><strong>有限半群</strong>若满足左右消去律 $\\implies$ 必是群！</td><td>无限半群不成立（反例：$\\langle\\mathbb{Z}^+,+\\rangle$ 有消去律但无单位元与逆元）。</td></tr>\n<tr><td><strong>Abel 群（交换群）充要</strong></td><td>$G$ 为 Abel 群 $\\iff \\forall a,b\\in G,\\; (ab)^2=a^2b^2 \\iff (ab)^{-1}=a^{-1}b^{-1}$</td><td>特殊结论：若群 $G$ 中每个元素满足 $a^2=e$（二阶元或 $e$），则 $G$ <strong>必为 Abel 群</strong>！</td></tr>\n<tr><td><strong>元素的阶 $|a|=r$</strong></td><td>使 $a^r=e$ 的最小正整数 $r$；$a^m=e \\iff r\\mid m$</td><td>必背三公式：① <strong>$|a^{-1}|=|a|$</strong>；② <strong>$|ab|=|ba|$</strong> 且 $|g^{-1}ag|=|a|$（06-07B/07-08A 连考！）；③ 若 $|a|=n$，则 <strong>$|a^k| = \\dfrac{n}{\\gcd(n,k)}$</strong>！</td></tr>\n</tbody>\n</table>\n\n<h2>二、子群三大判定法、群中心与陪集拉格朗日定理</h2>\n<ul>\n<li><strong>子群 $H\\le G$ 三大判定定理（写证明第一步必先验 $H\\ne\\varnothing$，通常证 $e\\in H$！）</strong>：\n  <ol>\n  <li><strong>一步判定法（最常用！）</strong>：$H\\ne\\varnothing$ 且 $\\forall a,b\\in H,\\; ab^{-1}\\in H$。</li>\n  <li><strong>两步判定法</strong>：$H\\ne\\varnothing$，$\\forall a,b\\in H,\\; ab\\in H$，且 $\\forall a\\in H,\\; a^{-1}\\in H$。</li>\n  <li><strong>有限非空子集特权</strong>：若 $H$ 是<strong>有限非空子集</strong>，只需证封闭性 $\\forall a,b\\in H,\\; ab\\in H$ 即可推出 $H\\le G$！</li>\n  </ol>\n</li>\n<li><strong>高频真题母题</strong>：① <strong>群中心 $C = \\{a\\in G \\mid \\forall x\\in G, ax=xa\\} \\le G$</strong>（13-14 春 Q10 &amp; 06-07 秋 A Q2 同源必考：先由 $ex=xe$ 得 $e\\in C$ 非空；再取 $a,b\\in C$，由 $bx=xb$ 两边乘 $b^{-1}$ 证得 $b^{-1}x=xb^{-1}$，进而 $(ab^{-1})x=a(xb^{-1})=(ax)b^{-1}=x(ab^{-1})$，故 $ab^{-1}\\in C$！）；② <strong>内自同构 $f_a(x)=a^{-1}xa$</strong> 是群自同构（06-07 秋 B Q8 &amp; 07-08 秋 A Q1 同源）。</li>\n<li><strong>陪集与拉格朗日定理</strong>：右陪集关系 $a\\sim b\\iff ab^{-1}\\in H$ 是等价关系，各陪集等势 $|Ha|=|H|$，且 $Ha=Hb \\iff ab^{-1}\\in H$（或 $aH=bH \\iff a^{-1}b\\in H$）。<strong>Lagrange 定理</strong>：有限群 $|G|=|H|\\cdot [G:H]$，故<strong>子群的阶与任意元素的阶均整除 $|G|$</strong>！\n  <ul>\n  <li><strong>推论</strong>：<strong>素数阶群 $p$ 必是循环群（从而必是 Abel 群）</strong>，且任一非单位元均为生成元！</li>\n  <li><strong>经典陷阱</strong>：Lagrange 定理<strong>逆命题不成立</strong>！（12 阶交错群 $A_4$ 满足 $6\\mid 12$，但 $A_4$ 没有 6 阶子群；唯独<strong>有限循环群</strong>对 $|G|$ 的每个正因子 $d$ 恰有<strong>唯一</strong>一个 $d$ 阶子群！）。</li>\n  </ul>\n</li>\n</ul>\n\n<h2>三、循环群 $\\langle\\mathbb{Z}_n,\\oplus\\rangle$ 子群格与置换群 $S_n$ 满分模板</h2>\n<ol>\n<li><strong>$n$ 阶循环群 $G=\\langle a\\rangle$（同构于 $\\langle\\mathbb{Z}_n,\\oplus_n\\rangle$，无限循环群同构于 $\\langle\\mathbb{Z},+\\rangle$ 仅有两个生成元 $\\pm 1$）</strong>：\n  <ul>\n  <li><strong>生成元全集</strong>：$a^k$（或 $\\mathbb{Z}_n$ 中的 $k$）是生成元 $\\iff \\gcd(k,n)=1$，总数为欧拉函数 <strong>$\\varphi(n)=n\\prod_{p\\mid n}(1-\\frac{1}{p})$</strong>。</li>\n  <li><strong>全部子群与子群格哈斯图（以真题 $\\mathbb{Z}_{42}$ 为例，$42=2\\times 3\\times 7$）</strong>：正因子共 $2\\times 2\\times 2=8$ 个。对每个正因子 $d\\mid n$，<strong>唯一的 $d$ 阶子群</strong>为 $\\langle a^{n/d}\\rangle$（在 $\\mathbb{Z}_n$ 中即 $\\langle n/d\\rangle$，步长为 $m=n/d$）！注意包含方向反序：<strong>$\\langle m_1\\rangle \\subseteq \\langle m_2\\rangle \\iff m_2 \\mid m_1 \\iff$ 阶数 $d_1 \\mid d_2$</strong>（画子群格哈斯图时直接按<strong>子群阶数 $d$ 的整除关系</strong>自下而上分层：底层 $1$ 阶 $\\langle 0\\rangle$ $\\to$ 素数阶 $2,3,7$ $\\to$ 两素积阶 $6,14,21$ $\\to$ 顶层 $42$ 阶 $\\langle 1\\rangle$，绝不会画反！）。</li>\n  </ul>\n</li>\n<li><strong>$n$ 元对称群（置换群）$S_n$（阶为 $n!$）</strong>：\n  <ul>\n  <li><strong>复合顺序警告</strong>：屈婉玲第 4 版与 13-14 春真题中置换乘积 $\\sigma\\tau$ 按函数<strong>从左到右</strong>复合（先查左边 $\\sigma$ 再查右边 $\\tau$）！（注：<strong>不相交</strong>轮换可交换，顺序不影响结果；相交轮换必须严格按左到右逐点追踪！）。</li>\n  <li><strong>不相交轮换分解三件套</strong>：将任一置换分解为不相交轮换乘积 $\\sigma = C_1 C_2 \\dots C_s$（轮换长分别为 $l_1,\\dots,l_s$），则：<br>\n  ① <strong>逆置换</strong>：每个轮换首元不动、其余逆序（$(a_1 a_2 \\dots a_k)^{-1} = (a_1 a_k \\dots a_2)$）；<br>\n  ② <strong>置换的阶</strong>：$|\\sigma| = \\operatorname{lcm}(l_1, l_2, \\dots, l_s)$；<br>\n  ③ <strong>对换个数与奇偶性</strong>：一个 $k$-轮换可拆为 <strong>$k-1$ 个对换</strong>（注意<strong>偶长轮换是奇置换，奇长轮换是偶置换</strong>！），总对换数奇偶与 $\\sum (l_i - 1)$ 同奇偶；所有偶置换构成 $|S_n|/2 = n!/2$ 阶子群（交错群 $A_n$，$n\\ge 2$）。</li>\n  </ul>\n</li>\n</ol>\n"
+    },
+    {
+      "id": "manual_report",
+      "code": "REPORT",
+      "title": "上海大学《离散数学》历年真题 TOP20 考频统计与命题规律报告",
+      "subtitle": "基于 data/questions.json 全库 261 题（8 套真题 107 题 + 作业拓展补漏 154 题）实时统计",
+      "textbook_refs": [
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 20,
+          "printed_page": 1,
+          "label": "屈婉玲第4版 P.1 · 全书考纲范围总览（Ch1–7 & Ch14）"
+        }
+      ],
+      "slide_refs": [
+        {
+          "kind": "slide",
+          "file": "pdfs/slides/0 课程安排及要求.pdf",
+          "page": 2,
+          "label": "课程安排 P.2 · 成绩构成（平时20% + 期末闭卷80%）"
+        },
+        {
+          "kind": "slide",
+          "file": "pdfs/slides/离散数学 总复习.pdf",
+          "page": 2,
+          "label": "总复习课件 P.2 · 期末考核方式与四大板块各占 25%"
+        }
+      ],
+      "html": "<h1>上海大学《离散数学》历年真题 TOP20 考频统计与命题规律报告</h1>\n<blockquote>\n<p><strong>权威数据口径（100% 实时验算）</strong>：本报告由 Python 直接读取 <code>data/questions.json</code> 全库 <strong>261 道题</strong>生成——包含 <strong>8 套上海大学历年期末真题共 107 题</strong>（近现代核心卷 58 题 + 早期历年卷 49 题）及 <strong>154 道权威配套题</strong>（官方课后作业 63 题 + 16 周课外拓展题 61 题 + 高频概念陷阱客观补漏 30 题），将全库 130 个细粒度 <code>cluster_id</code> 无遗漏归并为 <strong>TOP20 核心母题簇</strong>。</p>\n</blockquote>\n\n<h2>一、八大通关关卡与考纲四大板块（4×25%）真题分布</h2>\n<table>\n<thead><tr><th>关卡与章节</th><th>考纲权重</th><th>8套真题题量</th><th>真题累计分值</th><th>近现代卷题数</th><th>全库题量（含作业拓展）</th></tr></thead>\n<tbody>\n<tr><td><strong>Stage 01 · 集合论基础与数学证明 (Ch1)</strong></td><td>集合论 10%</td><td><strong>4</strong> (3.7%)</td><td>32 分</td><td>1</td><td>13 (106 分)</td></tr>\n<tr><td><strong>Stage 02 · 命题逻辑、主范式与自然推理 (Ch2)</strong></td><td>数理逻辑 15%</td><td><strong>16</strong> (15.0%)</td><td>104 分</td><td>11</td><td>42 (340 分)</td></tr>\n<tr><td><strong>Stage 03 · 一阶逻辑符号化与前束范式 (Ch3)</strong></td><td>数理逻辑 10%</td><td><strong>9</strong> (8.4%)</td><td>74 分</td><td>4</td><td>19 (158 分)</td></tr>\n<tr><td><strong>Stage 04 · 二元关系、等价偏序与函数 (Ch4–5)</strong></td><td>集合论 15%</td><td><strong>31</strong> (29.0%)</td><td>190 分</td><td>24</td><td>59 (438 分)</td></tr>\n<tr><td><strong>Stage 05 · 图概念、连通矩阵与欧拉二部图 (Ch6前半)</strong></td><td>图论 13%</td><td><strong>12</strong> (11.2%)</td><td>80 分</td><td>6</td><td>37 (290 分)</td></tr>\n<tr><td><strong>Stage 06 · 哈密顿图、平面图对偶与无向树 (Ch6后半+Ch7.1)</strong></td><td>图论 12%</td><td><strong>12</strong> (11.2%)</td><td>112 分</td><td>4</td><td>32 (272 分)</td></tr>\n<tr><td><strong>Stage 07 · 二元运算性质与代数同态 (Ch14.1–2)</strong></td><td>代数系统 10%</td><td><strong>2</strong> (1.9%)</td><td>12 分</td><td>1</td><td>17 (130 分)</td></tr>\n<tr><td><strong>Stage 08 · 半群、独异点与群论核心 (Ch14.3.1–2)</strong></td><td>代数系统 15%</td><td><strong>21</strong> (19.6%)</td><td>186 分</td><td>7</td><td>42 (356 分)</td></tr>\n</tbody>\n</table>\n\n<h2>二、全库六大题型结构与分值分布</h2>\n<table>\n<thead><tr><th>题型类别</th><th>8套真题题数</th><th>真题累计分值</th><th>全库总题数（占比）</th><th>全库累计分值</th><th>全库单题均分</th></tr></thead>\n<tbody>\n<tr><td>选择题 (choice · 含单/多选)</td><td><strong>15</strong></td><td>30 分</td><td>28 (10.7%)</td><td>56 分</td><td>2.0 分</td></tr>\n<tr><td>是非判断题 (true_false)</td><td><strong>15</strong></td><td>30 分</td><td>23 (8.8%)</td><td>46 分</td><td>2.0 分</td></tr>\n<tr><td>离散填空题 (fill_blank)</td><td><strong>5</strong></td><td>10 分</td><td>14 (5.4%)</td><td>28 分</td><td>2.0 分</td></tr>\n<tr><td>计算与构造大题 (calc)</td><td><strong>28</strong></td><td>280 分</td><td>70 (26.8%)</td><td>700 分</td><td>10.0 分</td></tr>\n<tr><td>严密证明大题 (proof)</td><td><strong>37</strong></td><td>370 分</td><td>56 (21.5%)</td><td>560 分</td><td>10.0 分</td></tr>\n<tr><td>综合建模与压轴题 (comprehensive)</td><td><strong>7</strong></td><td>70 分</td><td>70 (26.8%)</td><td>700 分</td><td>10.0 分</td></tr>\n</tbody>\n</table>\n\n<h2>三、上海大学历年真题 TOP 20 高频母题考频总榜</h2>\n<table>\n<thead><tr><th>排名</th><th>核心母题簇（覆盖考纲章节）</th><th>真题命中次数</th><th>真题累计分值</th><th>近现代卷频次</th><th>全库总题数（总分）</th><th>聚合细分子簇</th></tr></thead>\n<tbody>\n<tr><td><strong>#1</strong></td><td>一阶逻辑符号化/辖域、前束范式与有限域消量词求值 (Ch3)</td><td><strong>9</strong></td><td>74 分</td><td>4</td><td>19 (158 分)</td><td>9 个细分子簇</td></tr>\n<tr><td><strong>#2</strong></td><td>函数单满双射与左右复合性质/反函数 (Ch5)</td><td><strong>9</strong></td><td>50 分</td><td>7</td><td>16 (112 分)</td><td>8 个细分子簇</td></tr>\n<tr><td><strong>#3</strong></td><td>子群判定定理、群中心 C(G) 与陪集/Lagrange (Ch14.3)</td><td><strong>8</strong></td><td>72 分</td><td>2</td><td>13 (114 分)</td><td>6 个细分子簇</td></tr>\n<tr><td><strong>#4</strong></td><td>二元关系合成、幂运算与五大性质判别 (Ch4.1–4.3)</td><td><strong>8</strong></td><td>24 分</td><td>8</td><td>19 (126 分)</td><td>7 个细分子簇</td></tr>\n<tr><td><strong>#5</strong></td><td>等价关系证明、等价类与商集划分 (Ch4.4)</td><td><strong>7</strong></td><td>54 分</td><td>4</td><td>10 (84 分)</td><td>4 个细分子簇</td></tr>\n<tr><td><strong>#6</strong></td><td>极小/极大项、主析取/主合取范式与选派建模 (Ch2.3)</td><td><strong>6</strong></td><td>44 分</td><td>4</td><td>16 (136 分)</td><td>6 个细分子簇</td></tr>\n<tr><td><strong>#7</strong></td><td>命题定义、联结词完备集与等值演算 (Ch2.1–2.2)</td><td><strong>6</strong></td><td>20 分</td><td>5</td><td>12 (72 分)</td><td>6 个细分子簇</td></tr>\n<tr><td><strong>#8</strong></td><td>平面图欧拉公式、Kuratowski 定理与对偶图 (Ch6.4.4)</td><td><strong>5</strong></td><td>50 分</td><td>1</td><td>13 (114 分)</td><td>5 个细分子簇</td></tr>\n<tr><td><strong>#9</strong></td><td>二元运算算律/特异元、满同态保性质与群内自同构 (Ch14.1–3)</td><td><strong>5</strong></td><td>42 分</td><td>2</td><td>23 (190 分)</td><td>12 个细分子簇</td></tr>\n<tr><td><strong>#10</strong></td><td>半群/独异点、群元素阶（|a|=|a^-1|、|ab|=|ba|）与 Abel 群 (Ch14.3)</td><td><strong>5</strong></td><td>42 分</td><td>1</td><td>12 (96 分)</td><td>8 个细分子簇</td></tr>\n<tr><td><strong>#11</strong></td><td>循环群 Z_n 生成元/子群格与置换群 S_n 轮换计算 (Ch14.3.2)</td><td><strong>5</strong></td><td>42 分</td><td>3</td><td>11 (86 分)</td><td>8 个细分子簇</td></tr>\n<tr><td><strong>#12</strong></td><td>握手定理、补图同构与连通度 κ≤λ≤δ / 有向连通分类 (Ch6.1–2)</td><td><strong>5</strong></td><td>26 分</td><td>3</td><td>21 (170 分)</td><td>9 个细分子簇</td></tr>\n<tr><td><strong>#13</strong></td><td>自然推理系统 P 构造证明（直接/CP/归谬法）(Ch2.4)</td><td><strong>4</strong></td><td>40 分</td><td>2</td><td>14 (132 分)</td><td>3 个细分子簇</td></tr>\n<tr><td><strong>#14</strong></td><td>关系三大闭包与 Warshall 矩阵迭代算法 (Ch4.3.2)</td><td><strong>4</strong></td><td>40 分</td><td>2</td><td>7 (62 分)</td><td>4 个细分子簇</td></tr>\n<tr><td><strong>#15</strong></td><td>有向图邻接矩阵幂 A^k 通路回路计数与可达矩阵 P (Ch6.3)</td><td><strong>4</strong></td><td>40 分</td><td>1</td><td>7 (62 分)</td><td>3 个细分子簇</td></tr>\n<tr><td><strong>#16</strong></td><td>集合幂集嵌套辨析（∈ vs ⊆）、恒等式与数学归纳法 (Ch1)</td><td><strong>4</strong></td><td>32 分</td><td>1</td><td>13 (106 分)</td><td>11 个细分子簇</td></tr>\n<tr><td><strong>#17</strong></td><td>二部图无奇圈/Hall 匹配与欧拉图充要条件/最少加边 (Ch6.4.1–2)</td><td><strong>4</strong></td><td>24 分</td><td>2</td><td>10 (68 分)</td><td>7 个细分子簇</td></tr>\n<tr><td><strong>#18</strong></td><td>无向树 6 等价条件、树叶公式、非同构树与 Kruskal MST (Ch7.1)</td><td><strong>3</strong></td><td>30 分</td><td>1</td><td>11 (102 分)</td><td>6 个细分子簇</td></tr>\n<tr><td><strong>#19</strong></td><td>哈密顿图 p(G-S)>|S| 非哈密顿构造证明与 Petersen 图 (Ch6.4.3)</td><td><strong>3</strong></td><td>22 分</td><td>2</td><td>7 (46 分)</td><td>5 个细分子簇</td></tr>\n<tr><td><strong>#20</strong></td><td>偏序集哈斯图绘制与子集 8 类特定元素 (Ch4.4)</td><td><strong>3</strong></td><td>22 分</td><td>3</td><td>7 (54 分)</td><td>3 个细分子簇</td></tr>\n</tbody>\n</table>\n\n<h2>四、8 套历年真题 + 3 大补充题源权威核验清单</h2>\n<table>\n<thead><tr><th>题源 ID</th><th>分层 (era)</th><th>题量</th><th>总分</th><th>答案与质量核验级别</th></tr></thead>\n<tbody>\n<tr><td><code>2020-2021-冬-DM1</code></td><td>recent</td><td>22 题</td><td>100 分</td><td>官方标答 + Python验算</td></tr>\n<tr><td><code>2013-2014-春-DM2-A</code></td><td>recent</td><td>18 题</td><td>100 分</td><td>官方标答 + Python验算</td></tr>\n<tr><td><code>2012-2013-秋-DM1-A</code></td><td>recent</td><td>18 题</td><td>100 分</td><td>官方标答 + Python验算</td></tr>\n<tr><td><code>2007-2008-秋-DM2-A</code></td><td>early</td><td>9 题</td><td>90 分</td><td>官方标答 + Python验算</td></tr>\n<tr><td><code>2006-2007-秋-DM2-A</code></td><td>early</td><td>10 题</td><td>100 分</td><td>官方标答 + Python验算</td></tr>\n<tr><td><code>2006-2007-秋-DM2-B</code></td><td>early</td><td>10 题</td><td>100 分</td><td>官方标答 + Python验算</td></tr>\n<tr><td><code>LEGACY-1-DM1-A</code></td><td>early</td><td>10 题</td><td>100 分</td><td>官方标答 + Python验算</td></tr>\n<tr><td><code>LEGACY-2-DM1-A</code></td><td>early</td><td>10 题</td><td>100 分</td><td>官方标答 + Python验算</td></tr>\n<tr><td><code>HOMEWORK-CH1-14</code></td><td>supplement</td><td>63 题</td><td>630 分</td><td>官方标答 + Python验算</td></tr>\n<tr><td><code>EXTRA-W1-W16</code></td><td>supplement</td><td>61 题</td><td>610 分</td><td>Python全覆盖双验算</td></tr>\n<tr><td><code>CONCEPT-TRAP-OBJ</code></td><td>supplement</td><td>30 题</td><td>60 分</td><td>Python全覆盖双验算</td></tr>\n</tbody>\n</table>\n\n<h2>五、上海大学期末四大命题规律与冲刺抢分策略</h2>\n<ol>\n<li><strong>四大板块严格对称（各占 25%），Stage 04 与 Stage 08 是大题双核</strong>：在 8 套真题共 107 题中，<strong>Stage 04 关系与函数（31 题 / 190 分）</strong>与 <strong>Stage 08 半群与群论（21 题 / 186 分）</strong>稳居分值前二，合计贡献近 48% 真题总分！</li>\n<li><strong>近现代卷（2012–2021）题型高度定型，警惕多选混合！</strong>：标准结构为「选择 $5\\times 2=10$ 分 + 判断 $5\\times 2=10$ 分 + 填空 $5\\times 2=10$ 分 + 7–8 道计算证明大题 $70$ 分」。尤其 <code>2020-2021-冬-DM1</code> 第一大题已出现<strong>单选与多选混合</strong>（前 4 题答案分别为 <code>BC</code>、<code>AC</code>、<code>BC</code>、<code>ABC</code>），漏选少选即丢分！</li>\n<li><strong>高频同源复现率极高（刷透真题直接撞原题！）</strong>：如「群中心 $C(G)\\le G$」（13-14 春 Q10 与 06-07 秋 A Q2 原题复现）、「内自同构 $f(x)=a^-1xa$」（06-07 秋 B Q8 与 07-08 秋 A Q1 同源）、「$|a|=|a^-1|$」（06-07 秋 B Q10 与 07-08 秋 A Q3 同源）、「有向图 $A^k$ 通路回路数与可达矩阵 $P$」（13-14 春 Q8 / 06-07 秋 A Q3 / 07-08 秋 A Q8 三连考）。</li>\n<li><strong>严守考纲四不考红线，不做无用功</strong>：彻底跳过 Ch8–13、Ch3.3 一阶推理、Ch6 图着色、Ch7.2 根树/哈夫曼树、Ch14.3.3–14.4 环域/格布尔/皮亚诺，把 100% 精力聚焦于上表 TOP20 母题与 63 道官方课后作业！</li>\n</ol>\n"
+    },
+    {
+      "id": "manual_symbols",
+      "code": "SYMBOLS",
+      "title": "离散数学核心符号速查与「新旧记号 / 左右复合方向」对照表",
+      "subtitle": "屈婉玲第4版从左到右复合 (f∘g)(x)=g(f(x)) vs 早期旧卷从右到左约定及 入射/~A/E/Φ/ρ(A)/R^c/I/↑/↓ 全对照",
+      "textbook_refs": [
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 20,
+          "printed_page": 1,
+          "label": "屈婉玲第4版 P.1 · §1.1-1.2 常用数学符号与集合记号"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 109,
+          "printed_page": 90,
+          "label": "屈婉玲第4版 P.90 · §4.2 关系逆与右复合运算约定"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 142,
+          "printed_page": 123,
+          "label": "屈婉玲第4版 P.123 · §5.2 函数从左到右复合约定"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 216,
+          "printed_page": 318,
+          "label": "屈婉玲第4版 P.318 · §14.3.2 群、循环群与置换乘积记号"
+        }
+      ],
+      "slide_refs": [
+        {
+          "kind": "slide",
+          "file": "pdfs/slides/Ch4-1 关系之定义及运算.pdf",
+          "page": 20,
+          "label": "Ch4-1课件 P.20 · 逆关系与右复合定义"
+        },
+        {
+          "kind": "slide",
+          "file": "pdfs/slides/Ch5 函数.pdf",
+          "page": 22,
+          "label": "Ch5课件 P.22 · 函数复合方向与基本定理"
+        },
+        {
+          "kind": "slide",
+          "file": "pdfs/slides/Ch14-4 代数系统---几个典型的代数系统--群.pdf",
+          "page": 69,
+          "label": "Ch14-4课件 P.69 · n元置换的乘法与求逆"
+        },
+        {
+          "kind": "slide",
+          "file": "pdfs/slides/离散数学 总复习.pdf",
+          "page": 23,
+          "label": "总复习课件 P.23 · §5.2 函数的复合与反函数总复习"
+        }
+      ],
+      "html": "<h1>离散数学核心符号速查与「新旧记号 / 左右复合方向」对照表</h1>\n<blockquote>\n<p><strong>全站头号防丢分警示</strong>：上海大学历年真题横跨新旧两代教材体系！<strong>现行指定教材（屈婉玲第 4 版）及 2012–2021 近现代真题</strong>统一采用<strong>从左到右复合（右复合）</strong>；而<strong>早期未标年离散一旧卷（LEGACY-1 / LEGACY-2）</strong>采用<strong>从右到左复合（左复合）</strong>及一批旧版符号。刷题与上考场前务必熟记下表！</p>\n</blockquote>\n\n<h2>一、「从左到右 vs 从右到左」复合方向终极对照表</h2>\n<table>\n<thead><tr><th>对比维度</th><th>现行标准（屈婉玲第 4 版 · 2012–2021 真题）</th><th>早期旧卷约定（LEGACY-1 / LEGACY-2）</th></tr></thead>\n<tbody>\n<tr><td><strong>关系复合 $F\\circ G$</strong></td><td><strong>从左到右</strong>：$\\langle x,z\\rangle\\in F\\circ G \\iff \\exists y(\\langle x,y\\rangle\\in F \\land \\langle y,z\\rangle\\in G)$</td><td><strong>从右到左</strong>：$\\langle x,z\\rangle\\in G\\circ F \\iff \\exists y(\\langle x,y\\rangle\\in F \\land \\langle y,z\\rangle\\in G)$</td></tr>\n<tr><td><strong>关系矩阵乘积</strong></td><td>$M_{F\\circ G} = M_F \\odot M_G$（顺序与写法完全一致！）</td><td>$M_{G\\circ F} = M_F \\odot M_G$（矩阵顺序与写法相反！）</td></tr>\n<tr><td><strong>函数复合定义域传递</strong></td><td>设 $f:A\\to B,\\; g:B\\to C$，复合写作 <strong>$f\\circ g: A\\to C$</strong></td><td>设 $f:A\\to B,\\; g:B\\to C$，复合写作 <strong>$g\\circ f: A\\to C$</strong></td></tr>\n<tr><td><strong>函数求值展开式</strong></td><td><strong>$(f\\circ g)(x) = g(f(x))$</strong>（先算左边的 $f$，再算右边的 $g$！）</td><td><strong>$(g\\circ f)(x) = g(f(x))$</strong>（先算靠近 $x$ 的 $f$，再算外层 $g$！）</td></tr>\n<tr><td><strong>单射 / 满射传导推论</strong></td><td>① $f\\circ g$ 单射 $\\implies$ <strong>先作用的 $f$ 必单射</strong><br>② $f\\circ g$ 满射 $\\implies$ <strong>后作用的 $g$ 必满射</strong></td><td>① $g\\circ f$ 单射 $\\implies$ <strong>先作用的 $f$ 必单射</strong><br>② $g\\circ f$ 满射 $\\implies$ <strong>后作用的 $g$ 必满射</strong></td></tr>\n<tr><td><strong>置换乘积 $\\sigma\\tau$（如 13-14 春 Q6）</strong></td><td>按屈婉玲函数复合<strong>从左到右</strong>：$x \\xrightarrow{\\sigma} \\sigma(x) \\xrightarrow{\\tau} \\tau(\\sigma(x))$</td><td>部分代数旧书从右到左（注：不相交轮换可交换，结果相同；相交轮换必分方向！）</td></tr>\n</tbody>\n</table>\n<p><em>考场满分护身符</em>：凡遇函数复合或置换乘法大题，在答卷第一行先写一句<strong>“按教材约定 $(f\\circ g)(x)=g(f(x))$”</strong>，彻底杜绝阅卷歧义！</p>\n\n<h2>二、历年真题「新旧记号与术语」一表通译</h2>\n<table>\n<thead><tr><th>旧卷记号 / 旧术语</th><th>屈婉玲第 4 版标准记号</th><th>精确数学含义与注意事项</th></tr></thead>\n<tbody>\n<tr><td><strong>入射</strong> / 一一映射</td><td><strong>单射</strong> / <strong>双射</strong></td><td>旧卷“入射”即单射（$f(x_1)=f(x_2)\\implies x_1=x_2$）；“满射”新旧一致。</td></tr>\n<tr><td>$\\sim A$（或 $\\overline{A}, A'$）</td><td>$\\sim A = E - A$</td><td>集合 $A$ 相对于全集 $E$ 的<strong>绝对补集</strong>（屈婉玲第 4 版仍用 $\\sim A$ 与全集 $E$！）。</td></tr>\n<tr><td>$E$</td><td>$E$</td><td><strong>全集</strong>（注意与图论边集 $E(G)$、代数单位元 $e$ 按上下文区分）。</td></tr>\n<tr><td>$\\Phi$（大写希腊字母 Phi）</td><td>$\\varnothing$</td><td><strong>空集</strong>（不含任何元素的集合；注意 $\\{\\varnothing\\}$ 非空，基数为 $1$！）。</td></tr>\n<tr><td>$\\rho(A)$ 或 $2^A$</td><td>$P(A)$</td><td>集合 $A$ 的<strong>幂集</strong> $\\{X\\mid X\\subseteq A\\}$，有限集 $|P(A)|=2^{|A|}$。</td></tr>\n<tr><td>$R^c$ 或 $\\widetilde{R}$</td><td>$R^{-1}$（注意：$\\sim R$ 表补关系）</td><td>旧卷中 $R^c$ 常指<strong>逆关系</strong> $\\{\\langle y,x\\rangle\\mid \\langle x,y\\rangle\\in R\\}$（若指补关系会写 $A\\times A - R$）。</td></tr>\n<tr><td>$I$ / $I_+$（或 $I^+$）</td><td>$\\mathbb{Z}$ / $\\mathbb{Z}^+$</td><td>旧卷用 $I$（Integers）表示<strong>整数集</strong>，$I_+$ 表示<strong>正整数集</strong>；勿与恒等关系 $I_A$ 混淆！</td></tr>\n<tr><td>$\\mathbb{N}$（自然数集）</td><td>$\\mathbb{N} = \\{0,1,2,\\dots\\}$</td><td><strong>屈婉玲第 4 版规定自然数集 $\\mathbb{N}$ 包含 $0$！</strong>正整数集写 $\\mathbb{Z}^+$。</td></tr>\n<tr><td>$p \\uparrow q$ / $p \\downarrow q$</td><td>$\\neg(p\\land q)$ / $\\neg(p\\lor q)$</td><td><strong>与非词 $\\uparrow$</strong>（Sheffer 竖线）与<strong>或非词 $\\downarrow$</strong>（Peirce 箭头），见旧卷 2 Q2(2)。</td></tr>\n</tbody>\n</table>\n\n<h2>三、四大板块核心符号与优先级速查总表</h2>\n<table>\n<thead><tr><th>板块</th><th>高频核心符号</th><th>规范读法、优先级与考场要点</th></tr></thead>\n<tbody>\n<tr><td><strong>数理逻辑</strong></td><td>$\\neg,\\land,\\lor,\\to,\\leftrightarrow$；$\\forall x,\\exists x$；$A\\Leftrightarrow B$，$\\Gamma\\Rightarrow B$；$m_i, M_j$</td><td><strong>优先级</strong>：$\\neg$（最高）$\\gt \\land \\gt \\lor \\gt \\to \\gt \\leftrightarrow$（最低）；$m_i$ 极小项（$1$ 原 $0$ 反），$M_j$ 极大项（$0$ 原 $1$ 反）。</td></tr>\n<tr><td><strong>集合与关系</strong></td><td>$A\\oplus B$，$A\\times B$；$\\operatorname{dom}R,\\operatorname{ran}R,\\operatorname{fld}R$；$r(R),s(R),t(R)$；$A/R$，$\\langle A,\\preceq\\rangle$</td><td>$x\\prec y$ 表 $x\\preceq y\\land x\\ne y$；<strong>覆盖</strong>：$x\\prec y$ 且不存在 $z$ 使 $x\\prec z\\prec y$（哈斯图连线依据）。</td></tr>\n<tr><td><strong>图论与树</strong></td><td>$d(v), d^+(v), d^-(v)$；$\\delta(G),\\Delta(G)$；$\\kappa(G),\\lambda(G)$；$p(G-S)$；$G^*$；$W(T)$</td><td>$p(G)$ 为连通分支数；$\\operatorname{deg}(R_i)$ 为平面图面 $R_i$ 的次数（边界步长）；$W(T)$ 为生成树总权值。</td></tr>\n<tr><td><strong>代数与群论</strong></td><td>$\\langle S,\\ast\\rangle$，$e,\\theta,a^{-1}$；$V_1\\cong V_2$；$H\\le G$，$[G:H]$；$|G|,|a|$；$C(G)$；$\\mathbb{Z}_n,\\oplus_n,\\varphi(n)$；$S_n$</td><td>$|G|$ 为群的阶，$|a|$ 为元素 $a$ 的阶；$[G:H]=|G|/|H|$ 为子群指数；$\\varphi(n)$ 为欧拉函数（$\\mathbb{Z}_n$ 生成元个数）。</td></tr>\n</tbody>\n</table>\n"
+    }
+  ]
+}

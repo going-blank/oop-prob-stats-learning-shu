@@ -1,0 +1,359 @@
+/* ==========================================================================
+   DiscreteMath Visualizers — Dedicated 5-Theme Stylesheet (assets/visualizers.css)
+   Strictly uses CSS custom properties from app.css (zero hardcoded hex colors).
+   ========================================================================== */
+
+.dmv-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--ink);
+}
+
+.dmv-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.dmv-toolbar-label {
+  font-size: 0.84em;
+  font-weight: 700;
+  color: var(--muted);
+  margin-right: 4px;
+}
+
+.dmv-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+}
+
+.dmv-btn,
+.dmv-tab-btn,
+.dmv-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 5px 11px;
+  font-size: 0.86em;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.dmv-btn:hover,
+.dmv-tab-btn:hover,
+.dmv-chip:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+}
+
+.dmv-btn.active,
+.dmv-tab-btn.active,
+.dmv-chip.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.dmv-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.dmv-input-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.dmv-input {
+  flex: 1 1 220px;
+  min-height: 36px;
+  padding: 6px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.dmv-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.dmv-select {
+  min-height: 36px;
+  padding: 5px 10px;
+  font-size: 0.88em;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.dmv-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+@media (max-width: 820px) {
+  .dmv-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dmv-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  min-width: 0;
+}
+
+.dmv-card-title {
+  font-size: 0.88em;
+  font-weight: 700;
+  color: var(--muted);
+  margin: 0 0 8px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dmv-svg-stage {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px;
+  overflow-x: auto;
+}
+
+.dmv-svg-stage svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+  user-select: none;
+}
+
+.dmv-svg-clickable {
+  cursor: pointer;
+}
+
+.dmv-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.dmv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86em;
+  font-variant-numeric: tabular-nums;
+}
+
+.dmv-table th,
+.dmv-table td {
+  padding: 6px 8px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+}
+
+.dmv-table th:last-child,
+.dmv-table td:last-child {
+  border-right: none;
+}
+
+.dmv-table tr:last-child td {
+  border-bottom: none;
+}
+
+.dmv-table th {
+  background: var(--surface-2);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.dmv-row-true {
+  background: var(--ok-soft);
+}
+
+.dmv-row-false {
+  background: var(--surface);
+}
+
+.dmv-cell-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 30px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dmv-cell-btn.on {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.dmv-cell-btn.added {
+  background: var(--ok-soft);
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+.dmv-cell-btn.warn {
+  background: var(--warn-soft);
+  border-color: var(--warn);
+  color: var(--warn);
+}
+
+.dmv-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dmv-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  font-size: 0.82em;
+  font-weight: 700;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.dmv-badge.ok {
+  background: var(--ok-soft);
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+.dmv-badge.bad {
+  background: var(--bad-soft);
+  border-color: var(--bad);
+  color: var(--bad);
+}
+
+.dmv-badge.warn {
+  background: var(--warn-soft);
+  border-color: var(--warn);
+  color: var(--warn);
+}
+
+.dmv-badge.accent {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.dmv-kv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+.dmv-kv {
+  padding: 8px 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.dmv-kv-label {
+  font-size: 0.78em;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.dmv-kv-val {
+  font-size: 0.92em;
+  font-weight: 700;
+  color: var(--ink);
+  word-break: break-word;
+}
+
+.dmv-callout {
+  padding: 9px 12px;
+  border-radius: var(--radius);
+  border-left: 3px solid var(--accent);
+  background: var(--surface-2);
+  font-size: 0.88em;
+  line-height: 1.55;
+}
+
+.dmv-callout.ok {
+  border-left-color: var(--ok);
+  background: var(--ok-soft);
+}
+
+.dmv-callout.bad {
+  border-left-color: var(--bad);
+  background: var(--bad-soft);
+}
+
+.dmv-callout.warn {
+  border-left-color: var(--warn);
+  background: var(--warn-soft);
+}
+
+.dmv-stepper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.dmv-stepper input[type="range"] {
+  flex: 1 1 140px;
+  accent-color: var(--accent);
+}
+
+.dmv-mono {
+  font-family: var(--font-mono);
+}
+
+.dmv-note {
+  font-size: 0.82em;
+  color: var(--muted);
+}

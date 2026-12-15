@@ -1,0 +1,4243 @@
+{
+  "stages": [
+    {
+      "id": "stage_01",
+      "code": "01",
+      "title": "集合论基础与数学证明（集合论 1/2 · 10%）",
+      "exam_weight": "中（客观题 2–4 分 + 集合证明/幂集计算 5–10 分）",
+      "goal": "吃透集合元素与子集层级、幂集基数、集合运算恒等式与对称差消去律，掌握双向包含证明与数学归纳法。",
+      "chapter_short": "Ch1",
+      "chapter_range": "屈婉玲四版 第1章 §1.1–§1.4 (P.1–21)",
+      "chapter_scope_note": "§1.2 集合及其运算为核心必考；§1.1/§1.3/§1.4 在总复习中灰显标次级，但 §1.3 数学归纳法在 W1 拓展题与证明大题中常作工具使用。",
+      "textbook_refs": [
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 20,
+          "printed_page": 1,
+          "label": "屈婉玲 P.1 · §1.1 常用的数学符号"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 22,
+          "printed_page": 3,
+          "label": "屈婉玲 P.3 · §1.2 集合及其运算"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 30,
+          "printed_page": 11,
+          "label": "屈婉玲 P.11 · §1.3 证明方法概述"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 35,
+          "printed_page": 16,
+          "label": "屈婉玲 P.16 · §1.4 递归定义"
+        }
+      ],
+      "slide_refs": [
+        {
+          "kind": "slide",
+          "file": "pdfs/slides/0 课程安排及要求.pdf",
+          "page": 1,
+          "label": "课件 · 课程安排及考核要求 (P.1)"
+        },
+        {
+          "kind": "slide",
+          "file": "pdfs/slides/Ch1 数学语言与证明方法.pdf",
+          "page": 1,
+          "label": "课件 Ch1 · 数学语言与证明方法 (P.1)"
+        },
+        {
+          "kind": "slide",
+          "file": "pdfs/slides/Ch1 数学语言与证明方法.pdf",
+          "page": 15,
+          "label": "课件 Ch1 · 幂集与集合运算恒等式 (P.15)"
+        }
+      ],
+      "visualizer_ids": [],
+      "linked_question_ids": [
+        "EXAM-2012-2013-DM1-A-Q01",
+        "LEGACY-2-DM1-A-Q05",
+        "HW-CH1-EX6",
+        "HW-CH1-EX11",
+        "HW-CH1-EX13",
+        "HW-CH1-EX19",
+        "EXTRA-W01-Q02",
+        "OBJ-S01-Q01",
+        "LEGACY-1-DM1-A-Q06",
+        "LEGACY-1-DM1-A-Q07",
+        "EXTRA-W01-Q01",
+        "EXTRA-W01-Q03",
+        "OBJ-S01-Q02"
+      ],
+      "lessons": [
+        {
+          "id": "L01_01",
+          "title": "01.1 集合表示、幂集与集合运算恒等式",
+          "summary": "厘清元素属于($\\in$)与子集包含($\\subseteq$)的本质区别，熟练计算多层幂集 $P(P(\\varnothing))$ 及集合交、并、差、补、对称差与广义并/交运算。",
+          "objectives": [
+            "准确区分 $\\in$ 与 $\\subseteq$，快速判断含 $\\varnothing$ 与 $\\{\\varnothing\\}$ 的嵌套集合关系",
+            "掌握幂集定义与基数公式 $|P(A)|=2^{|A|}$，能无漏写出 $P(P(A))$ 的全部元素",
+            "熟记集合运算十大恒等式（德摩根律、吸收律、对称差性质）与新旧记号对照"
+          ],
+          "textbook_sections": [
+            {
+              "section": "1.1",
+              "title": "常用的数学符号",
+              "page": 20,
+              "printed_page": 1
+            },
+            {
+              "section": "1.2",
+              "title": "集合及其运算",
+              "page": 22,
+              "printed_page": 3
+            }
+          ],
+          "textbook_refs": [
+            {
+              "kind": "textbook",
+              "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+              "page": 20,
+              "printed_page": 1,
+              "label": "屈婉玲 P.1 · §1.1 数学符号"
+            },
+            {
+              "kind": "textbook",
+              "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+              "page": 22,
+              "printed_page": 3,
+              "label": "屈婉玲 P.3 · §1.2 集合及其运算"
+            }
+          ],
+          "slide_refs": [
+            {
+              "kind": "slide",
+              "file": "pdfs/slides/Ch1 数学语言与证明方法.pdf",
+              "page": 1,
+              "label": "课件 Ch1 · 集合基本概念 (P.1)"
+            },
+            {
+              "kind": "slide",
+              "file": "pdfs/slides/Ch1 数学语言与证明方法.pdf",
+              "page": 15,
+              "label": "课件 Ch1 · 集合运算恒等式 (P.15)"
+            }
+          ],
+          "topics": [
+            {
+              "short_title": "属于、包含与幂集",
+              "title": "集合元素层级、空集嵌套与幂集基数",
+              "intro": "上海大学期末客观题最爱考含 $\\varnothing$ 和 $\\{\\varnothing\\}$ 的嵌套集合：$a\\in A$ 是「元素与集合」关系，$B\\subseteq A$ 是「集合与集合」关系。",
+              "steps": [
+                {
+                  "title": "剥壳法辨别 $\\in$ 与 $\\subseteq$",
+                  "text": "判断 $x\\in A$ 时直接看 $A$ 最外层花括号内是否原样列出 $x$；判断 $B\\subseteq A$ 时脱去 $B$ 的最外层花括号，看里面每个元素是否都属于 $A$。空集 $\\varnothing$ 是任何集合的子集，但不一定是元素。",
+                  "formula_title": "幂集定义与基数公式",
+                  "formula": "$$P(A)=\\{x\\mid x\\subseteq A\\},\\qquad |A|=n\\implies |P(A)|=2^n,\\qquad |P(P(\\varnothing))|=2^{2^0}=2$$",
+                  "result_type": "ok",
+                  "result": "记忆链：$P(\\varnothing)=\\{\\varnothing\\}$（1 元），$P(P(\\varnothing))=\\{\\varnothing,\\{\\varnothing\\}\\}$（2 元），$P(P(P(\\varnothing)))$ 含 $2^2=4$ 元！"
+                },
+                {
+                  "title": "集合基本运算与对称差恒等式",
+                  "text": "差集 $A-B=A\\cap \\sim B$，对称差 $A\\oplus B=(A-B)\\cup(B-A)=(A\\cup B)-(A\\cap B)$。对称差满足交换律、结合律、单位元 $A\\oplus\\varnothing=A$、自反消去 $A\\oplus A=\\varnothing$，因而具备消去律：$A\\oplus B=A\\oplus C\\iff B=C$。",
+                  "formula_title": "集合德摩根律与对称差消去律",
+                  "formula": "$$\\sim(A\\cup B)=\\sim A\\cap\\sim B,\\quad \\sim(A\\cap B)=\\sim A\\cup\\sim B,\\quad A\\oplus B=A\\oplus C\\iff B=C$$",
+                  "result_type": "ok",
+                  "result": "旧卷记号速查：旧卷中 $\\Phi$ 表空集 $\\varnothing$，$E$ 表全集，$\\rho(A)$ 表幂集 $P(A)$，$\\sim A$ 表补集。"
+                }
+              ],
+              "hooks": [
+                {
+                  "q": "设 $S=\\{\\varnothing,\\{\\varnothing\\}\\}$，则 $\\{\\varnothing\\}\\in S$ 和 $\\{\\varnothing\\}\\subseteq S$ 哪个成立？",
+                  "a": "两者同时成立！$\\{\\varnothing\\}$ 是 $S$ 的第二个元素，故 $\\{\\varnothing\\}\\in S$；其唯一元素 $\\varnothing\\in S$，故 $\\{\\varnothing\\}\\subseteq S$。"
+                }
+              ],
+              "book_guide": {
+                "section": "第1章 §1.2",
+                "pdf_page": 22,
+                "page": 22,
+                "printed_page": 3,
+                "tip": "重点精读 P.3–10 幂集例题、集合运算律与广义并/交",
+                "label": "屈婉玲 P.3 · §1.2 集合及其运算"
+              }
+            }
+          ],
+          "worked_example": {
+            "title": "高频母题：三层幂集展开与元素/子集判定",
+            "source_ref": {
+              "kind": "textbook",
+              "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+              "page": 24,
+              "printed_page": 5,
+              "label": "屈婉玲 P.5 · 幂集定义与例题"
+            },
+            "problem_html": "<p>设 $A=\\varnothing$，求 $S=P(P(P(A)))$，并判断 $\\{\\varnothing,\\{\\varnothing\\}\\}\\in S$ 与 $\\{\\varnothing,\\{\\varnothing\\}\\}\\subseteq S$ 是否成立。</p>",
+            "solution_formula": "$$P(\\varnothing)=\\{\\varnothing\\},\\quad P(P(\\varnothing))=\\{\\varnothing,\\{\\varnothing\\}\\},\\quad |S|=2^2=4$$",
+            "walkthrough_steps": [
+              "Step 1：由 $A=\\varnothing$ 得 $P(A)=\\{\\varnothing\\}$（基数为 $2^0=1$）。",
+              "Step 2：再取幂集得 $P(P(A))=\\{\\varnothing,\\{\\varnothing\\}\\}$（基数为 $2^1=2$）。",
+              "Step 3：第三层幂集 $S=P(\\{\\varnothing,\\{\\varnothing\\}\\})=\\{\\varnothing,\\{\\varnothing\\},\\{\\{\\varnothing\\}\\},\\{\\varnothing,\\{\\varnothing\\}\\}\\}$（共 $4$ 个元素）。",
+              "Step 4：$\\{\\varnothing,\\{\\varnothing\\}\\}$ 作为整体出现在 $S$ 中，故属于 $S$；同时其两个元素 $\\varnothing$ 与 $\\{\\varnothing\\}$ 也都在 $S$ 中，故也包含于 $S$！"
+            ]
+          },
+          "pitfalls": [
+            "把 $\\{\\varnothing\\}$ 当成空集：$\\{\\varnothing\\}$ 有 1 个元素，绝不等于 $\\varnothing$（0 个元素）。",
+            "对称差消去律成立，但交/并无消去律：$A\\cup B=A\\cup C$ 不能推出 $B=C$。"
+          ],
+          "checks": [
+            {
+              "q": "设 $A=\\{a,\\{b\\}\\}$，则幂集 $P(A)$ 的元素个数为：",
+              "choices": [
+                "$2$",
+                "$3$",
+                "$4$",
+                "$8$"
+              ],
+              "correct": 2,
+              "explain": "$A$ 有两个元素 $a$ 和 $\\{b\\}$，即 $|A|=2$，故 $|P(A)|=2^2=4$。"
+            },
+            {
+              "q": "设 $S=\\{\\varnothing,\\{\\varnothing\\}\\}$，下列关系中错误的是：",
+              "choices": [
+                "$\\varnothing\\in S$",
+                "$\\varnothing\\subseteq S$",
+                "$\\{\\varnothing\\}\\in S$",
+                "$\\{\\{\\varnothing\\}\\}\\in S$"
+              ],
+              "correct": 3,
+              "explain": "$S$ 的元素仅有 $\\varnothing$ 与 $\\{\\varnothing\\}$，不含 $\\{\\{\\varnothing\\}\\}$；但 $\\{\\{\\varnothing\\}\\}\\subseteq S$ 是成立的。"
+            }
+          ],
+          "linked_question_ids": [
+            "EXAM-2012-2013-DM1-A-Q01",
+            "LEGACY-2-DM1-A-Q05",
+            "HW-CH1-EX6",
+            "HW-CH1-EX11",
+            "HW-CH1-EX13",
+            "HW-CH1-EX19",
+            "EXTRA-W01-Q02",
+            "OBJ-S01-Q01"
+          ]
+        },
+        {
+          "id": "L01_02",
+          "title": "01.2 集合包含/相等证明、归纳法与递归定义",
+          "summary": "掌握集合等式与等价命题的两种标准证法（元素追踪法、运算恒等式法），以及第一/第二数学归纳法与递归定义规范写法。",
+          "objectives": [
+            "熟练运用「任取 $x\\in LHS \\iff \\dots \\iff x\\in RHS$」证明集合相等与笛卡尔积分配律",
+            "掌握循环等价证明 $(1)\\Rightarrow(2)\\Rightarrow(3)\\Rightarrow(1)$ 套路",
+            "规范书写数学归纳法（奠基 + 归纳假设 + 归纳递推）与结构递归定义"
+          ],
+          "textbook_sections": [
+            {
+              "section": "1.3",
+              "title": "证明方法概述",
+              "page": 30,
+              "printed_page": 11
+            },
+            {
+              "section": "1.4",
+              "title": "递归定义",
+              "page": 35,
+              "printed_page": 16
+            }
+          ],
+          "textbook_refs": [
+            {
+              "kind": "textbook",
+              "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+              "page": 30,
+              "printed_page": 11,
+              "label": "屈婉玲 P.11 · §1.3 证明方法概述"
+            },
+            {
+              "kind": "textbook",
+              "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+              "page": 35,
+              "printed_page": 16,
+              "label": "屈婉玲 P.16 · §1.4 递归定义"
+            }
+          ],
+          "slide_refs": [
+            {
+              "kind": "slide",
+              "file": "pdfs/slides/Ch1 数学语言与证明方法.pdf",
+              "page": 30,
+              "label": "课件 Ch1 · 证明方法与数学归纳法 (P.30)"
+            },
+            {
+              "kind": "slide",
+              "file": "pdfs/slides/Ch1 数学语言与证明方法.pdf",
+              "page": 42,
+              "label": "课件 Ch1 · 递归定义 (P.42)"
+            }
+          ],
+          "topics": [
+            {
+              "short_title": "集合相等与等价证明",
+              "title": "元素追踪法、恒等式演算与循环等价证法",
+              "intro": "证明集合等式 $X=Y$ 时，要么用集合运算律直接化简，要么任取任意元素 $x$（笛卡尔积则任取有序对 $\\langle x,y\\rangle$）做双向逻辑等价推演。",
+              "steps": [
+                {
+                  "title": "三大证明模板：双向包含 / 笛卡尔积 / 循环等价",
+                  "text": "证明 $A\\subseteq B\\iff A-B=\\varnothing\\iff \\sim A\\cup B=E$ 等多命题等价时，采用循环链 $(1)\\Rightarrow(2)\\Rightarrow(3)\\Rightarrow(1)$ 最省力。涉及笛卡尔积 $A\\times B$ 时，必须设有序对 $\\langle x,y\\rangle$。",
+                  "formula_title": "核心等价与笛卡尔积分配律",
+                  "formula": "$$A\\subseteq B\\iff A\\cap B=A\\iff A\\cup B=B\\iff A-B=\\varnothing;\\qquad (A-B)\\times C=(A\\times C)-(B\\times C)$$",
+                  "result_type": "ok",
+                  "result": "书写铁律：证 $(A\\oplus B)\\times C=(A\\times C)\\oplus(B\\times C)$ 时，展开 $A\\oplus B=(A-B)\\cup(B-A)$ 再利用差与并的分配律一步到位。"
+                },
+                {
+                  "title": "数学归纳法与递归定义（次级但常作证明工具）",
+                  "text": "第一归纳法假设 $P(k)$ 成立推 $P(k+1)$；第二归纳法（强归纳）假设对一切 $n_0\\le j\\le k$ 均成立推 $P(k+1)$，在图论树与代数阶的证明中极常用。",
+                  "formula_title": "第一与第二数学归纳法结构",
+                  "formula": "$$\\text{奠基 }P(n_0)\\ \\wedge\\ \\forall k\\ge n_0\\,(P(k)\\to P(k+1))\\implies \\forall n\\ge n_0\\,P(n)$$",
+                  "result_type": "ok",
+                  "result": "递归定义三要素：基础条款（起点）+ 归纳条款（生成规则）+ 极小性条款（除此以外无其他元素）。"
+                }
+              ],
+              "hooks": [
+                {
+                  "q": "用文氏图涂阴影可以作为期末考试集合恒等式的严格证明吗？",
+                  "a": "不可以！文氏图只能用于直观检验或题目明确要求画文氏图时作答，严格证明必须使用元素追踪法或集合恒等式演算。"
+                }
+              ],
+              "book_guide": {
+                "section": "第1章 §1.3–§1.4",
+                "pdf_page": 30,
+                "page": 30,
+                "printed_page": 11,
+                "tip": "精读 P.11–18 集合证明范例、数学归纳法与递归定义三条款",
+                "label": "屈婉玲 P.11 · §1.3 证明方法概述"
+              }
+            }
+          ],
+          "worked_example": {
+            "title": "真题母题：证明 $(A-B)\\times C=(A\\times C)-(B\\times C)$",
+            "source_ref": {
+              "kind": "textbook",
+              "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+              "page": 31,
+              "printed_page": 12,
+              "label": "屈婉玲 P.12 · 集合等式证明"
+            },
+            "problem_html": "<p>对任意集合 $A,B,C$，证明 $(A-B)\\times C=(A\\times C)-(B\\times C)$。</p>",
+            "solution_formula": "$$\\langle x,y\\rangle\\in(A-B)\\times C\\iff (x\\in A\\wedge x\\notin B)\\wedge y\\in C\\iff \\langle x,y\\rangle\\in(A\\times C)-(B\\times C)$$",
+            "walkthrough_steps": [
+              "Step 1：任取有序对 $\\langle x,y\\rangle$，按笛卡尔积定义：$\\langle x,y\\rangle\\in(A-B)\\times C \\iff x\\in(A-B)\\wedge y\\in C$。",
+              "Step 2：按差集定义展开为 $(x\\in A\\wedge x\\notin B)\\wedge y\\in C$。",
+              "Step 3：由命题逻辑等值律重写为 $(x\\in A\\wedge y\\in C)\\wedge \\neg(x\\in B\\wedge y\\in C)$（注意当 $y\\in C$ 时，$x\\notin B$ 与 $\\neg(x\\in B\\wedge y\\in C)$ 等价！）。",
+              "Step 4：即 $\\langle x,y\\rangle\\in A\\times C\\wedge \\langle x,y\\rangle\\notin B\\times C\\iff \\langle x,y\\rangle\\in(A\\times C)-(B\\times C)$，证毕。"
+            ]
+          },
+          "pitfalls": [
+            "证明笛卡尔积等式时忘记从有序对 $\\langle x,y\\rangle$ 出发，误写成单一元素 $x$。",
+            "数学归纳法漏写奠基步骤或未明确写出归纳假设的适用范围。"
+          ],
+          "checks": [
+            {
+              "q": "设 $A,B,C$ 为任意集合，若 $A\\oplus B=A\\oplus C$，则下列结论一定成立的是：",
+              "choices": [
+                "$B=C$",
+                "$A=\\varnothing$",
+                "$B\\cap C=\\varnothing$",
+                "$A\\subseteq B\\cap C$"
+              ],
+              "correct": 0,
+              "explain": "两边同时与 $A$ 作对称差：$(A\\oplus A)\\oplus B=(A\\oplus A)\\oplus C\\implies \\varnothing\\oplus B=\\varnothing\\oplus C\\implies B=C$。"
+            },
+            {
+              "q": "用数学归纳法证明命题对所有正整数 $n\\ge 1$ 成立时，下列哪一步是必不可少的？",
+              "choices": [
+                "验证 $n=1,2,3$ 均成立",
+                "验证奠基 $n=1$ 并由归纳假设推出 $n=k+1$ 成立",
+                "只需由 $P(k)$ 推出 $P(k+1)$",
+                "只需画文氏图说明"
+              ],
+              "correct": 1,
+              "explain": "缺少奠基步骤会导致归纳链无起点，必须同时完成奠基与归纳递推。"
+            }
+          ],
+          "linked_question_ids": [
+            "LEGACY-1-DM1-A-Q06",
+            "LEGACY-1-DM1-A-Q07",
+            "EXTRA-W01-Q01",
+            "EXTRA-W01-Q03",
+            "OBJ-S01-Q02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stage_02",
+      "code": "02",
+      "title": "命题逻辑、主范式与自然推理（数理逻辑 1/2 · 15%）",
+      "exam_weight": "极高（客观题 6–8 分 + 必考主范式/选派建模 10 分 + 自然推理证明 10 分）",
+      "goal": "吃透 5 大联结词与 24 条等值公式，熟练求解主析取/主合取范式并完成人员选派建模，零失误书写自然推理系统 P 的直接/CP/归谬证明。",
+      "chapter_short": "Ch2",
+      "chapter_range": "屈婉玲四版 第2章 §2.1–§2.4 (P.22–65)",
+      "chapter_scope_note": "§2.1、§2.2.1、§2.3、§2.4.1–2.4.2 为高频必考；§2.2.2 联结词完备集与 §2.4.3–2.4.4 归结法在总复习中灰显标次级/自学（旧卷偶见与非 ↑ / 或非 ↓，已附速查公式）。",
+      "textbook_refs": [
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 41,
+          "printed_page": 22,
+          "label": "屈婉玲 P.22 · §2.1 命题逻辑基本概念"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 52,
+          "printed_page": 33,
+          "label": "屈婉玲 P.33 · §2.2 命题逻辑等值演算"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 58,
+          "printed_page": 39,
+          "label": "屈婉玲 P.39 · §2.3 范式"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 68,
+          "printed_page": 49,
+          "label": "屈婉玲 P.49 · §2.4 推理"
+        }
+      ],
+      "slide_refs": [
+        {
+          "kind": "slide",
+          "file": "pdfs/slides/Ch2-1 命题逻辑的基本概念与等值演算.pdf",
+          "page": 1,
+          "label": "课件 Ch2-1 · 命题逻辑基本概念与等值演算 (P.1)"
+        },
+        {
+          "kind": "slide",
+          "file": "pdfs/slides/Ch2-2 命题逻辑之范式.pdf",
+          "page": 1,
+          "label": "课件 Ch2-2 · 命题逻辑之范式 (P.1)"
+        },
+        {
+          "kind": "slide",
+          "file": "pdfs/slides/Ch2-3 命题逻辑之推理.pdf",
+          "page": 1,
+          "label": "课件 Ch2-3 · 命题逻辑之推理 (P.1)"
+        }
+      ],
+      "visualizer_ids": [
+        "v_truth_nf"
+      ],
+      "linked_question_ids": [
+        "EXAM-2020-2021-DM1-Q01",
+        "EXAM-2020-2021-DM1-Q03",
+        "EXAM-2020-2021-DM1-Q06",
+        "EXAM-2012-2013-DM1-A-Q02",
+        "EXAM-2012-2013-DM1-A-Q06",
+        "LEGACY-2-DM1-A-Q02",
+        "HW-CH2-EX1",
+        "HW-CH2-EX2",
+        "HW-CH2-EX10",
+        "HW-CH2-EX21",
+        "HW-CH2-EX22",
+        "EXTRA-W02-Q01",
+        "EXTRA-W02-Q02",
+        "EXTRA-W02-Q03",
+        "OBJ-S02-Q01",
+        "EXAM-2020-2021-DM1-Q07",
+        "EXAM-2020-2021-DM1-Q12",
+        "EXAM-2020-2021-DM1-Q18",
+        "EXAM-2012-2013-DM1-A-Q11",
+        "LEGACY-1-DM1-A-Q02",
+        "LEGACY-2-DM1-A-Q04",
+        "HW-CH2-EX28",
+        "HW-CH2-EX30",
+        "HW-CH2-EX31",
+        "EXTRA-W03-Q01",
+        "EXTRA-W03-Q02",
+        "EXTRA-W08-Q04A",
+        "OBJ-S02-Q02",
+        "EXAM-2020-2021-DM1-Q19",
+        "EXAM-2012-2013-DM1-A-Q18",
+        "LEGACY-1-DM1-A-Q03",
+        "LEGACY-2-DM1-A-Q06",
+        "HW-CH2-EX35",
+        "HW-CH2-EX36",
+        "HW-CH2-EX38",
+        "HW-CH2-EX41",
+        "EXTRA-W03-Q03",
+        "EXTRA-W04-Q01",
+        "EXTRA-W04-Q02",
+        "EXTRA-W04-Q03",
+        "EXTRA-W08-Q04B",
+        "OBJ-S02-Q03"
+      ],
+      "lessons": [
+        {
+          "id": "L02_01",
+          "title": "02.1 命题联结词、真值表与等值演算",
+          "summary": "准确判定命题与自然语言符号化（重点防「只有……才……」方向反转），熟练运用真值表与 24 条等值公式判断重言式/矛盾式/可满足式。",
+          "objectives": [
+            "区分命题与非命题（悖论、疑问/祈使句、含自由变元语句都不是命题）",
+            "精准翻译「如果 $p$ 则 $q$」($p\\to q$) 与「只有 $p$ 才 $q$」($q\\to p$) 等中文句式",
+            "掌握蕴含等值式、等价等值式、德摩根律、吸收律及联结词完备集（了解 ↑/↓）"
+          ],
+          "textbook_sections": [
+            {
+              "section": "2.1",
+              "title": "命题逻辑基本概念",
+              "page": 41,
+              "printed_page": 22
+            },
+            {
+              "section": "2.2",
+              "title": "命题逻辑等值演算",
+              "page": 52,
+              "printed_page": 33
+            }
+          ],
+          "textbook_refs": [
+            {
+              "kind": "textbook",
+              "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+              "page": 41,
+              "printed_page": 22,
+              "label": "屈婉玲 P.22 · §2.1 命题与联结词"
+            },
+            {
+              "kind": "textbook",
+              "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+              "page": 52,
+              "printed_page": 33,
+              "label": "屈婉玲 P.33 · §2.2 等值演算"
+            }
+          ],
+          "slide_refs": [
+            {
+              "kind": "slide",
+              "file": "pdfs/slides/Ch2-1 命题逻辑的基本概念与等值演算.pdf",
+              "page": 1,
+              "label": "课件 Ch2-1 · 命题与联结词 (P.1)"
+            },
+            {
+              "kind": "slide",
+              "file": "pdfs/slides/Ch2-1 命题逻辑的基本概念与等值演算.pdf",
+              "page": 38,
+              "label": "课件 Ch2-1 · 24 条等值公式与演算 (P.38)"
+            }
+          ],
+          "topics": [
+            {
+              "short_title": "命题符号化与蕴含方向",
+              "title": "命题判定、五大联结词与中文「充分/必要」翻译铁律",
+              "intro": "命题是能唯一判定真假的陈述句（真值当前未知但客观唯一者如「2050 年元旦下雪」也是命题；悖论如「我正在说谎」和含未赋值变元的「$x+1=3$」不是命题）。",
+              "steps": [
+                {
+                  "title": "蕴含联结词 $p\\to q$ 的真值与中文句式对照",
+                  "text": "蕴含 $p\\to q$ 仅在「前真后假」（$p=1,q=0$）时为假，其余全真（善意推定）。自然语言翻译最易踩坑的是「只有 $p$ 才 $q$」：它是 $p$ 为必要条件，必须写成 $q\\to p$！",
+                  "formula_title": "核心蕴含与等价消去公式",
+                  "formula": "$$p\\to q\\iff \\neg p\\vee q,\\qquad p\\leftrightarrow q\\iff (p\\to q)\\wedge(q\\to p)\\iff (p\\wedge q)\\vee(\\neg p\\wedge\\neg q)$$",
+                  "table": {
+                    "headers": [
+                      "自然语言句式",
+                      "逻辑关系",
+                      "标准符号化"
+                    ],
+                    "rows": [
+                      [
+                        "只要 $p$，就 $q$ / 如果 $p$，那么 $q$",
+                        "$p$ 是 $q$ 的充分条件",
+                        "$p\\to q$"
+                      ],
+                      [
+                        "只有 $p$，才 $q$ / $q$ 仅当 $p$",
+                        "$p$ 是 $q$ 的必要条件",
+                        "$q\\to p$"
+                      ],
+                      [
+                        "除非 $p$，否则 $q$ / 除非 $p$，不 $q$",
+                        "$\\neg p\\to q$ / $\\neg p\\to\\neg q$",
+                        "$\\neg p\\to q$（即 $p\\vee q$）"
+                      ],
+                      [
+                        "$p$ 当且仅当 $q$",
+                        "充要条件",
+                        "$p\\leftrightarrow q$"
+                      ]
+                    ]
+                  },
+                  "result_type": "ok",
+                  "result": "优先级口诀（从高到低）：$\\neg \\gt \\wedge \\gt \\vee \\gt \\to \\gt \\leftrightarrow$；同级从左到右。"
+                },
+                {
+                  "title": "公式分类与等值演算（附 §2.2.2 完备集速查）",
+                  "text": "利用蕴含等值式、德摩根律、分配律和吸收律可把任意公式化简为永真式（重言式）、永假式（矛盾式）或可满足式。次级了解：$\\{\\neg,\\wedge\\}$、$\\{\\neg,\\vee\\}$、$\\{\\uparrow\\}$、$\\{\\downarrow\\}$ 均为联结词完备集。",
+                  "formula_title": "旧卷偶现 ↑/↓ 速查公式",
+                  "formula": "$$p\\uparrow q\\iff \\neg(p\\wedge q),\\quad p\\downarrow q\\iff \\neg(p\\vee q),\\quad \\neg p\\iff p\\uparrow p\\iff p\\downarrow p$$",
+                  "result_type": "ok",
+                  "result": "注意：「可满足式」包含重言式与非重言可满足式（即只要至少有一组成真赋值即可）！"
+                }
+              ],
+              "hooks": [
+                {
+                  "q": "「北京与天津的距离很近」是复合命题还是简单命题？",
+                  "a": "简单命题！句中的「与」表示两个城市之间的位置关系，不能拆成「北京距离很近」且「天津距离很近」。"
+                }
+              ],
+              "book_guide": {
+                "section": "第2章 §2.1–§2.2",
+                "pdf_page": 41,
+                "page": 41,
+                "printed_page": 22,
+                "tip": "精读 P.22–38 蕴含翻译表、优先级、24 条基本等值式",
+                "label": "屈婉玲 P.22 · §2.1–2.2 命题与等值演算"
+              }
+            }
+          ],
+          "worked_example": {
+            "title": "高频母题：用等值演算证明假言推理重言式",
+            "source_ref": {
+              "kind": "textbook",
+              "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+              "page": 53,
+              "printed_page": 34,
+              "label": "屈婉玲 P.34 · §2.2 等值演算例题"
+            },
+            "problem_html": "<p>用等值演算判断命题公式 $(p\\wedge(p\\to q))\\to q$ 的类型。</p>",
+            "solution_formula": "$$(p\\wedge(\\neg p\\vee q))\\to q\\iff \\neg(p\\wedge q)\\vee q\\iff \\neg p\\vee\\neg q\\vee q\\iff 1$$",
+            "walkthrough_steps": [
+              "Step 1：消去内部蕴含：$p\\wedge(p\\to q)\\iff p\\wedge(\\neg p\\vee q)\\iff (p\\wedge\\neg p)\\vee(p\\wedge q)\\iff p\\wedge q$。",
+              "Step 2：消去外层蕴含：$(p\\wedge q)\\to q\\iff \\neg(p\\wedge q)\\vee q$。",
+              "Step 3：德摩根律展开：$\\neg p\\vee\\neg q\\vee q\\iff \\neg p\\vee 1\\iff 1$。",
+              "Step 4：恒为真，故该公式为重言式（永真式），同时也是可满足式。"
+            ]
+          },
+          "pitfalls": [
+            "把「只有 $p$ 才 $q$」错写成 $p\\to q$：务必记住「只有后接必要条件，箭头指向必要条件」即 $q\\to p$！",
+            "误判 $\\{\\neg,\\wedge\\}$ 不是完备集：因 $p\\vee q\\iff\\neg(\\neg p\\wedge\\neg q)$，故 $\\{\\neg,\\wedge\\}$ 本身就是极小完备集！"
+          ],
+          "checks": [
+            {
+              "q": "设 $p$：天下雨，$q$：我去图书馆。命题「只有不下雨，我才去图书馆」应符号化为：",
+              "choices": [
+                "$\\neg p\\to q$",
+                "$q\\to\\neg p$",
+                "$p\\to\\neg q$",
+                "$q\\leftrightarrow\\neg p$"
+              ],
+              "correct": 1,
+              "explain": "「只有 $\\neg p$，才 $q$」表示不下雨是去图书馆的必要条件，箭头指向必要条件，即 $q\\to\\neg p$。"
+            },
+            {
+              "q": "下列语句中属于命题的是：",
+              "choices": [
+                "$x+y\\gt 5$",
+                "请把门关上！",
+                "我正在说谎。",
+                "2099 年上海市全年无台风。"
+              ],
+              "correct": 3,
+              "explain": "A 含自由变元，B 是祈使句，C 是悖论均非命题；D 是真值客观唯一（虽当前未知）的陈述句，属于命题。"
+            }
+          ],
+          "linked_question_ids": [
+            "EXAM-2020-2021-DM1-Q01",
+            "EXAM-2020-2021-DM1-Q03",
+            "EXAM-2020-2021-DM1-Q06",
+            "EXAM-2012-2013-DM1-A-Q02",
+            "EXAM-2012-2013-DM1-A-Q06",
+            "LEGACY-2-DM1-A-Q02",
+            "HW-CH2-EX1",
+            "HW-CH2-EX2",
+            "HW-CH2-EX10",
+            "HW-CH2-EX21",
+            "HW-CH2-EX22",
+            "EXTRA-W02-Q01",
+            "EXTRA-W02-Q02",
+            "EXTRA-W02-Q03",
+            "OBJ-S02-Q01"
+          ]
+        },
+        {
+          "id": "L02_02",
+          "title": "02.2 极小/极大项、主范式与逻辑选派建模",
+          "summary": "掌握极小项 $m_i$ 与极大项 $M_i$ 的二进制编码规则（正/反相异！）、主析取与主合取范式的互化，以及上海大学必考的「人员选派/看电视」逻辑建模大题。",
+          "objectives": [
+            "准确写出 $n$ 变元极小项 $m_i$（$1$ 正 $0$ 负）与极大项 $M_i$（$0$ 正 $1$ 负）及其互补下标关系",
+            "熟练用等值演算与真值表法求任意公式的主析取范式（PDNF）和主合取范式（PCNF）",
+            "把多条件中文选派题转为合取式并求主析取范式，直接读出全部合法选派方案"
+          ],
+          "textbook_sections": [
+            {
+              "section": "2.3",
+              "title": "范式",
+              "page": 58,
+              "printed_page": 39
+            }
+          ],
+          "textbook_refs": [
+            {
+              "kind": "textbook",
+              "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+              "page": 58,
+              "printed_page": 39,
+              "label": "屈婉玲 P.39 · §2.3 析取/合取范式与主范式"
+            },
+            {
+              "kind": "textbook",
+              "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+              "page": 64,
+              "printed_page": 45,
+              "label": "屈婉玲 P.45 · 主范式应用与选派例题"
+            }
+          ],
+          "slide_refs": [
+            {
+              "kind": "slide",
+              "file": "pdfs/slides/Ch2-2 命题逻辑之范式.pdf",
+              "page": 1,
+              "label": "课件 Ch2-2 · 极小项与主析取范式 (P.1)"
+            },
+            {
+              "kind": "slide",
+              "file": "pdfs/slides/Ch2-2 命题逻辑之范式.pdf",
+              "page": 28,
+              "label": "课件 Ch2-2 · 主范式互化与选派应用 (P.28)"
+            }
+          ],
+          "topics": [
+            {
+              "short_title": "极小/极大项与主范式",
+              "title": "极小项 $m_i$、极大项 $M_i$ 编码与 PDNF/PCNF 唯一性",
+              "intro": "任何命题公式都存在**唯一**与之等值的主析取范式与主合取范式（重言式主析取含全部 $2^n$ 个极小项、主合取为空；矛盾式反之）。",
+              "steps": [
+                {
+                  "title": "极小项与极大项编码对照（最易反号！）",
+                  "text": "按字典序排列变元（如 $p,q,r$）。极小项 $m_i$ 使成真赋值为二进制 $i$（故 $1$ 写正文字、$0$ 写否定文字，用 $\\wedge$ 连接）；极大项 $M_i$ 使成假赋值为二进制 $i$（故 $0$ 写正文字、$1$ 写否定文字，用 $\\vee$ 连接）。",
+                  "formula_title": "主析取与主合取下标互补定理",
+                  "formula": "$$A\\iff \\bigvee_{i\\in T} m_i \\iff \\bigwedge_{j\\notin T} M_j,\\qquad \\neg m_i\\iff M_i,\\qquad |T|+|F|=2^n$$",
+                  "result_type": "ok",
+                  "result": "速算口诀：求出主析取范式的下标集 $T$ 后，取全集 $\\{0,1,\\dots,2^n-1\\}\\setminus T$ 就是主合取范式的下标集，无需重算！"
+                },
+                {
+                  "title": "「人员选派 / 看电视」逻辑建模 4 步套路",
+                  "text": "Step 1 设命题变元（如 $A,B,C$ 表去出差）；Step 2 逐句翻译全部约束条件并用 $\\wedge$ 连成总公式 $F$；Step 3 化简 $F$ 为主析取范式（或按真值表筛成真赋值）；Step 4 把每个极小项的 $1/0$ 翻译回「谁去谁不去」并写出方案总数。",
+                  "formula_title": "选派题常见约束翻译",
+                  "formula": "$$\\text{至少去一人}: A\\vee B;\\quad \\text{恰去一人}: (A\\wedge\\neg B)\\vee(\\neg A\\wedge B);\\quad \\text{不同时去}: \\neg(A\\wedge B)$$",
+                  "result_type": "ok",
+                  "result": "实战防错：把最终方案逐个代回原题的每一条中文条件验算，确保 100% 满足！"
+                }
+              ],
+              "hooks": [
+                {
+                  "q": "含 $n$ 个变元的公式，主析取范式最多包含多少个极小项？",
+                  "a": "最多包含 $2^n$ 个极小项（此时该公式为重言式）。"
+                }
+              ],
+              "book_guide": {
+                "section": "第2章 §2.3",
+                "pdf_page": 58,
+                "page": 58,
+                "printed_page": 39,
+                "tip": "精读 P.39–48 极小项/极大项定义表、补项法与人员选派例题",
+                "label": "屈婉玲 P.39 · §2.3 范式"
+              }
+            }
+          ],
+          "worked_example": {
+            "title": "真题母题：求 $P\\leftrightarrow(Q\\wedge R)$ 的主析取与主合取范式",
+            "source_ref": {
+              "kind": "textbook",
+              "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+              "page": 62,
+              "printed_page": 43,
+              "label": "屈婉玲 P.43 · 主范式求解例题"
+            },
+            "problem_html": "<p>求命题公式 $P\\leftrightarrow(Q\\wedge R)$（按字典序 $P,Q,R$）的主析取范式与主合取范式。</p>",
+            "solution_formula": "$$\\text{PDNF}=m_0\\vee m_1\\vee m_2\\vee m_7,\\qquad \\text{PCNF}=M_3\\wedge M_4\\wedge M_5\\wedge M_6$$",
+            "walkthrough_steps": [
+              "Step 1：消去等价：$P\\leftrightarrow(Q\\wedge R)\\iff (P\\wedge Q\\wedge R)\\vee(\\neg P\\wedge\\neg(Q\\wedge R))$。",
+              "Step 2：德摩根展开：$(P\\wedge Q\\wedge R)\\vee(\\neg P\\wedge\\neg Q)\\vee(\\neg P\\wedge\\neg R)$。",
+              "Step 3：补齐缺失变元：$\\neg P\\wedge\\neg Q\\iff \\neg P\\wedge\\neg Q\\wedge(R\\vee\\neg R)=m_0\\vee m_1$；$\\neg P\\wedge\\neg R\\iff \\neg P\\wedge(Q\\vee\\neg Q)\\wedge\\neg R=m_0\\vee m_2$；$P\\wedge Q\\wedge R=m_7$。",
+              "Step 4：合并去重得 $\\text{PDNF}=\\bigvee(0,1,2,7)$，补集下标得 $\\text{PCNF}=\\bigwedge(3,4,5,6)$。"
+            ]
+          },
+          "pitfalls": [
+            "把极大项下标按 $1$ 正 $0$ 负写反：记住极大项 $M_2$（二元 $P,Q$，二进制 $10$）是 $\\neg P\\vee Q$，因为当 $P=1,Q=0$ 时它才为假！",
+            "主范式漏掉变元顺序声明：同一公式若把 $(P,Q)$ 颠倒为 $(Q,P)$，下标编号会改变，答题务必注明「按字典序」。"
+          ],
+          "checks": [
+            {
+              "q": "含两个命题变元 $P,Q$（按字典序）时，极小项 $m_2$ 与极大项 $M_2$ 分别是：",
+              "choices": [
+                "$P\\wedge\\neg Q$ 与 $\\neg P\\vee Q$",
+                "$\\neg P\\wedge Q$ 与 $P\\vee\\neg Q$",
+                "$P\\wedge\\neg Q$ 与 $P\\vee\\neg Q$",
+                "$\\neg P\\wedge Q$ 与 $\\neg P\\vee Q$"
+              ],
+              "correct": 0,
+              "explain": "二进制 $2=(10)_2$：极小项 $1$ 正 $0$ 负为 $P\\wedge\\neg Q$；极大项 $0$ 正 $1$ 负为 $\\neg P\\vee Q$，且恰好满足 $\\neg m_2\\iff M_2$。"
+            },
+            {
+              "q": "若三变元公式 $A$ 的主析取范式为 $m_1\\vee m_3\\vee m_6$，则其主合取范式包含几个极大项？",
+              "choices": [
+                "$3$",
+                "$4$",
+                "$5$",
+                "$8$"
+              ],
+              "correct": 2,
+              "explain": "三变元共有 $2^3=8$ 个赋值，主析取占 $3$ 项，则主合取占补集 $8-3=5$ 项（$M_0,M_2,M_4,M_5,M_7$）。"
+            }
+          ],
+          "linked_question_ids": [
+            "EXAM-2020-2021-DM1-Q07",
+            "EXAM-2020-2021-DM1-Q12",
+            "EXAM-2020-2021-DM1-Q18",
+            "EXAM-2012-2013-DM1-A-Q11",
+            "LEGACY-1-DM1-A-Q02",
+            "LEGACY-2-DM1-A-Q04",
+            "HW-CH2-EX28",
+            "HW-CH2-EX30",
+            "HW-CH2-EX31",
+            "EXTRA-W03-Q01",
+            "EXTRA-W03-Q02",
+            "EXTRA-W08-Q04A",
+            "OBJ-S02-Q02"
+          ]
+        },
+        {
+          "id": "L02_03",
+          "title": "02.3 自然推理系统 P：直接/CP/归谬法",
+          "summary": "熟练运用自然推理系统 $P$ 的前提引入、结论引入与 9 条基本推理规则，针对不同结论形态秒选直接证法、附加前提法（CP）或归谬反证法。",
+          "objectives": [
+            "熟记假言推理、拒取式、析取三段论、假言三段论、化简、合取与置换等核心推理规则",
+            "当结论为蕴含式 $R\\to S$ 时，规范使用附加前提法（CP 规则）将 $R$ 放入前提推 $S$",
+            "当直接推演受阻或结论为单文字时，规范使用归谬法（反证法）引入 $\\neg C$ 导出矛盾 $Q\\wedge\\neg Q$"
+          ],
+          "textbook_sections": [
+            {
+              "section": "2.4",
+              "title": "推理",
+              "page": 68,
+              "printed_page": 49
+            }
+          ],
+          "textbook_refs": [
+            {
+              "kind": "textbook",
+              "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+              "page": 68,
+              "printed_page": 49,
+              "label": "屈婉玲 P.49 · §2.4.1–2.4.2 自然推理系统 P"
+            }
+          ],
+          "slide_refs": [
+            {
+              "kind": "slide",
+              "file": "pdfs/slides/Ch2-3 命题逻辑之推理.pdf",
+              "page": 1,
+              "label": "课件 Ch2-3 · 推理形式与自然推理系统 P (P.1)"
+            },
+            {
+              "kind": "slide",
+              "file": "pdfs/slides/Ch2-3 命题逻辑之推理.pdf",
+              "page": 18,
+              "label": "课件 Ch2-3 · CP 规则与归谬法范例 (P.18)"
+            }
+          ],
+          "topics": [
+            {
+              "short_title": "系统 P 三大证法",
+              "title": "直接证法、附加前提法（CP）与归谬反证法决策树",
+              "intro": "上海大学期末必考一道 8–10 分自然推理大题（含文字题先符号化再证明）。每一步必须写清编号、公式与依据（如「前提引入」「①② 假言推理」「置换」）。",
+              "steps": [
+                {
+                  "title": "三选一决策树：何时用直接 / CP / 归谬？",
+                  "text": "① 结论形如 $R\\to S$：首选 **CP 规则**（把 $R$ 作为附加前提引入，只要推出 $S$ 即可得 $R\\to S$）；② 结论形如 $A\\vee B$：可先转化为 $\\neg A\\to B$ 再用 CP 规则！③ 前提含大量析取/否定且正向难凑：直接用**归谬法**，引入结论的否定 $\\neg C$，推出任意矛盾 $Q\\wedge\\neg Q$。",
+                  "formula_title": "三大核心推理规则",
+                  "formula": "$$\\text{MP: }A,A\\to B\\Rightarrow B;\\quad \\text{MT: }A\\to B,\\neg B\\Rightarrow\\neg A;\\quad \\text{DS: }A\\vee B,\\neg A\\Rightarrow B$$",
+                  "result_type": "ok",
+                  "result": "注意考纲边界：§2.4.3 归结法在总复习中标为自学，期末大题优先用自然推理系统 $P$ 规范书写。"
+                }
+              ],
+              "hooks": [
+                {
+                  "q": "用 CP 规则证 $A_1,A_2\\Rightarrow R\\to S$ 时，附加前提应该引入什么？最终要推出什么？",
+                  "a": "引入 $R$ 作为附加前提（标注「附加前提引入」），推出 $S$ 后在最后一步用 CP 规则得出 $R\\to S$。绝不是引入 $\\neg S$ 或 $R\\to S$！"
+                }
+              ],
+              "book_guide": {
+                "section": "第2章 §2.4",
+                "pdf_page": 68,
+                "page": 68,
+                "printed_page": 49,
+                "tip": "精读 P.49–58 自然推理系统 P 规则表、CP 与归谬法例题",
+                "label": "屈婉玲 P.49 · §2.4 自然推理系统 P"
+              }
+            }
+          ],
+          "worked_example": {
+            "title": "真题母题：用 CP 规则证明含蕴含式结论的推理",
+            "source_ref": {
+              "kind": "textbook",
+              "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+              "page": 73,
+              "printed_page": 54,
+              "label": "屈婉玲 P.54 · CP 规则例题"
+            },
+            "problem_html": "<p>在自然推理系统 $P$ 中证明：$A\\to\\neg B,\\ A\\vee C,\\ \\neg D\\leftrightarrow B \\Rightarrow \\neg C\\to D$。</p>",
+            "solution_formula": "$$\\neg C\\text{ (附加前提)}\\xrightarrow{A\\vee C} A\\xrightarrow{A\\to\\neg B}\\neg B\\xrightarrow{\\neg D\\leftrightarrow B} D\\implies \\neg C\\to D$$",
+            "walkthrough_steps": [
+              "Step 1：① $\\neg C$（附加前提引入）；② $A\\vee C$（前提引入）；③ $A$（①② 析取三段论）。",
+              "Step 2：④ $A\\to\\neg B$（前提引入）；⑤ $\\neg B$（③④ 假言推理）。",
+              "Step 3：⑥ $\\neg D\\leftrightarrow B$（前提引入）；⑦ $(\\neg D\\to B)\\wedge(B\\to\\neg D)$（⑥ 置换）；⑧ $\\neg D\\to B$（⑦ 化简）。",
+              "Step 4：⑨ $D$（⑤⑧ 拒取式 + 双重否定）；⑩ $\\neg C\\to D$（①⑨ CP 规则），证毕。"
+            ]
+          },
+          "pitfalls": [
+            "混淆 CP 与归谬法：CP 是引入前件 $R$ 推后件 $S$；归谬是引入整个结论的否定 $\\neg(R\\to S)$（即 $R\\wedge\\neg S$）推矛盾。",
+            "漏写推理依据：每行只写公式不标注「前提引入 / ①② 假言推理 / 置换」会在步骤分中被扣 1–2 分。"
+          ],
+          "checks": [
+            {
+              "q": "在自然推理系统 $P$ 中，欲用附加前提法（CP）证明 $A_1,A_2\\Rightarrow R\\to S$，下列做法正确的是：",
+              "choices": [
+                "将 $\\neg(R\\to S)$ 加入前提并推出矛盾",
+                "将 $R$ 作为附加前提引入并推出 $S$",
+                "将 $S$ 作为附加前提引入并推出 $R$",
+                "将 $\\neg R$ 作为附加前提引入并推出 $\\neg S$"
+              ],
+              "correct": 1,
+              "explain": "CP 规则的本质是演绎定理：$\\Gamma\\cup\\{R\\}\\vdash S\\implies \\Gamma\\vdash R\\to S$。"
+            },
+            {
+              "q": "由前提 $p\\vee q$ 与 $\\neg p$ 推出 $q$ 所使用的推理规则是：",
+              "choices": [
+                "假言推理（MP）",
+                "拒取式（MT）",
+                "析取三段论（DS）",
+                "附加律"
+              ],
+              "correct": 2,
+              "explain": "析取三段论（Disjunctive Syllogism）：由 $p\\vee q$ 与 $\\neg p$ 可直接推出 $q$。"
+            }
+          ],
+          "linked_question_ids": [
+            "EXAM-2020-2021-DM1-Q19",
+            "EXAM-2012-2013-DM1-A-Q18",
+            "LEGACY-1-DM1-A-Q03",
+            "LEGACY-2-DM1-A-Q06",
+            "HW-CH2-EX35",
+            "HW-CH2-EX36",
+            "HW-CH2-EX38",
+            "HW-CH2-EX41",
+            "EXTRA-W03-Q03",
+            "EXTRA-W04-Q01",
+            "EXTRA-W04-Q02",
+            "EXTRA-W04-Q03",
+            "EXTRA-W08-Q04B",
+            "OBJ-S02-Q03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stage_03",
+      "code": "03",
+      "title": "一阶逻辑符号化与前束范式（数理逻辑 2/2 · 10%）",
+      "exam_weight": "高（填空/判断 2–4 分 + 必考有限域解释求值或前束范式化简 8–10 分）",
+      "goal": "熟练完成全总个体域一阶符号化、变元约束/自由判定与有限域消量词求值，零失误运用换名规则和量词前移求出前束范式。",
+      "chapter_short": "Ch3",
+      "chapter_range": "屈婉玲四版 第3章 §3.1–§3.2 (P.66–85)",
+      "chapter_scope_note": "现行考纲仅考 §3.1 与 §3.2！⚠️ Ch3.3 一阶逻辑推理已彻底排除（第 4 版教材无 3.3 节，总复习 P.12–15 止于前束范式；旧卷 1 Q4 仅作拓展了解）。",
+      "textbook_refs": [
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 85,
+          "printed_page": 66,
+          "label": "屈婉玲 P.66 · §3.1 一阶逻辑基本概念"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 95,
+          "printed_page": 76,
+          "label": "屈婉玲 P.76 · §3.2 一阶逻辑等值演算与前束范式"
+        }
+      ],
+      "slide_refs": [
+        {
+          "kind": "slide",
+          "file": "pdfs/slides/Ch3 一阶逻辑.pdf",
+          "page": 1,
+          "label": "课件 Ch3 · 谓词量词符号化与解释 (P.1)"
+        },
+        {
+          "kind": "slide",
+          "file": "pdfs/slides/Ch3 一阶逻辑.pdf",
+          "page": 32,
+          "label": "课件 Ch3 · 一阶等值演算、换名与前束范式 (P.32)"
+        }
+      ],
+      "visualizer_ids": [
+        "v_truth_nf"
+      ],
+      "linked_question_ids": [
+        "EXAM-2020-2021-DM1-Q11",
+        "EXAM-2012-2013-DM1-A-Q07",
+        "LEGACY-1-DM1-A-Q01",
+        "LEGACY-1-DM1-A-Q05",
+        "LEGACY-2-DM1-A-Q08",
+        "HW-CH3-EX4",
+        "HW-CH3-EX5",
+        "EXTRA-W05-Q01",
+        "EXTRA-W08-Q05A",
+        "OBJ-S03-Q01",
+        "EXAM-2020-2021-DM1-Q16",
+        "EXAM-2012-2013-DM1-A-Q13",
+        "LEGACY-1-DM1-A-Q04",
+        "LEGACY-2-DM1-A-Q03",
+        "HW-CH3-EX29",
+        "EXTRA-W05-Q02",
+        "EXTRA-W05-Q03",
+        "EXTRA-W08-Q05B",
+        "OBJ-S03-Q02"
+      ],
+      "lessons": [
+        {
+          "id": "L03_01",
+          "title": "03.1 谓词量词符号化、辖域与有限域解释求值",
+          "summary": "牢记全称配蕴含($\\forall\\to$)、存在配合取($\\exists\\wedge$)铁律，精准识别量词辖域、约束/自由出现与闭式，并掌握有限个体域消去量词求真值。",
+          "objectives": [
+            "在全总个体域中正确使用特性谓词完成「所有/有些/并非所有/没有」的一阶符号化",
+            "准确划分量词辖域，判别同一变元在公式中的指导变元、约束出现与自由出现",
+            "在给定有限个体域 $D=\\{a_1,\\dots,a_n\\}$ 解释下，将 $\\forall$ 展开为合取、$\\exists$ 展开为析取求真值"
+          ],
+          "textbook_sections": [
+            {
+              "section": "3.1",
+              "title": "一阶逻辑基本概念",
+              "page": 85,
+              "printed_page": 66
+            }
+          ],
+          "textbook_refs": [
+            {
+              "kind": "textbook",
+              "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+              "page": 85,
+              "printed_page": 66,
+              "label": "屈婉玲 P.66 · §3.1 谓词、量词与解释"
+            }
+          ],
+          "slide_refs": [
+            {
+              "kind": "slide",
+              "file": "pdfs/slides/Ch3 一阶逻辑.pdf",
+              "page": 1,
+              "label": "课件 Ch3 · 一阶逻辑符号化 (P.1)"
+            },
+            {
+              "kind": "slide",
+              "file": "pdfs/slides/Ch3 一阶逻辑.pdf",
+              "page": 20,
+              "label": "课件 Ch3 · 辖域、闭式与解释求值 (P.20)"
+            }
+          ],
+          "topics": [
+            {
+              "short_title": "全总个体域符号化与解释",
+              "title": "特性谓词配对铁律、辖域判定与有限域消量词",
+              "intro": "一阶符号化最经典失分点是特性谓词配错联结词：全称量词必须配蕴含 $\\to$，存在量词必须配合取 $\\wedge$！",
+              "steps": [
+                {
+                  "title": "全总个体域符号化黄金配对",
+                  "text": "设 $F(x)$ 为特性谓词（如「$x$ 是人」），$G(x)$ 为性质谓词。切记：「并非所有 $F$ 都是 $G$」写作 $\\neg\\forall x(F(x)\\to G(x))\\iff \\exists x(F(x)\\wedge\\neg G(x))$。",
+                  "formula_title": "全称配蕴含、存在配合取与有限域展开",
+                  "formula": "$$\\forall x(F(x)\\to G(x)),\\quad \\exists x(F(x)\\wedge G(x));\\qquad \\forall x A(x)\\iff \\bigwedge_{d\\in D}A(d),\\quad \\exists x A(x)\\iff \\bigvee_{d\\in D}A(d)$$",
+                  "result_type": "ok",
+                  "result": "闭式定义：不含任何自由出现个体变元的公式称为闭式，它在任意给定解释下必有唯一真值（变成命题）！"
+                }
+              ],
+              "hooks": [
+                {
+                  "q": "同一变元 $x$ 能否在同一个公式中既约束出现又自由出现？",
+                  "a": "完全可以！例如 $\\forall x F(x,y)\\to G(x,z)$ 中，前件里的 $x$ 在 $\\forall x$ 辖域内是约束出现，后件里的 $x$ 不在任何量词辖域内是自由出现。"
+                }
+              ],
+              "book_guide": {
+                "section": "第3章 §3.1",
+                "pdf_page": 85,
+                "page": 85,
+                "printed_page": 66,
+                "tip": "精读 P.66–75 全总个体域符号化例题、辖域与有限域解释",
+                "label": "屈婉玲 P.66 · §3.1 一阶逻辑基本概念"
+              }
+            }
+          ],
+          "worked_example": {
+            "title": "真题母题：有限域 $D=\\{2,3\\}$ 消量词求真值",
+            "source_ref": {
+              "kind": "textbook",
+              "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+              "page": 93,
+              "printed_page": 74,
+              "label": "屈婉玲 P.74 · 解释与公式求值"
+            },
+            "problem_html": "<p>设个体域 $D=\\{2,3\\}$，在解释 $I$ 下 $f(2)=3,f(3)=2$，$H(2)=0,H(3)=1$，$G(2,2)=G(3,3)=0,G(2,3)=G(3,2)=1$，求 $\\exists x\\forall y(H(f(x))\\vee G(y,f(x)))$ 的真值。</p>",
+            "solution_formula": "$$\\exists x\\forall y\\,A(x,y)\\iff \\big(A(2,2)\\wedge A(2,3)\\big)\\vee\\big(A(3,2)\\wedge A(3,3)\\big)=1$$",
+            "walkthrough_steps": [
+              "Step 1：先消外层 $\\exists x$（$x\\in\\{2,3\\}$），写成 $x=2$ 与 $x=3$ 两支的析取。",
+              "Step 2：当 $x=2$ 时，$f(2)=3$，$H(3)=1$，故对任意 $y\\in\\{2,3\\}$ 均有 $H(3)\\vee G(y,3)=1\\vee G(y,3)=1$。",
+              "Step 3：因此 $x=2$ 分支为 $1\\wedge 1=1$，整个析取式真值为 $1$（真）。"
+            ]
+          },
+          "pitfalls": [
+            "全称量词误配合取 $\\forall x(F(x)\\wedge G(x))$：这表示「宇宙万物都是 $F$ 且都是 $G$」，严重错误！",
+            "有限域展开顺序弄反：必须从最外层量词逐层向内展开，$\\exists x\\forall y$ 与 $\\forall y\\exists x$ 一般不等值。"
+          ],
+          "checks": [
+            {
+              "q": "在公式 $\\forall x(F(x,y)\\to\\exists y G(x,y))$ 中，下列关于变元出现情况的说法正确的是：",
+              "choices": [
+                "$y$ 仅有约束出现",
+                "$y$ 在 $F(x,y)$ 中自由出现，在 $G(x,y)$ 中约束出现",
+                "$x$ 在 $G(x,y)$ 中自由出现",
+                "该公式是闭式"
+              ],
+              "correct": 1,
+              "explain": "前件 $F(x,y)$ 不在 $\\exists y$ 辖域内，故其中 $y$ 自由出现；后件 $G(x,y)$ 在 $\\forall x$ 与 $\\exists y$ 双重辖域内，$x,y$ 均约束出现。"
+            },
+            {
+              "q": "在全总个体域中，设 $M(x)$：$x$ 是人，$P(x)$：$x$ 爱思考，则「并非所有人都爱思考」应符号化为：",
+              "choices": [
+                "$\\forall x(M(x)\\to\\neg P(x))$",
+                "$\\exists x(M(x)\\to\\neg P(x))$",
+                "$\\neg\\forall x(M(x)\\wedge P(x))$",
+                "$\\exists x(M(x)\\wedge\\neg P(x))$"
+              ],
+              "correct": 3,
+              "explain": "「并非所有 $M$ 都是 $P$」即 $\\neg\\forall x(M(x)\\to P(x))\\iff \\exists x(M(x)\\wedge\\neg P(x))$。"
+            }
+          ],
+          "linked_question_ids": [
+            "EXAM-2020-2021-DM1-Q11",
+            "EXAM-2012-2013-DM1-A-Q07",
+            "LEGACY-1-DM1-A-Q01",
+            "LEGACY-1-DM1-A-Q05",
+            "LEGACY-2-DM1-A-Q08",
+            "HW-CH3-EX4",
+            "HW-CH3-EX5",
+            "EXTRA-W05-Q01",
+            "EXTRA-W08-Q05A",
+            "OBJ-S03-Q01"
+          ]
+        },
+        {
+          "id": "L03_02",
+          "title": "03.2 一阶等值演算、换名规则与前束范式",
+          "summary": "掌握量词否定等值式、辖域收缩与扩张（含蕴含前件量词提出必变号！）、换名规则及前束范式 4 步标准化流程。⚠️ 显式提示：现行考纲 Ch3 不考 3.3 一阶逻辑推理。",
+          "objectives": [
+            "熟记量词否定内移律、量词分配律（$\\forall$ 仅对 $\\wedge$ 分配、$\\exists$ 仅对 $\\vee$ 分配）",
+            "熟练运用换名规则消除同名变元冲突（避免约束变元捕获自由变元）",
+            "零失误将任意一阶公式化为前束范式（牢记蕴含前件提出量词必须 $\\forall\\leftrightarrow\\exists$ 翻转！）"
+          ],
+          "textbook_sections": [
+            {
+              "section": "3.2",
+              "title": "一阶逻辑等值演算",
+              "page": 95,
+              "printed_page": 76
+            }
+          ],
+          "textbook_refs": [
+            {
+              "kind": "textbook",
+              "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+              "page": 95,
+              "printed_page": 76,
+              "label": "屈婉玲 P.76 · §3.2 一阶等值式与前束范式"
+            }
+          ],
+          "slide_refs": [
+            {
+              "kind": "slide",
+              "file": "pdfs/slides/Ch3 一阶逻辑.pdf",
+              "page": 32,
+              "label": "课件 Ch3 · 一阶等值式与换名规则 (P.32)"
+            },
+            {
+              "kind": "slide",
+              "file": "pdfs/slides/Ch3 一阶逻辑.pdf",
+              "page": 44,
+              "label": "课件 Ch3 · 前束范式求法例题 (P.44)"
+            }
+          ],
+          "topics": [
+            {
+              "short_title": "量词前移与前束范式",
+              "title": "换名规则、蕴含前件变号铁律与前束范式 4 步法",
+              "intro": "求前束范式（把全部量词移至公式最前端且无否定在量词之前）是期末必考大题！**考纲提示**：第 4 版教材 Ch3 仅含 3.1 与 3.2，**Ch3.3 一阶逻辑推理不在现行考纲范围内**（旧卷 1 Q4 仅作拓展了解）。",
+              "steps": [
+                {
+                  "title": "前束范式 4 步标准化流程（重点防蕴含前件不变号！）",
+                  "text": "① 消去 $\\to$ 和 $\\leftrightarrow$（推荐直接把 $A\\to B$ 写成 $\\neg A\\vee B$，天然规避前件变号遗漏！）；② 将 $\\neg$ 全部内移至原子谓词前（每穿过一次量词就翻转 $\\forall\\leftrightarrow\\exists$）；③ 对重名变元用**换名规则**（仅替换某量词的指导变元及其辖域内所有约束出现，新变元不得在原公式中出现）；④ 用辖域扩张律将全部量词依次提到最前端。",
+                  "formula_title": "量词否定与蕴含前件提出公式（$G$ 中不含 $x$ 自由出现）",
+                  "formula": "$$\\neg\\forall x A(x)\\iff\\exists x\\neg A(x);\\quad (\\forall x A(x)\\to G)\\iff \\exists x(A(x)\\to G);\\quad (\\exists x A(x)\\to G)\\iff \\forall x(A(x)\\to G)$$",
+                  "result_type": "ok",
+                  "result": "防错绝招：只要第一步先用 $A\\to B\\iff \\neg A\\vee B$ 消去所有蕴含号，再内移 $\\neg$，量词翻转就会自动完成，绝不会错！"
+                }
+              ],
+              "hooks": [
+                {
+                  "q": "一个一阶公式的前束范式是唯一的吗？",
+                  "a": "不唯一！换名后的变元字母不同、或无关量词的前移次序不同，都会得到等值但形式不同的前束范式（这点与命题逻辑唯一的主范式截然不同）。"
+                }
+              ],
+              "book_guide": {
+                "section": "第3章 §3.2",
+                "pdf_page": 95,
+                "page": 95,
+                "printed_page": 76,
+                "tip": "精读 P.76–84 量词等值式、换名规则与前束范式例题（注：无 3.3 推理）",
+                "label": "屈婉玲 P.76 · §3.2 一阶等值演算"
+              }
+            }
+          ],
+          "worked_example": {
+            "title": "真题母题：求 $(\\exists x F(x)\\wedge\\forall y G(y))\\to\\exists x H(x,z)$ 的前束范式",
+            "source_ref": {
+              "kind": "textbook",
+              "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+              "page": 101,
+              "printed_page": 82,
+              "label": "屈婉玲 P.82 · 前束范式例题"
+            },
+            "problem_html": "<p>求一阶公式 $(\\exists x F(x)\\wedge\\forall y G(y))\\to\\exists x H(x,z)$ 的一个前束范式。</p>",
+            "solution_formula": "$$\\forall x\\exists y\\exists u\\big(\\neg F(x)\\vee\\neg G(y)\\vee H(u,z)\\big)$$",
+            "walkthrough_steps": [
+              "Step 1：消去蕴含并德摩根展开：$\\neg(\\exists x F(x)\\wedge\\forall y G(y))\\vee\\exists x H(x,z)\\iff \\neg\\exists x F(x)\\vee\\neg\\forall y G(y)\\vee\\exists x H(x,z)$。",
+              "Step 2：否定内移翻转量词：$\\forall x\\neg F(x)\\vee\\exists y\\neg G(y)\\vee\\exists x H(x,z)$。",
+              "Step 3：后项的约束变元 $x$ 与前项重名，按换名规则把 $\\exists x H(x,z)$ 改为 $\\exists u H(u,z)$。",
+              "Step 4：各量词变元互不冲突，依次扩张辖域提出得 $\\forall x\\exists y\\exists u(\\neg F(x)\\vee\\neg G(y)\\vee H(u,z))$。"
+            ]
+          },
+          "pitfalls": [
+            "从蕴含前件直接提量词忘记翻转：$(\\forall x A(x)\\to G)$ 提出后是 $\\exists x(A(x)\\to G)$，而不是 $\\forall x(A(x)\\to G)$！",
+            "量词乱分配：$\\forall x(A(x)\\vee B(x))$ 不能拆成 $\\forall x A(x)\\vee\\forall x B(x)$；$\\exists x(A(x)\\wedge B(x))$ 也不能拆成 $\\exists x A(x)\\wedge\\exists x B(x)$。"
+          ],
+          "checks": [
+            {
+              "q": "设公式 $G$ 中不含个体变元 $x$ 的自由出现，则 $(\\forall x F(x))\\to G$ 等值于：",
+              "choices": [
+                "$\\forall x(F(x)\\to G)$",
+                "$\\exists x(F(x)\\to G)$",
+                "$\\forall x(\\neg F(x)\\wedge G)$",
+                "$\\exists x(F(x)\\wedge G)$"
+              ],
+              "correct": 1,
+              "explain": "$(\\forall x F(x))\\to G\\iff \\neg\\forall x F(x)\\vee G\\iff \\exists x\\neg F(x)\\vee G\\iff \\exists x(\\neg F(x)\\vee G)\\iff \\exists x(F(x)\\to G)$。"
+            },
+            {
+              "q": "关于现行上海大学《离散数学》考纲第 3 章（一阶逻辑）的范围，下列说法正确的是：",
+              "choices": [
+                "仅考 3.1 基本概念与 3.2 等值演算/前束范式，不考 3.3 一阶逻辑推理",
+                "重点考 3.3 一阶逻辑自然推理系统 F",
+                "前束范式对每个公式都是唯一的",
+                "换名规则可以随意更改公式中的自由变元"
+              ],
+              "correct": 0,
+              "explain": "现行屈婉玲第 4 版 Ch3 仅考 3.1 与 3.2，不考 3.3 推理；前束范式不唯一；换名规则只能换约束变元。"
+            }
+          ],
+          "linked_question_ids": [
+            "EXAM-2020-2021-DM1-Q16",
+            "EXAM-2012-2013-DM1-A-Q13",
+            "LEGACY-1-DM1-A-Q04",
+            "LEGACY-2-DM1-A-Q03",
+            "HW-CH3-EX29",
+            "EXTRA-W05-Q02",
+            "EXTRA-W05-Q03",
+            "EXTRA-W08-Q05B",
+            "OBJ-S03-Q02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stage_04",
+      "code": "04",
+      "title": "二元关系、等价偏序与函数（集合论 2/2 · 15%）",
+      "exam_weight": "极高（客观题 10–14 分 + 必考 Warshall 闭包/哈斯图 8 元素/复合函数证明 20–30 分）",
+      "goal": "熟练完成关系合成与五大性质判别，稳拿 Warshall 闭包矩阵步进与偏序哈斯图 8 类特定元素大题，彻底吃透屈婉玲第 4 版从左到右函数复合方向与单/满/双射证明。",
+      "chapter_short": "Ch4–Ch5",
+      "chapter_range": "屈婉玲四版 第4章 §4.1–§4.4 (P.86–116) + 第5章 §5.1–§5.2 (P.117–133)",
+      "chapter_scope_note": "全章核心必考！⚠️ 特别注意：现行教材（第 4 版）关系合成与函数复合均采用「从左到右」约定 $(f\\circ g)(x)=g(f(x))$，而早期旧卷 1/2 采用「从右到左」$(g\\circ f)(x)=g(f(x))$；Ch5 关系代数为补充内容。",
+      "textbook_refs": [
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 105,
+          "printed_page": 86,
+          "label": "屈婉玲 P.86 · §4.1 关系的定义及其表示"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 109,
+          "printed_page": 90,
+          "label": "屈婉玲 P.90 · §4.2 关系的运算"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 115,
+          "printed_page": 96,
+          "label": "屈婉玲 P.96 · §4.3 关系的性质与闭包"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 123,
+          "printed_page": 104,
+          "label": "屈婉玲 P.104 · §4.4 等价关系与偏序关系"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 136,
+          "printed_page": 117,
+          "label": "屈婉玲 P.117 · §5.1 函数的定义及其性质"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 142,
+          "printed_page": 123,
+          "label": "屈婉玲 P.123 · §5.2 函数的复合与反函数"
+        }
+      ],
+      "slide_refs": [
+        {
+          "kind": "slide",
+          "file": "pdfs/slides/Ch4-1 关系之定义及运算.pdf",
+          "page": 1,
+          "label": "课件 Ch4-1 · 关系定义及运算 (P.1)"
+        },
+        {
+          "kind": "slide",
+          "file": "pdfs/slides/Ch4-2 关系之性质.pdf",
+          "page": 1,
+          "label": "课件 Ch4-2 · 关系五大性质与闭包/Warshall (P.1)"
+        },
+        {
+          "kind": "slide",
+          "file": "pdfs/slides/Ch4-3 等价关系与偏序关系.pdf",
+          "page": 1,
+          "label": "课件 Ch4-3 · 等价关系、划分与偏序哈斯图 (P.1)"
+        },
+        {
+          "kind": "slide",
+          "file": "pdfs/slides/Ch5 函数.pdf",
+          "page": 1,
+          "label": "课件 Ch5 · 函数性质、复合与反函数 (P.1)"
+        }
+      ],
+      "visualizer_ids": [
+        "v_relation_warshall",
+        "v_hasse_poset"
+      ],
+      "linked_question_ids": [
+        "EXAM-2020-2021-DM1-Q02",
+        "EXAM-2020-2021-DM1-Q04",
+        "EXAM-2020-2021-DM1-Q08",
+        "EXAM-2020-2021-DM1-Q13",
+        "EXAM-2012-2013-DM1-A-Q03",
+        "EXAM-2012-2013-DM1-A-Q08",
+        "EXAM-2012-2013-DM1-A-Q09",
+        "EXAM-2012-2013-DM1-A-Q15",
+        "EXAM-2012-2013-DM1-A-Q16",
+        "HW-CH4-EX9",
+        "HW-CH4-EX10",
+        "HW-CH4-EX11",
+        "HW-CH4-EX18",
+        "HW-CH4-EX21",
+        "EXTRA-W06-Q01",
+        "EXTRA-W06-Q02",
+        "EXTRA-W06-Q03",
+        "EXTRA-W07-4.3-Q01",
+        "EXTRA-W07-4.3-Q02",
+        "EXTRA-W07-4.3-Q03",
+        "OBJ-S04-Q01",
+        "EXAM-2020-2021-DM1-Q21",
+        "EXAM-2012-2013-DM1-A-Q12",
+        "LEGACY-1-DM1-A-Q08",
+        "LEGACY-2-DM1-A-Q10",
+        "HW-CH4-EX20",
+        "OBJ-S04-Q02",
+        "EXAM-2020-2021-DM1-Q09",
+        "EXAM-2020-2021-DM1-Q14",
+        "EXAM-2020-2021-DM1-Q17",
+        "EXAM-2020-2021-DM1-Q20",
+        "EXAM-2012-2013-DM1-A-Q04",
+        "EXAM-2012-2013-DM1-A-Q14",
+        "LEGACY-1-DM1-A-Q09",
+        "LEGACY-2-DM1-A-Q07",
+        "LEGACY-2-DM1-A-Q09",
+        "HW-CH4-EX27",
+        "HW-CH4-EX32",
+        "HW-CH4-EX34",
+        "EXTRA-W07-4.4-Q01",
+        "EXTRA-W07-4.4-Q02",
+        "EXTRA-W07-4.4-Q03",
+        "OBJ-S04-Q03",
+        "EXAM-2020-2021-DM1-Q05",
+        "EXAM-2020-2021-DM1-Q10",
+        "EXAM-2020-2021-DM1-Q15",
+        "EXAM-2020-2021-DM1-Q22",
+        "EXAM-2012-2013-DM1-A-Q05",
+        "EXAM-2012-2013-DM1-A-Q10",
+        "EXAM-2012-2013-DM1-A-Q17",
+        "LEGACY-1-DM1-A-Q10",
+        "LEGACY-2-DM1-A-Q01",
+        "HW-CH5-EX5",
+        "HW-CH5-EX17",
+        "HW-CH5-EX21",
+        "EXTRA-W08-Q01",
+        "EXTRA-W08-Q02",
+        "EXTRA-W08-Q03",
+        "OBJ-S04-Q04"
+      ],
+      "lessons": [
+        {
+          "id": "L04_01",
+          "title": "04.1 关系矩阵/合成/幂运算与五大性质判别",
+          "summary": "掌握有序对、关系矩阵布尔乘积 $M_{R\\circ S}=M_R\\odot M_S$（右合成左/教材顺向对照）、关系幂与五大性质（自反、反自反、对称、反对称、传递）的矩阵/集合充要判据。",
+          "objectives": [
+            "熟练计算关系的定义域 $\\operatorname{dom} R$、值域 $\\operatorname{ran} R$、逆关系 $R^{-1}$ 与合成 $R\\circ S$",
+            "熟记五大性质的集合充要条件、关系矩阵特征与有向图特征，识别恒等关系 $I_A$ 同时对称且反对称",
+            "掌握五大性质在集合交/并/逆/合成下的保持性与经典反例（如两传递关系之并不一定传递）"
+          ],
+          "textbook_sections": [
+            {
+              "section": "4.1",
+              "title": "关系的定义及其表示",
+              "page": 105,
+              "printed_page": 86
+            },
+            {
+              "section": "4.2",
+              "title": "关系的运算",
+              "page": 109,
+              "printed_page": 90
+            },
+            {
+              "section": "4.3",
+              "title": "关系的性质",
+              "page": 115,
+              "printed_page": 96
+            }
+          ],
+          "textbook_refs": [
+            {
+              "kind": "textbook",
+              "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+              "page": 105,
+              "printed_page": 86,
+              "label": "屈婉玲 P.86 · §4.1 关系定义与矩阵"
+            },
+            {
+              "kind": "textbook",
+              "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+              "page": 109,
+              "printed_page": 90,
+              "label": "屈婉玲 P.90 · §4.2 关系合成与幂"
+            },
+            {
+              "kind": "textbook",
+              "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+              "page": 115,
+              "printed_page": 96,
+              "label": "屈婉玲 P.96 · §4.3.1 五大性质"
+            }
+          ],
+          "slide_refs": [
+            {
+              "kind": "slide",
+              "file": "pdfs/slides/Ch4-1 关系之定义及运算.pdf",
+              "page": 1,
+              "label": "课件 Ch4-1 · 关系矩阵与合成 (P.1)"
+            },
+            {
+              "kind": "slide",
+              "file": "pdfs/slides/Ch4-2 关系之性质.pdf",
+              "page": 1,
+              "label": "课件 Ch4-2 · 五大性质判别与保持性 (P.1)"
+            }
+          ],
+          "topics": [
+            {
+              "short_title": "关系合成与五大性质",
+              "title": "关系矩阵布尔乘积与五大性质充要条件总表",
+              "intro": "按屈婉玲第 4 版定义，$R\\circ S=\\{\\langle x,z\\rangle\\mid \\exists y(\\langle x,y\\rangle\\in R\\wedge \\langle y,z\\rangle\\in S)\\}$，因此关系矩阵直接顺乘：$M_{R\\circ S}=M_R\\odot M_S$（逻辑与替代乘法、逻辑或替代加法）！",
+              "steps": [
+                {
+                  "title": "五大性质充要条件与矩阵特征一眼判别",
+                  "text": "注意「对称」与「反对称」并非非此即彼：恒等关系 $I_A$ 与空关系 $\\varnothing$ 同时对称且反对称；既不对称也不反对称的关系同样大量存在。",
+                  "formula_title": "五大性质集合充要判据",
+                  "formula": "$$\\text{自反}:I_A\\subseteq R;\\quad \\text{反自反}:I_A\\cap R=\\varnothing;\\quad \\text{对称}:R=R^{-1};\\quad \\text{反对称}:R\\cap R^{-1}\\subseteq I_A;\\quad \\text{传递}:R\\circ R\\subseteq R$$",
+                  "result_type": "ok",
+                  "result": "传递性保持陷阱：若 $R,S$ 传递，则 $R\\cap S$ 与 $R^{-1}$ 必传递，但 $R\\cup S$ 与 $R\\circ S$ 未必传递！"
+                }
+              ],
+              "hooks": [
+                {
+                  "q": "非空集合 $A$ 上，存在同时满足自反、对称、反对称和传递的关系吗？",
+                  "a": "存在且唯一，就是恒等关系 $I_A$！$I_A$ 既是等价关系也是偏序关系，同时还是 $A$ 上的双射函数。"
+                }
+              ],
+              "book_guide": {
+                "section": "第4章 §4.1–§4.3.1",
+                "pdf_page": 109,
+                "page": 109,
+                "printed_page": 90,
+                "tip": "精读 P.90–100 关系合成顺序、五大性质矩阵表与性质保持性表",
+                "label": "屈婉玲 P.90 · §4.2–4.3 关系运算与性质"
+              }
+            }
+          ],
+          "worked_example": {
+            "title": "真题母题：证明传递关系的逆关系仍传递",
+            "source_ref": {
+              "kind": "textbook",
+              "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+              "page": 118,
+              "printed_page": 99,
+              "label": "屈婉玲 P.99 · 关系性质保持性"
+            },
+            "problem_html": "<p>设 $R$ 是非空集合 $A$ 上的传递关系，证明 $R^{-1}$ 也是 $A$ 上的传递关系。</p>",
+            "solution_formula": "$$\\langle x,y\\rangle,\\langle y,z\\rangle\\in R^{-1}\\implies \\langle z,y\\rangle,\\langle y,x\\rangle\\in R\\implies \\langle z,x\\rangle\\in R\\implies \\langle x,z\\rangle\\in R^{-1}$$",
+            "walkthrough_steps": [
+              "Step 1：任取 $x,y,z\\in A$，假设 $\\langle x,y\\rangle\\in R^{-1}$ 且 $\\langle y,z\\rangle\\in R^{-1}$。",
+              "Step 2：由逆关系定义得 $\\langle y,x\\rangle\\in R$ 且 $\\langle z,y\\rangle\\in R$。",
+              "Step 3：因 $R$ 传递，由 $\\langle z,y\\rangle\\in R$ 和 $\\langle y,x\\rangle\\in R$ 推出 $\\langle z,x\\rangle\\in R$，从而 $\\langle x,z\\rangle\\in R^{-1}$，证毕。"
+            ]
+          },
+          "pitfalls": [
+            "误认为「不对称就一定反对称」：反例 $R=\\{\\langle 1,2\\rangle,\\langle 2,1\\rangle,\\langle 1,3\\rangle\\}$ 既不对称也不反对称。",
+            "误把传递性写成 $R\\circ R=R$：传递的充要条件是 $R\\circ R\\subseteq R$（真包含即可，如空关系或单边关系）。"
+          ],
+          "checks": [
+            {
+              "q": "设集合 $A=\\{a,b,c\\}$，则 $A$ 上的恒等关系 $I_A$ 具有下列哪些性质？",
+              "choices": [
+                "仅自反、对称",
+                "自反、对称、反对称、传递（全部具备）",
+                "反自反、反对称",
+                "仅对称、传递"
+              ],
+              "correct": 1,
+              "explain": "$I_A$ 主对角线全 1、非对角线全 0，同时满足自反、对称、反对称与传递。"
+            },
+            {
+              "q": "若 $R_1,R_2$ 均为非空集合 $A$ 上的传递关系，则下列关系一定仍为传递关系的是：",
+              "choices": [
+                "$R_1\\cup R_2$",
+                "$R_1\\cap R_2$",
+                "$R_1\\circ R_2$",
+                "$R_1-R_2$"
+              ],
+              "correct": 1,
+              "explain": "交集保持传递性；并集反例：$R_1=\\{\\langle 1,2\\rangle\\},R_2=\\{\\langle 2,3\\rangle\\}$，两者均传递但并集缺 $\\langle 1,3\\rangle$。"
+            }
+          ],
+          "linked_question_ids": [
+            "EXAM-2020-2021-DM1-Q02",
+            "EXAM-2020-2021-DM1-Q04",
+            "EXAM-2020-2021-DM1-Q08",
+            "EXAM-2020-2021-DM1-Q13",
+            "EXAM-2012-2013-DM1-A-Q03",
+            "EXAM-2012-2013-DM1-A-Q08",
+            "EXAM-2012-2013-DM1-A-Q09",
+            "EXAM-2012-2013-DM1-A-Q15",
+            "EXAM-2012-2013-DM1-A-Q16",
+            "HW-CH4-EX9",
+            "HW-CH4-EX10",
+            "HW-CH4-EX11",
+            "HW-CH4-EX18",
+            "HW-CH4-EX21",
+            "EXTRA-W06-Q01",
+            "EXTRA-W06-Q02",
+            "EXTRA-W06-Q03",
+            "EXTRA-W07-4.3-Q01",
+            "EXTRA-W07-4.3-Q02",
+            "EXTRA-W07-4.3-Q03",
+            "OBJ-S04-Q01"
+          ]
+        },
+        {
+          "id": "L04_02",
+          "title": "04.2 闭包运算与 Warshall 算法",
+          "summary": "掌握自反闭包 $r(R)$、对称闭包 $s(R)$、传递闭包 $t(R)$ 的集合/矩阵求法，熟练手算 Warshall 算法 $M_0\\to M_1\\to\\dots\\to M_n$ 并熟记复合闭包次序定理 $ts(R)\\supseteq st(R)$。",
+          "objectives": [
+            "写出三大闭包的集合与矩阵公式：$r(R)=R\\cup I_A$，$s(R)=R\\cup R^{-1}$，$t(R)=\\bigcup_{k=1}^{n} R^k$",
+            "按「找第 $k$ 列为 $1$ 的行 $i$，把第 $k$ 行逻辑或加到第 $i$ 行」口诀零失误完成 Warshall 逐步矩阵迭代",
+            "掌握多闭包复合顺序结论：$rs(R)=sr(R)$、$rt(R)=tr(R)$、$ts(R)\\supseteq st(R)$（等号未必成立）"
+          ],
+          "textbook_sections": [
+            {
+              "section": "4.3",
+              "title": "关系的性质（闭包与 Warshall）",
+              "page": 119,
+              "printed_page": 100
+            }
+          ],
+          "textbook_refs": [
+            {
+              "kind": "textbook",
+              "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+              "page": 119,
+              "printed_page": 100,
+              "label": "屈婉玲 P.100 · §4.3.2 关系的闭包与 Warshall 算法"
+            }
+          ],
+          "slide_refs": [
+            {
+              "kind": "slide",
+              "file": "pdfs/slides/Ch4-2 关系之性质.pdf",
+              "page": 22,
+              "label": "课件 Ch4-2 · 三大闭包与 Warshall 步进演示 (P.22)"
+            }
+          ],
+          "topics": [
+            {
+              "short_title": "三大闭包与 Warshall 步进",
+              "title": "自反/对称/传递闭包与 Warshall 逐列行叠加口诀",
+              "intro": "Warshall 算法是上海大学期末计算大题常客（如 20-21 冬 Q21、12-13 秋 Q12、旧卷 2 Q10），必须写出 $M_0,M_1,\\dots,M_n$ 每一步中间矩阵才能拿满步骤分！",
+              "steps": [
+                {
+                  "title": "Warshall 算法 3 步手算口诀（$k=1,2,\\dots,n$）",
+                  "text": "设 $M_0=M_R$。第 $k$ 步从 $M_{k-1}$ 求 $M_k$：① 扫描**第 $k$ 列**，找出所有元素为 $1$ 的行号 $i$；② 对每个这样的行 $i$，将**第 $k$ 行**逻辑或（$\\vee$）加到第 $i$ 行；③ 其余行原样照抄！$n$ 步结束即得 $M_{t(R)}=M_n$。",
+                  "formula_title": "三大闭包与复合顺序定理",
+                  "formula": "$$r(R)=R\\cup I_A,\\quad s(R)=R\\cup R^{-1},\\quad t(R)=\\bigcup_{k=1}^{|A|}R^k;\\qquad ts(R)\\supseteq st(R)$$",
+                  "result_type": "ok",
+                  "result": "等价闭包怎么求？先对称再传递加自反：$tsr(R)$ 一定是包含 $R$ 的最小等价关系；若先传递再对称 $st(R)$ 则可能不再传递！"
+                }
+              ],
+              "hooks": [
+                {
+                  "q": "Warshall 第 $k$ 步到底是「看第 $k$ 行」还是「看第 $k$ 列」？",
+                  "a": "看第 $k$ 列！第 $k$ 列第 $i$ 行为 $1$ 代表 $i\\to k$ 有路，因此把 $k$ 出发的第 $k$ 行叠加到第 $i$ 行，就能接通所有 $i\\to k\\to j$！"
+                }
+              ],
+              "book_guide": {
+                "section": "第4章 §4.3.2",
+                "pdf_page": 119,
+                "page": 119,
+                "printed_page": 100,
+                "tip": "精读 P.100–103 闭包矩阵公式、Warshall 算法例题与复合闭包定理",
+                "label": "屈婉玲 P.100 · §4.3.2 关系的闭包"
+              }
+            }
+          ],
+          "worked_example": {
+            "title": "真题母题：Warshall 算法求 3 元集传递闭包",
+            "source_ref": {
+              "kind": "textbook",
+              "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+              "page": 121,
+              "printed_page": 102,
+              "label": "屈婉玲 P.102 · Warshall 算法例题"
+            },
+            "problem_html": "<p>设 $A=\\{1,2,3\\}$，$R=\\{\\langle 1,2\\rangle,\\langle 2,3\\rangle,\\langle 3,1\\rangle\\}$，用 Warshall 算法求 $t(R)$。</p>",
+            "solution_formula": "$$M_0=\\begin{pmatrix}0&1&0\\\\0&0&1\\\\1&0&0\\end{pmatrix}\\xrightarrow{k=1}\\begin{pmatrix}0&1&0\\\\0&0&1\\\\1&1&0\\end{pmatrix}\\xrightarrow{k=2}\\begin{pmatrix}0&1&1\\\\0&0&1\\\\1&1&1\\end{pmatrix}\\xrightarrow{k=3}\\begin{pmatrix}1&1&1\\\\1&1&1\\\\1&1&1\\end{pmatrix}$$",
+            "walkthrough_steps": [
+              "Step 1：$k=1$：第 1 列仅第 3 行为 $1$，把第 1 行 $(0,1,0)$ 逻辑或加到第 3 行，第 3 行变为 $(1,1,0)$。",
+              "Step 2：$k=2$：第 2 列第 1、3 行为 $1$，把第 2 行 $(0,0,1)$ 分别逻辑或加到第 1、3 行。",
+              "Step 3：$k=3$：第 3 列第 1、2、3 行全为 $1$，把第 3 行 $(1,1,1)$ 逻辑或加到各行，得到全 $1$ 矩阵，即 $t(R)=A\\times A$。"
+            ]
+          },
+          "pitfalls": [
+            "Warshall 算法看反行列：把「第 $k$ 列为 $1$ 的行加第 $k$ 行」错做成「第 $k$ 行为 $1$ 的列加第 $k$ 列」会导致整张矩阵全错。",
+            "误把 $st(R)$ 当成传递关系：反例 $R=\\{\\langle a,b\\rangle,\\langle a,c\\rangle\\}$，则 $t(R)=R$，$st(R)$ 缺 $\\langle b,c\\rangle$ 与 $\\langle b,b\\rangle$，不传递！"
+          ],
+          "checks": [
+            {
+              "q": "对任意集合 $A$ 上的二元关系 $R$，下列复合闭包包含关系恒成立的是：",
+              "choices": [
+                "$st(R)=ts(R)$",
+                "$ts(R)\\supseteq st(R)$",
+                "$st(R)\\supseteq ts(R)$",
+                "$rs(R)\\neq sr(R)$"
+              ],
+              "correct": 1,
+              "explain": "因为 $s(R)\\subseteq ts(R)$ 且 $ts(R)$ 传递对称，由最小性可得 $st(R)\\subseteq ts(R)$，一般为真包含。"
+            },
+            {
+              "q": "在 Warshall 算法中，由矩阵 $M_{k-1}$ 计算 $M_k$ 的核心操作是：",
+              "choices": [
+                "若第 $k$ 列第 $i$ 行为 $1$，则将第 $k$ 行逻辑或加到第 $i$ 行",
+                "若第 $k$ 行第 $j$ 列为 $1$，则将第 $k$ 列逻辑或加到第 $j$ 列",
+                "直接计算 $M_{k-1}^2$",
+                "将主对角线全部置 $1$"
+              ],
+              "correct": 0,
+              "explain": "$M_{k-1}[i,k]=1$ 且 $M_{k-1}[k,j]=1\\implies M_k[i,j]=1$，即把第 $k$ 行逻辑或加到第 $k$ 列为 $1$ 的每一行。"
+            }
+          ],
+          "linked_question_ids": [
+            "EXAM-2020-2021-DM1-Q21",
+            "EXAM-2012-2013-DM1-A-Q12",
+            "LEGACY-1-DM1-A-Q08",
+            "LEGACY-2-DM1-A-Q10",
+            "HW-CH4-EX20",
+            "OBJ-S04-Q02"
+          ]
+        },
+        {
+          "id": "L04_03",
+          "title": "04.3 等价关系/商集划分与偏序哈斯图 8 类特定元素",
+          "summary": "掌握等价关系与集合划分的一一对应定理，熟练绘制偏序集哈斯图（去自反、去传递、小在下大在上），精准判定任意子集 $B$ 的 8 类特定元素。",
+          "objectives": [
+            "证明二元关系为等价关系（自反+对称+传递），求等价类 $[x]_R$、商集 $A/R$ 及由划分反构等价关系",
+            "规范绘制整除/包含偏序集的哈斯图，并能由哈斯图还原完整偏序关系集合（补齐自反与传递序偶）",
+            "零失误求出偏序集子集 $B$ 的极大/极小元、最大/最小元（须在 $B$ 内）与上/下界、上/下确界（可在全集 $A$ 内）"
+          ],
+          "textbook_sections": [
+            {
+              "section": "4.4",
+              "title": "等价关系与偏序关系",
+              "page": 123,
+              "printed_page": 104
+            }
+          ],
+          "textbook_refs": [
+            {
+              "kind": "textbook",
+              "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+              "page": 123,
+              "printed_page": 104,
+              "label": "屈婉玲 P.104 · §4.4.1 等价关系与划分"
+            },
+            {
+              "kind": "textbook",
+              "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+              "page": 128,
+              "printed_page": 109,
+              "label": "屈婉玲 P.109 · §4.4.2 偏序与哈斯图"
+            }
+          ],
+          "slide_refs": [
+            {
+              "kind": "slide",
+              "file": "pdfs/slides/Ch4-3 等价关系与偏序关系.pdf",
+              "page": 1,
+              "label": "课件 Ch4-3 · 等价类、商集与划分 (P.1)"
+            },
+            {
+              "kind": "slide",
+              "file": "pdfs/slides/Ch4-3 等价关系与偏序关系.pdf",
+              "page": 28,
+              "label": "课件 Ch4-3 · 偏序集哈斯图与 8 类特定元素 (P.28)"
+            }
+          ],
+          "topics": [
+            {
+              "short_title": "等价划分与偏序 8 元素",
+              "title": "商集划分一一对应、哈斯图画法与 8 类特定元素判别总表",
+              "intro": "偏序集哈斯图 + 子集 8 类特定元素是上海大学期末最高频计算大题（如 20-21 冬 Q17、12-13 秋 Q14），最易踩的坑是混淆「是否在子集 $B$ 内寻找」！",
+              "steps": [
+                {
+                  "title": "等价关系与划分对应 & 偏序哈斯图 3 步画法",
+                  "text": "等价关系（自反、对称、传递）的商集 $A/R$ 必是 $A$ 的划分；反之划分 $\\pi=\\{A_1,\\dots,A_k\\}$ 诱导等价关系 $R=\\bigcup_{i=1}^k(A_i\\times A_i)$。偏序关系（自反、反对称、传递）画哈斯图：去自反环、去可由传递推出的边、仅连盖住关系 $x\\prec\\!\\cdot\\,y$ 且小元在下大元在上。",
+                  "formula_title": "等价关系与偏序集 8 类元素搜索域铁律",
+                  "formula": "$$\\text{最大/最小/极大/极小元}\\in B;\\qquad \\text{上界/下界/上确界(LUB)/下确界(GLB)}\\in A$$",
+                  "table": {
+                    "headers": [
+                      "类别",
+                      "搜索范围",
+                      "唯一性",
+                      "存在性"
+                    ],
+                    "rows": [
+                      [
+                        "极大元 / 极小元",
+                        "子集 $B$ 内",
+                        "可不唯一",
+                        "有限非空 $B$ 必存在"
+                      ],
+                      [
+                        "最大元 / 最小元",
+                        "子集 $B$ 内",
+                        "若存在必唯一",
+                        "可能不存在（多极大元即无最大元）"
+                      ],
+                      [
+                        "上界 / 下界",
+                        "全集 $A$ 内",
+                        "可不唯一",
+                        "可能不存在"
+                      ],
+                      [
+                        "上确界 / 下确界",
+                        "全集 $A$ 内",
+                        "若存在必唯一",
+                        "上界集的最小元 / 下界集的最大元"
+                      ]
+                    ]
+                  },
+                  "result_type": "ok",
+                  "result": "速查口诀：若 $B$ 有最大元 $m$，则 $m$ 必是唯一极大元且必是上确界；但有唯一极大元（无限集）未必有最大元（有限集必是最大元）！"
+                }
+              ],
+              "hooks": [
+                {
+                  "q": "在有限偏序集 $\\langle A,\\preceq\\rangle$ 中，如果非空子集 $B$ 恰好只有一个极大元，它一定是 $B$ 的最大元吗？",
+                  "a": "在**有限**偏序集中，是的！因为从 $B$ 中任意元出发沿偏序向上必止于某个极大元，既然极大元唯一，所有元都小于等于它。"
+                }
+              ],
+              "book_guide": {
+                "section": "第4章 §4.4",
+                "pdf_page": 123,
+                "page": 123,
+                "printed_page": 104,
+                "tip": "精读 P.104–115 等价类定理、哈斯图画法与 8 类特定元素例题",
+                "label": "屈婉玲 P.104 · §4.4 等价关系与偏序关系"
+              }
+            }
+          ],
+          "worked_example": {
+            "title": "真题母题：整除偏序集 $D_{36}$ 子集的 8 类特定元素",
+            "source_ref": {
+              "kind": "textbook",
+              "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+              "page": 131,
+              "printed_page": 112,
+              "label": "屈婉玲 P.112 · 偏序集特定元素例题"
+            },
+            "problem_html": "<p>设偏序集 $\\langle A,\\mid\\rangle$，其中 $A=\\{2,3,6,12,18,36\\}$，求子集 $B=\\{2,3,6,12,18\\}$ 的极大/极小元、最大/最小元、上/下界及上/下确界。</p>",
+            "solution_formula": "$$\\text{极大元}:12,18;\\ \\text{极小元}:2,3;\\ \\text{最大/最小元}:无;\\ \\text{上界}:\\{36\\};\\ \\text{LUB}=36;\\ \\text{下界}/\\text{GLB}:无$$",
+            "walkthrough_steps": [
+              "Step 1：画哈斯图：底层 $2,3$；中层 $6$ 盖住 $2,3$；上层 $12,18$ 盖住 $6$；顶层 $36$ 盖住 $12,18$。",
+              "Step 2：在 $B$ 内看端点：极大元为 $12,18$（不唯一故无最大元）；极小元为 $2,3$（不唯一故无最小元）。",
+              "Step 3：在全集 $A$ 内找公倍数/公约数：能被 $B$ 中全部元素整除的只有 $36$，故上界为 $\\{36\\}$、上确界为 $36$；$A$ 中无 $1$，故无公共约数，下界与下确界均不存在。"
+            ]
+          },
+          "pitfalls": [
+            "只在子集 $B$ 内找上/下界：上界和下界必须在**全集 $A$** 中寻找！例如 $36\\notin B$ 但它是 $B$ 的上界与上确界。",
+            "画哈斯图漏删传递边：如 $2\\mid 6$ 且 $6\\mid 12$，则 $2$ 与 $12$ 之间绝不能连边！"
+          ],
+          "checks": [
+            {
+              "q": "设 $A=\\{1,2,\\dots,8\\}$ 上模 $3$ 同余等价关系 $R=\\{\\langle x,y\\rangle\\mid x\\equiv y\\pmod 3\\}$，则商集 $A/R$ 中包含几个等价类？",
+              "choices": [
+                "$2$",
+                "$3$",
+                "$6$",
+                "$8$"
+              ],
+              "correct": 1,
+              "explain": "模 $3$ 余数只有 $0,1,2$ 三种，故商集为 $\\{\\{3,6\\},\\{1,4,7\\},\\{2,5,8\\}\\}$，共 $3$ 个等价类。"
+            },
+            {
+              "q": "在偏序集 $\\langle A,\\preceq\\rangle$ 中，关于子集 $B\\subseteq A$ 的特定元素，下列说法正确的是：",
+              "choices": [
+                "上确界一定属于子集 $B$",
+                "若 $B$ 有两个极大元，则 $B$ 一定没有最大元",
+                "上界若存在则一定唯一",
+                "极小元一定在 $A-B$ 中寻找"
+              ],
+              "correct": 1,
+              "explain": "最大元必须大于等于 $B$ 中所有元素，若存在两个不同极大元则二者互不可比，必无最大元；上确界属于 $A$ 但未必属于 $B$。"
+            }
+          ],
+          "linked_question_ids": [
+            "EXAM-2020-2021-DM1-Q09",
+            "EXAM-2020-2021-DM1-Q14",
+            "EXAM-2020-2021-DM1-Q17",
+            "EXAM-2020-2021-DM1-Q20",
+            "EXAM-2012-2013-DM1-A-Q04",
+            "EXAM-2012-2013-DM1-A-Q14",
+            "LEGACY-1-DM1-A-Q09",
+            "LEGACY-2-DM1-A-Q07",
+            "LEGACY-2-DM1-A-Q09",
+            "HW-CH4-EX27",
+            "HW-CH4-EX32",
+            "HW-CH4-EX34",
+            "EXTRA-W07-4.4-Q01",
+            "EXTRA-W07-4.4-Q02",
+            "EXTRA-W07-4.4-Q03",
+            "OBJ-S04-Q03"
+          ]
+        },
+        {
+          "id": "L04_04",
+          "title": "04.4 单/满/双射、左右复合方向与反函数",
+          "summary": "掌握单射/满射/双射定义与证明套路，彻底攻克屈婉玲第 4 版**从左到右**函数复合 $(f\\circ g)(x)=g(f(x))$ 与旧卷从右到左记号切换坑，熟记反函数存在充要条件及复合逆公式。",
+          "objectives": [
+            "区分函数、单射、满射与双射，并结合定义域/陪域（$\\mathbf{N},\\mathbf{Z},\\mathbf{R}$）准确判断具体函数性质",
+            "严格区分屈婉玲第 4 版从左到右复合 $(f\\circ g)(x)=g(f(x))$ 与微积分/早期旧卷从右到左复合 $(g\\circ f)(x)=g(f(x))$",
+            "熟练证明复合函数的单/满/双射传递定理与逆推定理（如 $f\\circ g$ 单射 $\\implies f$ 单射；$f\\circ g$ 满射 $\\implies g$ 满射）"
+          ],
+          "textbook_sections": [
+            {
+              "section": "5.1",
+              "title": "函数的定义及其性质",
+              "page": 136,
+              "printed_page": 117
+            },
+            {
+              "section": "5.2",
+              "title": "函数的复合与反函数",
+              "page": 142,
+              "printed_page": 123
+            }
+          ],
+          "textbook_refs": [
+            {
+              "kind": "textbook",
+              "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+              "page": 136,
+              "printed_page": 117,
+              "label": "屈婉玲 P.117 · §5.1 函数定义与单/满/双射"
+            },
+            {
+              "kind": "textbook",
+              "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+              "page": 142,
+              "printed_page": 123,
+              "label": "屈婉玲 P.123 · §5.2 函数的复合与反函数"
+            }
+          ],
+          "slide_refs": [
+            {
+              "kind": "slide",
+              "file": "pdfs/slides/Ch5 函数.pdf",
+              "page": 1,
+              "label": "课件 Ch5 · 单/满/双射判定与构造 (P.1)"
+            },
+            {
+              "kind": "slide",
+              "file": "pdfs/slides/Ch5 函数.pdf",
+              "page": 22,
+              "label": "课件 Ch5 · 左到右复合与反函数 (P.22)"
+            }
+          ],
+          "topics": [
+            {
+              "short_title": "左右复合方向与单满双射",
+              "title": "⚠️ 屈婉玲第 4 版「从左到右」复合铁律与复合性质逆推定理",
+              "intro": "**全站头号高危易错点！** 屈婉玲第 4 版与 2012–2013 / 2020–2021 真题采用**从左到右**复合：设 $f:A\\to B,g:B\\to C$，则 $(f\\circ g)(x)=g(f(x))$（先作用左边的 $f$，再作用右边的 $g$）；而早期旧卷 1/2 采用从右到左 $(g\\circ f)(x)=g(f(x))$ 且把单射称为「入射」！",
+              "steps": [
+                {
+                  "title": "从左到右 $(f\\circ g)(x)=g(f(x))$ 下的四大核心结论",
+                  "text": "记住本质「先作用的函数保单射、后作用的函数保满射」，就绝不会被记号左右方向绕晕！在现行第 4 版（$f$ 先、$g$ 后）下：若 $f\\circ g$ 单射，必有先作用的 $f$ 单射；若 $f\\circ g$ 满射，必有后作用的 $g$ 满射！反函数存在当且仅当 $f$ 为双射，且 $(f\\circ g)^{-1}=g^{-1}\\circ f^{-1}$。",
+                  "formula_title": "第 4 版从左到右复合公式与定理",
+                  "formula": "$$(f\\circ g)(x)=g(f(x));\\qquad f\\circ g\\text{ 单射}\\implies f\\text{ 单射};\\qquad f\\circ g\\text{ 满射}\\implies g\\text{ 满射};\\qquad (f\\circ g)^{-1}=g^{-1}\\circ f^{-1}$$",
+                  "table": {
+                    "headers": [
+                      "版本 / 试卷来源",
+                      "复合定义",
+                      "先作用 / 后作用",
+                      "若复合为双射必推"
+                    ],
+                    "rows": [
+                      [
+                        "现行教材（屈婉玲第 4 版）及 12-13 / 20-21 真题",
+                        "$(f\\circ g)(x)=g(f(x))$",
+                        "先 $f$ 后 $g$",
+                        "$f$ 单射、$g$ 满射"
+                      ],
+                      [
+                        "早期旧卷 1 / 旧卷 2（高数微积分习惯）",
+                        "$(g\\circ f)(x)=g(f(x))$",
+                        "先 $f$ 后 $g$",
+                        "$f$ 入射(单射)、$g$ 满射"
+                      ]
+                    ]
+                  },
+                  "result_type": "ok",
+                  "result": "考场口诀：看清题目给的域 $f:A\\to B,g:B\\to C$——写 $f\\circ g$ 就是第 4 版从左到右，写 $g\\circ f$ 就是从右到左！"
+                }
+              ],
+              "hooks": [
+                {
+                  "q": "在现行第 4 版约定下，若 $f\\circ g$ 有反函数（双射），$f$ 和 $g$ 一定都是双射吗？",
+                  "a": "不一定！只能推出先作用的 $f$ 是单射、后作用的 $g$ 是满射；$f$ 可以不满射、$g$ 可以不单射（例如 $A=C=\\{1\\},B=\\{1,2\\}$，$f(1)=1,g(1)=g(2)=1$）。"
+                }
+              ],
+              "book_guide": {
+                "section": "第5章 §5.1–§5.2",
+                "pdf_page": 136,
+                "page": 136,
+                "printed_page": 117,
+                "tip": "精读 P.117–130 单满双射定义、第 4 版从左到右复合定理 5.1–5.3",
+                "label": "屈婉玲 P.117 · §5.1–5.2 函数与复合"
+              }
+            }
+          ],
+          "worked_example": {
+            "title": "真题母题：第 4 版从左到右复合计算 $(g^{-1}\\circ f)(x)$ 与单射证明",
+            "source_ref": {
+              "kind": "textbook",
+              "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+              "page": 144,
+              "printed_page": 125,
+              "label": "屈婉玲 P.125 · 函数复合与反函数例题"
+            },
+            "problem_html": "<p>(1) 按第 4 版约定，设 $f(x)=e^x-x^2$，$g(x)=x-2$，求 $(g^{-1}\\circ f)(x)$；(2) 设 $f:A\\to B,g:B\\to C$，证明若 $f$ 非单射，则 $f\\circ g$ 非单射。</p>",
+            "solution_formula": "$$g^{-1}(x)=x+2,\\qquad (g^{-1}\\circ f)(x)=f(g^{-1}(x))=e^{x+2}-(x+2)^2$$",
+            "walkthrough_steps": [
+              "Step 1：由 $y=g(x)=x-2$ 反解得 $g^{-1}(x)=x+2$。",
+              "Step 2：按第 4 版从左到右复合，先作用左边的 $g^{-1}$ 再作用右边的 $f$，得 $(g^{-1}\\circ f)(x)=f(g^{-1}(x))=e^{x+2}-(x+2)^2$！",
+              "Step 3：证(2)：因 $f$ 非单射，存在 $x_1\\neq x_2\\in A$ 使 $f(x_1)=f(x_2)$，两边同作用 $g$ 得 $g(f(x_1))=g(f(x_2))$，即 $(f\\circ g)(x_1)=(f\\circ g)(x_2)$，故 $f\\circ g$ 非单射。"
+            ]
+          },
+          "pitfalls": [
+            "把第 4 版的 $(g^{-1}\\circ f)(x)$ 按高数习惯错算成 $g^{-1}(f(x))=e^x-x^2+2$：切记屈婉玲第 4 版是先左后右 $f(g^{-1}(x))$！",
+            "忽略定义域与陪域直接判双射：如 $f(x)=2x$ 在 $\\mathbf{R}\\to\\mathbf{R}$ 是双射，但在 $\\mathbf{Z}\\to\\mathbf{Z}$ 不是满射（取不到奇数）！"
+          ],
+          "checks": [
+            {
+              "q": "按屈婉玲第 4 版从左到右复合约定，设 $f(x)=x^2+1$，$g(x)=x+2$，则 $(f\\circ g)(x)$ 等于：",
+              "choices": [
+                "$(x+2)^2+1$",
+                "$x^2+3$",
+                "$(x^2+1)^2+2$",
+                "$x^2+2x+3$"
+              ],
+              "correct": 1,
+              "explain": "按第 4 版从左到右复合，$(f\\circ g)(x)=g(f(x))=(x^2+1)+2=x^2+3$。"
+            },
+            {
+              "q": "设函数 $f:A\\to B,\\ g:B\\to C$（采用第 4 版复合 $(f\\circ g)(x)=g(f(x))$），若 $f\\circ g$ 是满射且 $g$ 是单射，则必然可以推出：",
+              "choices": [
+                "$f$ 是单射",
+                "$f$ 是满射",
+                "$g$ 不是双射",
+                "$f$ 一定是双射"
+              ],
+              "correct": 1,
+              "explain": "任取 $b\\in B$，因 $g(b)\\in C$ 且 $f\\circ g$ 满射，存在 $a\\in A$ 使 $g(f(a))=g(b)$；再由 $g$ 单射得 $f(a)=b$，故 $f$ 满射！"
+            }
+          ],
+          "linked_question_ids": [
+            "EXAM-2020-2021-DM1-Q05",
+            "EXAM-2020-2021-DM1-Q10",
+            "EXAM-2020-2021-DM1-Q15",
+            "EXAM-2020-2021-DM1-Q22",
+            "EXAM-2012-2013-DM1-A-Q05",
+            "EXAM-2012-2013-DM1-A-Q10",
+            "EXAM-2012-2013-DM1-A-Q17",
+            "LEGACY-1-DM1-A-Q10",
+            "LEGACY-2-DM1-A-Q01",
+            "HW-CH5-EX5",
+            "HW-CH5-EX17",
+            "HW-CH5-EX21",
+            "EXTRA-W08-Q01",
+            "EXTRA-W08-Q02",
+            "EXTRA-W08-Q03",
+            "OBJ-S04-Q04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stage_05",
+      "code": "05",
+      "title": "图的基本概念、连通矩阵与欧拉二部图",
+      "exam_weight": "高（图论 1/2 · 占全卷约 13%，必考矩阵计数大题 + 客判证明）",
+      "goal": "吃透握手定理与连通度不等式，熟练用有向图邻接矩阵幂算通路回路与可达矩阵，拿下二部图匹配与欧拉图判定。",
+      "chapter_short": "Ch6(1)",
+      "chapter_range": "屈婉玲四版 第6章 §6.1–§6.4.2 (P.133–154)",
+      "chapter_scope_note": "全段必考，重点在握手定理、连通度、邻接/可达矩阵计算、Hall 定理与欧拉图",
+      "textbook_refs": [
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 152,
+          "printed_page": 133,
+          "label": "屈婉玲 P.133 · §6.1 图的基本概念"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 161,
+          "printed_page": 142,
+          "label": "屈婉玲 P.142 · §6.2 图的连通性"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 164,
+          "printed_page": 145,
+          "label": "屈婉玲 P.145 · §6.3 图的矩阵表示"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 169,
+          "printed_page": 150,
+          "label": "屈婉玲 P.150 · §6.4.1 二部图"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 172,
+          "printed_page": 153,
+          "label": "屈婉玲 P.153 · §6.4.2 欧拉图"
+        }
+      ],
+      "slide_refs": [
+        {
+          "kind": "slides",
+          "file": "pdfs/slides/Ch6-1 图---图的基本概念.pdf",
+          "page": 1,
+          "label": "课件 Ch6-1 · 图的基本概念 (49P)"
+        },
+        {
+          "kind": "slides",
+          "file": "pdfs/slides/Ch6-2 图---图的连通性 图的矩阵表示-关联矩阵.pdf",
+          "page": 1,
+          "label": "课件 Ch6-2 · 连通性与关联矩阵 (43P)"
+        },
+        {
+          "kind": "slides",
+          "file": "pdfs/slides/Ch6-3 图---图的矩阵表示-邻接矩阵、可达矩阵；二部图；欧拉图.pdf",
+          "page": 1,
+          "label": "课件 Ch6-3 · 邻接/可达矩阵、二部图与欧拉图 (52P)"
+        },
+        {
+          "kind": "slides",
+          "file": "pdfs/slides/离散数学 总复习.pdf",
+          "page": 24,
+          "label": "总复习 P.24–28 · 第6章图论考纲"
+        },
+        {
+          "kind": "guide",
+          "file": "pdfs/guides/图论_几种特殊的图速记表.pdf",
+          "page": 1,
+          "label": "速记表 · 图论几种特殊的图"
+        }
+      ],
+      "visualizer_ids": [
+        "v_graph_special",
+        "v_matrix_kruskal"
+      ],
+      "linked_question_ids": [
+        "EXAM-2013-2014-DM2-A-Q01",
+        "EXAM-2013-2014-DM2-A-Q02",
+        "EXAM-2013-2014-DM2-A-Q03",
+        "EXAM-2006-2007-DM2-A-Q05",
+        "EXAM-2006-2007-DM2-B-Q05",
+        "HW-CH6-EX2",
+        "HW-CH6-EX6",
+        "HW-CH6-EX10",
+        "HW-CH6-EX15",
+        "HW-CH6-EX19",
+        "HW-CH6-EX20",
+        "HW-CH6-EX23",
+        "HW-CH6-EX28",
+        "EXTRA-W09-Q01",
+        "EXTRA-W09-Q02",
+        "EXTRA-W09-Q03",
+        "EXTRA-W10-Q01",
+        "EXTRA-W10-Q02",
+        "EXTRA-W10-Q03",
+        "OBJ-S05-Q01",
+        "OBJ-S05-Q02",
+        "EXAM-2013-2014-DM2-A-Q16",
+        "EXAM-2007-2008-DM2-A-Q08",
+        "EXAM-2006-2007-DM2-A-Q03",
+        "EXAM-2006-2007-DM2-B-Q03",
+        "HW-CH6-EX26",
+        "EXTRA-W11-Q01",
+        "OBJ-S05-Q03",
+        "EXAM-2013-2014-DM2-A-Q07",
+        "EXAM-2013-2014-DM2-A-Q08",
+        "EXAM-2006-2007-DM2-B-Q09",
+        "HW-CH6-EX30",
+        "HW-CH6-EX34",
+        "EXTRA-W11-Q02",
+        "EXTRA-W11-Q03",
+        "OBJ-S05-Q04",
+        "OBJ-S05-Q05"
+      ],
+      "lessons": [
+        {
+          "id": "L05_01",
+          "title": "05.1 握手定理、特殊图、补图同构与连通度 $\\kappa\\le\\lambda\\le\\delta$",
+          "textbook_sections": [
+            {
+              "section": "6.1",
+              "title": "图的基本概念",
+              "page": 152,
+              "pdf_page": 152,
+              "printed_page": 133
+            },
+            {
+              "section": "6.2",
+              "title": "图的连通性",
+              "page": 161,
+              "pdf_page": 161,
+              "printed_page": 142
+            }
+          ],
+          "topics": [
+            {
+              "short_title": "握手定理与度数序列",
+              "title": "无向/有向图基本概念、握手定理与可图化判别",
+              "intro": "图 $G=\\langle V,E\\rangle$ 的核心不变量是顶点度数。握手定理是图论证明与客观题的高频起点，能秒杀奇度顶点数、补图边数与正则图阶数问题。",
+              "steps": [
+                {
+                  "title": "握手定理与奇度顶点推论",
+                  "text": "无向图中每条边贡献 $2$ 个度数；有向图中每条有向边贡献 $1$ 个出度与 $1$ 个入度。推论：任意图中奇数度顶点的个数必为偶数。",
+                  "formula_title": "无向图与有向图握手定理",
+                  "formula": "$$\\sum_{v\\in V} d(v) = 2m,\\qquad \\sum_{v\\in V} d^+(v) = \\sum_{v\\in V} d^-(v) = m,\\qquad d(v) = d^+(v)+d^-(v)$$",
+                  "result_type": "ok",
+                  "result": "速判：若 $k$-正则图有 $n$ 个顶点，则 $kn=2m$，故 $k,n$ 不能同为奇数（如不存在 $7$ 阶 $3$-正则图）。"
+                },
+                {
+                  "title": "特殊图、子图、补图与图同构",
+                  "text": "$n$ 阶无向完全图 $K_n$ 有 $\\binom{n}{2}=\\frac{n(n-1)}{2}$ 条边；简单图 $G$ 与补图 $\\overline{G}$ 满足 $d_{\\overline{G}}(v)=n-1-d_G(v)$ 且 $m(G)+m(\\overline{G})=\\binom{n}{2}$。同构 $G_1\\cong G_2$ 要求存在保持邻接关系的双射，必要条件包括顶点数、边数、度数序列、连通分支数与圈长分布完全一致。",
+                  "formula_title": "补图边数与自补图必要条件",
+                  "formula": "$$m(G)+m(\\overline{G})=\\frac{n(n-1)}{2};\\quad G\\cong \\overline{G}\\implies n\\equiv 0\\text{ 或 }1\\pmod{4}$$",
+                  "result_type": "ok",
+                  "result": "常考特例：$4$ 阶自补图是路径 $P_4$，$5$ 阶自补图是 $5$-圈 $C_5$；含 $n\\ge 2$ 顶点的简单无向图必至少有两个顶点度数相同（抽屉原理）。"
+                }
+              ],
+              "hooks": [
+                {
+                  "q": "若两个无向简单图阶数、边数和度数序列完全相同，它们一定同构吗？",
+                  "a": "不一定！度数序列相同只是同构的必要条件而非充分条件。例如 $6$ 阶 $2$-正则图可以是 $C_6$，也可以是两个分离的 $C_3$，二者度数序列均为 $(2,2,2,2,2,2)$ 但不同构。"
+                },
+                {
+                  "q": "为什么「恰好只有 $2$ 个奇度顶点 $u,v$ 的无向图」中 $u$ 与 $v$ 必连通？",
+                  "a": "反证法：若 $u,v$ 不连通，则 $u$ 所在的连通分支 $G_1$ 中仅含 $u$ 这一个奇度顶点，违背「任意图中奇度顶点数必为偶数」的握手定理推论。"
+                }
+              ],
+              "book_guide": {
+                "section": "第6章 §6.1",
+                "page": 152,
+                "pdf_page": 152,
+                "printed_page": 133,
+                "tip": "精读 P.133–141 握手定理、完全图、补图与图同构例题",
+                "label": "屈婉玲 P.133 · §6.1 图的基本概念"
+              }
+            },
+            {
+              "short_title": "连通度与有向连通",
+              "title": "点/边割集、Whitney 不等式与有向图三类连通",
+              "intro": "刻画图的「抗破坏能力」靠点连通度 $\\kappa(G)$ 与边连通度 $\\lambda(G)$；有向图则按单向/双向可达性严格分为强连通、单向连通与弱连通三层。",
+              "steps": [
+                {
+                  "title": "点割集、边割集与 Whitney 不等式",
+                  "text": "删去后使连通分支数增加的极小点集/边集称为点割集/边割集（单点称割点，单边称桥）。约定 $\\kappa(K_n)=n-1$，非连通图 $\\kappa=\\lambda=0$。",
+                  "formula_title": "Whitney 连通度不等式",
+                  "formula": "$$0 \\le \\kappa(G) \\le \\lambda(G) \\le \\delta(G) \\le \\Delta(G) \\le n-1$$",
+                  "table": {
+                    "headers": [
+                      "有向图连通类型",
+                      "定义特征",
+                      "充要判定（有限图）"
+                    ],
+                    "rows": [
+                      [
+                        "强连通",
+                        "任意两顶点互相可达",
+                        "存在经过每个顶点至少一次的闭通路（回路）"
+                      ],
+                      [
+                        "单向连通",
+                        "任意两顶点至少单向可达",
+                        "存在经过每个顶点至少一次的通路"
+                      ],
+                      [
+                        "弱连通",
+                        "忽略边方向后的基图连通",
+                        "基图连通即可"
+                      ]
+                    ]
+                  },
+                  "result_type": "ok",
+                  "result": "蕴含链：强连通 $\\implies$ 单向连通 $\\implies$ 弱连通（反之均不成立）。"
+                }
+              ],
+              "hooks": [
+                {
+                  "q": "$n$ 阶无向简单图满足多少条边就能保证一定连通？",
+                  "a": "若边数 $m \\gt \\frac{(n-1)(n-2)}{2}$，则图必连通（因为 $n$ 阶非连通简单图最多只有 $K_{n-1}\\cup K_1$ 这么多条边，即 $\\binom{n-1}{2}$ 条）。"
+                }
+              ],
+              "book_guide": {
+                "section": "第6章 §6.2",
+                "page": 161,
+                "pdf_page": 161,
+                "printed_page": 142,
+                "tip": "精读 P.142–144 点割集、边割集、连通度与有向图连通分类",
+                "label": "屈婉玲 P.142 · §6.2 图的连通性"
+              }
+            }
+          ],
+          "worked_example": {
+            "title": "高频母题：连通度计算与「恰有两奇度顶点必连通」证明",
+            "source_ref": {
+              "kind": "textbook",
+              "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+              "page": 161,
+              "printed_page": 142,
+              "label": "屈婉玲 P.142 · §6.2 连通度与奇度顶点"
+            },
+            "problem_html": "<p>(1) 设 $6$ 阶简单无向图 $G$ 的度数序列为 $(2,2,3,3,4,4)$，求补图 $\\overline{G}$ 的度数序列与边数；(2) 若无向图 $G$ 由两个 $K_3$ 仅共享一个公共顶点 $v_0$ 粘接而成，求 $\\kappa(G),\\lambda(G),\\delta(G)$；(3) 证明：若无向图 $G$ 恰有两个奇度顶点 $u,v$，则 $u$ 与 $v$ 必连通。</p>",
+            "solution_formula": "$$d(\\overline{G})=(1,1,2,2,3,3),\\ m(\\overline{G})=6;\\quad \\kappa(G)=1,\\ \\lambda(G)=2,\\ \\delta(G)=2$$",
+            "walkthrough_steps": [
+              "Step 1：对 $n=6$，由 $d_{\\overline{G}}(v)=5-d_G(v)$ 得补图度数为 $3,3,2,2,1,1$，升序为 $(1,1,2,2,3,3)$；由握手定理 $m(\\overline{G})=\\frac{1+1+2+2+3+3}{2}=6$。",
+              "Step 2：两 $K_3$ 共顶点 $v_0$ 处，$v_0$ 是割点故 $\\kappa(G)=1$；无桥且删去某 $K_3$ 中邻接 $2$ 度顶点的两条边即断开，故 $\\lambda(G)=2$；最小度 $\\delta(G)=2$，满足 $1\\le 2\\le 2$。",
+              "Step 3：反证 $u,v$ 连通：若 $u,v$ 处于不同连通分支，则 $u$ 所在分支中仅有一个奇度顶点 $u$，其余皆偶度，与该分支内握手定理「奇度顶点数为偶数」矛盾，故 $u,v$ 必连通。"
+            ]
+          },
+          "pitfalls": [
+            "生成子图 vs 导出子图：生成子图要求顶点集 $V'=V$（保留全部顶点，可删边）；点导出子图由顶点子集 $V'$ 保留原图中两端都在 $V'$ 内的全部边。",
+            "判断 $\\kappa(G)$ 时不要误把非极小点集当点割集；完全图 $K_n$ 无点割集，规定 $\\kappa(K_n)=n-1$。",
+            "有向图弱连通只要基图连通即可，不能把「无向意义下的连通」误判为单向连通或强连通。"
+          ],
+          "checks": [
+            {
+              "q": "关于 $n$ 阶无向简单连通图 $G$ 的边数 $m$，下列范围完全正确的是：",
+              "choices": [
+                "$n-1 \\le m \\le \\frac{n(n-1)}{2}$",
+                "$n \\le m \\le \\frac{n(n-1)}{2}$",
+                "$n-1 \\le m \\le n(n-1)$",
+                "$0 \\le m \\le \\frac{(n-1)(n-2)}{2}$"
+              ],
+              "correct": 0,
+              "explain": "$n$ 阶无向连通图最少需要 $n-1$ 条边（树），简单无向图最多为完全图 $K_n$ 的 $\\frac{n(n-1)}{2}$ 条边。"
+            },
+            {
+              "q": "若简单无向图 $G$ 的阶数为 $n=6$，边数为 $m=9$，则其补图 $\\overline{G}$ 的边数为：",
+              "choices": [
+                "$6$",
+                "$9$",
+                "$12$",
+                "$15$"
+              ],
+              "correct": 0,
+              "explain": "$K_6$ 共有 $\\binom{6}{2}=15$ 条边，故 $m(\\overline{G})=15-9=6$。"
+            },
+            {
+              "q": "下列关于点连通度 $\\kappa(G)$、边连通度 $\\lambda(G)$ 与最小度 $\\delta(G)$ 的关系，恒成立的是：",
+              "choices": [
+                "$\\delta(G) \\le \\lambda(G) \\le \\kappa(G)$",
+                "$\\kappa(G) \\le \\lambda(G) \\le \\delta(G)$",
+                "$\\lambda(G) \\le \\kappa(G) \\le \\delta(G)$",
+                "$\\kappa(G) \\le \\delta(G) \\le \\lambda(G)$"
+              ],
+              "correct": 1,
+              "explain": "由 Whitney 定理，对任意无向图恒有 $0 \\le \\kappa(G) \\le \\lambda(G) \\le \\delta(G)$。"
+            }
+          ],
+          "linked_question_ids": [
+            "EXAM-2013-2014-DM2-A-Q01",
+            "EXAM-2013-2014-DM2-A-Q02",
+            "EXAM-2013-2014-DM2-A-Q03",
+            "EXAM-2006-2007-DM2-A-Q05",
+            "EXAM-2006-2007-DM2-B-Q05",
+            "HW-CH6-EX2",
+            "HW-CH6-EX6",
+            "HW-CH6-EX10",
+            "HW-CH6-EX15",
+            "HW-CH6-EX19",
+            "HW-CH6-EX20",
+            "HW-CH6-EX23",
+            "HW-CH6-EX28",
+            "EXTRA-W09-Q01",
+            "EXTRA-W09-Q02",
+            "EXTRA-W09-Q03",
+            "EXTRA-W10-Q01",
+            "EXTRA-W10-Q02",
+            "EXTRA-W10-Q03",
+            "OBJ-S05-Q01",
+            "OBJ-S05-Q02"
+          ]
+        },
+        {
+          "id": "L05_02",
+          "title": "05.2 关联/邻接/可达矩阵与通路回路计数",
+          "textbook_sections": [
+            {
+              "section": "6.3",
+              "title": "图的矩阵表示",
+              "page": 164,
+              "pdf_page": 164,
+              "printed_page": 145
+            }
+          ],
+          "topics": [
+            {
+              "short_title": "关联与邻接矩阵",
+              "title": "无向/有向图关联矩阵与邻接矩阵的构造与性质",
+              "intro": "把图翻译成矩阵是上海大学离散数学二卷的必考计算大题！务必分清「顶点×边」的关联矩阵 $M$ 与「顶点×顶点」的邻接矩阵 $A$。",
+              "steps": [
+                {
+                  "title": "关联矩阵 $M(G)$ / $M(D)$ 的行和与列和",
+                  "text": "无向图关联矩阵 $M(G)=(m_{ij})_{n\\times m}$ 中，$m_{ij}\\in\\{0,1,2\\}$ 为顶点 $v_i$ 与边 $e_j$ 的关联次数（环记 $2$）；有向无环图关联矩阵 $M(D)$ 中，始点记 $+1$、终点记 $-1$、不关联记 $0$。",
+                  "formula_title": "关联矩阵基本性质",
+                  "formula": "$$\\text{无向图：}\\sum_{j=1}^{m} m_{ij}=d(v_i),\\ \\sum_{i=1}^{n} m_{ij}=2;\\qquad \\text{无环有向图：}\\sum_{i=1}^{n} m_{ij}=0$$",
+                  "result_type": "ok",
+                  "result": "检查无环有向图关联矩阵是否写错：每一列恰有一个 $+1$ 和一个 $-1$，列和必为 $0$！"
+                },
+                {
+                  "title": "有向图邻接矩阵 $A$ 及其 $l$ 次幂 $A^l$",
+                  "text": "设 $n$ 阶有向图 $D$ 的邻接矩阵 $A=(a_{ij})_{n\\times n}$，其中 $a_{ij}$ 为 $v_i$ 邻接到 $v_j$ 的边数。第 $i$ 行之和为出度 $d^+(v_i)$，第 $j$ 列之和为入度 $d^-(v_j)$。",
+                  "formula_title": "通路与回路计数定理（期末必考）",
+                  "formula": "$$A^l=(a_{ij}^{(l)}):\\quad a_{ij}^{(l)}=\\text{从 }v_i\\text{ 到 }v_j\\text{ 长度为 }l\\text{ 的通路数},\\quad \\sum_{i=1}^{n} a_{ii}^{(l)}=\\text{长度为 }l\\text{ 的回路总数}$$",
+                  "result_type": "ok",
+                  "result": "长度 $\\le k$ 的通路总数为 $B_k=A+A^2+\\cdots+A^k$ 的全部元素之和；长度 $\\le k$ 的回路总数为 $B_k$ 的主对角线元素之和（迹 $\\operatorname{tr}(B_k)$）。"
+                }
+              ],
+              "hooks": [
+                {
+                  "q": "计算 $A^l$ 统计通路数时，矩阵乘法是用普通算术乘加，还是布尔逻辑乘加？",
+                  "a": "统计「通路条数」必须用**普通整数矩阵乘法**！只有求「可达矩阵 $P$（仅关心能否到达，不关心条数）」时才做布尔化（非零变 $1$）或用 Warshall 算法。"
+                }
+              ],
+              "book_guide": {
+                "section": "第6章 §6.3",
+                "page": 164,
+                "pdf_page": 164,
+                "printed_page": 145,
+                "tip": "精读 P.145–149 关联矩阵、邻接矩阵幂定理及例 6.3–6.5",
+                "label": "屈婉玲 P.145 · §6.3 图的矩阵表示"
+              }
+            },
+            {
+              "short_title": "可达矩阵与连通判别",
+              "title": "可达矩阵 $P(D)$ 的计算与有向图连通分类判别",
+              "intro": "有向图的邻接矩阵实质上是顶点集上二元关系的关系矩阵，可达矩阵 $P(D)$ 恰好对应其自反传递闭包！",
+              "steps": [
+                {
+                  "title": "由 $B_n$ 或 Warshall 算法求可达矩阵 $P(D)$",
+                  "text": "规定每个顶点到自身可达（$p_{ii}=1$）。对 $n$ 阶有向图，任两点间若存在通路必存在长度 $\\le n-1$ 的初级通路，故只需计算到 $A^{n-1}$ 再与单位阵 $I$ 合并布尔化即可。",
+                  "formula_title": "可达矩阵计算公式与强连通判定",
+                  "formula": "$$P(D)=\\operatorname{bool}\\!\\left(I+A+A^2+\\cdots+A^{n-1}\\right);\\qquad D\\text{ 强连通}\\iff P(D)\\text{ 全为 }1$$",
+                  "result_type": "ok",
+                  "result": "单向连通判别：对任意 $i\\ne j$，满足 $p_{ij}=1$ 或 $p_{ji}=1$（即 $P\\lor P^T$ 全为 $1$）；否则检查基图是否连通以判弱连通。"
+                }
+              ],
+              "hooks": [
+                {
+                  "q": "为什么求可达矩阵时主对角线 $p_{ii}$ 恒取 $1$，即使 $v_i$ 没有任何自环或回路？",
+                  "a": "教材约定任意顶点 $v_i$ 到自身存在长度为 $0$ 的平凡通路，故 $v_i$ 总可达自身（自反性）。但统计「长度为 $l\\ge 1$ 的回路」时仍看 $A^l$ 的对角元 $a_{ii}^{(l)}$，与 $p_{ii}=1$ 无关！"
+                }
+              ],
+              "book_guide": {
+                "section": "第6章 §6.3",
+                "page": 167,
+                "pdf_page": 167,
+                "printed_page": 148,
+                "tip": "重点看 P.148–149 可达矩阵定义及利用 $P$ 判定强/单向连通",
+                "label": "屈婉玲 P.148 · §6.3.4 可达矩阵"
+              }
+            }
+          ],
+          "worked_example": {
+            "title": "高频母题：有向图邻接矩阵幂 $A^2, A^3$ 计数与可达矩阵判连通",
+            "source_ref": {
+              "kind": "textbook",
+              "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+              "page": 166,
+              "printed_page": 147,
+              "label": "屈婉玲 P.147 · §6.3.3 邻接矩阵与通路数"
+            },
+            "problem_html": "<p>设 $3$ 阶有向图 $D=\\langle\\{v_1,v_2,v_3\\},E\\rangle$ 的邻接矩阵为 $$A=\\begin{pmatrix}0&1&0\\\\0&0&1\\\\1&1&0\\end{pmatrix}$$ (1) 求 $A^2$ 与 $A^3$；(2) 求 $D$ 中长度为 $3$ 的通路总数与回路总数；(3) 求可达矩阵 $P(D)$ 并判断 $D$ 的连通类型。</p>",
+            "solution_formula": "$$A^2=\\begin{pmatrix}0&0&1\\\\1&1&0\\\\0&1&1\\end{pmatrix},\\quad A^3=\\begin{pmatrix}1&1&0\\\\0&1&1\\\\1&1&1\\end{pmatrix},\\quad P(D)=\\begin{pmatrix}1&1&1\\\\1&1&1\\\\1&1&1\\end{pmatrix}$$",
+            "walkthrough_steps": [
+              "Step 1：按普通整数矩阵乘法算 $A^2=A\\cdot A$，再算 $A^3=A^2\\cdot A$，逐行核对乘积（每行先确认非零列位置，减少笔误）。",
+              "Step 2：长度为 $3$ 的通路总数即 $A^3$ 全体元素之和：$1+1+0+0+1+1+1+1+1=7$；长度为 $3$ 的回路总数即 $A^3$ 主对角线之和：$1+1+1=3$。",
+              "Step 3：计算 $I+A+A^2=\\begin{pmatrix}1&1&1\\\\1&2&1\\\\1&2&2\\end{pmatrix}$，非零元全化为 $1$ 得全 $1$ 矩阵 $P(D)$，故 $D$ 为强连通图。"
+            ]
+          },
+          "pitfalls": [
+            "求「长度 $\\le 4$ 的通路总数」时务必把 $A+A^2+A^3+A^4$ 四个矩阵全部相加，切勿漏掉 $A$ 或只算 $A^4$！",
+            "把普通矩阵乘法误做成布尔乘法会严重低估重通路条数；只有在构造可达矩阵 $P$ 时才做布尔化。",
+            "求回路数只看主对角线之和，求特定起止点 $v_i\\to v_j$ 的通路数只看第 $i$ 行第 $j$ 列元素 $a_{ij}^{(l)}$，切勿行列颠倒！"
+          ],
+          "checks": [
+            {
+              "q": "在 $n$ 阶有向图 $D$ 的邻接矩阵 $A$ 中，第 $i$ 行元素之和与第 $j$ 列元素之和分别等于：",
+              "choices": [
+                "$d^-(v_i)$ 与 $d^+(v_j)$",
+                "$d^+(v_i)$ 与 $d^-(v_j)$",
+                "$d(v_i)$ 与 $d(v_j)$",
+                "出度总数与入度总数"
+              ],
+              "correct": 1,
+              "explain": "$a_{ik}$ 表示从 $v_i$ 发出指向 $v_k$ 的有向边数，故第 $i$ 行求和得 $v_i$ 的出度 $d^+(v_i)$；第 $j$ 列求和得 $v_j$ 的入度 $d^-(v_j)$。"
+            },
+            {
+              "q": "已知 $4$ 阶有向图 $D$ 的可达矩阵 $P(D)$ 中所有元素均为 $1$，则 $D$ 必为：",
+              "choices": [
+                "弱连通但非单向连通图",
+                "单向连通但非强连通图",
+                "强连通图",
+                "完全有向图"
+              ],
+              "correct": 2,
+              "explain": "$P(D)$ 全为 $1$ 说明任意两顶点 $v_i,v_j$ 之间双向均可到达，恰好是强连通图的充要条件（例如有向 $4$-圈强连通但非完全图）。"
+            }
+          ],
+          "linked_question_ids": [
+            "EXAM-2013-2014-DM2-A-Q16",
+            "EXAM-2007-2008-DM2-A-Q08",
+            "EXAM-2006-2007-DM2-A-Q03",
+            "EXAM-2006-2007-DM2-B-Q03",
+            "HW-CH6-EX26",
+            "EXTRA-W11-Q01",
+            "OBJ-S05-Q03"
+          ]
+        },
+        {
+          "id": "L05_03",
+          "title": "05.3 二部图匹配（Hall）与欧拉图/Fleury 算法",
+          "textbook_sections": [
+            {
+              "section": "6.4.1",
+              "title": "二部图",
+              "page": 169,
+              "pdf_page": 169,
+              "printed_page": 150
+            },
+            {
+              "section": "6.4.2",
+              "title": "欧拉图",
+              "page": 172,
+              "pdf_page": 172,
+              "printed_page": 153
+            }
+          ],
+          "topics": [
+            {
+              "short_title": "二部图与 Hall 匹配",
+              "title": "二部图奇圈判定、完备匹配与 Hall 婚配定理",
+              "intro": "二部图将顶点集划分为互不相交的 $V_1,V_2$，使每条边都横跨两部。考试常考二部图判别（含零图特例）与 Hall 定理任务指派。",
+              "steps": [
+                {
+                  "title": "二部图判定定理与特例",
+                  "text": "无向图 $G=\\langle V,E\\rangle$ 是二部图，当且仅当 $G$ 中不含任何奇数长度的圈（奇圈）。特别地，任意 $n$ 阶零图（含平凡图 $K_1$）无边因而无奇圈，均属于二部图！",
+                  "formula_title": "二部图充要条件与完全二部图 $K_{r,s}$",
+                  "formula": "$$G\\text{ 是二部图}\\iff G\\text{ 无奇圈};\\qquad |V(K_{r,s})|=r+s,\\quad |E(K_{r,s})|=rs$$",
+                  "result_type": "ok",
+                  "result": "画标准形式：用二染色法从任一点开始交替标红/蓝，若相邻点同色则必有奇圈（非二部图），否则红点放左、蓝点放右即得标准二部图。"
+                },
+                {
+                  "title": "匹配、完备匹配与 Hall 定理",
+                  "text": "匹配 $M\\subseteq E$ 是两两不相邻的边集。若 $M$ 饱和了 $V_1$ 中全部顶点（$|M|=|V_1|$），称 $M$ 为 $V_1$ 到 $V_2$ 的完备匹配。",
+                  "formula_title": "Hall 定理（相异性条件）与 $t$-条件",
+                  "formula": "$$\\exists\\ V_1\\text{ 到 }V_2\\text{ 的完备匹配}\\iff \\forall S\\subseteq V_1,\\ |N(S)|\\ge |S|$$",
+                  "result_type": "ok",
+                  "result": "实用充分条件（$t$-条件）：若 $\\exists t\\ge 1$ 使 $V_1$ 中每点度数 $\\ge t$ 且 $V_2$ 中每点度数 $\\le t$，则必存在 $V_1$ 到 $V_2$ 的完备匹配。"
+                }
+              ],
+              "hooks": [
+                {
+                  "q": "若 $|V_1|=|V_2|$ 且满足 Hall 条件，则此完备匹配同时也是什么匹配？",
+                  "a": "完美匹配！此时 $V_1$ 与 $V_2$ 中所有顶点全部被匹配边覆盖，$|M|=|V_1|=|V_2|=n/2$。"
+                }
+              ],
+              "book_guide": {
+                "section": "第6章 §6.4.1",
+                "page": 169,
+                "pdf_page": 169,
+                "printed_page": 150,
+                "tip": "精读 P.150–152 奇圈定理、Hall 定理及任务指派例题",
+                "label": "屈婉玲 P.150 · §6.4.1 二部图"
+              }
+            },
+            {
+              "short_title": "欧拉图与 Fleury 算法",
+              "title": "无向/有向欧拉图充要条件、一笔画与 Fleury 避桥算法",
+              "intro": "欧拉图考察「每条边恰好经过一次」的通路或回路，核心判定直接落在顶点度数（或出入度）上，是期末判断/选择与加边大题的常客。",
+              "steps": [
+                {
+                  "title": "无向与有向欧拉图 / 半欧拉图充要条件",
+                  "text": "无向图看奇度顶点数（$0$ 个为欧拉图，$2$ 个为半欧拉图）；有向图看弱连通（等价于连通）且出入度平衡。注意：教材约定平凡图 $K_1$ 也是欧拉图！",
+                  "table": {
+                    "headers": [
+                      "图类型",
+                      "欧拉图（存在欧拉回路）",
+                      "半欧拉图（存在欧拉通路但无回路）"
+                    ],
+                    "rows": [
+                      [
+                        "无向图 $G$",
+                        "连通且无奇度顶点（$0$ 个奇度点）",
+                        "连通且恰有 $2$ 个奇度顶点"
+                      ],
+                      [
+                        "有向图 $D$",
+                        "弱连通且 $\\forall v,\\ d^+(v)=d^-(v)$",
+                        "弱连通且恰一点 $d^+-d^-=1$、一点 $d^--d^+=1$，其余相等"
+                      ]
+                    ]
+                  },
+                  "result_type": "ok",
+                  "result": "一笔画与加边公式：含 $2k\\ (k\\ge 1)$ 个奇度顶点的连通无向图最少需 $k$ 笔画成；至少需在奇度点间配对添加 $k$ 条边（或 $k-1$ 条边变成半欧拉图）才能变成欧拉图！"
+                },
+                {
+                  "title": "Fleury（弗罗莱）避桥算法求欧拉回路",
+                  "text": "任选起点 $v_0$，每步从当前点关联的未走边中选一条，**除非无别边可选，否则绝不选剩余子图的桥**，走过即删边直至走完全部边。",
+                  "formula_title": "Fleury 算法核心口诀",
+                  "formula": "$$\\text{能不走桥就不走桥，无路可走才过桥}$$",
+                  "result_type": "ok",
+                  "result": "有向欧拉图必强连通：因为欧拉回路经过所有边（对无孤立点图即经过所有顶点），从而任意两点双向可达。"
+                }
+              ],
+              "hooks": [
+                {
+                  "q": "若连通无向图有 $4$ 个奇度顶点，最少加几条边能使其变为欧拉图？",
+                  "a": "最少加 $2$ 条边！将这 $4$ 个奇度顶点两两配对，每对之间连一条边，即可使全部 $4$ 个顶点的度数加 $1$ 变为偶数。"
+                }
+              ],
+              "book_guide": {
+                "section": "第6章 §6.4.2",
+                "page": 172,
+                "pdf_page": 172,
+                "printed_page": 153,
+                "tip": "精读 P.153–154 欧拉图判别定理与 Fleury 算法示例",
+                "label": "屈婉玲 P.153 · §6.4.2 欧拉图"
+              }
+            }
+          ],
+          "worked_example": {
+            "title": "高频母题：连通图奇度点配对加边变欧拉图与二部图匹配",
+            "source_ref": {
+              "kind": "textbook",
+              "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+              "page": 172,
+              "printed_page": 153,
+              "label": "屈婉玲 P.153 · §6.4.2 欧拉图判别与构造"
+            },
+            "problem_html": "<p>(1) 某 $8$ 阶连通无向图 $G$ 的度数序列为 $(2,3,3,3,3,4,4,4)$，问 $G$ 是否为欧拉图？至少需要添加几条边可使 $G$ 成为欧拉图？(2) 甲、乙、丙 $3$ 人承接任务 $a,b,c$，甲能做 $a,b,c$，乙能做 $a,b$，丙能做 $b,c$，用 Hall 定理判断是否能每人分配一项不同任务。</p>",
+            "solution_formula": "$$\\text{奇度顶点数 }=4\\implies \\text{最少加 }4/2=2\\text{ 条边};\\quad \\forall S\\subseteq\\{\\text{甲,乙,丙}\\},\\ |N(S)|\\ge |S|$$",
+            "walkthrough_steps": [
+              "Step 1：统计度数为奇数的顶点个数，共 $4$ 个 $3$ 度顶点（非 $0$ 也非 $2$），故 $G$ 既非欧拉图也非半欧拉图。",
+              "Step 2：每添加一条边最多使两个奇度顶点度数为偶，故至少需在 $4$ 个奇度点之间配对添加 $4/2=2$ 条边，消去全部奇度点即可得欧拉图。",
+              "Step 3：建二部图 $V_1=\\{\\text{甲,乙,丙}\\}, V_2=\\{a,b,c\\}$。检验 Hall 条件：任意 $1$ 元子集邻域大小 $\\ge 2\\ge 1$，任意 $2$ 元子集邻域大小 $\\ge 2$，全集邻域大小 $=3\\ge 3$，满足 Hall 条件，存在完备匹配如 $\\{(\\text{甲},a),(\\text{乙},b),(\\text{丙},c)\\}$。"
+            ]
+          },
+          "pitfalls": [
+            "忘记检验「连通性」：每个顶点都是偶度的非连通图（如两个分离的 $K_3$）不是欧拉图！",
+            "误判零图不是二部图：屈婉玲教材明确约定 $n$ 阶零图（含 $K_1$）不含奇圈，是二部图。",
+            "混淆「有向欧拉图」的连通前提：弱连通且 $\\forall v, d^+(v)=d^-(v)$ 即为有向欧拉图（且自动强连通）；不要把无向图的偶度条件直接套到有向图总度数上！"
+          ],
+          "checks": [
+            {
+              "q": "下列关于无向二部图与欧拉图的说法中，正确的是：",
+              "choices": [
+                "不含长度为 $3$ 的圈的无向图一定是二部图",
+                "$n$ 阶零图（$n\\ge 1$）也是二部图",
+                "每个顶点度数均为偶数的无向图一定是欧拉图",
+                "存在欧拉通路的无向图一定不存在奇度顶点"
+              ],
+              "correct": 1,
+              "explain": "二部图要求不含任何奇圈（不含 $3$-圈但可能含 $5$-圈，如 $C_5$ 不是二部图）；欧拉图还需连通；半欧拉图存在欧拉通路且恰有 $2$ 个奇度顶点；零图无边无奇圈故必为二部图。"
+            },
+            {
+              "q": "若连通无向图 $G$ 恰有 $6$ 个奇度顶点，则 $G$ 最少需要几笔画成？",
+              "choices": [
+                "$2$ 笔",
+                "$3$ 笔",
+                "$4$ 笔",
+                "$6$ 笔"
+              ],
+              "correct": 1,
+              "explain": "连通无向图若有 $2k\\ (k\\ge 1)$ 个奇度顶点，则最少需 $k$ 笔画成，此处 $2k=6\\implies k=3$ 笔。"
+            }
+          ],
+          "linked_question_ids": [
+            "EXAM-2013-2014-DM2-A-Q07",
+            "EXAM-2013-2014-DM2-A-Q08",
+            "EXAM-2006-2007-DM2-B-Q09",
+            "HW-CH6-EX30",
+            "HW-CH6-EX34",
+            "EXTRA-W11-Q02",
+            "EXTRA-W11-Q03",
+            "OBJ-S05-Q04",
+            "OBJ-S05-Q05"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stage_06",
+      "code": "06",
+      "title": "哈密顿图、平面图对偶与无向树",
+      "exam_weight": "高（图论 2/2 · 占全卷约 12%，必考非哈密顿/平面图对偶/Kruskal 大题）",
+      "goal": "掌握非哈密顿图两大证法、平面图欧拉公式与对偶图计算，精通无向树 6 等价条件、非同构树枚举与 Kruskal 避圈法。",
+      "chapter_short": "Ch6(2)-7",
+      "chapter_range": "屈婉玲四版 §6.4.3–§6.4.4 & §7.1 (P.154–178)",
+      "chapter_scope_note": "核心必考哈密顿、平面图/对偶与无向树/Kruskal；现行考纲明确不考图着色与 §7.2 根树/哈夫曼树",
+      "textbook_refs": [
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 173,
+          "printed_page": 154,
+          "label": "屈婉玲 P.154 · §6.4.3 哈密顿图"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 177,
+          "printed_page": 158,
+          "label": "屈婉玲 P.158 · §6.4.4 平面图与对偶图"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 193,
+          "printed_page": 174,
+          "label": "屈婉玲 P.174 · §7.1.1 无向树"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 196,
+          "printed_page": 177,
+          "label": "屈婉玲 P.177 · §7.1.2 生成树与 Kruskal"
+        }
+      ],
+      "slide_refs": [
+        {
+          "kind": "slides",
+          "file": "pdfs/slides/Ch6-4 图---几种特殊的图---哈密顿图；平面图.pdf",
+          "page": 1,
+          "label": "课件 Ch6-4 · 哈密顿图与平面图 (45P)"
+        },
+        {
+          "kind": "slides",
+          "file": "pdfs/slides/Ch7 树及其应用.pdf",
+          "page": 1,
+          "label": "课件 Ch7 · 无向树与 Kruskal (32P，不含7.2)"
+        },
+        {
+          "kind": "slides",
+          "file": "pdfs/slides/离散数学 总复习.pdf",
+          "page": 28,
+          "label": "总复习 P.28–30 · 特殊图与无向树考纲"
+        },
+        {
+          "kind": "guide",
+          "file": "pdfs/guides/图论_几种特殊的图速记表.pdf",
+          "page": 1,
+          "label": "速记表 · 图论几种特殊的图"
+        }
+      ],
+      "visualizer_ids": [
+        "v_graph_special",
+        "v_matrix_kruskal"
+      ],
+      "linked_question_ids": [
+        "EXAM-2013-2014-DM2-A-Q06",
+        "EXAM-2013-2014-DM2-A-Q12",
+        "EXAM-2007-2008-DM2-A-Q07",
+        "EXAM-2006-2007-DM2-A-Q09",
+        "HW-CH6-EX47",
+        "EXTRA-W12-Q01",
+        "OBJ-S06-Q01",
+        "OBJ-S06-Q02",
+        "EXAM-2013-2014-DM2-A-Q13",
+        "EXAM-2007-2008-DM2-A-Q02",
+        "EXAM-2007-2008-DM2-A-Q04",
+        "EXAM-2006-2007-DM2-A-Q07",
+        "EXAM-2006-2007-DM2-B-Q07",
+        "HW-CH6-EX50",
+        "HW-CH6-EX55",
+        "HW-CH6-EX58",
+        "EXTRA-W12-Q02",
+        "EXTRA-W12-Q03",
+        "EXTRA-REV-Q01",
+        "OBJ-S06-Q03",
+        "OBJ-S06-Q04",
+        "EXAM-2013-2014-DM2-A-Q11",
+        "EXAM-2006-2007-DM2-A-Q01",
+        "EXAM-2006-2007-DM2-B-Q01",
+        "HW-CH7-EX9",
+        "HW-CH7-EX11",
+        "HW-CH7-EX13",
+        "HW-CH7-EX17",
+        "EXTRA-W13-Q01",
+        "EXTRA-W13-Q02",
+        "EXTRA-W13-Q03",
+        "OBJ-S06-Q05"
+      ],
+      "lessons": [
+        {
+          "id": "L06_01",
+          "title": "06.1 哈密顿图必要/充分条件与非哈密顿构造证法",
+          "textbook_sections": [
+            {
+              "section": "6.4.3",
+              "title": "哈密顿图",
+              "page": 173,
+              "pdf_page": 173,
+              "printed_page": 154
+            }
+          ],
+          "topics": [
+            {
+              "short_title": "哈密顿必要条件",
+              "title": "删点分支判据 $p(G-V_1)\\le |V_1|$ 与非哈密顿证法",
+              "intro": "哈密顿图要求「每个顶点恰好经过一次」（不同于欧拉图经过每条边）。目前尚无简洁充要条件，上海大学期末证明「非哈密顿图」的两大杀手锏是**删点必要条件**与**二部图不平衡/2度点强制选边法**。",
+              "steps": [
+                {
+                  "title": "哈密顿图与半哈密顿图的必要条件",
+                  "text": "若无向图 $G$ 是哈密顿图，则对任意非空真子集 $V_1\\subset V$，删去 $V_1$ 后剩余图的连通分支数 $p(G-V_1)$ 必不超过 $|V_1|$；若是半哈密顿图，则至多为 $|V_1|+1$。",
+                  "formula_title": "哈密顿图核心必要条件（逆否命题用于证「非哈密顿」）",
+                  "formula": "$$G\\text{ 是哈密顿图}\\implies \\forall\\,\\varnothing\\ne V_1\\subset V,\\ p(G-V_1)\\le |V_1|$$",
+                  "result_type": "ok",
+                  "result": "立得推论：① 有割点（$\\kappa=1$）或桥或 $1$ 度顶点的图一定不是哈密顿图（取 $V_1=\\{\\text{割点}\\}$ 则 $p(G-V_1)\\ge 2 \\gt 1$）；② 二部图 $G=\\langle V_1,V_2,E\\rangle$ 若 $|V_1|\\ne |V_2|$，必非哈密顿图（取较小部作为删点集，剩余全部孤立点）！"
+                },
+                {
+                  "title": "非哈密顿证明第二杀招：2 度顶点强制选边法",
+                  "text": "当找不到违背 $p(G-V_1)\\gt |V_1|$ 的点集时（如 $2$-连通且二部平衡图、Petersen 图等），用反证法假设存在哈密顿回路 $C$：",
+                  "formula_title": "哈密顿回路构造约束三条铁律",
+                  "formula": "$$\\text{① }C\\text{ 中每点度数为 }2\\quad\\text{② }d_G(v)=2\\text{ 的点两条邻边必全入 }C\\quad\\text{③ }C\\text{ 不含真子圈}$$",
+                  "result_type": "ok",
+                  "result": "操作套路：标出全部 $2$ 度顶点 $\\to$ 强制勾选其关联的 $2$ 条边 $\\to$ 若某顶点因此被迫选入 $\\ge 3$ 条边或提前围成不含全部顶点的真子圈，立即矛盾得证！"
+                }
+              ],
+              "hooks": [
+                {
+                  "q": "若无向图满足 $\\forall\\,\\varnothing\\ne V_1\\subset V,\\ p(G-V_1)\\le |V_1|$，它一定是哈密顿图吗？",
+                  "a": "不是！这只是**必要条件**而非充分条件。经典反例是 **Petersen 图**（$10$ 顶点 $15$ 边 $3$-正则图）：它满足删点必要条件且是半哈密顿图，但不是哈密顿图！"
+                }
+              ],
+              "book_guide": {
+                "section": "第6章 §6.4.3",
+                "page": 173,
+                "pdf_page": 173,
+                "printed_page": 154,
+                "tip": "精读 P.154–157 哈密顿图必要条件、Petersen 图及例 6.7",
+                "label": "屈婉玲 P.154 · §6.4.3 哈密顿图"
+              }
+            },
+            {
+              "short_title": "充分条件与欧拉对比",
+              "title": "Ore / Dirac 充分条件及欧拉图与哈密顿图四象限",
+              "intro": "当图边数很稠密（顶点度数普遍很大）时，用 Ore 定理或 Dirac 推论可直接一行断言图是哈密顿图；同时切记欧拉图与哈密顿图之间没有任何包含关系。",
+              "steps": [
+                {
+                  "title": "Ore 定理与 Dirac 推论（仅限 $n\\ge 3$ 简单无向图）",
+                  "text": "条件检验只需针对「任意一对**不相邻**顶点 $u,v$」检查度数之和是否 $\\ge n$（若 $\\ge n-1$ 则保半哈密顿）。",
+                  "formula_title": "Ore 充分条件与 Dirac 推论",
+                  "formula": "$$\\forall\\text{ 不相邻 }u,v:\\ d(u)+d(v)\\ge n \\implies G\\text{ 为哈密顿图};\\qquad \\delta(G)\\ge \\frac{n}{2}\\implies G\\text{ 为哈密顿图}$$",
+                  "table": {
+                    "headers": [
+                      "四象限分类",
+                      "欧拉图",
+                      "非欧拉图"
+                    ],
+                    "rows": [
+                      [
+                        "哈密顿图",
+                        "$C_4,\\ K_5$（偶度且含大圈）",
+                        "$K_4$（奇度但有哈密顿回路）"
+                      ],
+                      [
+                        "非哈密顿图",
+                        "两个 $K_3$ 共一割点（偶度但有割点）",
+                        "路径 $P_4$ 或星图 $K_{1,3}$"
+                      ]
+                    ]
+                  },
+                  "result_type": "ok",
+                  "result": "记牢这 $4$ 个 $\\le 5$ 阶极简反例，就能 30 秒拿下「构造说明欧拉图与哈密顿图无包含关系」的 10 分大题！"
+                }
+              ],
+              "hooks": [
+                {
+                  "q": "$n\\ge 3$ 的完全二部图 $K_{r,s}$ 何时是哈密顿图？何时是欧拉图？",
+                  "a": "$K_{r,s}$ 是哈密顿图 $\\iff r=s\\ge 2$；$K_{r,s}$ 是欧拉图 $\\iff r,s$ 均为正偶数。例如 $K_{3,3}$ 是哈密顿图但非欧拉图，$K_{2,4}$ 是欧拉图但非哈密顿图！"
+                }
+              ],
+              "book_guide": {
+                "section": "第6章 §6.4.3",
+                "page": 175,
+                "pdf_page": 175,
+                "printed_page": 156,
+                "tip": "重点看 P.156–157 充分条件（定理 6.13/6.14）与完全二部图判例",
+                "label": "屈婉玲 P.156 · 哈密顿图充分条件"
+              }
+            }
+          ],
+          "worked_example": {
+            "title": "高频母题：用删点必要条件与 2 度点法证非哈密顿图",
+            "source_ref": {
+              "kind": "textbook",
+              "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+              "page": 174,
+              "printed_page": 155,
+              "label": "屈婉玲 P.155 · §6.4.3 非哈密顿图证明"
+            },
+            "problem_html": "<p>(1) 设完全二部图 $K_{3,4}$ 的两部顶点数分别为 $3$ 与 $4$，证明 $K_{3,4}$ 不是哈密顿图，但它是半哈密顿图；(2) 若某 $n=6$ 阶无向简单图满足 $\\delta(G)=3$，能否断定 $G$ 必为哈密顿图？</p>",
+            "solution_formula": "$$p(K_{3,4}-V_1)=4 \\gt 3=|V_1|\\ (\\text{非哈密顿}),\\quad p(K_{3,4}-V_1)=4\\le |V_1|+1;\\quad \\delta=3\\ge \\frac{6}{2}\\implies \\text{哈密顿}$$",
+            "walkthrough_steps": [
+              "Step 1：记 $V_1=\\{u_1,u_2,u_3\\}$，$V_2=\\{v_1,v_2,v_3,v_4\\}$。取删点集 $V_1$，$|V_1|=3$，删去 $V_1$ 后仅余 $V_2$ 中 $4$ 个孤立顶点，故 $p(K_{3,4}-V_1)=4 \\gt 3=|V_1|$，违背哈密顿图必要条件，得证非哈密顿。",
+              "Step 2：直接构造哈密顿通路 $v_1\\text{-}u_1\\text{-}v_2\\text{-}u_2\\text{-}v_3\\text{-}u_3\\text{-}v_4$，恰好经过全部 $7$ 个顶点各一次，故为半哈密顿图。",
+              "Step 3：对 $n=6\\ge 3$ 的简单图，因 $\\delta(G)=3\\ge n/2=3$，直接满足 Dirac 充分条件，故 $G$ 必为哈密顿图。"
+            ]
+          },
+          "pitfalls": [
+            "误把必要条件当充要条件：满足 $p(G-V_1)\\le |V_1|$ 不能推出图是哈密顿图（Petersen 图是经典反例）。",
+            "误把 Ore/Dirac 充分条件当必要条件：$C_6$ 是哈密顿图但 $d(u)+d(v)=4 \\lt 6$，不满足 Ore 条件。",
+            "在「证明非哈密顿」时忘记检查删点集大小：必须明确写出所选 $V_1$、$|V_1|$ 以及删去后各连通分支，清楚展示 $p(G-V_1)\\gt |V_1|$。"
+          ],
+          "checks": [
+            {
+              "q": "关于哈密顿图的判定，下列说法错误的是：",
+              "choices": [
+                "存在割点的连通无向图一定不是哈密顿图",
+                "Petersen 图既不是欧拉图也不是哈密顿图",
+                "若 $n\\ge 3$ 的无向简单图满足 $p(G-V_1)\\le |V_1|$ 对所有非空真子集 $V_1$ 成立，则 $G$ 必为哈密顿图",
+                "对任意 $n\\ge 3$ 的无向简单图，若任意不相邻两顶点度数之和 $\\ge n$，则 $G$ 必为哈密顿图"
+              ],
+              "correct": 2,
+              "explain": "$p(G-V_1)\\le |V_1|$ 仅为哈密顿图的必要条件而非充分条件（如 Petersen 图满足该条件但非哈密顿图）。"
+            },
+            {
+              "q": "下列无向图中，既是欧拉图又是哈密顿图的是：",
+              "choices": [
+                "$K_4$",
+                "$K_{2,4}$",
+                "$K_{3,3}$",
+                "$K_5$"
+              ],
+              "correct": 3,
+              "explain": "$K_5$ 每个顶点度数均为 $4$（偶度且连通，故为欧拉图），且 $n=5\\ge 3$ 的完全图必含哈密顿回路（故为哈密顿图）。"
+            }
+          ],
+          "linked_question_ids": [
+            "EXAM-2013-2014-DM2-A-Q06",
+            "EXAM-2013-2014-DM2-A-Q12",
+            "EXAM-2007-2008-DM2-A-Q07",
+            "EXAM-2006-2007-DM2-A-Q09",
+            "HW-CH6-EX47",
+            "EXTRA-W12-Q01",
+            "OBJ-S06-Q01",
+            "OBJ-S06-Q02"
+          ]
+        },
+        {
+          "id": "L06_02",
+          "title": "06.2 平面图欧拉公式、Kuratowski 定理与对偶图",
+          "textbook_sections": [
+            {
+              "section": "6.4.4",
+              "title": "平面图",
+              "page": 177,
+              "pdf_page": 177,
+              "printed_page": 158
+            }
+          ],
+          "topics": [
+            {
+              "short_title": "欧拉公式与面次定理",
+              "title": "平面图面次数和、欧拉公式推广与边数上界不等式",
+              "intro": "平面图是能画在平面上使边只在顶点处相交的图。本节核心考「欧拉公式 + 面次和定理」联立推边数上界与非平面性证明。（⚠️ 考纲提醒：现行考纲 Ch6 **不考图着色/色数**，旧卷涉及着色的题目仅作拓展了解。）",
+              "steps": [
+                {
+                  "title": "面次数和定理与欧拉公式（含 $k$ 个连通分支推广）",
+                  "text": "平面嵌入将平面分割为若干有限面与唯一无限面 $R_0$，记面数为 $r$。每个面边界上的边数称为面次数 $\\deg(R_i)$，注意**桥（割边）在同一个面边界两侧各计一次，贡献 $2$ 次**！",
+                  "formula_title": "欧拉公式与面次数握手定理",
+                  "formula": "$$\\sum_{i=1}^{r}\\deg(R_i)=2m;\\qquad \\text{连通平面图：}n-m+r=2;\\qquad k\\text{ 连通分支：}n-m+r=k+1$$",
+                  "result_type": "ok",
+                  "result": "速记口诀：无论是否连通，先数「桥在面边界算 $2$ 次」，再用 $n-m+r=k+1$ 算面数 $r$。"
+                },
+                {
+                  "title": "简单连通平面图的通用边数上界与极大平面图",
+                  "text": "若简单连通平面图（$n\\ge 3$）每个面至少由 $l\\ (l\\ge 3)$ 条边围成（即围长 $\\ge l$），则 $lr\\le \\sum\\deg(R_i)=2m$，代入 $r=2-n+m$ 立即得经典边数上界！",
+                  "formula_title": "平面图边数上界（$l=3$ 一般图，$l=4$ 无三角形/二部图）",
+                  "formula": "$$m\\le \\frac{l}{l-2}(n-2);\\qquad l=3:\\ m\\le 3n-6;\\qquad l=4:\\ m\\le 2n-4$$",
+                  "result_type": "ok",
+                  "result": "重要推论：① $n\\ge 3$ 极大平面图恰满足 $m=3n-6$ 且每个面均为三角形（面次为 $3$）；② 任意简单平面图必存在度数 $\\le 5$ 的顶点（$\\delta(G)\\le 5$）；③ $K_5$（$m=10\\gt 3\\times 5-6=9$）与 $K_{3,3}$（无三角形且 $m=9\\gt 2\\times 6-4=8$）均非平面图！"
+                }
+              ],
+              "hooks": [
+                {
+                  "q": "若平面图 $G$ 有 $3$ 个连通分支、$9$ 条边、$4$ 个面，它的顶点数 $n$ 是多少？",
+                  "a": "代入推广欧拉公式 $n-m+r=k+1$，得 $n-9+4=3+1\\implies n=9$。切记非连通平面图右边是 $k+1$ 而不是 $2$！"
+                }
+              ],
+              "book_guide": {
+                "section": "第6章 §6.4.4",
+                "page": 177,
+                "pdf_page": 177,
+                "printed_page": 158,
+                "tip": "精读 P.158–164 平面图面次数、欧拉公式推广与边数上界证明",
+                "label": "屈婉玲 P.158 · §6.4.4 平面图"
+              }
+            },
+            {
+              "short_title": "Kuratowski 与对偶图",
+              "title": "Kuratowski 充要定理、对偶图 $G^*$ 构造与自对偶公式",
+              "intro": "判定任意图是否为平面图的终极充要定理是 Kuratowski 定理；计算大题还高频考查对偶图 $G^*$ 的顶点数、边数、面数及自对偶证明。",
+              "steps": [
+                {
+                  "title": "Kuratowski（库拉图斯基）定理",
+                  "text": "两个图若可通过在边上插入或消去 $2$ 度顶点互相转化，称它们**同胚**。",
+                  "formula_title": "平面图充要判定定理",
+                  "formula": "$$G\\text{ 是平面图}\\iff G\\text{ 不含与 }K_5\\text{ 或 }K_{3,3}\\text{ 同胚的子图}$$",
+                  "result_type": "ok",
+                  "result": "等价表述（Wagener/缩边视角）：$G$ 不含可收缩为 $K_5$ 或 $K_{3,3}$ 的子图。例如 Petersen 图可收缩出 $K_5$（且含与 $K_{3,3}$ 同胚的子图），故为非平面图。"
+                },
+                {
+                  "title": "平面图对偶图 $G^*$ 的构造与核心公式",
+                  "text": "在平面嵌入 $G$ 的每个面 $R_i$ 内取一顶点 $v_i^*$；对 $G$ 中每条边 $e_k$，若它位于面 $R_i,R_j$ 交界处则连边 $e_k^*=(v_i^*,v_j^*)$（若 $e_k$ 是桥则连自环）。注意：即使 $G$ 是简单图，$G^*$ 往往含平行边或自环（是伪图）！",
+                  "formula_title": "连通平面图 $G$ 与对偶图 $G^*$ 的参数对偶表",
+                  "formula": "$$n^*=r,\\qquad m^*=m,\\qquad r^*=n,\\qquad d_{G^*}(v_i^*)=\\deg_G(R_i)$$ ",
+                  "result_type": "ok",
+                  "result": "自对偶图必考公式：若连通平面图满足 $G\\cong G^*$，则 $n=n^*=r$，代入欧拉公式 $n-m+n=2$ 立得 $m=2n-2$（如轮图 $W_n$ 均为自对偶图，$W_5$ 有 $n=5,m=8=2\\times 5-2$）！"
+                }
+              ],
+              "hooks": [
+                {
+                  "q": "若连通平面图 $G$ 有两种不同的平面嵌入，它们的对偶图一定同构吗？",
+                  "a": "不一定同构！但无论哪种平面嵌入，对偶图 $G^*$ 必定是**连通平面图**，且恒满足 $n^*=r, m^*=m, r^*=n$（当 $G$ 连通时 $(G^*)^*\\cong G$）。"
+                }
+              ],
+              "book_guide": {
+                "section": "第6章 §6.4.4",
+                "page": 184,
+                "pdf_page": 184,
+                "printed_page": 165,
+                "tip": "重点看 P.165–169 Kuratowski 定理、对偶图画法与自对偶轮图",
+                "label": "屈婉玲 P.165 · Kuratowski 与对偶图"
+              }
+            }
+          ],
+          "worked_example": {
+            "title": "高频母题：由度数序列求连通平面图面数及对偶图参数",
+            "source_ref": {
+              "kind": "textbook",
+              "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+              "page": 187,
+              "printed_page": 168,
+              "label": "屈婉玲 P.168 · §6.4.4 对偶图与欧拉公式"
+            },
+            "problem_html": "<p>(1) 设连通平面图 $G$ 的度数序列为 $(1,2,2,2,2,3,4)$，求 $G$ 的边数 $m$、面数 $r$ 及其对偶图 $G^*$ 的顶点数 $n^*$、边数 $m^*$ 与面数 $r^*$；(2) 证明：若连通平面图 $G$ 是自对偶图（$G\\cong G^*$），则 $m=2n-2$。</p>",
+            "solution_formula": "$$n=7,\\ m=8,\\ r=3;\\qquad n^*=3,\\ m^*=8,\\ r^*=7;\\qquad n=r\\implies m=2n-2$$",
+            "walkthrough_steps": [
+              "Step 1：顶点数 $n=7$；由握手定理 $2m=1+2+2+2+2+3+4=16\\implies m=8$。",
+              "Step 2：因 $G$ 是连通平面图，由欧拉公式 $n-m+r=2$ 得 $r=2-7+8=3$。",
+              "Step 3：由连通平面图对偶关系得 $n^*=r=3$，$m^*=m=8$，$r^*=n=7$。",
+              "Step 4：若 $G\\cong G^*$，则顶点数相等 $n=n^*$；又 $n^*=r$，故 $r=n$。代入连通平面图欧拉公式 $n-m+r=2$ 即得 $2n-m=2\\implies m=2n-2$。"
+            ]
+          },
+          "pitfalls": [
+            "忘记现行考纲范围：Ch6 **不考图着色/色数**（旧卷 06-07 秋 A 卷第 7 题仅作拓展了解），冲刺期把精力全放在欧拉公式、Kuratowski 与对偶图上。",
+            "套用 $m\\le 3n-6$ 时忘记检查前提：必须满足「简单、平面且 $n\\ge 3$」；若还无三角形（如二部图）才可用更紧的 $m\\le 2n-4$。",
+            "画对偶图时漏画桥对应的自环，或漏掉外部无限面 $R_0$ 对应的顶点 $v_0^*$。"
+          ],
+          "checks": [
+            {
+              "q": "设 $8$ 阶无向简单图 $G$ 是极大平面图，则 $G$ 的边数 $m$ 与面数 $r$ 分别为：",
+              "choices": [
+                "$m=18,\\ r=12$",
+                "$m=18,\\ r=10$",
+                "$m=12,\\ r=6$",
+                "$m=21,\\ r=15$"
+              ],
+              "correct": 0,
+              "explain": "$n\\ge 3$ 的极大平面图满足 $m=3n-6=3\\times 8-6=18$，再由欧拉公式 $r=2-n+m=2-8+18=12$。"
+            },
+            {
+              "q": "若简单连通平面图 $G$ 共有 $10$ 个顶点，且不含任何长度为 $3$ 的圈，则 $G$ 最多有多少条边？",
+              "choices": [
+                "$24$",
+                "$16$",
+                "$18$",
+                "$20$"
+              ],
+              "correct": 1,
+              "explain": "不含长度为 $3$ 的圈意味着每个面次数 $\\ge 4$，代入 $m\\le 2n-4$ 得 $m\\le 2\\times 10-4=16$。"
+            }
+          ],
+          "linked_question_ids": [
+            "EXAM-2013-2014-DM2-A-Q13",
+            "EXAM-2007-2008-DM2-A-Q02",
+            "EXAM-2007-2008-DM2-A-Q04",
+            "EXAM-2006-2007-DM2-A-Q07",
+            "EXAM-2006-2007-DM2-B-Q07",
+            "HW-CH6-EX50",
+            "HW-CH6-EX55",
+            "HW-CH6-EX58",
+            "EXTRA-W12-Q02",
+            "EXTRA-W12-Q03",
+            "EXTRA-REV-Q01",
+            "OBJ-S06-Q03",
+            "OBJ-S06-Q04"
+          ]
+        },
+        {
+          "id": "L06_03",
+          "title": "06.3 无向树 6 等价条件、非同构树画法与 Kruskal MST",
+          "textbook_sections": [
+            {
+              "section": "7.1.1",
+              "title": "无向树的定义及其性质",
+              "page": 193,
+              "pdf_page": 193,
+              "printed_page": 174
+            },
+            {
+              "section": "7.1.2",
+              "title": "生成树",
+              "page": 196,
+              "pdf_page": 196,
+              "printed_page": 177
+            }
+          ],
+          "topics": [
+            {
+              "short_title": "无向树与树叶定理",
+              "title": "无向树的 6 条等价条件、树叶数定理与非同构树枚举",
+              "intro": "第 7 章考纲**仅考 §7.1 无向树与生成树**（⚠️ 明确排除 §7.2 根树、最优二叉树/哈夫曼树与前缀码！）。核心必考点有三：无向树 6 等价条件、握手定理算树叶/阶数、以及 $n\\le 7$ 非同构无向树枚举。",
+              "steps": [
+                {
+                  "title": "无向树的 6 条等价刻画与树叶数公式",
+                  "text": "设 $T=\\langle V,E\\rangle$ 是 $n$ 阶 $m$ 边无向图，以下 $6$ 条互为充要条件：① 连通无回路；② 任意两顶点间有唯一初级通路；③ 无回路且 $m=n-1$；④ 连通且 $m=n-1$；⑤ 连通且删去任意一边即不连通（每边皆桥）；⑥ 无回路且任加一新边恰产生唯一圈。",
+                  "formula_title": "树与森林边数公式、握手算树叶公式",
+                  "formula": "$$m=n-1\\ (\\text{树}),\\quad m=n-k\\ (k\\text{ 棵树的森林});\\qquad \\sum_{v\\in V}d(v)=2(n-1)$$ ",
+                  "result_type": "ok",
+                  "result": "必背树叶结论：① 任意 $n\\ge 2$ 的非平凡树至少有 $2$ 片树叶（$1$ 度顶点）；② 设树叶数为 $n_1$，各分支点度数为 $d_i\\ge 2$，则直接用 $n_1=2+\\sum_{d_i\\ge 3}(d_i-2)$ 一秒算树叶数！"
+                },
+                {
+                  "title": "枚举 $n$ 阶全部非同构无向树（按直径/最大度分类防漏）",
+                  "text": "画 $n$ 阶非同构树切忌瞎试！标准防漏策略：按**最长初级路径（直径）长度 $L$** 从 $n-1$ 递减至 $2$ 分类，或按最大度 $\\Delta$ 分类。",
+                  "table": {
+                    "headers": [
+                      "阶数 $n$",
+                      "非同构树棵数",
+                      "按直径/结构速记"
+                    ],
+                    "rows": [
+                      [
+                        "$n=1,2,3$",
+                        "$1,\\ 1,\\ 1$",
+                        "$K_1,\\ K_2,\\ P_3$"
+                      ],
+                      [
+                        "$n=4$",
+                        "$2$",
+                        "路径 $P_4$（直径 $3$）、星图 $K_{1,3}$（直径 $2$）"
+                      ],
+                      [
+                        "$n=5$",
+                        "$3$",
+                        "$P_5$（直径 $4$）、$1$ 个 $3$ 度点（直径 $3$）、星图 $K_{1,4}$（直径 $2$）"
+                      ],
+                      [
+                        "$n=6$",
+                        "$6$",
+                        "直径 $5$($1$)、直径 $4$($2$)、直径 $3$($2$：双 $3$ 度点/含 $4$ 度点)、直径 $2$($1$：星图)"
+                      ],
+                      [
+                        "$n=7$",
+                        "$11$",
+                        "按直径 $6,5,4,3,2$ 逐层挂叶，核对总数恰 $11$ 棵"
+                      ]
+                    ]
+                  },
+                  "result_type": "ok",
+                  "result": "可树化度数列充要条件：正整数序列 $(d_1,\\dots,d_n)\\ (n\\ge 2)$ 可成为无向树的度数列 $\\iff \\forall i,\\ d_i\\ge 1$ 且 $\\sum_{i=1}^{n} d_i = 2(n-1)$。"
+                }
+              ],
+              "hooks": [
+                {
+                  "q": "如何利用生成树一句话证明「任意 $n\\ge 2$ 的连通图至少有 $2$ 个顶点，删去后图仍连通」？",
+                  "a": "取连通图 $G$ 的任意一棵生成树 $T$。由树叶定理，$T$ 至少有 $2$ 片树叶 $u,v$；删去树叶后 $T-u$ 仍连通且含 $G-u$ 全部顶点，故 $G-u$ 与 $G-v$ 必连通！"
+                }
+              ],
+              "book_guide": {
+                "section": "第7章 §7.1.1",
+                "page": 193,
+                "pdf_page": 193,
+                "printed_page": 174,
+                "tip": "精读 P.174–176 无向树 6 等价条件与树叶定理（跳过 §7.2 根树）",
+                "label": "屈婉玲 P.174 · §7.1.1 无向树"
+              }
+            },
+            {
+              "short_title": "生成树与 Kruskal",
+              "title": "生成树、基本回路/割集与 Kruskal 避圈法最小生成树",
+              "intro": "带权连通图求最小生成树（MST）是期末送分 10 分大题。上海大学课程仅要求 **Kruskal（克鲁斯卡尔）避圈法**，按边权升序挑 $n-1$ 条不构成圈的边即可。",
+              "steps": [
+                {
+                  "title": "生成树与余树的基本数量关系",
+                  "text": "无向图 $G$ 存在生成树 $\\iff G$ 连通。设 $n$ 阶 $m$ 边连通图的一棵生成树为 $T$，则树枝数 $=n-1$，弦（余树边）数 $=m-n+1$；每条弦对应一个基本回路，每条树枝对应一个基本割集。",
+                  "formula_title": "Kruskal 避圈法 3 步标准答题模板",
+                  "formula": "$$\\text{① 所有边按权升序排列}\\longrightarrow \\text{② 依次选边（成圈则舍弃）}\\longrightarrow \\text{③ 选满 }n-1\\text{ 条即停，求和得 }W(T)$$",
+                  "result_type": "ok",
+                  "result": "答题规范：务必逐条写出「选入边 $(u,v)$（权 $w$）」及「舍弃边 $(x,y)$（与已选边构成圈）」，最后画出最小生成树并算出总权 $W(T)$！"
+                }
+              ],
+              "hooks": [
+                {
+                  "q": "如果带权图中有多条边的权值相同，最小生成树还唯一吗？最小总权值 $W(T)$ 呢？",
+                  "a": "最小生成树的形态可能不唯一（等价选边会得到不同的树），但**最小总权值 $W(T)$ 一定唯一**！若所有边权互不相同，则最小生成树也唯一。"
+                }
+              ],
+              "book_guide": {
+                "section": "第7章 §7.1.2",
+                "page": 196,
+                "pdf_page": 196,
+                "printed_page": 177,
+                "tip": "精读 P.177–178 生成树与 Kruskal 避圈法求 MST（跳过 §7.2）",
+                "label": "屈婉玲 P.177 · §7.1.2 生成树与 Kruskal"
+              }
+            }
+          ],
+          "worked_example": {
+            "title": "高频母题：树叶数方程求阶数与 Kruskal 避圈法求最小生成树",
+            "source_ref": {
+              "kind": "textbook",
+              "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+              "page": 196,
+              "printed_page": 177,
+              "label": "屈婉玲 P.177 · §7.1 无向树与 MST"
+            },
+            "problem_html": "<p>(1) 设非平凡无向树 $T$ 中有 $7$ 片树叶，$3$ 个 $3$ 度顶点，其余顶点度数均为 $4$，求 $T$ 的阶数 $n$；(2) 给定 $5$ 阶带权连通图 $G$，边集按权排序为 $(v_1,v_2):2,\\ (v_2,v_3):3,\\ (v_1,v_3):4,\\ (v_3,v_4):5,\\ (v_2,v_5):6,\\ (v_4,v_5):7$，用 Kruskal 算法求最小生成树及总权 $W(T)$。</p>",
+            "solution_formula": "$$7\\times 1+3\\times 3+4x=2(7+3+x-1)\\implies x=1,\\ n=11;\\qquad W(T)=2+3+5+6=16$$",
+            "walkthrough_steps": [
+              "Step 1：设 $4$ 度顶点有 $x$ 个，则总顶点数 $n=7+3+x=10+x$。由树的握手公式 $\\sum d(v)=2(n-1)$ 得 $7+9+4x=2(9+x)\\implies 16+4x=18+2x\\implies x=1$，故 $n=11$。（也可直接用树叶捷径公式 $7=2+3(3-2)+x(4-2)\\implies x=1$！）",
+              "Step 2：Kruskal 避圈法（$n=5$，需选 $n-1=4$ 条边）：① 选 $(v_1,v_2)$（权 $2$）；② 选 $(v_2,v_3)$（权 $3$）；③ 考察 $(v_1,v_3)$（权 $4$），与前两边形成三角形 $v_1\\text{-}v_2\\text{-}v_3\\text{-}v_1$，**舍弃**！",
+              "Step 3：④ 选 $(v_3,v_4)$（权 $5$），无圈；⑤ 选 $(v_2,v_5)$（权 $6$），无圈。已选满 $4$ 条边，停止！总权 $W(T)=2+3+5+6=16$。"
+            ]
+          },
+          "pitfalls": [
+            "切勿在考纲外内容上浪费时间：现行考纲明确排除 §7.2 根树、哈夫曼树/最优二叉树与前缀码，只考 §7.1 无向树与 Kruskal 避圈法！",
+            "枚举 $n=6$ 或 $n=7$ 非同构树时，画完后务必把度数序列写出来比对，避免画出其实同构的重复树（尤其是直径为 $4$ 的对称分支）。",
+            "Kruskal 算法中漏检大圈（如 $4$-圈、$5$-圈）会导致选出含圈非树子图；每选一条边都检查两端点是否已属同一连通分量，且选满 $n-1$ 条边立即停止。"
+          ],
+          "checks": [
+            {
+              "q": "设无向树 $T$ 中有 $3$ 个 $4$ 度顶点、$2$ 个 $3$ 度顶点，其余顶点均为树叶（$1$ 度顶点），则 $T$ 的树叶数与总顶点数分别为：",
+              "choices": [
+                "树叶 $10$ 片，共 $15$ 个顶点",
+                "树叶 $8$ 片，共 $13$ 个顶点",
+                "树叶 $9$ 片，共 $14$ 个顶点",
+                "树叶 $12$ 片，共 $17$ 个顶点"
+              ],
+              "correct": 0,
+              "explain": "用树叶公式 $n_1=2+\\sum (d_i-2)=2+3\\times(4-2)+2\\times(3-2)=2+6+2=10$，总顶点数 $n=10+3+2=15$。"
+            },
+            {
+              "q": "若无向森林 $F$ 共有 $12$ 个顶点和 $9$ 条边，则 $F$ 中包含的连通分支（树）的棵数为：",
+              "choices": [
+                "$1$",
+                "$2$",
+                "$3$",
+                "$4$"
+              ],
+              "correct": 2,
+              "explain": "由森林边数公式 $m=n-k$ 得 $k=n-m=12-9=3$ 棵树。"
+            }
+          ],
+          "linked_question_ids": [
+            "EXAM-2013-2014-DM2-A-Q11",
+            "EXAM-2006-2007-DM2-A-Q01",
+            "EXAM-2006-2007-DM2-B-Q01",
+            "HW-CH7-EX9",
+            "HW-CH7-EX11",
+            "HW-CH7-EX13",
+            "HW-CH7-EX17",
+            "EXTRA-W13-Q01",
+            "EXTRA-W13-Q02",
+            "EXTRA-W13-Q03",
+            "OBJ-S06-Q05"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stage_07",
+      "code": "07",
+      "title": "二元运算性质与代数系统同态",
+      "exam_weight": "中高（代数系统 1/2 · 占全卷约 10%，客判高频 + 同态/子代数证明）",
+      "goal": "熟练判定二元运算封闭性、算律、特异元与消去律，掌握子代数/积代数判定及同态同构保性质边界。",
+      "chapter_short": "Ch14(1)",
+      "chapter_range": "屈婉玲四版 第14章 §14.1–§14.2 (P.307–315)",
+      "chapter_scope_note": "全段必考，跳过 Ch8–Ch13 直入 Ch14；注意同态像与满同态保性质的区别",
+      "textbook_refs": [
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 205,
+          "printed_page": 307,
+          "label": "屈婉玲 P.307 · §14.1 二元运算及其性质"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 210,
+          "printed_page": 312,
+          "label": "屈婉玲 P.312 · §14.2 代数系统与同态同构"
+        }
+      ],
+      "slide_refs": [
+        {
+          "kind": "slides",
+          "file": "pdfs/slides/Ch14-1 代数系统---二元运算及其性质.pdf",
+          "page": 1,
+          "label": "课件 Ch14-1 · 二元运算及其性质 (41P)"
+        },
+        {
+          "kind": "slides",
+          "file": "pdfs/slides/Ch14-2 代数系统---代数系统.pdf",
+          "page": 1,
+          "label": "课件 Ch14-2 · 代数系统、子代数与同态 (53P)"
+        },
+        {
+          "kind": "slides",
+          "file": "pdfs/slides/离散数学 总复习.pdf",
+          "page": 31,
+          "label": "总复习 P.31–33 · §14.1–14.2 考纲"
+        }
+      ],
+      "visualizer_ids": [
+        "v_algebra_group"
+      ],
+      "linked_question_ids": [
+        "EXAM-2013-2014-DM2-A-Q05",
+        "HW-CH14-EX1",
+        "HW-CH14-EX3_1",
+        "HW-CH14-EX4_2",
+        "EXTRA-W14-14.1-Q01",
+        "EXTRA-W14-14.1-Q02",
+        "EXTRA-W14-14.1-Q03",
+        "OBJ-S07-Q01",
+        "OBJ-S07-Q02",
+        "EXAM-2006-2007-DM2-A-Q08",
+        "HW-CH14-EX8",
+        "HW-CH14-EX10",
+        "EXTRA-W14-14.2-Q01",
+        "EXTRA-W14-14.2-Q02",
+        "EXTRA-W14-14.2-Q03",
+        "OBJ-S07-Q03",
+        "OBJ-S07-Q04"
+      ],
+      "lessons": [
+        {
+          "id": "L07_01",
+          "title": "07.1 二元运算算律、特异元（单位元/零元/逆元）与消去律",
+          "textbook_sections": [
+            {
+              "section": "14.1",
+              "title": "二元运算及其性质",
+              "page": 205,
+              "pdf_page": 205,
+              "printed_page": 307
+            }
+          ],
+          "topics": [
+            {
+              "short_title": "封闭性与基本算律",
+              "title": "二元运算计数、封闭性判别与五大基本算律",
+              "intro": "代数系统是把加减乘除、集合并交、矩阵乘法抽象后的统一框架。判断运算是否封闭，以及用定义或运算表（凯莱表）秒判算律，是整个第 14 章的地基。",
+              "steps": [
+                {
+                  "title": "二元运算定义、封闭性与有限集运算计数",
+                  "text": "集合 $S$ 上的二元运算是映射 $f:S\\times S\\to S$，核心要求两点：① 任意两元素都有唯一结果；② **结果仍落在 $S$ 内（封闭性）**。设 $|S|=n$，二元运算表为 $n\\times n$ 方阵。",
+                  "formula_title": "有限 $n$ 元集上运算计数公式（作业/选择高频）",
+                  "formula": "$$\\text{总二元运算数}=n^{n^2},\\quad \\text{可交换}=n^{\\frac{n(n+1)}{2}},\\quad \\text{幂等}=n^{n^2-n},\\quad \\text{有单位元}=n\\cdot n^{(n-1)^2}$$",
+                  "result_type": "ok",
+                  "result": "运算表速判法：表关于主对角线对称 $\\iff$ 可交换；主对角线全等于行/列标题（$a*a=a$）$\\iff$ 幂等；若表无明显对称或封闭性失效（如减法在 $\\mathbb{N}$ 上不封闭），先举具体数字反例！"
+                },
+                {
+                  "title": "结合律、分配律、吸收律与消去律",
+                  "text": "结合律 $(x*y)*z=x*(y*z)$ 无法仅靠目测运算表判断，需用代数展开验证；若 $x*y$ 与 $y*x$ 不相等，验证分配律须同时检验**左分配** $x*(y\\circ z)=(x*y)\\circ(x*z)$ 与**右分配** $(y\\circ z)*x=(y*x)\\circ(z*x)$。",
+                  "formula_title": "消去律（允许左右约去非零元）",
+                  "formula": "$$\\text{左消去：}a\\ne\\theta,\\ a*x=a*y\\implies x=y;\\qquad \\text{右消去：}a\\ne\\theta,\\ x*a=y*a\\implies x=y$$",
+                  "result_type": "ok",
+                  "result": "运算表判消去律：除零元所在行/列外，每一行无重复元素 $\\iff$ 左消去律；每一列无重复元素 $\\iff$ 右消去律。"
+                }
+              ],
+              "hooks": [
+                {
+                  "q": "自然数集 $\\mathbb{N}$ 上运算 $x*y=|x-y|$ 与 $x*y=x+y+xy$ 哪个满足结合律？",
+                  "a": "后者满足，前者不满足！验证：$(x*y)*z=(x+y+xy)+z+(x+y+xy)z=x+y+z+xy+yz+zx+xyz$（关于 $x,y,z$ 对称故结合）；而 $|(|1-2|-3)|=2\\ne |1-|2-3||=0$，不结合。"
+                }
+              ],
+              "book_guide": {
+                "section": "第14章 §14.1",
+                "page": 205,
+                "pdf_page": 205,
+                "printed_page": 307,
+                "tip": "精读 P.307–311 二元运算封闭性、算律与运算表判定",
+                "label": "屈婉玲 P.307 · §14.1 二元运算及其性质"
+              }
+            },
+            {
+              "short_title": "单位元、零元与逆元",
+              "title": "左右特异元的唯一性定理与逆元存在唯一条件",
+              "intro": "求特异元（单位元 $e$、零元 $\\theta$、逆元 $x^{-1}$）是计算证明题的必考基本功。记住「有左有右必唯一相等」与「零元无逆元（$|S|\\ge 2$）」两条铁律。",
+              "steps": [
+                {
+                  "title": "单位元、零元与逆元的定义及唯一性定理",
+                  "text": "设 $*$ 是 $S$ 上二元运算：若 $\\forall x\\in S,\\ e_l*x=x$ 称左单位元（右类推）；若 $\\forall x\\in S,\\ \\theta_l*x=\\theta_l$ 称左零元（右类推）。",
+                  "table": {
+                    "headers": [
+                      "特异元",
+                      "唯一性定理",
+                      "运算表特征"
+                    ],
+                    "rows": [
+                      [
+                        "单位元 $e$",
+                        "若同时存在左单位元 $e_l$ 与右单位元 $e_r$，则必有 $e_l=e_r=e$ 且唯一",
+                        "$e$ 所在行与列标题相同，$e$ 所在列与行标题相同"
+                      ],
+                      [
+                        "零元 $\theta$",
+                        "若同时存在左零元 $\\theta_l$ 与右零元 $\\theta_r$，则必有 $\\theta_l=\\theta_r=\\theta$ 且唯一",
+                        "$\\theta$ 所在行与所在列的元素全为 $\\theta$"
+                      ],
+                      [
+                        "逆元 $x^{-1}$",
+                        "若 $*$ **可结合**且有单位元 $e$，则若 $x$ 同时有左逆 $y_l$ 和右逆 $y_r$，必有 $y_l=y_r$ 且逆元唯一",
+                        "$x$ 所在行与列中恰好出现 $e$ 的对称位置"
+                      ]
+                    ]
+                  },
+                  "result_type": "ok",
+                  "result": "常见经典特异元：在 $\\langle P(S),\\cap\\rangle$ 中，单位元为 $S$，零元为 $\\varnothing$，仅 $S$ 有逆元（自身）；在 $\\langle P(S),\\cup\\rangle$ 中，单位元为 $\\varnothing$，零元为 $S$；在 $\\langle P(S),\\oplus\\rangle$ 中，单位元为 $\\varnothing$，无零元，每个元素的逆元是其自身！"
+                }
+              ],
+              "hooks": [
+                {
+                  "q": "在实数集 $\\mathbb{R}$ 上定义 $a*b=a|b|$，为什么存在多个右单位元却不存在单位元？",
+                  "a": "令 $a*e_r=a|e_r|=a$ 对所有 $a\\in\\mathbb{R}$ 成立，得 $|e_r|=1\\implies e_r=1$ 或 $-1$（两个右单位元！）。由唯一性定理的逆否命题，只要存在 $\\ge 2$ 个右单位元，就一定不存在左单位元（从而无单位元）。"
+                }
+              ],
+              "book_guide": {
+                "section": "第14章 §14.1",
+                "page": 208,
+                "pdf_page": 208,
+                "printed_page": 310,
+                "tip": "精读 P.310–311 定理 14.1–14.3（特异元唯一性证明）",
+                "label": "屈婉玲 P.310 · 特异元及其唯一性"
+              }
+            }
+          ],
+          "worked_example": {
+            "title": "高频母题：自定义二元运算 $x\\circ y=x+y-2xy$ 的全套性质检验",
+            "source_ref": {
+              "kind": "textbook",
+              "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+              "page": 209,
+              "printed_page": 311,
+              "label": "屈婉玲 P.311 · §14.1 运算性质综合题"
+            },
+            "problem_html": "<p>在整数集 $\\mathbb{Z}$ 上定义二元运算 $x\\circ y=x+y-2xy$。(1) 判断 $\\circ$ 是否满足交换律与结合律；(2) 求该运算的单位元 $e$ 与零元 $\\theta$（若存在）；(3) 指出 $\\mathbb{Z}$ 中哪些元素存在逆元。</p>",
+            "solution_formula": "$$\\text{可交换、可结合};\\quad e=0,\\ \\theta\\text{ 不存在（}\\frac{1}{2}\\notin\\mathbb{Z}\\text{）};\\quad \\text{可逆元仅有 }0\\ (0^{-1}=0)\\text{ 与 }1\\ (1^{-1}=1)$$ ",
+            "walkthrough_steps": [
+              "Step 1：交换律：$x\\circ y=x+y-2xy=y+x-2yx=y\\circ x$，成立。结合律：$(x\\circ y)\\circ z=(x+y-2xy)+z-2(x+y-2xy)z=x+y+z-2(xy+yz+zx)+4xyz$，关于 $x,y,z$ 完全对称，故 $x\\circ(y\\circ z)$ 结果相同，满足结合律。",
+              "Step 2：求单位元：令 $x\\circ e=x+e-2xe=x\\implies e(1-2x)=0$ 对任意 $x\\in\\mathbb{Z}$ 成立，故 $e=0\\in\\mathbb{Z}$。",
+              "Step 3：求零元：令 $x\\circ \\theta=x+\\theta-2x\\theta=\\theta\\implies x(1-2\\theta)=0$ 对任意 $x\\in\\mathbb{Z}$ 成立，需 $\\theta=1/2\\notin\\mathbb{Z}$，故在 $\\mathbb{Z}$ 中**不存在零元**！（若换在 $\\mathbb{Q}$ 或 $\\mathbb{R}$ 上则零元为 $1/2$！）",
+              "Step 4：求逆元：令 $x\\circ y=x+y-2xy=0\\implies y=\\frac{-x}{1-2x}=\\frac{x}{2x-1}\\in\\mathbb{Z}$。因 $2x-1$ 须整除 $x$ 且 $\\gcd(x,2x-1)=1$，故 $2x-1=\\pm 1\\implies x=0$ 或 $x=1$，逆元分别为 $0^{-1}=0,\\ 1^{-1}=1$。"
+            ]
+          },
+          "pitfalls": [
+            "求特异元和逆元时忘记检查**是否属于给定载体集 $S$**！例如上题零元 $\\theta=1/2$ 在 $\\mathbb{Q}$ 中存在，但在 $\\mathbb{Z}$ 中不存在！",
+            "非交换运算下求特异元，必须分别检验左、右两侧（如 $a*b=a|b|$ 有右单位元 $\\pm 1$、无左单位元；有左零元 $0$、右零元 $0$ 故零元为 $0$）。",
+            "逆元唯一性定理的前提是运算满足**结合律**；不满足结合律的运算，同一元素可能同时有多个不同的左/右逆元。"
+          ],
+          "checks": [
+            {
+              "q": "在非空集合 $S=\\{a,b\\}$ 的幂集代数系统 $\\langle P(S),\\cap\\rangle$ 中，单位元与零元分别是：",
+              "choices": [
+                "单位元 $\\varnothing$，零元 $S$",
+                "单位元 $S$，零元 $\\varnothing$",
+                "单位元 $S$，无零元",
+                "无单位元，零元 $\\varnothing$"
+              ],
+              "correct": 1,
+              "explain": "对任意 $X\\subseteq S$，恒有 $X\\cap S=S\\cap X=X$（故 $S$ 是单位元）且 $X\\cap\\varnothing=\\varnothing\\cap X=\\varnothing$（故 $\\varnothing$ 是零元）。"
+            },
+            {
+              "q": "设 $|S|=3$，则在集合 $S$ 上可以定义的可交换二元运算共有多少个？",
+              "choices": [
+                "$3^9$",
+                "$3^6$",
+                "$3^3$",
+                "$6^3$"
+              ],
+              "correct": 1,
+              "explain": "$3\\times 3$ 运算表关于主对角线对称，独立格子数为 $\\frac{3(3+1)}{2}=6$ 个，每格有 $3$ 种填法，故共有 $3^6=729$ 个可交换二元运算。"
+            }
+          ],
+          "linked_question_ids": [
+            "EXAM-2013-2014-DM2-A-Q05",
+            "HW-CH14-EX1",
+            "HW-CH14-EX3_1",
+            "HW-CH14-EX4_2",
+            "EXTRA-W14-14.1-Q01",
+            "EXTRA-W14-14.1-Q02",
+            "EXTRA-W14-14.1-Q03",
+            "OBJ-S07-Q01",
+            "OBJ-S07-Q02"
+          ]
+        },
+        {
+          "id": "L07_02",
+          "title": "07.2 代数系统分类、子代数/积代数与同态同构保性质",
+          "textbook_sections": [
+            {
+              "section": "14.2",
+              "title": "代数系统",
+              "page": 210,
+              "pdf_page": 210,
+              "printed_page": 312
+            }
+          ],
+          "topics": [
+            {
+              "short_title": "子代数与积代数",
+              "title": "代数系统同类型、子代数判定与积代数保性质",
+              "intro": "把非空集合 $S$、运算 $f_1,\\dots,f_k$ 与可选代数常数（如单位元 $e$、零元 $\\theta$）打包写成 $V=\\langle S,f_1,\\dots,f_k\\rangle$，就得到代数系统。子代数与积代数是构造新代数系统的两大基础工具。",
+              "steps": [
+                {
+                  "title": "子代数判定三要素与交并性质",
+                  "text": "设 $V=\\langle S,f_1,\\dots,f_k\\rangle$ 是代数系统，$B\\subseteq S$ 构成 $V$ 的子代数，当且仅当满足三条：① **$B\\ne\\varnothing$（非空）**；② **$B$ 对 $V$ 中所有运算封闭**；③ **$B$ 包含 $V$ 中声明的全部代数常数**！",
+                  "formula_title": "子代数的交与并（期末判断/证明常考）",
+                  "formula": "$$V_1,V_2\\text{ 是 }V\\text{ 的子代数}\\implies V_1\\cap V_2\\text{（若非空）必为子代数};\\quad V_1\\cup V_2\\text{ 一般不是子代数！}$$",
+                  "result_type": "ok",
+                  "result": "反例速记：在 $\\langle\\mathbb{Z},+\\rangle$ 中，$2\\mathbb{Z}$ 与 $3\\mathbb{Z}$ 都是子代数，但 $2\\mathbb{Z}\\cup 3\\mathbb{Z}$ 中 $2+3=5\\notin 2\\mathbb{Z}\\cup 3\\mathbb{Z}$，不封闭！$V_1\\cup V_2$ 是子代数 $\\iff V_1\\subseteq V_2$ 或 $V_2\\subseteq V_1$。"
+                },
+                {
+                  "title": "积代数（直积）的逐分量运算与保性质",
+                  "text": "两个同类型代数系统 $V_1=\\langle S_1,\\circ\\rangle$ 与 $V_2=\\langle S_2,*\\rangle$ 的积代数 $V_1\\times V_2=\\langle S_1\\times S_2,\\bullet\\rangle$ 定义为 $\\langle x_1,y_1\\rangle\\bullet\\langle x_2,y_2\\rangle=\\langle x_1\\circ x_2,\\ y_1*y_2\\rangle$。",
+                  "formula_title": "积代数保持全部核心性质",
+                  "formula": "$$\\text{若 }V_1,V_2\\text{ 均满足交换/结合/幂等/含单位元 }e_1,e_2\\implies V_1\\times V_2\\text{ 亦满足，且单位元为 }\\langle e_1,e_2\\rangle$$",
+                  "result_type": "ok",
+                  "result": "逆元同理：$\\langle x_1,y_1\\rangle^{-1}=\\langle x_1^{-1},y_1^{-1}\\rangle$（当且仅当两分量各自可逆）。"
+                }
+              ],
+              "hooks": [
+                {
+                  "q": "若 $V=\\langle \\mathbb{Z},+,0\\rangle$ 显式把常数 $0$ 放进代数系统定义中，正整数集 $\\mathbb{Z}_+$ 还是它的子代数吗？",
+                  "a": "不是！虽然 $\\mathbb{Z}_+$ 对加法封闭，但它不含代数常数 $0$。若不列代数常数，仅写 $\\langle \\mathbb{Z},+\\rangle$，则 $\\langle \\mathbb{Z}_+,+\\rangle$ 才是子代数。"
+                }
+              ],
+              "book_guide": {
+                "section": "第14章 §14.2",
+                "page": 210,
+                "pdf_page": 210,
+                "printed_page": 312,
+                "tip": "精读 P.312–313 代数系统定义、子代数判定与积代数性质",
+                "label": "屈婉玲 P.312 · §14.2 代数系统"
+              }
+            },
+            {
+              "short_title": "同态与同构保性质",
+              "title": "同态映射定义、分类（单/满/同构/自同态）与同态像保性质",
+              "intro": "同态是「先运算再映射 = 先映射再运算」的保结构映射。判断同态像能保持哪些性质，以及证明两个代数系统同构，是代数系统大题的核心得分点。",
+              "steps": [
+                {
+                  "title": "同态映射定义与四类特殊同态",
+                  "text": "设同类型代数系统 $V_1=\\langle S_1,\\circ\\rangle$ 与 $V_2=\\langle S_2,*\\rangle$，映射 $f:S_1\\to S_2$ 满足 $\\forall x,y\\in S_1,\\ f(x\\circ y)=f(x)*f(y)$ 称同态映射。按映射性质细分：单同态（单射）、满同态（满射）、**同构**（双射，记 $V_1\\cong V_2$）、自同态/自同构（$V_1=V_2$）。",
+                  "formula_title": "同态方程与同态像 $f(V_1)$ 保性质铁律",
+                  "formula": "$$f(x\\circ y)=f(x)*f(y);\\qquad f(V_1)=\\langle f(S_1),*\\rangle\\text{ 必为 }V_2\\text{ 的子代数}$$",
+                  "table": {
+                    "headers": [
+                      "原系统 $V_1$ 的性质",
+                      "同态像 $f(V_1)$（满同态时即 $V_2$）是否必保持？",
+                      "关键前提说明"
+                    ],
+                    "rows": [
+                      [
+                        "交换律 / 结合律 / 幂等律 / 分配律 / 吸收律",
+                        "✅ **全部保持**",
+                        "对 $f(S_1)$ 恒成立；对整个 $V_2$ 需 $f$ 为**满同态**"
+                      ],
+                      [
+                        "单位元 $e_1$ / 零元 $\theta_1$ / 逆元 $x^{-1}$",
+                        "✅ **保持为 $f(e_1), f(\theta_1), f(x)^{-1}$**",
+                        "仅在 $f(S_1)$ 内保证；若非满射，$f(e_1)$ 未必是 $V_2$ 的单位元！"
+                      ],
+                      [
+                        "消去律",
+                        "⚠️ **一般同态不保证！需单同态/同构**",
+                        "非单射可能把不同元映到同一点，破坏消去律"
+                      ]
+                    ]
+                  },
+                  "result_type": "ok",
+                  "result": "必防考题陷阱：若 $f:V_1\\to V_2$ 只是普通同态（**未说满射**），不能断言「$V_2$ 可交换」或「$f(e_1)$ 是 $V_2$ 的单位元」，只能断言「$f(V_1)$ 可交换」和「$f(e_1)$ 是 $f(V_1)$ 的单位元」！"
+                }
+              ],
+              "hooks": [
+                {
+                  "q": "证明 $f:\\langle S_1,\\circ\\rangle\\to\\langle S_2,*\\rangle$ 是**同构**的标准 4 步是什么？",
+                  "a": "① 证 $f$ 是良定义的映射；② 证单射（$f(x)=f(y)\\implies x=y$）；③ 证满射（$\\forall y\\in S_2,\\ \\exists x\\in S_1$ 使 $f(x)=y$）；④ 证保运算（$\\forall x,y\\in S_1,\\ f(x\\circ y)=f(x)*f(y)$）。缺一不可！"
+                }
+              ],
+              "book_guide": {
+                "section": "第14章 §14.2",
+                "page": 212,
+                "pdf_page": 212,
+                "printed_page": 314,
+                "tip": "精读 P.314–315 同态、同构定义及同态像保性质定理",
+                "label": "屈婉玲 P.314 · 代数系统的同态与同构"
+              }
+            }
+          ],
+          "worked_example": {
+            "title": "高频母题：证明指数映射是同构与满同态保单位元",
+            "source_ref": {
+              "kind": "textbook",
+              "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+              "page": 213,
+              "printed_page": 315,
+              "label": "屈婉玲 P.315 · §14.2 同态与同构例题"
+            },
+            "problem_html": "<p>(1) 设 $A=\\{2^k\\mid k\\in\\mathbb{Z}_+\\}$，定义映射 $f:\\mathbb{Z}_+\\to A,\\ f(k)=2^k$，证明 $f$ 是代数系统 $\\langle\\mathbb{Z}_+,+\\rangle$ 到 $\\langle A,\\times\\rangle$ 的同构映射；(2) 设 $g:V_1=\\langle S_1,\\circ\\rangle\\to V_2=\\langle S_2,*\\rangle$ 是满同态，证明若 $e_1$ 是 $V_1$ 的单位元，则 $g(e_1)$ 是 $V_2$ 的单位元。</p>",
+            "solution_formula": "$$f(k_1+k_2)=2^{k_1+k_2}=2^{k_1}\\times 2^{k_2}=f(k_1)\\times f(k_2);\\qquad \\forall y=g(x),\\ y*g(e_1)=g(x\\circ e_1)=y$$",
+            "walkthrough_steps": [
+              "Step 1（证单射）：若 $f(k_1)=f(k_2)$，则 $2^{k_1}=2^{k_2}$，两边取对数得 $k_1=k_2$，故 $f$ 是单射。",
+              "Step 2（证满射）：对任意 $a\\in A$，由 $A$ 的定义存在 $k\\in\\mathbb{Z}_+$ 使 $a=2^k=f(k)$，故 $f$ 是满射。",
+              "Step 3（证同态）：对任意 $k_1,k_2\\in\\mathbb{Z}_+$，$f(k_1+k_2)=2^{k_1+k_2}=2^{k_1}\\times 2^{k_2}=f(k_1)\\times f(k_2)$。综上 $f$ 为双射同态即同构。",
+              "Step 4（满同态保单位元）：任取 $y\\in S_2$，因 $g$ 是满射，存在 $x\\in S_1$ 使 $y=g(x)$。于是 $y*g(e_1)=g(x)*g(e_1)=g(x\\circ e_1)=g(x)=y$，同理 $g(e_1)*y=y$，故 $g(e_1)$ 是 $V_2$ 的单位元。"
+            ]
+          },
+          "pitfalls": [
+            "同态保性质漏看「满同态」前提：非满同态只能保同态像 $f(V_1)$ 的性质，不能直接推到整个陪域 $V_2$！",
+            "忘记两个子代数的交集可能为**空集**（在不指定代数常数的情况下）：只有 $V_1\\cap V_2$ 载体非空时才是子代数；若含共同代数常数（如群的单位元 $e$），则交集必非空。",
+            "证同构时漏写单射或满射验证，只验证了 $f(x\\circ y)=f(x)*f(y)$，只能拿到一半踩分点！"
+          ],
+          "checks": [
+            {
+              "q": "设 $f$ 是代数系统 $V_1=\\langle S_1,\\circ\\rangle$ 到 $V_2=\\langle S_2,*\\rangle$ 的同态映射（未必满射），下列结论一定正确的是：",
+              "choices": [
+                "若 $\\circ$ 满足交换律，则 $*$ 在整个 $S_2$ 上也满足交换律",
+                "若 $e_1$ 是 $V_1$ 的单位元，则 $f(e_1)$ 必是 $V_2$ 的单位元",
+                "同态像 $\\langle f(S_1),*\\rangle$ 必是 $V_2$ 的子代数，且若 $\\circ$ 可结合则 $*$ 在 $f(S_1)$ 上也可结合",
+                "若 $\\circ$ 满足消去律，则 $*$ 在 $f(S_1)$ 上必满足消去律"
+              ],
+              "correct": 2,
+              "explain": "非满同态仅保证性质传递给同态像 $\\langle f(S_1),*\\rangle$（它是 $V_2$ 的子代数），不能传递给 $S_2\\setminus f(S_1)$；且一般同态不保证消去律。"
+            },
+            {
+              "q": "设 $V_1,V_2$ 是代数系统 $V$ 的两个子代数，关于 $V_1\\cap V_2$ 与 $V_1\\cup V_2$，下列说法正确的是：",
+              "choices": [
+                "$V_1\\cap V_2$（只要载体非空）必为子代数，$V_1\\cup V_2$ 不一定是子代数",
+                "$V_1\\cup V_2$ 必为子代数，$V_1\\cap V_2$ 不一定是子代数",
+                "二者一定都是子代数",
+                "二者一定都不是子代数"
+              ],
+              "correct": 0,
+              "explain": "封闭性对交集保持（非空交集对运算仍封闭），但对并集一般不保持（除非 $V_1\\subseteq V_2$ 或 $V_2\\subseteq V_1$）。"
+            }
+          ],
+          "linked_question_ids": [
+            "EXAM-2006-2007-DM2-A-Q08",
+            "HW-CH14-EX8",
+            "HW-CH14-EX10",
+            "EXTRA-W14-14.2-Q01",
+            "EXTRA-W14-14.2-Q02",
+            "EXTRA-W14-14.2-Q03",
+            "OBJ-S07-Q03",
+            "OBJ-S07-Q04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stage_08",
+      "code": "08",
+      "title": "半群、独异点与群论核心",
+      "exam_weight": "极高（代数系统 2/2 · 占全卷约 15%，必考子群/陪集证明 + 循环群子群格 + S_n 计算）",
+      "goal": "打通半群→独异点→群→循环群/置换群知识链，稳拿子群中心/陪集证明、Z_n 子群格与左到右置换计算满分。",
+      "chapter_short": "Ch14(2)",
+      "chapter_range": "屈婉玲四版 §14.3.1–§14.3.2 (P.316–331)",
+      "chapter_scope_note": "仅考 14.3.1–14.3.2（含循环群子群格与 S_n）；明确排除 14.3.3 环域、14.3.4 格与布尔代数、14.4 皮亚诺系统",
+      "textbook_refs": [
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 214,
+          "printed_page": 316,
+          "label": "屈婉玲 P.316 · §14.3.1 半群与独异点"
+        },
+        {
+          "kind": "textbook",
+          "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+          "page": 216,
+          "printed_page": 318,
+          "label": "屈婉玲 P.318 · §14.3.2 群、子群、陪集、循环群与置换群"
+        }
+      ],
+      "slide_refs": [
+        {
+          "kind": "slides",
+          "file": "pdfs/slides/Ch14-3 代数系统---几个典型的代数系统--半群与独异点 群的定义.pdf",
+          "page": 1,
+          "label": "课件 Ch14-3 · 半群、独异点与群定义 (47P)"
+        },
+        {
+          "kind": "slides",
+          "file": "pdfs/slides/Ch14-4 代数系统---几个典型的代数系统--群.pdf",
+          "page": 1,
+          "label": "课件 Ch14-4 · 子群、陪集、循环群与置换群 (74P)"
+        },
+        {
+          "kind": "slides",
+          "file": "pdfs/slides/离散数学 总复习.pdf",
+          "page": 34,
+          "label": "总复习 P.34–36 · §14.3 群论考纲"
+        }
+      ],
+      "visualizer_ids": [
+        "v_algebra_group"
+      ],
+      "linked_question_ids": [
+        "EXAM-2013-2014-DM2-A-Q10",
+        "EXAM-2013-2014-DM2-A-Q15",
+        "EXAM-2007-2008-DM2-A-Q01",
+        "EXAM-2007-2008-DM2-A-Q03",
+        "EXAM-2007-2008-DM2-A-Q05",
+        "EXAM-2006-2007-DM2-A-Q10",
+        "EXAM-2006-2007-DM2-B-Q08",
+        "EXAM-2006-2007-DM2-B-Q10",
+        "HW-CH14-EX5",
+        "HW-CH14-EX6",
+        "HW-CH14-EX12",
+        "HW-CH14-EX16",
+        "HW-CH14-EX18",
+        "EXTRA-W15-Q01",
+        "EXTRA-W15-Q02",
+        "EXTRA-W15-Q03",
+        "OBJ-S08-Q01",
+        "EXAM-2013-2014-DM2-A-Q09",
+        "EXAM-2013-2014-DM2-A-Q18",
+        "EXAM-2007-2008-DM2-A-Q06",
+        "EXAM-2006-2007-DM2-A-Q02",
+        "EXAM-2006-2007-DM2-A-Q06",
+        "EXAM-2006-2007-DM2-B-Q02",
+        "EXAM-2006-2007-DM2-B-Q06",
+        "HW-CH14-EX17",
+        "HW-CH14-EX20",
+        "EXTRA-W16-Q01",
+        "EXTRA-W16-Q02",
+        "EXTRA-REV-Q02",
+        "OBJ-S08-Q03",
+        "EXAM-2013-2014-DM2-A-Q04",
+        "EXAM-2013-2014-DM2-A-Q14",
+        "EXAM-2013-2014-DM2-A-Q17",
+        "EXAM-2007-2008-DM2-A-Q09",
+        "EXAM-2006-2007-DM2-A-Q04",
+        "EXAM-2006-2007-DM2-B-Q04",
+        "HW-CH14-EX22",
+        "EXTRA-W16-Q03",
+        "EXTRA-REV-Q03",
+        "OBJ-S08-Q02",
+        "OBJ-S08-Q04",
+        "OBJ-S08-Q05"
+      ],
+      "lessons": [
+        {
+          "id": "L08_01",
+          "title": "08.1 半群、独异点、群的定义、基本性质与元素的阶",
+          "textbook_sections": [
+            {
+              "section": "14.3.1",
+              "title": "半群与独异点",
+              "page": 214,
+              "pdf_page": 214,
+              "printed_page": 316
+            },
+            {
+              "section": "14.3.2",
+              "title": "群（定义、性质与元素的阶）",
+              "page": 216,
+              "pdf_page": 216,
+              "printed_page": 318
+            }
+          ],
+          "topics": [
+            {
+              "short_title": "半群、独异点与群",
+              "title": "代数结构层级阶梯：广群 → 半群 → 独异点 → 群 → 阿贝尔群",
+              "intro": "群论是第 14 章最核心的压轴板块（占全卷 15%+）。每向上跨一层，只增加一条公理；做证明题时，严格按公理逐条验算即可稳拿满分。",
+              "steps": [
+                {
+                  "title": "四级代数结构定义与典型实例",
+                  "text": "从最基础的封闭二元运算出发，依次叠加上「结合律」「单位元」「每个元素都有逆元」「交换律」，构成清晰的层级链。",
+                  "table": {
+                    "headers": [
+                      "代数系统",
+                      "公理要求（在封闭之上）",
+                      "经典正例 / 边界反例"
+                    ],
+                    "rows": [
+                      [
+                        "半群 $\\langle S,*\\rangle$",
+                        "满足**结合律**",
+                        "$\\langle\\mathbb{Z}_+,+\\rangle$，$\\langle\\{1,\\dots,10\\},\\min\\rangle$"
+                      ],
+                      [
+                        "独异点（含幺半群）",
+                        "半群 + **存在单位元 $e$**",
+                        "$\\langle\\mathbb{N},+\\rangle$，$\\langle P(S),\\cup\\rangle$（单位元 $\\varnothing$），$\\langle\\{1,\\dots,10\\},\\min\\rangle$（单位元 $10$！）"
+                      ],
+                      [
+                        "群 $\\langle G,*\\rangle$",
+                        "独异点 + **每个元素都存在逆元**",
+                        "$\\langle\\mathbb{Z},+\\rangle$，$\\langle Z_n,\\oplus_n\\rangle$，对称群 $S_n$，四元数群 $Q_8$"
+                      ],
+                      [
+                        "阿贝尔群（交换群）",
+                        "群 + **满足交换律**",
+                        "$\\langle\\mathbb{Z},+\\rangle$，$\\langle Z_n,\\oplus_n\\rangle$，克莱因四元群 $V_4$（$S_3$ 非交换！）"
+                      ]
+                    ]
+                  },
+                  "result_type": "ok",
+                  "result": "满同态保层级：若 $f$ 是 $V_1\\to V_2$ 的满同态，则 $V_1$ 是半群 / 独异点 / 群 / 阿贝尔群 $\\implies V_2$ 也是对应的半群 / 独异点 / 群 / 阿贝尔群！"
+                },
+                {
+                  "title": "群的四大基本性质与阿贝尔群充要刻画",
+                  "text": "在群 $\\langle G,*\\rangle$ 中：① **无零元**（当 $|G|\\ge 2$）；② 满足左右**消去律**；③ 方程 $a*x=b$ 与 $y*a=b$ 有**唯一解**（运算表每行每列都是 $G$ 的一个置换！）；④ 穿脱鞋定理 $(ab)^{-1}=b^{-1}a^{-1}$。",
+                  "formula_title": "阿贝尔群三大高频等价证题桥梁",
+                  "formula": "$$G\\text{ 为阿贝尔群}\\iff \\forall a,b\\in G,\\ (ab)^{-1}=a^{-1}b^{-1}\\iff \\forall a,b\\in G,\\ (ab)^2=a^2b^2$$",
+                  "result_type": "ok",
+                  "result": "极简群特例：若群 $G$ 中每个元素都满足 $a^2=e$（即 $a=a^{-1}$），则 $G$ 必为阿贝尔群！证：$ab=(ab)^{-1}=b^{-1}a^{-1}=ba$。"
+                }
+              ],
+              "hooks": [
+                {
+                  "q": "在 $A=\\{1,2,\\dots,10\\}$ 上定义 $x*y=\\min(x,y)$，它是半群、独异点还是群？",
+                  "a": "它是**可交换独异点**（但不是群）！因为 $\\min$ 封闭、可结合、可交换，且最大元素 $10$ 满足 $\\min(x,10)=x$ 是单位元；但只有 $10$ 有逆元（其余元素无法通过取 $\\min$ 得到 $10$），故不是群。"
+                }
+              ],
+              "book_guide": {
+                "section": "第14章 §14.3.1–14.3.2",
+                "page": 214,
+                "pdf_page": 214,
+                "printed_page": 316,
+                "tip": "精读 P.316–321 半群/独异点/群定义及基本性质定理",
+                "label": "屈婉玲 P.316 · §14.3 半群、独异点与群"
+              }
+            },
+            {
+              "short_title": "元素的阶与共轭性质",
+              "title": "群中元素的阶 $|a|$ 的核心公式与经典证明",
+              "intro": "元素 $a\\in G$ 的阶 $|a|$（也记作 $o(a)$）是满足 $a^k=e$ 的最小正整数 $k$（若不存在则称无限阶）。证明 $|a|=|a^{-1}|$ 与 $|ab|=|ba|$ 是上海大学历年真题的超高频证明大题！",
+              "steps": [
+                {
+                  "title": "元素阶的四大必背性质",
+                  "text": "设 $G$ 是群，$a\\in G$ 且 $|a|=r$（有限阶）：",
+                  "formula_title": "元素的阶核心定理（期末证明直接套用）",
+                  "formula": "$$a^k=e\\iff r\\mid k;\\qquad |a^{-1}|=|a|;\\qquad |xax^{-1}|=|a|;\\qquad |a^k|=\\frac{r}{\\gcd(r,k)}$$",
+                  "result_type": "ok",
+                  "result": "秒证 $|ab|=|ba|$：注意到 $ba = a^{-1}(ab)a$，即 $ba$ 与 $ab$ 共轭！由 $(xax^{-1})^k=xa^kx^{-1}$ 知共轭元阶相等，故 $|ba|=|a^{-1}(ab)a|=|ab|$！"
+                }
+              ],
+              "hooks": [
+                {
+                  "q": "若群 $G$ 中 $x\\ne e$，$|y|=2$ 且 $yxy^{-1}=x^2$，怎么瞬间算出 $|x|$？",
+                  "a": "两边再用 $y(\\cdot)y^{-1}$ 共轭一次：$x=y^2xy^{-2}=y(yxy^{-1})y^{-1}=yx^2y^{-1}=(yxy^{-1})^2=(x^2)^2=x^4$，消去 $x$ 得 $x^3=e$。因 $x\\ne e$ 且 $3$ 是素数，必有 $|x|=3$！"
+                }
+              ],
+              "book_guide": {
+                "section": "第14章 §14.3.2",
+                "page": 219,
+                "pdf_page": 219,
+                "printed_page": 321,
+                "tip": "精读 P.321–323 元素的阶、定理 14.7 及共轭元阶相等证明",
+                "label": "屈婉玲 P.321 · 群中元素的阶"
+              }
+            }
+          ],
+          "worked_example": {
+            "title": "高频母题：证明 $|a|=|a^{-1}|$ 与「$(ab)^2=a^2b^2 \\iff$ 阿贝尔群」",
+            "source_ref": {
+              "kind": "textbook",
+              "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+              "page": 219,
+              "printed_page": 321,
+              "label": "屈婉玲 P.321 · §14.3.2 群性质与元素阶证明"
+            },
+            "problem_html": "<p>设 $\\langle G,*\\rangle$ 是群，证明：(1) 对任意 $a\\in G$，$|a|=|a^{-1}|$（须同时考虑有限阶与无限阶情形！）；(2) $G$ 是阿贝尔群当且仅当对任意 $a,b\\in G$ 有 $(ab)^2=a^2b^2$。</p>",
+            "solution_formula": "$$(a^{-1})^k=(a^k)^{-1}=e\\iff a^k=e;\\qquad abab=aabb\\xRightarrow{\\text{左消 }a\\text{、右消 }b} ba=ab$$",
+            "walkthrough_steps": [
+              "Step 1（情况一：$|a|=r$ 为有限正整数）：一方面 $(a^{-1})^r=(a^r)^{-1}=e^{-1}=e$，故 $|a^{-1}|$ 有限且 $|a^{-1}|\\mid r$，即 $|a^{-1}|\\le r$；另一方面，设 $|a^{-1}|=s$，则 $(a^s)^{-1}=(a^{-1})^s=e\\implies a^s=e\\implies r\\mid s$，即 $r\\le s$。故 $|a^{-1}|=r=|a|$。",
+              "Step 2（情况二：$|a|=\\infty$）：反证，若 $|a^{-1}|=s$ 有限，则由上步同法得 $a^s=((a^{-1})^s)^{-1}=e$，与 $|a|=\\infty$ 矛盾！故 $|a^{-1}|=\\infty=|a|$。",
+              "Step 3（证必要性）：若 $G$ 可交换，则 $(ab)^2=abab=a(ba)b=a(ab)b=a^2b^2$。",
+              "Step 4（证充分性）：若 $\\forall a,b\\in G,\\ (ab)^2=a^2b^2$，展开得 $abab=aabb$。左乘 $a^{-1}$（左消去 $a$）得 $bab=abb$，再右乘 $b^{-1}$（右消去 $b$）得 $ba=ab$，故 $G$ 为阿贝尔群。"
+            ]
+          },
+          "pitfalls": [
+            "证明 $|a|=|a^{-1}|$ 或 $|ab|=|ba|$ 时，**千万别漏掉「无限阶」情形**！只证有限阶会被扣 2–3 分。",
+            "群中穿脱鞋公式是 $(ab)^{-1}=b^{-1}a^{-1}$（逆序反转！），只有在阿贝尔群中才等于 $a^{-1}b^{-1}$。",
+            "看到 $a^k=e$ 不能直接写成 $|a|=k$，只能推出 $|a|\\mid k$（$|a|$ 是最小的正整数指数）！"
+          ],
+          "checks": [
+            {
+              "q": "在群 $\\langle G,*\\rangle$ 中，若元素 $a$ 的阶为 $|a|=12$，则元素 $a^8$ 的阶 $|a^8|$ 等于：",
+              "choices": [
+                "$2$",
+                "$3$",
+                "$4$",
+                "$6$"
+              ],
+              "correct": 1,
+              "explain": "由公式 $|a^k|=\\frac{|a|}{\\gcd(|a|,k)}$ 得 $|a^8|=\\frac{12}{\\gcd(12,8)}=\\frac{12}{4}=3$。"
+            },
+            {
+              "q": "设集合 $A=\\{1,2,\\dots,10\\}$，运算 $x*y=\\min(x,y)$，则代数系统 $\\langle A,*\\rangle$ 是：",
+              "choices": [
+                "半群但不是独异点",
+                "独异点但不是群",
+                "阿贝尔群",
+                "不是半群"
+              ],
+              "correct": 1,
+              "explain": "$\\min$ 运算封闭、满足结合律，且 $10$ 是单位元（$\\min(x,10)=x$），故为独异点；但除 $10$ 外其余元素均无逆元，故不是群。"
+            }
+          ],
+          "linked_question_ids": [
+            "EXAM-2013-2014-DM2-A-Q10",
+            "EXAM-2013-2014-DM2-A-Q15",
+            "EXAM-2007-2008-DM2-A-Q01",
+            "EXAM-2007-2008-DM2-A-Q03",
+            "EXAM-2007-2008-DM2-A-Q05",
+            "EXAM-2006-2007-DM2-A-Q10",
+            "EXAM-2006-2007-DM2-B-Q08",
+            "EXAM-2006-2007-DM2-B-Q10",
+            "HW-CH14-EX5",
+            "HW-CH14-EX6",
+            "HW-CH14-EX12",
+            "HW-CH14-EX16",
+            "HW-CH14-EX18",
+            "EXTRA-W15-Q01",
+            "EXTRA-W15-Q02",
+            "EXTRA-W15-Q03",
+            "OBJ-S08-Q01"
+          ]
+        },
+        {
+          "id": "L08_02",
+          "title": "08.2 子群判定定理、群中心、陪集与拉格朗日定理推论",
+          "textbook_sections": [
+            {
+              "section": "14.3.2",
+              "title": "子群、陪集与拉格朗日定理",
+              "page": 220,
+              "pdf_page": 220,
+              "printed_page": 322
+            }
+          ],
+          "topics": [
+            {
+              "short_title": "子群三大判定与群中心",
+              "title": "子群判定定理（两步法 / 一步法 / 有限子集法）与群中心 $C(G)$",
+              "intro": "「证明某个子集 $H$ 是群 $G$ 的子群（特别是群中心 $C(G)$）」是上海大学离散二卷出现频率最高的 10 分证明题！牢记**非空** + **一步判定 $ab^{-1}\\in H$** 即可 5 行拿满分。",
+              "steps": [
+                {
+                  "title": "子群三大判定定理（任选最顺手的一条）",
+                  "text": "记 $H\\le G$ 表示 $H$ 是 $G$ 的子群。所有子群必共享 $G$ 的同一个单位元 $e$！任何判定前都**必须先证 $H\\ne\\varnothing$**（通常验证 $e\\in H$ 一举两得）。",
+                  "formula_title": "子群判定三大等价定理",
+                  "formula": "$$\\begin{aligned}\\text{两步法（通用）：}&\\ H\\ne\\varnothing,\\ \\forall a,b\\in H:\\ ab\\in H\\ \\land\\ a^{-1}\\in H \\\\ \\text{一步法（最简）：}&\\ H\\ne\\varnothing,\\ \\forall a,b\\in H:\\ ab^{-1}\\in H \\\\ \\text{有限法（仅限 }H\\text{ 有限）：}&\\ H\\ne\\varnothing,\\ \\forall a,b\\in H:\\ ab\\in H\\end{aligned}$$",
+                  "result_type": "ok",
+                  "result": "必背经典子群：① **群中心** $C(G)=\\{a\\in G\\mid \\forall x\\in G,\\ ax=xa\\}$；② **循环子群** $\\langle a\\rangle=\\{a^k\\mid k\\in\\mathbb{Z}\\}$；③ 同态像 $f(H)$ 与同态核 $\\ker f$；④ 任意族子群的交 $\\bigcap H_i$（并集 $H_1\\cup H_2$ 是子群 $\\iff H_1\\subseteq H_2$ 或 $H_2\\subseteq H_1$）。"
+                }
+              ],
+              "hooks": [
+                {
+                  "q": "若 $H$ 是无限子集（例如整数加法群 $\\langle\\mathbb{Z},+\\rangle$ 中的正整数集 $\\mathbb{Z}_+$），只验证「非空 + 运算封闭」能推出 $H$ 是子群吗？",
+                  "a": "绝对不能！$\\mathbb{Z}_+$ 非空且对加法封闭，但既不含单位元 $0$ 也不含负元（逆元），不是子群！「仅证非空 + 封闭」的第三判定定理**严格要求 $H$ 是有限非空子集**！"
+                }
+              ],
+              "book_guide": {
+                "section": "第14章 §14.3.2",
+                "page": 220,
+                "pdf_page": 220,
+                "printed_page": 322,
+                "tip": "精读 P.322–324 子群三大判定定理（定理 14.8–14.10）与群中心",
+                "label": "屈婉玲 P.322 · 子群判定定理与群中心"
+              }
+            },
+            {
+              "short_title": "陪集与拉格朗日定理",
+              "title": "左右陪集划分性质与拉格朗日定理四大必考推论",
+              "intro": "设 $H\\le G$，对 $a\\in G$ 定义左陪集 $aH=\\{ah\\mid h\\in H\\}$、右陪集 $Ha=\\{ha\\mid h\\in H\\}$。全部左陪集（或右陪集）构成 $G$ 的一个**等大划分**，由此直接推出有限群的基石——拉格朗日定理。",
+              "steps": [
+                {
+                  "title": "陪集的等价关系与三大高频命题",
+                  "text": "定义 $a\\equiv b\\pmod H\\iff a^{-1}b\\in H$（左陪集）或 $ab^{-1}\\in H$（右陪集），这是 $G$ 上的等价关系，等价类即陪集。",
+                  "formula_title": "陪集核心恒等式（期末证明常考）",
+                  "formula": "$$aH=H\\iff a\\in H;\\qquad aH=bH\\iff a^{-1}b\\in H;\\qquad |aH|=|H|$$",
+                  "result_type": "ok",
+                  "result": "防笔误警示：右陪集是 $Ha=H\\iff a\\in H$ 与 $Ha=Hb\\iff ab^{-1}\\in H$（注意左右顺序！且 $06\\text{–}07$ 秋 A 卷原答案曾把 $Ha=H$ 笔误写成 $H=Ha$ 的方向细节，证明时务必双向写清 $\\Rightarrow$ 与 $\\Leftarrow$）。"
+                },
+                {
+                  "title": "拉格朗日（Lagrange）定理及其推论",
+                  "text": "设 $G$ 是有限群，$H\\le G$，则 $H$ 的阶必整除 $G$ 的阶，商 $[G:H]=|G|/|H|$ 即 $H$ 在 $G$ 中的不同左（右）陪集个数（指数）。",
+                  "formula_title": "拉格朗日定理与推论",
+                  "formula": "$$|G|=[G:H]\\cdot |H|\\implies |H|\\mid |G|;\\qquad \\forall a\\in G,\\ |a|\\mid |G|,\\quad a^{|G|}=e$$",
+                  "result_type": "ok",
+                  "result": "黄金推论：若 $|G|=p$ 为**素数**，则 $G$ 只有两个平凡子群 $\\{e\\}$ 和 $G$，且 $G$ 必为**循环群**（任取非单位元 $a\\ne e$ 都是生成元）！⚠️ **重大陷阱**：拉格朗日定理的**逆命题不成立**（$|G|$ 的正因子 $d$ 未必对应存在 $d$ 阶子群，例如 $12$ 阶交错群 $A_4$ 没有 $6$ 阶子群；但对**循环群**逆命题成立！）。"
+                }
+              ],
+              "hooks": [
+                {
+                  "q": "若有限群 $G$ 的阶 $|G|=12$，能由拉格朗日定理断定 $G$ 一定有 $6$ 阶子群吗？",
+                  "a": "不能！拉格朗日定理只说「子群的阶必整除群的阶」，不保证对每个因子都存在对应阶数的子群（反例：交错群 $A_4$ 的阶为 $12$，但无 $6$ 阶子群）。只有当 $G$ 是**有限循环群**时，才对每个正因子 $d\\mid n$ 恰有唯一一个 $d$ 阶子群！"
+                }
+              ],
+              "book_guide": {
+                "section": "第14章 §14.3.2",
+                "page": 224,
+                "pdf_page": 224,
+                "printed_page": 326,
+                "tip": "精读 P.326–328 陪集定义、拉格朗日定理及素数阶群推论",
+                "label": "屈婉玲 P.326 · 陪集与拉格朗日定理"
+              }
+            }
+          ],
+          "worked_example": {
+            "title": "高频母题：证明群中心 $C(G)$ 是子群与右陪集 $Ha=H\\iff a\\in H$",
+            "source_ref": {
+              "kind": "textbook",
+              "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+              "page": 221,
+              "printed_page": 323,
+              "label": "屈婉玲 P.323 · §14.3.2 群中心与陪集证明"
+            },
+            "problem_html": "<p>设 $\\langle G,*\\rangle$ 是群，记 $C=\\{a\\in G\\mid \\forall x\\in G,\\ ax=xa\\}$。(1) 证明 $C$ 是 $G$ 的子群；(2) 设 $H\\le G$，$a\\in G$，证明：$Ha=H\\iff a\\in H$。</p>",
+            "solution_formula": "$$e\\in C;\\quad \\forall a,b\\in C:\\ (ab^{-1})x=x(ab^{-1})\\implies ab^{-1}\\in C;\\qquad Ha=H\\iff a\\in H$$",
+            "walkthrough_steps": [
+              "Step 1（证 $C\\ne\\varnothing$）：对任意 $x\\in G$，$ex=x=xe$，故 $e\\in C$，$C$ 非空。",
+              "Step 2（两步法证封闭与逆元）：任取 $a,b\\in C$，则对任意 $x\\in G$ 有 $ax=xa,\\ bx=xb$。由 $bx=xb$ 左右同乘 $b^{-1}$ 得 $xb^{-1}=b^{-1}x$，故 $b^{-1}\\in C$；进一步 $(ab^{-1})x=a(b^{-1}x)=a(xb^{-1})=(ax)b^{-1}=(xa)b^{-1}=x(ab^{-1})$，故 $ab^{-1}\\in C$。由子群一步判定定理，$C\\le G$。",
+              "Step 3（证 $Ha=H\\Rightarrow a\\in H$）：因 $H$ 是子群故 $e\\in H$，从而 $a=ea\\in Ha=H$，即 $a\\in H$。",
+              "Step 4（证 $a\\in H\\Rightarrow Ha=H$）：① $\\forall ha\\in Ha$，因 $h,a\\in H$ 且 $H$ 对运算封闭，故 $ha\\in H$，即 $Ha\\subseteq H$；② $\\forall h\\in H$，写 $h=(ha^{-1})a$，因 $a\\in H\\implies a^{-1}\\in H\\implies ha^{-1}\\in H$，故 $h\\in Ha$，即 $H\\subseteq Ha$。综上 $Ha=H$。"
+            ]
+          },
+          "pitfalls": [
+            "证子群忘写「**第一步：证 $H\\ne\\varnothing$**」（通常写 $e\\in H$）会被直接扣 2 分！",
+            "在非阿贝尔群中证 $b^{-1}\\in C(G)$ 时，必须写出「由 $bx=xb$ 左右同乘 $b^{-1}$ 得 $xb^{-1}=b^{-1}x$」，不可想当然跳步。",
+            "判断题陷阱：拉格朗日定理的逆命题对一般有限群**不成立**，只对有限**循环群**成立！"
+          ],
+          "checks": [
+            {
+              "q": "关于有限群 $G$（$|G|=n$）与拉格朗日定理，下列命题中**错误**的是：",
+              "choices": [
+                "对任意 $a\\in G$，元素的阶 $|a|$ 必整除 $n$",
+                "对任意 $a\\in G$，恒有 $a^n=e$",
+                "若 $n$ 为素数，则 $G$ 必为循环群",
+                "对 $n$ 的任意正因子 $d$，$G$ 中必存在阶为 $d$ 的子群"
+              ],
+              "correct": 3,
+              "explain": "拉格朗日定理的逆命题不成立！例如 $12$ 阶交错群 $A_4$ 没有 $6$ 阶子群。其余三项均为拉格朗日定理的正确推论。"
+            },
+            {
+              "q": "使用「子群一步判定定理」证明非空子集 $H\\subseteq G$ 是群 $G$ 的子群时，只需验证对任意 $a,b\\in H$ 满足：",
+              "choices": [
+                "$ab\\in H$",
+                "$ab^{-1}\\in H$",
+                "$a^{-1}\\in H$",
+                "$aba^{-1}\\in H$"
+              ],
+              "correct": 1,
+              "explain": "对非空子集 $H\\subseteq G$，$\\forall a,b\\in H,\\ ab^{-1}\\in H$ 同时蕴含 $e=aa^{-1}\\in H$、$b^{-1}=eb^{-1}\\in H$ 及 $ab=a(b^{-1})^{-1}\\in H$，是子群的充要条件。"
+            }
+          ],
+          "linked_question_ids": [
+            "EXAM-2013-2014-DM2-A-Q09",
+            "EXAM-2013-2014-DM2-A-Q18",
+            "EXAM-2007-2008-DM2-A-Q06",
+            "EXAM-2006-2007-DM2-A-Q02",
+            "EXAM-2006-2007-DM2-A-Q06",
+            "EXAM-2006-2007-DM2-B-Q02",
+            "EXAM-2006-2007-DM2-B-Q06",
+            "HW-CH14-EX17",
+            "HW-CH14-EX20",
+            "EXTRA-W16-Q01",
+            "EXTRA-W16-Q02",
+            "EXTRA-REV-Q02",
+            "OBJ-S08-Q03"
+          ]
+        },
+        {
+          "id": "L08_03",
+          "title": "08.3 循环群生成元/子群格与置换群 $S_n$ 轮换计算",
+          "textbook_sections": [
+            {
+              "section": "14.3.2",
+              "title": "循环群、子群格与置换群",
+              "page": 225,
+              "pdf_page": 225,
+              "printed_page": 327
+            }
+          ],
+          "topics": [
+            {
+              "short_title": "循环群生成元与子群格",
+              "title": "有限/无限循环群分类、欧拉函数 $\\varphi(n)$ 与子群格画法",
+              "intro": "求循环群 $\\langle Z_n,\\oplus_n\\rangle$（如 $Z_{42}$、$Z_{16}$）的全部生成元、全部子群并画**子群格哈斯图**，是期末必考 10 分大题！（⚠️ 考纲提醒：现行考纲 Ch14 **不考 14.3.3 环与域、14.3.4 格与布尔代数、14.4 皮亚诺系统**；但 14.3.2 节中循环群的「子群格」是核心必考！）",
+              "steps": [
+                {
+                  "title": "循环群的生成元个数与全部子群结构定理",
+                  "text": "若群 $G=\\langle a\\rangle$ 由单个元素 $a$ 生成，称 $G$ 为循环群（必为阿贝尔群）。无限循环群同构于 $\\langle\\mathbb{Z},+\\rangle$（仅 $2$ 个生成元 $a,a^{-1}$）；$n$ 阶有限循环群同构于 $\\langle Z_n,\\oplus_n\\rangle$。",
+                  "formula_title": "有限循环群 $\\langle Z_n,\\oplus_n\\rangle$ 生成元与子群全套公式",
+                  "formula": "$$\\begin{aligned}r\\in Z_n\\text{ 是生成元}&\\iff \\gcd(r,n)=1,\\quad \\text{生成元个数}=\\varphi(n)=n\\prod_{p\\mid n}\\!\\left(1-\\frac{1}{p}\\right) \\\\ \\text{对每个正因子 }d\\mid n:&\\ \\text{恰有唯一 }d\\text{ 阶子群 }H_d=\\langle n/d\\rangle=\\{0,\\tfrac{n}{d},\\tfrac{2n}{d},\\dots,(d-1)\\tfrac{n}{d}\\}\\end{aligned}$$",
+                  "result_type": "ok",
+                  "result": "画子群格铁律：子群按**包含关系 $\\subseteq$** 构偏序集！记住反转整除规律：$\\langle k_1\\rangle \\subseteq \\langle k_2\\rangle \\iff k_2\\mid k_1 \\iff |H_1|\\mid |H_2|$（阶小的在下、阶大的在上，用阶的整除关系画哈斯图最不易出错！）。"
+                }
+              ],
+              "hooks": [
+                {
+                  "q": "在 $\\langle Z_{42},\\oplus_{42}\\rangle$ 中，生成元有几个？子群共有几个？",
+                  "a": "因 $42=2\\times 3\\times 7$，生成元个数为 $\\varphi(42)=42(1-\\tfrac{1}{2})(1-\\tfrac{1}{3})(1-\\tfrac{1}{7})=12$ 个（即 $1,5,11,13,17,19,23,25,29,31,37,41$）；正因子个数为 $(1+1)(1+1)(1+1)=8$ 个（$1,2,3,6,7,14,21,42$），故恰有 $8$ 个子群，其子群格是一个三维立方体 $Q_3$！"
+                }
+              ],
+              "book_guide": {
+                "section": "第14章 §14.3.2",
+                "page": 225,
+                "pdf_page": 225,
+                "printed_page": 327,
+                "tip": "精读 P.327–329 循环群生成元定理与子群格例题（跳过 §14.4 皮亚诺）",
+                "label": "屈婉玲 P.327 · 循环群与子群格"
+              }
+            },
+            {
+              "short_title": "置换群 $S_n$ 与轮换计算",
+              "title": "对称群 $S_n$、不相交轮换分解、奇偶性与左到右复合铁律",
+              "intro": "集合 $\\{1,2,\\dots,n\\}$ 上全体双射关于函数复合构成 $n!$ 阶对称群 $S_n$（当 $n\\ge 3$ 时是非阿贝尔群）。计算置换乘积 $ST, TS, S^2, S^{-1}$ 是期末送分大题，**最致命的雷区是复合方向**！",
+              "steps": [
+                {
+                  "title": "⚠️ 第 4 版教材铁律：置换复合严格「从左到右」！",
+                  "text": "屈婉玲第 4 版教材与上海大学真题（如 `2013-2014 春 Q14`）约定函数/置换复合为**从左到右**执行：计算 $ST$ 时，对任意元素 $x$，**先施加左边的 $S$ 得到 $S(x)$，再施加右边的 $T$ 得到 $T(S(x))$**！",
+                  "formula_title": "置换复合方向、轮换求逆、对换分解与置换的阶",
+                  "formula": "$$(ST)(x)=T(S(x))\\ (\\text{先左后右});\\qquad (a_1\\ a_2\\ \\cdots\\ a_k)^{-1}=(a_k\\ \\cdots\\ a_2\\ a_1)$$ ",
+                  "table": {
+                    "headers": [
+                      "置换操作",
+                      "标准法则",
+                      "示例（左到右约定）"
+                    ],
+                    "rows": [
+                      [
+                        "不相交轮换分解",
+                        "追踪 $1\\to\\sigma(1)\\to\\dots$ 成圈，剔除 $1$-轮换；全为 $1$-轮换记恒等元 $(1)$",
+                        "$\\binom{1\\ 2\\ 3\\ 4}{2\\ 4\\ 3\\ 1}=(1\\ 2\\ 4)$"
+                      ],
+                      [
+                        "拆为对换（判奇偶性）",
+                        "$k$-轮换 $(a_1\\ a_2\\ \\cdots\\ a_k)=(a_1\\ a_2)(a_1\\ a_3)\\cdots(a_1\\ a_k)$（左到右共 $k-1$ 个对换）",
+                        "$k$ 为偶 $\\to$ 奇置换；$k$ 为奇 $\\to$ 偶置换"
+                      ],
+                      [
+                        "求置换的阶 $|\\sigma|$",
+                        "先化为**不相交轮换**之积，再取各轮换长度的**最小公倍数 $\\operatorname{lcm}$**",
+                        "$|(1\\ 5)(2\\ 3\\ 4)|=\\operatorname{lcm}(2,3)=6$"
+                      ]
+                    ]
+                  },
+                  "result_type": "ok",
+                  "result": "记忆锚点：先算左再算右！检验是否算反：取 $S=(1\\ 2\\ 4\\ 5),\\ T=(1\\ 2\\ 5\\ 3)$，在 $ST$ 中 $1\\xrightarrow{S}2\\xrightarrow{T}5$，故 $ST$ 把 $1$ 映到 $5$！"
+                }
+              ],
+              "hooks": [
+                {
+                  "q": "为什么不能直接对「相交」的轮换乘积求 $\\operatorname{lcm}$ 来算置换的阶？",
+                  "a": "因为相交轮换不满足交换律，乘积会化简甚至抵消！例如 $(1\\ 2)(1\\ 3)=(1\\ 2\\ 3)$（左到右：$1\\to 2\\to 2,\\ 2\\to 1\\to 3,\\ 3\\to 3\\to 1$），阶是 $3$ 而非 $\\operatorname{lcm}(2,2)=2$！必须先化为**两两不相交的轮换乘积**再求 $\\operatorname{lcm}$！"
+                }
+              ],
+              "book_guide": {
+                "section": "第14章 §14.3.2",
+                "page": 227,
+                "pdf_page": 227,
+                "printed_page": 329,
+                "tip": "精读 P.329–331 置换群 $S_n$ 轮换乘积（注意第 4 版从左到右！）",
+                "label": "屈婉玲 P.329 · 置换群与轮换计算"
+              }
+            }
+          ],
+          "worked_example": {
+            "title": "高频母题：$S_5$ 置换左到右乘积与 $\\langle Z_{16},\\oplus\\rangle$ 生成元子群",
+            "source_ref": {
+              "kind": "textbook",
+              "file": "pdfs/textbook/离散数学_屈婉玲第四版_考纲版.pdf",
+              "page": 228,
+              "printed_page": 330,
+              "label": "屈婉玲 P.330 · §14.3.2 置换群计算例题"
+            },
+            "problem_html": "<p>(1) 在 $S_5$ 中设置换 $S=(1\\ 2\\ 4\\ 5)$，$T=(1\\ 2\\ 5\\ 3)$，按屈婉玲第 4 版「从左到右」约定，求 $S^2,\\ ST,\\ TS,\\ S^{-1}$（写成不相交轮换乘积）及 $|ST|$；(2) 写出 $\\langle Z_{16},\\oplus_{16}\\rangle$ 的全部生成元与全部子群。</p>",
+            "solution_formula": "$$S^2=(1\\ 4)(2\\ 5),\\quad ST=(1\\ 5\\ 2\\ 4\\ 3),\\quad TS=(1\\ 4\\ 5\\ 3\\ 2),\\quad S^{-1}=(1\\ 5\\ 4\\ 2),\\quad |ST|=5$$",
+            "walkthrough_steps": [
+              "Step 1（算 $S^2$）：$1\\xrightarrow{S}2\\xrightarrow{S}4$，$4\\to 5\\to 1$；$2\\to 4\\to 5$，$5\\to 1\\to 2$；$3$ 不动，故 $S^2=(1\\ 4)(2\\ 5)$。",
+              "Step 2（算 $ST$，先 $S$ 后 $T$）：$1\\xrightarrow{S}2\\xrightarrow{T}5$，$5\\xrightarrow{S}1\\xrightarrow{T}2$，$2\\xrightarrow{S}4\\xrightarrow{T}4$，$4\\xrightarrow{S}5\\xrightarrow{T}3$，$3\\xrightarrow{S}3\\xrightarrow{T}1$，故 $ST=(1\\ 5\\ 2\\ 4\\ 3)$，阶 $|ST|=5$；同理 $TS$ 先 $T$ 后 $S$：$1\\xrightarrow{T}2\\xrightarrow{S}4$，$4\\to 4\\to 5$，$5\\to 3\\to 3$，$3\\to 1\\to 2$，$2\\to 5\\to 1$，故 $TS=(1\\ 4\\ 5\\ 3\\ 2)$。",
+              "Step 3（算 $S^{-1}$）：直接把轮换倒写：$(1\\ 2\\ 4\\ 5)^{-1}=(5\\ 4\\ 2\\ 1)=(1\\ 5\\ 4\\ 2)$。",
+              "Step 4（$\\langle Z_{16},\\oplus_{16}\\rangle$）：与 $16$ 互质的生成元共 $\\varphi(16)=8$ 个（全体奇数 $1,3,5,7,9,11,13,15$）；$16$ 的正因子为 $1,2,4,8,16$，对应 $5$ 个子群：$\\langle 0\\rangle=\\{0\\}$、$\\langle 8\\rangle=\\{0,8\\}$、$\\langle 4\\rangle=\\{0,4,8,12\\}$、$\\langle 2\\rangle$（偶数组）、$\\langle 1\\rangle=Z_{16}$，构成一条 $5$ 层链状子群格！"
+            ]
+          },
+          "pitfalls": [
+            "置换乘法方向搞反：务必坚持屈婉玲第 4 版**从左到右**（$ST$ 先做 $S$ 再做 $T$），算完后逐个追踪 $1,2,\\dots,n$ 复核每个数字的像！",
+            "忘记现行考纲边界：Ch14 **不考环与域（14.3.3）、格与布尔代数（14.3.4）、皮亚诺系统（14.4）**，但**循环群的子群格**属 14.3.2 必考大题！",
+            "画 $\\langle Z_n,\\oplus_n\\rangle$ 子群格时把包含方向画反：记牢 $\\langle 6\\rangle\\subset\\langle 2\\rangle$（$6$ 的倍数集更小，包含于 $2$ 的倍数集！），子群按「元素个数（阶）」从小到大自底向上排列。"
+          ],
+          "checks": [
+            {
+              "q": "在 $42$ 阶模加循环群 $\\langle Z_{42},\\oplus_{42}\\rangle$ 中，生成元的个数与不同子群的总数分别为：",
+              "choices": [
+                "生成元 $12$ 个，子群 $8$ 个",
+                "生成元 $12$ 个，子群 $6$ 个",
+                "生成元 $14$ 个，子群 $8$ 个",
+                "生成元 $16$ 个，子群 $12$ 个"
+              ],
+              "correct": 0,
+              "explain": "$42=2\\times 3\\times 7$，故生成元个数 $\\varphi(42)=(2-1)(3-1)(7-1)=12$；正因子个数为 $2\\times 2\\times 2=8$，故恰有 $8$ 个不同子群。"
+            },
+            {
+              "q": "在 $S_5$ 中，置换 $\\sigma=(1\\ 5)(2\\ 3\\ 4)$ 的阶 $|\\sigma|$ 与奇偶性分别是：",
+              "choices": [
+                "阶为 $5$，奇置换",
+                "阶为 $6$，奇置换",
+                "阶为 $6$，偶置换",
+                "阶为 $5$，偶置换"
+              ],
+              "correct": 1,
+              "explain": "$(1\\ 5)$ 与 $(2\\ 3\\ 4)$ 不相交，阶为 $\\operatorname{lcm}(2,3)=6$；对换分解为 $(1\\ 5)(2\\ 3)(2\\ 4)$ 共 $1+2=3$ 个对换，故为奇置换。"
+            }
+          ],
+          "linked_question_ids": [
+            "EXAM-2013-2014-DM2-A-Q04",
+            "EXAM-2013-2014-DM2-A-Q14",
+            "EXAM-2013-2014-DM2-A-Q17",
+            "EXAM-2007-2008-DM2-A-Q09",
+            "EXAM-2006-2007-DM2-A-Q04",
+            "EXAM-2006-2007-DM2-B-Q04",
+            "HW-CH14-EX22",
+            "EXTRA-W16-Q03",
+            "EXTRA-REV-Q03",
+            "OBJ-S08-Q02",
+            "OBJ-S08-Q04",
+            "OBJ-S08-Q05"
+          ]
+        }
+      ]
+    }
+  ]
+}

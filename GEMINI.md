@@ -14,13 +14,13 @@
   - `面向对象`：`8765`（`oo_*` / `course="oop"` / `面向对象学习.sh` / `oo-start`）
   - `概率论`：`8766`（`prob_*` / `course="prob"` / `概率论学习.sh` / `prob-start`）
   - `数字逻辑`（预留）：`8767`（`dlogic_*` / `course="dlogic"` / `数字逻辑学习.sh` / `dlogic-start`）
-  - `离散数学`（预留）：`8768`（`discrete_*` / `course="discrete"` / `离散数学学习.sh` / `discrete-start`）
+  - `离散数学`：`8768`（`discrete_*` / `course="discrete"` / `离散数学学习.sh` / `discrete-start`）
 
 ---
 
 ## 2. Termux / Android 脚本编写与迁移防踩坑规则
 
-以下是小米 Pad 7 / 小米 17 Max 实测踩过的核心坑，后续新增科目（数字逻辑、离散数学）或修改启动脚本时**必须全部遵守**：
+以下是小米 Pad 7 / 小米 17 Max 实测踩过的核心坑，维护现有三科（面向对象、概率论、离散数学）及后续新增科目（如数字逻辑）或修改启动脚本时**必须全部遵守**：
 
 ### 2.1 源码脚本与快捷方式均必须使用 Termux 原生 Bash Shebang 并显式初始化 `PREFIX`/`PATH`
 - **踩过的坑**：
@@ -73,7 +73,7 @@
 1. **`/api/ping` 探活严禁走系统代理，且必须校验科目与工作目录身份**：
    - **踩过的坑**：使用 `urllib.request.urlopen('http://127.0.0.1:8765/api/ping')` 时，只要 Termux 环境中存在 `http_proxy` / `HTTP_PROXY` / `all_proxy`（用户日常使用 Google Drive / DriveSync / Gemini 普遍开启 Clash/VPN），回环探活会被发往代理并永久失败，导致启动超时退出、根本不会唤起浏览器！同时，旧版 `/api/ping` 只返回 `{ok, ts, device}`，若旧目录 `ExaminationFinal/ObjectOrient/server.py` 仍在占 8765 端口，新版脚本会误判其健康运行而拒绝重启。
    - **规范**：
-     - 各科 `server.py` 的 `/api/ping` 必须返回 `ok`、`course`（`"oop"`/`"prob"`）、`root`（`str(ROOT_DIR)`）、`pid`、`ts`、`device`；`/api/info` 必须包含 `course`；
+     - 各科 `server.py` 的 `/api/ping` 必须返回 `ok`、`course`（`"oop"`/`"prob"`/`"discrete"`）、`root`（`str(ROOT_DIR)`）、`pid`、`ts`、`device`；`/api/info` 必须包含 `course`；
      - `start_termux.sh` 必须使用 `http.client.HTTPConnection(HOST, PORT, timeout=1.2)` 直连回环（与 `start_pc.bat` 一致，100% 绕过系统代理），并校验 `course == APP_SLUG` 且 `os.path.realpath(root) == os.path.realpath(SCRIPT_DIR)`（兼容 `/sdcard` 与 `/storage/emulated/0` 软链接等价）。
 2. **僵死进程清理严禁依赖 Termux 未必安装/兼容的 `pkill -f` 扩展正则**：
    - **踩过的坑**：`setup_termux.sh` 仅安装 `python`，未装 `procps`；Termux 下的 `pkill` 可能缺失或回退到 Android `/system/bin/pkill`（Toybox），对 `([[:space:]]|$)` 正则与含中文路径的 cmdline 兼容极差；且旧版迁移时 PID 文件从 `oo_server_8765.pid` 改名为 `oop_server_8765.pid`，又未对 `OLD_PID` 做 `SIGKILL` 兜底，导致端口被冻结进程或旧版服务占死后新服务反复 `Address already in use` 启动失败。
@@ -93,8 +93,10 @@
 | :--- | :--- |
 | `python -B verify_migration.py` | 同步区零禁用目录、单文件 ≤ 8.5 MiB、`.sh` 纯 LF 无 BOM、OOP 8 处补丁、`.parts/` 8 MiB HTTP 206 单段/多段/416/503 与 SHA-256 整文件流式拼装 |
 | `python -B verify_prob_site.py` | 概率论全部 13 项门禁（题库/填空/踩分点/14114 处 LaTeX KaTeX 渲染/零 OOP 残留/8 MiB 分片 HTTP 206） |
-| `node verify_ask_ai.mjs` | 双科划词问 Gemini 静态回归与 6 大跨端跳转场景（确保安卓绝不回退 Google Play 商店） |
-| `python -B verify_termux_scripts.py` | 全部 `.sh` 原生 Termux Shebang、LF/无 BOM/无 NUL、`bash -n` 语法、`setup_termux.sh` 沙盒清理与生成验证、双科 `start_termux.sh` 在伪造故障代理 (`HTTP_PROXY`) 下的真机逻辑启动/旧目录替换/多端口互不误杀验收，以及项目文档合规检查 |
+| `python -B verify_discrete_site.py` | 离散数学全部 15 项门禁（题库/多选与7类智能填空/踩分点/离线 KaTeX 渲染/零他科残留/8 MiB 分片 HTTP 206/只读预览隧道 403 隔离） |
+| `python -B verify_discrete_e2e.py` | 离散数学隔离临时目录 Playwright E2E 浏览器实测（5 套主题、6 大交互图解实验室、移动端触控多选 5 步流、筛选自动下题稳定性、生产同步目录零污染） |
+| `node verify_ask_ai.mjs` | 三科划词问 Gemini 静态回归、6 大跨端跳转场景（确保安卓绝不回退 Google Play 商店）与 KaTeX DOM 选区还原 LaTeX 行为测试 |
+| `python -B verify_termux_scripts.py` | 全部 `.sh` 原生 Termux Shebang、LF/无 BOM/无 NUL、`bash -n` 语法、`setup_termux.sh` 沙盒清理与生成验证、三科 `start_termux.sh` 在伪造故障代理 (`HTTP_PROXY`) 下的真机逻辑启动/旧目录替换/残留 PID 复用防误杀/三端口互不误杀验收，以及项目文档合规检查 |
 
 ---
 
@@ -105,6 +107,6 @@
 | `find /sdcard ...` 返回 `Found: none` 或 `bash: /sdcard/Documents/*/*/setup_termux.sh: No such file or directory` | 1. `/sdcard` 是软链接，裸 `find /sdcard`（无尾斜杠）不会穿透进入存储目录<br>2. 跑 `ls /storage/emulated/0` 看是否无权限<br>3. 检查 DriveSync 是否已同步 `setup_termux.sh` | 授权存储权限，并改用真实路径 `/storage/emulated/0` 执行：<br>`ls /storage/emulated/0 >/dev/null 2>&1 \|\| echo "无存储权限"; f=$(find /storage/emulated/0 -maxdepth 6 -name 'setup_termux.sh' 2>/dev/null \| head -n 1); echo "Found: ${f:-none}"; [ -n "$f" ] && bash "$f"` |
 | `env: '.../.shortcuts/xxx.sh': No such file or directory (code 127)` | 1. 跑 `ls -la ~/.shortcuts/` 看脚本是否已生成<br>2. 跑 `head -n 5 ~/.shortcuts/面向对象学习.sh` 看首行是否为 `#!/usr/bin/env bash` | 重跑 `setup_termux.sh` → 执行 `termux-fix-shebang ~/.shortcuts/*.sh ~/bin/*-start` → 回桌面刷新/删除重建 **Termux:Widget** |
 | 更新后点击「面向对象学习.sh」打不开 / 闪退 / 超时 | 1. 在 Termux 手动执行 `bash ~/.shortcuts/面向对象学习.sh` 看报错与日志尾部<br>2. 检查是否仍是旧快捷方式、旧目录进程占 8765 端口或代理干扰探活 | 先确认 DriveSync 已同步最新 `同步内容/` → 重跑 `setup_termux.sh` 更新快捷方式 → 再次点击即可自动清理旧进程并重启新版 |
-| 点击图标显示服务已就绪，但浏览器没有自动弹出来 | 小米澎湃 OS 拦截了后台弹出界面，或 `termux-open-url` / `am start` 权限受限 | 「设置 → 应用管理 → Termux → 权限管理」开启 **后台弹出界面**；也可直接在 Chrome 打开 `http://127.0.0.1:8765/`（面向对象）或 `http://127.0.0.1:8766/`（概率论） |
+| 点击图标显示服务已就绪，但浏览器没有自动弹出来 | 小米澎湃 OS 拦截了后台弹出界面，或 `termux-open-url` / `am start` 权限受限 | 「设置 → 应用管理 → Termux → 权限管理」开启 **后台弹出界面**；也可直接在 Chrome 打开 `http://127.0.0.1:8765/`（面向对象）、`http://127.0.0.1:8766/`（概率论）或 `http://127.0.0.1:8768/`（离散数学） |
 | `bash: !/...: event not found` | 双引号里的 `!` 触发了交互式 Bash 历史展开 | 改用单引号或 `termux-fix-shebang` |
 | 切后台后浏览器加载 PDF 卡死 | 小米澎湃 OS 冻结了后台 Termux 进程 | 省电策略设为「无限制」+ 多任务锁定 Termux + 再点一次桌面图标自动自愈重启 |
