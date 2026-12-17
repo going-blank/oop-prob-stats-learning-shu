@@ -33,7 +33,7 @@
       "deck_label": "概念与定理辨析",
       "stage": "01",
       "front": "<b>[概念辨析 | 对立 vs 互不相容]</b><br>事件 $A$ 与 $B$ 互为对立事件与互不相容（互斥）之间有什么区别与联系？",
-      "back": "<b>对立必互斥，互斥未必对立：</b><br>1. <b>互不相容</b>：仅要求 $AB=\\varnothing$（不能同时发生，但可以同时不发生）；<br>2. <b>互为对立</b>：要求 $AB=\\varnothing$ <b>且</b> $A\\cup B=\\Omega$（必有且仅有一个发生，即 $B=\\bar{A}$）。<br><i>推论：互斥满足 $P(A)+P(B)\\le 1$；对立满足 $P(A)+P(B)=1$。</i>",
+      "back": "<b>对立必互斥，互斥未必对立：</b><br>1. <b>互不相容</b>：仅要求 $AB=\\varnothing$（不能同时发生，但可以同时不发生）；<br>2. <b>互为对立</b>：要求 $AB=\\varnothing$ <b>且</b> $A\\cup B=S$（必有且仅有一个发生，即 $B=\\bar{A}$）。<br><i>推论：互斥满足 $P(A)+P(B)\\le 1$；对立满足 $P(A)+P(B)=1$。</i>",
       "tags": [
         "Ch1",
         "对立事件",
@@ -58,8 +58,8 @@
       "deck": "concepts",
       "deck_label": "概念与定理辨析",
       "stage": "01",
-      "front": "<b>[是非高频坑 | 零概率事件]</b><br>判断正误：<br>① 若 $P(A)=0$，则 $A$ 一定是不可能事件 $\\varnothing$；<br>② 若 $P(A)=1$，则 $A$ 一定是必然事件 $\\Omega$。",
-      "back": "<b>两句均错误！</b><br>1. 不可能事件必有 $P(\\varnothing)=0$，但 $P(A)=0$ <b>推不出</b> $A=\\varnothing$（如连续型随机变量取单点 $\\{X=c\\}$ 概率为 $0$，但并非不可能）；<br>2. 必然事件必有 $P(\\Omega)=1$，但 $P(A)=1$ <b>推不出</b> $A=\\Omega$（如 $P(X\\ne c)=1$）。",
+      "front": "<b>[是非高频坑 | 零概率事件]</b><br>判断正误：<br>① 若 $P(A)=0$，则 $A$ 一定是不可能事件 $\\varnothing$；<br>② 若 $P(A)=1$，则 $A$ 一定是必然事件 $S$。",
+      "back": "<b>两句均错误！</b><br>1. 不可能事件必有 $P(\\varnothing)=0$，但 $P(A)=0$ <b>推不出</b> $A=\\varnothing$（如连续型随机变量取单点 $\\{X=c\\}$ 概率为 $0$，但并非不可能）；<br>2. 必然事件必有 $P(S)=1$，但 $P(A)=1$ <b>推不出</b> $A=S$（如 $P(X\\ne c)=1$）。",
       "tags": [
         "Ch1",
         "零概率事件",
@@ -215,7 +215,7 @@
       "deck_label": "概念与定理辨析",
       "stage": "01",
       "front": "<b>[事件表达辨析 | 德摩根律与语义翻译]</b><br>用事件 $A,B,C$ 表示：① 都不发生；② 至少发生一个；③ 至多发生一个；④ 恰发生一个。",
-      "back": "1. <b>都不发生</b>：$\\bar{A}\\bar{B}\\bar{C}=\\overline{A\\cup B\\cup C}$；<br>2. <b>至少发生一个</b>：$A\\cup B\\cup C = \\Omega - \\bar{A}\\bar{B}\\bar{C}$（求概率常用 $1-P(\\bar{A}\\bar{B}\\bar{C})$）；<br>3. <b>至多发生一个</b>：$\\bar{A}\\bar{B}\\cup \\bar{A}\\bar{C}\\cup \\bar{B}\\bar{C}$（即“至少两个不发生”）；<br>4. <b>恰发生一个</b>：$A\\bar{B}\\bar{C}\\cup \\bar{A}B\\bar{C}\\cup \\bar{A}\\bar{B}C$（三者互斥，概率可直接相加）。",
+      "back": "1. <b>都不发生</b>：$\\bar{A}\\bar{B}\\bar{C}=\\overline{A\\cup B\\cup C}$；<br>2. <b>至少发生一个</b>：$A\\cup B\\cup C = S - \\bar{A}\\bar{B}\\bar{C}$（求概率常用 $1-P(\\bar{A}\\bar{B}\\bar{C})$）；<br>3. <b>至多发生一个</b>：$\\bar{A}\\bar{B}\\cup \\bar{A}\\bar{C}\\cup \\bar{B}\\bar{C}$（即“至少两个不发生”）；<br>4. <b>恰发生一个</b>：$A\\bar{B}\\bar{C}\\cup \\bar{A}B\\bar{C}\\cup \\bar{A}\\bar{B}C$（三者互斥，概率可直接相加）。",
       "tags": [
         "Ch1",
         "德摩根律",
@@ -241,7 +241,7 @@
       "deck_label": "概念与定理辨析",
       "stage": "01",
       "front": "<b>[建模辨析 | 全概率公式 vs 贝叶斯公式]</b><br>使用全概率公式与贝叶斯公式的前提是什么？审题时如何一秒区分两者？",
-      "back": "<b>前提</b>：$B_1,B_2,\\dots,B_n$ 构成样本空间 $\\Omega$ 的一个<b>划分（完备事件组）</b>，即两两互不相容且 $\\bigcup_{i=1}^n B_i=\\Omega$，$P(B_i)>0$。<br><b>一秒区分</b>：<br>• <b>由因推果</b>（求最终结果 $A$ 的总概率）$\\rightarrow$ <b>全概率公式</b>；<br>• <b>由果溯因</b>（已知结果 $A$ 已发生，反推来自原因 $B_k$ 的后验概率 $P(B_k\\mid A)$）$\\rightarrow$ <b>贝叶斯公式</b>。",
+      "back": "<b>前提</b>：$B_1,B_2,\\dots,B_n$ 构成样本空间 $S$ 的一个<b>划分（完备事件组）</b>，即两两互不相容且 $\\bigcup_{i=1}^n B_i=S$，$P(B_i)>0$。<br><b>一秒区分</b>：<br>• <b>由因推果</b>（求最终结果 $A$ 的总概率）$\\rightarrow$ <b>全概率公式</b>；<br>• <b>由果溯因</b>（已知结果 $A$ 已发生，反推来自原因 $B_k$ 的后验概率 $P(B_k\\mid A)$）$\\rightarrow$ <b>贝叶斯公式</b>。",
       "tags": [
         "Ch1",
         "全概率公式",
@@ -449,7 +449,7 @@
       "deck_label": "概念与定理辨析",
       "stage": "02",
       "front": "<b>[特征辨析 | 无记忆性]</b><br>哪些常见分布具有“无记忆性”？写出无记忆性的数学表达式，并说明它在寿命/排队题中的直观含义。",
-      "back": "<b>仅有两种常见分布具有无记忆性：</b><br>1. <b>连续型：指数分布 $E(\\lambda)$</b>：$P(X>s+t\\mid X>s)=P(X>t)\\ (s,t>0)$；<br>2. <b>离散型：几何分布 $Ge(p)$</b>：$P(X>m+n\\mid X>m)=P(X>n)\\ (m,n\\in\\mathbb{N}^+)$。<br><i>直观含义：元件已正常工作 $s$ 小时后，再继续工作超过 $t$ 小时的概率与全新元件完全相同（“不老化”）。</i>",
+      "back": "<b>仅有两种常见分布具有无记忆性：</b><br>1. <b>连续型：指数分布（参数 $\\theta$）</b>：$P(X>s+t\\mid X>s)=P(X>t)\\ (s,t>0)$；<br>2. <b>离散型：几何分布 $Ge(p)$</b>：$P(X>m+n\\mid X>m)=P(X>n)\\ (m,n\\in\\mathbb{N}^+)$。<br><i>直观含义：元件已正常工作 $s$ 小时后，再继续工作超过 $t$ 小时的概率与全新元件完全相同（“不老化”）。</i>",
       "tags": [
         "Ch2",
         "无记忆性",
@@ -459,9 +459,9 @@
       "ref": {
         "kind": "textbook",
         "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-        "page": 60,
-        "printed_page": 45,
-        "label": "浙大 P.45 · §2.4 指数分布无记忆性"
+        "page": 61,
+        "printed_page": 46,
+        "label": "浙大 P.46 · §2.4 指数分布无记忆性"
       },
       "slide_ref": {
         "kind": "guide",
@@ -475,7 +475,7 @@
       "deck": "concepts",
       "deck_label": "概念与定理辨析",
       "stage": "02",
-      "front": "<b>[定理辨析 | 泊松定理（泊松逼近）]</b><br>二项分布 $B(n,p)$ 何时可以用泊松分布 $P(\\lambda)$ 近似计算？参数 $\\lambda$ 如何取值？",
+      "front": "<b>[定理辨析 | 泊松定理（泊松逼近）]</b><br>二项分布 $b(n,p)$ 何时可以用泊松分布 $\\pi(\\lambda)$ 近似计算？参数 $\\lambda$ 如何取值？",
       "back": "<b>适用条件</b>：当试验次数 $n$ 很大（一般 $n\\ge 20$）、单次成功概率 $p$ 很小（一般 $p\\le 0.05$）且乘积 $np=\\lambda$ 大小适中时，有：<br>$$C_n^k p^k (1-p)^{n-k} \\approx \\frac{\\lambda^k e^{-\\lambda}}{k!},\\quad \\lambda = np$$<br><i>典型场景：大批量产品中的极低次品率抽检、大量用户同时并发请求等。</i>",
       "tags": [
         "Ch2",
@@ -684,7 +684,7 @@
       "deck_label": "概念与定理辨析",
       "stage": "03",
       "front": "<b>[概念对比 | 独立随机变量的可加性]</b><br>若 $X$ 与 $Y$ 相互独立，哪些常见分布满足“同族可加性”（$X+Y$ 仍属于同族分布）？哪些<b>不满足</b>？",
-      "back": "<b>满足同族可加性：</b><br>• 二项分布（<b>必须同 $p$</b>）：$B(n_1,p)+B(n_2,p)\\sim B(n_1+n_2,p)$；<br>• 泊松分布：$P(\\lambda_1)+P(\\lambda_2)\\sim P(\\lambda_1+\\lambda_2)$；<br>• 正态分布：$N(\\mu_1,\\sigma_1^2)+N(\\mu_2,\\sigma_2^2)\\sim N(\\mu_1+\\mu_2,\\sigma_1^2+\\sigma_2^2)$；<br>• 卡方分布：$\\chi^2(n_1)+\\chi^2(n_2)\\sim \\chi^2(n_1+n_2)$。<br><b>不满足：</b>均匀分布（和为三角/梯形分布）、指数分布（同参数和为 Gamma/Erlang 分布）、$t$ 分布、$F$ 分布。",
+      "back": "<b>满足同族可加性：</b><br>• 二项分布（<b>必须同 $p$</b>）：$b(n_1,p)+b(n_2,p)\\sim b(n_1+n_2,p)$；<br>• 泊松分布：$\\pi(\\lambda_1)+\\pi(\\lambda_2)\\sim \\pi(\\lambda_1+\\lambda_2)$；<br>• 正态分布：$N(\\mu_1,\\sigma_1^2)+N(\\mu_2,\\sigma_2^2)\\sim N(\\mu_1+\\mu_2,\\sigma_1^2+\\sigma_2^2)$；<br>• 卡方分布：$\\chi^2(n_1)+\\chi^2(n_2)\\sim \\chi^2(n_1+n_2)$。<br><b>不满足：</b>均匀分布（和为三角/梯形分布）、指数分布（同参数和为 Gamma/Erlang 分布）、$t$ 分布、$F$ 分布。",
       "tags": [
         "Ch3",
         "可加性",
@@ -1006,9 +1006,9 @@
       "ref": {
         "kind": "textbook",
         "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-        "page": 136,
-        "printed_page": 121,
-        "label": "浙大 P.121 · §5.1 切比雪夫不等式"
+        "page": 121,
+        "printed_page": 106,
+        "label": "浙大 P.106 · §4.2 切比雪夫不等式"
       },
       "slide_ref": {
         "kind": "guide",
@@ -1032,9 +1032,9 @@
       "ref": {
         "kind": "textbook",
         "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-        "page": 136,
-        "printed_page": 121,
-        "label": "浙大 P.121 · §5.1 大数定律"
+        "page": 137,
+        "printed_page": 122,
+        "label": "浙大 P.122 · §5.1 大数定律"
       },
       "slide_ref": {
         "kind": "guide",
@@ -1048,8 +1048,8 @@
       "deck": "concepts",
       "deck_label": "概念与定理辨析",
       "stage": "05",
-      "front": "<b>[定理对比 | 辛钦大数定律 vs 切比雪夫大数定律]</b><br>辛钦（Khinchin）大数定律与切比雪夫大数定律的条件有何核心区别？",
-      "back": "1. <b>切比雪夫大数定律</b>：不要求同分布，但要求独立、方差存在且<b>一致有界</b>（$D(X_i)\\le C$）；<br>2. <b>辛钦大数定律</b>：要求<b>独立同分布（i.i.d.）</b>，且<b>只需数学期望 $E(X_i)=\\mu$ 存在即可，不要求方差存在</b>！<br><i>伯努利大数定律（频率依概率收敛于概率 $p$）是它们的特例。</i>",
+      "front": "<b>[定理对比 | 辛钦大数定律 vs 切比雪夫大数定律（补充）]</b><br>辛钦（Khinchin）大数定律与切比雪夫大数定律（补充）的条件有何核心区别？",
+      "back": "1. <b>切比雪夫大数定律（补充）</b>：不要求同分布，但要求独立、方差存在且<b>一致有界</b>（$D(X_i)\\le C$）；<br>2. <b>辛钦大数定律</b>：要求<b>独立同分布（i.i.d.）</b>，且<b>只需数学期望 $E(X_i)=\\mu$ 存在即可，不要求方差存在</b>！<br><i>伯努利大数定律（频率依概率收敛于概率 $p$）是它们的特例。</i>",
       "tags": [
         "Ch5",
         "辛钦大数定律",
@@ -1074,7 +1074,7 @@
       "deck": "concepts",
       "deck_label": "概念与定理辨析",
       "stage": "05",
-      "front": "<b>[定理辨析 | 中心极限定理的适用条件]</b><br>独立同分布中心极限定理（Lévy–Lindeberg CLT）要求总体服从正态分布吗？需要什么条件？",
+      "front": "<b>[定理辨析 | 中心极限定理的适用条件]</b><br>独立同分布中心极限定理（P.123 定理1）要求总体服从正态分布吗？需要什么条件？",
       "back": "<b>完全不要求总体正态！</b><br>只需满足：① $X_1,X_2,\\dots,X_n$ <b>独立同分布</b>；② 具有有限的数学期望 $\\mu$ 与<b>有限且非零的方差 $\\sigma^2>0$</b>。<br>当 $n$ 充分大时，$\\sum X_i$ 与 $\\bar{X}$ 均近似服从正态分布（<b>依分布收敛</b>）。",
       "tags": [
         "Ch5",
@@ -1084,9 +1084,9 @@
       "ref": {
         "kind": "textbook",
         "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-        "page": 139,
-        "printed_page": 124,
-        "label": "浙大 P.124 · §5.2 独立同分布CLT"
+        "page": 138,
+        "printed_page": 123,
+        "label": "浙大 P.123 · §5.2 独立同分布CLT"
       },
       "slide_ref": {
         "kind": "guide",
@@ -1110,9 +1110,9 @@
       "ref": {
         "kind": "textbook",
         "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-        "page": 141,
-        "printed_page": 126,
-        "label": "浙大 P.126 · §5.2 中心极限定理应用"
+        "page": 138,
+        "printed_page": 123,
+        "label": "浙大 P.123 · §5.2 独立同分布的中心极限定理"
       },
       "slide_ref": {
         "kind": "guide",
@@ -1214,9 +1214,9 @@
       "ref": {
         "kind": "textbook",
         "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-        "page": 160,
-        "printed_page": 145,
-        "label": "浙大 P.145 · §6.3 正态总体抽样分布"
+        "page": 161,
+        "printed_page": 146,
+        "label": "浙大 P.146 · §6.3 正态总体抽样分布"
       },
       "slide_ref": {
         "kind": "guide",
@@ -1240,9 +1240,9 @@
       "ref": {
         "kind": "textbook",
         "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-        "page": 156,
-        "printed_page": 141,
-        "label": "浙大 P.141 · §6.3 上α分位点"
+        "page": 157,
+        "printed_page": 142,
+        "label": "浙大 P.142 · §6.3 上分位数（P.142–145）"
       },
       "slide_ref": {
         "kind": "guide",
@@ -1266,9 +1266,9 @@
       "ref": {
         "kind": "textbook",
         "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-        "page": 157,
-        "printed_page": 142,
-        "label": "浙大 P.142 · §6.3 t分布性质"
+        "page": 158,
+        "printed_page": 143,
+        "label": "浙大 P.143 · §6.3 t分布性质"
       },
       "slide_ref": {
         "kind": "guide",
@@ -1828,8 +1828,8 @@
       "deck": "formulas",
       "deck_label": "分布参数与必背公式",
       "stage": "02",
-      "front": "<b>[八大分布 ① | $(0\\text{-}1)$ 分布]</b><br>写出 $(0\\text{-}1)$ 分布（两点分布 $B(1,p)$）的分布律、数学期望 $E(X)$ 与方差 $D(X)$。",
-      "back": "• <b>分布律</b>：$P(X=k)=p^k(1-p)^{1-k}\\ (k=0,1,\\ 0&lt;p&lt;1)$；<br>• <b>期望</b>：$E(X)=p$；<br>• <b>方差</b>：$D(X)=p(1-p)$。<br><i>注：$n$ 个独立同分布 $B(1,p)$ 之和即为二项分布 $B(n,p)$。</i>",
+      "front": "<b>[八大分布 ① | $(0\\text{-}1)$ 分布]</b><br>写出 $(0\\text{-}1)$ 分布（两点分布 $b(1,p)$）的分布律、数学期望 $E(X)$ 与方差 $D(X)$。",
+      "back": "• <b>分布律</b>：$P(X=k)=p^k(1-p)^{1-k}\\ (k=0,1,\\ 0&lt;p&lt;1)$；<br>• <b>期望</b>：$E(X)=p$；<br>• <b>方差</b>：$D(X)=p(1-p)$。<br><i>注：$n$ 个独立同分布 $b(1,p)$ 之和即为二项分布 $b(n,p)$。</i>",
       "tags": [
         "Ch2",
         "0-1分布",
@@ -1854,7 +1854,7 @@
       "deck": "formulas",
       "deck_label": "分布参数与必背公式",
       "stage": "02",
-      "front": "<b>[八大分布 ② | 二项分布 $B(n,p)$]</b><br>写出二项分布 $X\\sim B(n,p)$ 的分布律、$E(X)$、$D(X)$ 及 $E(X^2)$。",
+      "front": "<b>[八大分布 ② | 二项分布 $b(n,p)$]</b><br>写出二项分布 $X\\sim b(n,p)$ 的分布律、$E(X)$、$D(X)$ 及 $E(X^2)$。",
       "back": "• <b>分布律</b>：$P(X=k)=C_n^k p^k(1-p)^{n-k}\\ (k=0,1,\\dots,n)$；<br>• <b>期望</b>：$E(X)=np$；<br>• <b>方差</b>：$D(X)=np(1-p)$；<br>• <b>二阶原点矩</b>：$E(X^2)=D(X)+(E(X))^2=np(1-p)+n^2p^2$。",
       "tags": [
         "Ch2",
@@ -1864,9 +1864,9 @@
       "ref": {
         "kind": "textbook",
         "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-        "page": 49,
-        "printed_page": 34,
-        "label": "浙大 P.34 · §2.2 二项分布"
+        "page": 50,
+        "printed_page": 35,
+        "label": "浙大 P.35 · §2.2 二项分布"
       },
       "slide_ref": {
         "kind": "guide",
@@ -1880,8 +1880,8 @@
       "deck": "formulas",
       "deck_label": "分布参数与必背公式",
       "stage": "02",
-      "front": "<b>[八大分布 ③ | 泊松分布 $P(\\lambda)$]</b><br>写出泊松分布 $X\\sim P(\\lambda)\\ (\\lambda>0)$ 的分布律、$E(X)$、$D(X)$、$E(X^2)$ 及可加性。",
-      "back": "• <b>分布律</b>：$P(X=k)=\\dfrac{\\lambda^k e^{-\\lambda}}{k!}\\ (k=0,1,2,\\dots)$；<br>• <b>期望与方差</b>：$E(X)=\\lambda$，$D(X)=\\lambda$（<b>期望等于方差</b>！）；<br>• <b>二阶原点矩</b>：$E(X^2)=\\lambda+\\lambda^2$；<br>• <b>可加性</b>：独立 $P(\\lambda_1)+P(\\lambda_2)\\sim P(\\lambda_1+\\lambda_2)$。",
+      "front": "<b>[八大分布 ③ | 泊松分布 $\\pi(\\lambda)$]</b><br>写出泊松分布 $X\\sim \\pi(\\lambda)\\ (\\lambda>0)$ 的分布律、$E(X)$、$D(X)$、$E(X^2)$ 及可加性。",
+      "back": "• <b>分布律</b>：$P(X=k)=\\dfrac{\\lambda^k e^{-\\lambda}}{k!}\\ (k=0,1,2,\\dots)$；<br>• <b>期望与方差</b>：$E(X)=\\lambda$，$D(X)=\\lambda$（<b>期望等于方差</b>！）；<br>• <b>二阶原点矩</b>：$E(X^2)=\\lambda+\\lambda^2$；<br>• <b>可加性</b>：独立 $\\pi(\\lambda_1)+\\pi(\\lambda_2)\\sim \\pi(\\lambda_1+\\lambda_2)$。",
       "tags": [
         "Ch2",
         "泊松分布",
@@ -1890,9 +1890,9 @@
       "ref": {
         "kind": "textbook",
         "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-        "page": 50,
-        "printed_page": 35,
-        "label": "浙大 P.35 · §2.2 泊松分布"
+        "page": 52,
+        "printed_page": 37,
+        "label": "浙大 P.37 · §2.2 泊松分布"
       },
       "slide_ref": {
         "kind": "guide",
@@ -1984,8 +1984,8 @@
       "deck": "formulas",
       "deck_label": "分布参数与必背公式",
       "stage": "02",
-      "front": "<b>[八大分布 ⑦ | 指数分布 $E(\\lambda)$（注意浙大五版参数！）]</b><br>写出指数分布 $E(\\lambda)$（按率参数 $\\lambda>0$ 及浙大五版尺度参数 $\\theta=1/\\lambda$ 对照）的密度、分布函数、$E(X)$ 与 $D(X)$。",
-      "back": "<b>按率参数 $\\lambda>0$（真题最常用）：</b><br>• $f(x)=\\lambda e^{-\\lambda x}\\ (x>0)$，$F(x)=1-e^{-\\lambda x}\\ (x>0)$；<br>• $E(X)=\\dfrac{1}{\\lambda}$，$D(X)=\\dfrac{1}{\\lambda^2}$。<br><b>按浙大教材尺度参数 $\\theta=1/\\lambda>0$：</b><br>• $f(x)=\\frac{1}{\\theta}e^{-x/\\theta}\\ (x>0)$，$E(X)=\\theta$，$D(X)=\\theta^2$。<br><i>审题务必先看清题目给的是 $\\lambda$ 还是 $\\theta$！</i>",
+      "front": "<b>指数分布（教材第45–46页）</b><br>参数为 $\\theta>0$ 时，写出密度、分布函数、数学期望和方差。",
+      "back": "当 $x>0$ 时，$f(x)=\\frac1\\theta e^{-x/\\theta}$，$F(x)=1-e^{-x/\\theta}$。当 $x\\le0$ 时，两者均为 $0$。<br>$E(X)=\\theta$，$D(X)=\\theta^2$。<br>若题目给出密度 $\\lambda e^{-\\lambda x}$（$x>0$），则 $\\theta=1/\\lambda$。",
       "tags": [
         "Ch2",
         "指数分布",
@@ -2021,9 +2021,9 @@
       "ref": {
         "kind": "textbook",
         "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-        "page": 62,
-        "printed_page": 47,
-        "label": "浙大 P.47 · §2.4 正态分布"
+        "page": 61,
+        "printed_page": 46,
+        "label": "浙大 P.46 · §2.4 正态分布"
       },
       "slide_ref": {
         "kind": "guide",
@@ -2298,7 +2298,7 @@
       "deck_label": "分布参数与必背公式",
       "stage": "03",
       "front": "<b>[Ch3 | $\\max/\\min$ 分布必背]</b><br>设 $X_1,\\dots,X_n$ 相互独立，分布函数为 $F_i(x)$，写出 $M=\\max(X_1,\\dots,X_n)$ 与 $N=\\min(X_1,\\dots,X_n)$ 的分布函数，以及 i.i.d. 连续型时的密度公式。",
-      "back": "• <b>最大值分布函数</b>：$F_M(z)=\\prod_{i=1}^n F_i(z)$（所有都 $\\le z$）；<br>• <b>最小值分布函数</b>：$F_N(z)=1-\\prod_{i=1}^n [1-F_i(z)]$（不全 $>z$）；<br>• <b>i.i.d. 连续型密度</b>：<br>$f_M(z)=n[F(z)]^{n-1}f(z)$，$f_N(z)=n[1-F(z)]^{n-1}f(z)$。<br><i>特例：独立指数 $E(\\lambda_i)$ 的最小值服从 $E(\\sum\\lambda_i)$！</i>",
+      "back": "• <b>最大值分布函数</b>：$F_M(z)=\\prod_{i=1}^n F_i(z)$（所有都 $\\le z$）；<br>• <b>最小值分布函数</b>：$F_N(z)=1-\\prod_{i=1}^n [1-F_i(z)]$（不全 $>z$）；<br>• <b>i.i.d. 连续型密度</b>：<br>$f_M(z)=n[F(z)]^{n-1}f(z)$，$f_N(z)=n[1-F(z)]^{n-1}f(z)$。<br><i>特例：独立指数变量的参数为 $\\theta_i$ 时，最小值服从参数为 $(\\sum_i1/\\theta_i)^{-1}$ 的指数分布。</i>",
       "tags": [
         "Ch3",
         "max/min分布",
@@ -2324,7 +2324,7 @@
       "deck_label": "分布参数与必背公式",
       "stage": "03",
       "front": "<b>[Ch3 | 四大独立可加性速查]</b><br>设 $X,Y$ 相互独立，默写二项、泊松、正态、卡方分布的可加性公式。",
-      "back": "1. <b>二项</b>（同 $p$）：$B(n_1,p)+B(n_2,p)\\sim B(n_1+n_2,p)$；<br>2. <b>泊松</b>：$P(\\lambda_1)+P(\\lambda_2)\\sim P(\\lambda_1+\\lambda_2)$；<br>3. <b>正态</b>：$N(\\mu_1,\\sigma_1^2)+N(\\mu_2,\\sigma_2^2)\\sim N(\\mu_1+\\mu_2,\\sigma_1^2+\\sigma_2^2)$；<br>4. <b>卡方</b>：$\\chi^2(n_1)+\\chi^2(n_2)\\sim \\chi^2(n_1+n_2)$。",
+      "back": "1. <b>二项</b>（同 $p$）：$b(n_1,p)+b(n_2,p)\\sim b(n_1+n_2,p)$；<br>2. <b>泊松</b>：$\\pi(\\lambda_1)+\\pi(\\lambda_2)\\sim \\pi(\\lambda_1+\\lambda_2)$；<br>3. <b>正态</b>：$N(\\mu_1,\\sigma_1^2)+N(\\mu_2,\\sigma_2^2)\\sim N(\\mu_1+\\mu_2,\\sigma_1^2+\\sigma_2^2)$；<br>4. <b>卡方</b>：$\\chi^2(n_1)+\\chi^2(n_2)\\sim \\chi^2(n_1+n_2)$。",
       "tags": [
         "Ch3",
         "可加性",
@@ -2516,9 +2516,9 @@
       "ref": {
         "kind": "textbook",
         "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-        "page": 136,
-        "printed_page": 121,
-        "label": "浙大 P.121 · §5.1 切比雪夫不等式"
+        "page": 121,
+        "printed_page": 106,
+        "label": "浙大 P.106 · §4.2 切比雪夫不等式"
       },
       "slide_ref": {
         "kind": "guide",
@@ -2542,9 +2542,9 @@
       "ref": {
         "kind": "textbook",
         "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-        "page": 139,
-        "printed_page": 124,
-        "label": "浙大 P.124 · §5.2 独立同分布CLT"
+        "page": 138,
+        "printed_page": 123,
+        "label": "浙大 P.123 · §5.2 独立同分布CLT"
       },
       "slide_ref": {
         "kind": "guide",
@@ -2558,8 +2558,8 @@
       "deck": "formulas",
       "deck_label": "分布参数与必背公式",
       "stage": "05",
-      "front": "<b>[Ch5 | De Moivre–Laplace 定理]</b><br>设 $X\\sim B(n,p)$（$n$ 充分大），写出二项分布的中心极限定理（棣莫弗–拉普拉斯定理）标准化近似公式。",
-      "back": "当 $n$ 充分大时（一般 $np\\ge 5$ 且 $n(1-p)\\ge 5$）：<br>$$\\frac{X-np}{\\sqrt{np(1-p)}}\\ \\dot{\\sim}\\ N(0,1)$$<br>故 $P(a\\le X\\le b)\\approx \\Phi\\left(\\dfrac{b-np}{\\sqrt{np(1-p)}}\\right)-\\Phi\\left(\\dfrac{a-np}{\\sqrt{np(1-p)}}\\right)$。",
+      "front": "<b>[Ch5 | De Moivre–Laplace 定理]</b><br>设 $\\eta_n\\sim b(n,p)$（$n$ 充分大），写出二项分布的中心极限定理（棣莫弗–拉普拉斯定理）标准化近似公式。",
+      "back": "当 $n$ 充分大时（一般 $np\\ge 5$ 且 $n(1-p)\\ge 5$）：<br>$$\\frac{\\eta_n-np}{\\sqrt{np(1-p)}}\\ \\dot{\\sim}\\ N(0,1)$$<br>故 $P(a\\le \\eta_n\\le b)\\approx \\Phi\\left(\\dfrac{b-np}{\\sqrt{np(1-p)}}\\right)-\\Phi\\left(\\dfrac{a-np}{\\sqrt{np(1-p)}}\\right)$。",
       "tags": [
         "Ch5",
         "棣莫弗-拉普拉斯",
@@ -2594,9 +2594,9 @@
       "ref": {
         "kind": "textbook",
         "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-        "page": 155,
-        "printed_page": 140,
-        "label": "浙大 P.140 · §6.3 样本均值与方差"
+        "page": 160,
+        "printed_page": 145,
+        "label": "浙大 P.145 · §6.3 样本均值与方差"
       },
       "slide_ref": {
         "kind": "guide",
@@ -2637,7 +2637,7 @@
       "deck_label": "分布参数与必背公式",
       "stage": "06",
       "front": "<b>[三大抽样分布 ② | $t(n)$ 分布]</b><br>写出 $t(n)$ 分布的构造定义（含独立性要求）及上 $\\alpha$ 分位点对称公式。",
-      "back": "• <b>构造</b>：若 $X\\sim N(0,1)$，$Y\\sim\\chi^2(n)$，且 $X$ 与 $Y$ <b>相互独立</b>，则<br>$$T=\\frac{X}{\\sqrt{Y/n}}\\sim t(n)$$<br>• <b>分位点对称性</b>：$t_{1-\\alpha}(n)=-t_\\alpha(n)$。<br><i>例：提纲例 7 中 $X,Y,Z\\overset{\\text{i.i.d.}}{\\sim}N(0,\\sigma^2)\\Rightarrow \\frac{(X+Y)/(\\sqrt{2}\\sigma)}{\\sqrt{Z^2/\\sigma^2}}=\\frac{X+Y}{\\sqrt{2}|Z|}\\sim t(1)$。</i>",
+      "back": "• <b>构造（P.143 式（3.8））</b>：若 $X\\sim N(0,1)$，$Y\\sim\\chi^2(n)$，且 $X$ 与 $Y$ <b>相互独立</b>，则<br>$$t=\\frac{X}{\\sqrt{Y/n}}\\sim t(n)$$<br>• <b>分位点对称性</b>：$t_{1-\\alpha}(n)=-t_\\alpha(n)$。<br><i>例：提纲例 7 中 $X,Y,Z\\overset{\\text{i.i.d.}}{\\sim}N(0,\\sigma^2)\\Rightarrow \\frac{(X+Y)/(\\sqrt{2}\\sigma)}{\\sqrt{Z^2/\\sigma^2}}=\\frac{X+Y}{\\sqrt{2}|Z|}\\sim t(1)$。</i>",
       "tags": [
         "Ch6",
         "t分布",
@@ -2647,9 +2647,9 @@
       "ref": {
         "kind": "textbook",
         "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-        "page": 157,
-        "printed_page": 142,
-        "label": "浙大 P.142 · §6.3 t分布"
+        "page": 158,
+        "printed_page": 143,
+        "label": "浙大 P.143 · §6.3 t分布"
       },
       "slide_ref": {
         "kind": "guide",
@@ -2663,8 +2663,8 @@
       "deck": "formulas",
       "deck_label": "分布参数与必背公式",
       "stage": "06",
-      "front": "<b>[三大抽样分布 ③ | $F(m,n)$ 分布]</b><br>写出 $F(m,n)$ 分布的构造定义、倒数分布、分位点倒数公式以及它与 $t(n)$ 分布的平方关系。",
-      "back": "• <b>构造</b>：若 $U\\sim\\chi^2(m),\\ V\\sim\\chi^2(n)$ <b>相互独立</b>，则 $F=\\dfrac{U/m}{V/n}\\sim F(m,n)$；<br>• <b>倒数性质</b>：$\\dfrac{1}{F}\\sim F(n,m)$（自由度互换！）；<br>• <b>分位点倒数公式（必背！）</b>：$F_{1-\\alpha}(m,n)=\\dfrac{1}{F_\\alpha(n,m)}$；<br>• <b>与 $t$ 分布关系</b>：若 $T\\sim t(n)$，则 $T^2\\sim F(1,n)$。",
+      "front": "<b>[三大抽样分布 ③ | $F(n_1,n_2)$ 分布]</b><br>写出 $F(n_1,n_2)$ 分布的构造定义、倒数分布、分位点倒数公式以及它与 $t(n)$ 分布的平方关系。",
+      "back": "• <b>构造</b>：若 $U\\sim\\chi^2(n_1),\\ V\\sim\\chi^2(n_2)$ <b>相互独立</b>，则 $F=\\dfrac{U/n_1}{V/n_2}\\sim F(n_1,n_2)$；<br>• <b>倒数性质</b>：$\\dfrac{1}{F}\\sim F(n_2,n_1)$（自由度互换！）；<br>• <b>分位点倒数公式（必背！）</b>：$F_{1-\\alpha}(n_1,n_2)=\\dfrac{1}{F_\\alpha(n_2,n_1)}$；<br>• <b>与 $t$ 分布关系</b>：若 $T\\sim t(n)$，则 $T^2\\sim F(1,n)$。",
       "tags": [
         "Ch6",
         "F分布",
@@ -2674,9 +2674,9 @@
       "ref": {
         "kind": "textbook",
         "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-        "page": 158,
-        "printed_page": 143,
-        "label": "浙大 P.143 · §6.3 F分布"
+        "page": 159,
+        "printed_page": 144,
+        "label": "浙大 P.144 · §6.3 F分布"
       },
       "slide_ref": {
         "kind": "guide",
@@ -2700,9 +2700,9 @@
       "ref": {
         "kind": "textbook",
         "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-        "page": 160,
-        "printed_page": 145,
-        "label": "浙大 P.145 · §6.3 正态总体抽样分布"
+        "page": 161,
+        "printed_page": 146,
+        "label": "浙大 P.146 · §6.3 正态总体抽样分布"
       },
       "slide_ref": {
         "kind": "guide",
@@ -2726,9 +2726,9 @@
       "ref": {
         "kind": "textbook",
         "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-        "page": 160,
-        "printed_page": 145,
-        "label": "浙大 P.145 · §6.3 定理一与定理二"
+        "page": 161,
+        "printed_page": 146,
+        "label": "浙大 P.146 · §6.3 定理一与定理二"
       },
       "slide_ref": {
         "kind": "guide",
@@ -2742,8 +2742,8 @@
       "deck": "formulas",
       "deck_label": "分布参数与必背公式",
       "stage": "06",
-      "front": "<b>[正态抽样分布 ⑤⑥ | 双总体均值差]</b><br>设 $X_1,\\dots,X_m\\sim N(\\mu_1,\\sigma_1^2)$ 与 $Y_1,\\dots,Y_n\\sim N(\\mu_2,\\sigma_2^2)$ 独立，写出两总体均值差的 $Z$ 分布与合并方差 $t$ 分布公式。",
-      "back": "5. <b>$\\sigma_1^2,\\sigma_2^2$ 已知</b>：$\\dfrac{(\\bar{X}-\\bar{Y})-(\\mu_1-\\mu_2)}{\\sqrt{\\sigma_1^2/m+\\sigma_2^2/n}}\\sim N(0,1)$；<br>6. <b>$\\sigma_1^2=\\sigma_2^2=\\sigma^2$ 未知</b>：$\\dfrac{(\\bar{X}-\\bar{Y})-(\\mu_1-\\mu_2)}{S_w\\sqrt{\\frac{1}{m}+\\frac{1}{n}}}\\sim t(m+n-2)$，<br>其中合并样本方差 $S_w^2=\\dfrac{(m-1)S_X^2+(n-1)S_Y^2}{m+n-2}$。",
+      "front": "<b>[正态抽样分布 ⑤⑥ | 双总体均值差]</b><br>设 $X_1,\\dots,X_{n_1}\\sim N(\\mu_1,\\sigma_1^2)$ 与 $Y_1,\\dots,Y_{n_2}\\sim N(\\mu_2,\\sigma_2^2)$ 独立，写出两总体均值差的 $Z$ 分布与合并方差 $t$ 分布公式。",
+      "back": "5. <b>$\\sigma_1^2,\\sigma_2^2$ 已知</b>：$\\dfrac{(\\bar{X}-\\bar{Y})-(\\mu_1-\\mu_2)}{\\sqrt{\\sigma_1^2/n_1+\\sigma_2^2/n_2}}\\sim N(0,1)$；<br>6. <b>$\\sigma_1^2=\\sigma_2^2=\\sigma^2$ 未知</b>：$\\dfrac{(\\bar{X}-\\bar{Y})-(\\mu_1-\\mu_2)}{S_W\\sqrt{\\frac{1}{n_1}+\\frac{1}{n_2}}}\\sim t(n_1+n_2-2)$，<br>其中合并样本方差 $S_W^2=\\dfrac{(n_1-1)S_1^2+(n_2-1)S_2^2}{n_1+n_2-2}$。",
       "tags": [
         "Ch6",
         "双总体抽样分布",
@@ -2752,9 +2752,9 @@
       "ref": {
         "kind": "textbook",
         "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-        "page": 161,
-        "printed_page": 146,
-        "label": "浙大 P.146 · §6.3 两正态总体抽样分布"
+        "page": 162,
+        "printed_page": 147,
+        "label": "浙大 P.147 · §6.3 两正态总体抽样分布"
       },
       "slide_ref": {
         "kind": "guide",
@@ -2768,8 +2768,8 @@
       "deck": "formulas",
       "deck_label": "分布参数与必背公式",
       "stage": "06",
-      "front": "<b>[正态抽样分布 ⑦⑧ | 双总体方差比]</b><br>设两独立正态总体样本容量分别为 $m,n$，写出均值已知与均值未知时的两个 $F$ 抽样分布。",
-      "back": "7. <b>$\\mu_1,\\mu_2$ 已知</b>：$\\dfrac{\\frac{1}{m}\\sum_{i=1}^m(X_i-\\mu_1)^2/\\sigma_1^2}{\\frac{1}{n}\\sum_{j=1}^n(Y_j-\\mu_2)^2/\\sigma_2^2}\\sim F(m,n)$；<br>8. <b>$\\mu_1,\\mu_2$ 未知</b>：$\\dfrac{S_X^2/\\sigma_1^2}{S_Y^2/\\sigma_2^2}\\sim F(m-1,n-1)$。<br><i>记忆：未知均值各扣 1 个自由度，变成 $(m-1,n-1)$！</i>",
+      "front": "<b>[正态抽样分布 ⑦⑧ | 双总体方差比]</b><br>设两独立正态总体样本容量分别为 $n_1,n_2$，写出均值已知与均值未知时的两个 $F$ 抽样分布。",
+      "back": "7. <b>$\\mu_1,\\mu_2$ 已知</b>：$\\dfrac{\\frac{1}{n_1}\\sum_{i=1}^{n_1}(X_i-\\mu_1)^2/\\sigma_1^2}{\\frac{1}{n_2}\\sum_{j=1}^{n_2}(Y_j-\\mu_2)^2/\\sigma_2^2}\\sim F(n_1,n_2)$；<br>8. <b>$\\mu_1,\\mu_2$ 未知</b>：$\\dfrac{S_1^2/S_2^2}{\\sigma_1^2/\\sigma_2^2}\\sim F(n_1-1,n_2-1)$。<br><i>记忆：未知均值各扣 1 个自由度，变成 $(n_1-1,n_2-1)$！</i>",
       "tags": [
         "Ch6",
         "双总体方差比",
@@ -2847,7 +2847,7 @@
       "deck_label": "分布参数与必背公式",
       "stage": "07",
       "front": "<b>[Ch7 | 单正态均值 $\\mu$ 置信区间]</b><br>写出置信度 $1-\\alpha$ 下，单正态总体均值 $\\mu$ 的双侧置信区间（$\\sigma^2$ 已知 vs $\\sigma^2$ 未知）。",
-      "back": "1. <b>$\\sigma^2$ 已知</b>（枢轴量 $Z\\sim N(0,1)$）：<br>$$\\left[\\bar{X}-\\frac{\\sigma}{\\sqrt{n}}z_{\\alpha/2},\\ \\bar{X}+\\frac{\\sigma}{\\sqrt{n}}z_{\\alpha/2}\\right]$$<br>2. <b>$\\sigma^2$ 未知</b>（枢轴量 $T\\sim t(n-1)$）：<br>$$\\left[\\bar{X}-\\frac{S}{\\sqrt{n}}t_{\\alpha/2}(n-1),\\ \\bar{X}+\\frac{S}{\\sqrt{n}}t_{\\alpha/2}(n-1)\\right]$$",
+      "back": "1. <b>$\\sigma^2$ 已知</b>（枢轴量 $Z\\sim N(0,1)$）：<br>$$\\left(\\bar{X}-\\frac{\\sigma}{\\sqrt{n}}z_{\\alpha/2},\\ \\bar{X}+\\frac{\\sigma}{\\sqrt{n}}z_{\\alpha/2}\\right)$$<br>2. <b>$\\sigma^2$ 未知</b>（枢轴量 $t\\sim t(n-1)$）：<br>$$\\left(\\bar{X}-\\frac{S}{\\sqrt{n}}t_{\\alpha/2}(n-1),\\ \\bar{X}+\\frac{S}{\\sqrt{n}}t_{\\alpha/2}(n-1)\\right)$$",
       "tags": [
         "Ch7",
         "均值置信区间",
@@ -2873,7 +2873,7 @@
       "deck_label": "分布参数与必背公式",
       "stage": "07",
       "front": "<b>[Ch7 | 单正态方差 $\\sigma^2$ 与 $\\sigma$ 置信区间]</b><br>写出 $\\mu$ 未知时，置信度 $1-\\alpha$ 下单正态总体方差 $\\sigma^2$ 与标准差 $\\sigma$ 的双侧置信区间（注意分母分位点顺序！）。",
-      "back": "枢轴量 $\\dfrac{(n-1)S^2}{\\sigma^2}\\sim\\chi^2(n-1)$，解不等式 $\\chi^2_{1-\\alpha/2}\\le \\frac{(n-1)S^2}{\\sigma^2}\\le \\chi^2_{\\alpha/2}$ 得：<br>• <b>方差 $\\sigma^2$</b>：$\\left[\\dfrac{(n-1)S^2}{\\chi^2_{\\alpha/2}(n-1)},\\ \\dfrac{(n-1)S^2}{\\chi^2_{1-\\alpha/2}(n-1)}\\right]$；<br>• <b>标准差 $\\sigma$</b>：两端直接开平方（提纲例 10）。<br><i>防错口诀：大数放左下（$\\chi^2_{\\alpha/2}$ 更大，倒数更小），小数放右下！</i>",
+      "back": "枢轴量 $\\dfrac{(n-1)S^2}{\\sigma^2}\\sim\\chi^2(n-1)$，解不等式 $\\chi^2_{1-\\alpha/2}\\le \\frac{(n-1)S^2}{\\sigma^2}\\le \\chi^2_{\\alpha/2}$ 得：<br>• <b>方差 $\\sigma^2$</b>：$\\left(\\dfrac{(n-1)S^2}{\\chi^2_{\\alpha/2}(n-1)},\\ \\dfrac{(n-1)S^2}{\\chi^2_{1-\\alpha/2}(n-1)}\\right)$；<br>• <b>标准差 $\\sigma$</b>：两端直接开平方（提纲例 10）。<br><i>防错口诀：大数放左下（$\\chi^2_{\\alpha/2}$ 更大，倒数更小），小数放右下！</i>",
       "tags": [
         "Ch7",
         "方差置信区间",
@@ -2899,7 +2899,7 @@
       "deck_label": "分布参数与必背公式",
       "stage": "07",
       "front": "<b>[Ch7 | 双正态均值差 $\\mu_1-\\mu_2$ 置信区间]</b><br>写出置信度 $1-\\alpha$ 下，双正态总体均值差 $\\mu_1-\\mu_2$ 的双侧置信区间（方差已知 & 方差未知相等）。",
-      "back": "1. <b>$\\sigma_1^2,\\sigma_2^2$ 已知</b>：<br>$$(\\bar{X}-\\bar{Y})\\pm z_{\\alpha/2}\\sqrt{\\frac{\\sigma_1^2}{m}+\\frac{\\sigma_2^2}{n}}$$<br>2. <b>$\\sigma_1^2=\\sigma_2^2$ 未知</b>：<br>$$(\\bar{X}-\\bar{Y})\\pm t_{\\alpha/2}(m+n-2)\\,S_w\\sqrt{\\frac{1}{m}+\\frac{1}{n}}$$<br>其中 $S_w^2=\\dfrac{(m-1)S_X^2+(n-1)S_Y^2}{m+n-2}$。",
+      "back": "1. <b>$\\sigma_1^2,\\sigma_2^2$ 已知</b>：<br>$$(\\bar{X}-\\bar{Y})\\pm z_{\\alpha/2}\\sqrt{\\frac{\\sigma_1^2}{m}+\\frac{\\sigma_2^2}{n}}$$<br>2. <b>$\\sigma_1^2=\\sigma_2^2$ 未知</b>：<br>$$(\\bar{X}-\\bar{Y})\\pm t_{\\alpha/2}(m+n-2)\\,S_W\\sqrt{\\frac{1}{m}+\\frac{1}{n}}$$<br>其中 $S_W^2=\\dfrac{(m-1)S_X^2+(n-1)S_Y^2}{m+n-2}$。",
       "tags": [
         "Ch7",
         "双总体均值差区间",
@@ -2925,7 +2925,7 @@
       "deck_label": "分布参数与必背公式",
       "stage": "07",
       "front": "<b>[Ch7 | 双正态方差比 $\\sigma_1^2/\\sigma_2^2$ 置信区间]</b><br>写出 $\\mu_1,\\mu_2$ 未知时，置信度 $1-\\alpha$ 下双正态总体方差比 $\\dfrac{\\sigma_1^2}{\\sigma_2^2}$ 的双侧置信区间。",
-      "back": "由 $\\dfrac{S_X^2/\\sigma_1^2}{S_Y^2/\\sigma_2^2}\\sim F(m-1,n-1)$ 解得：<br>$$\\left[\\frac{S_X^2}{S_Y^2}\\cdot\\frac{1}{F_{\\alpha/2}(m-1,n-1)},\\ \\frac{S_X^2}{S_Y^2}\\cdot\\frac{1}{F_{1-\\alpha/2}(m-1,n-1)}\\right]$$<br>利用倒数公式 $1/F_{1-\\alpha/2}(m-1,n-1)=F_{\\alpha/2}(n-1,m-1)$，右端点可改写为 $\\dfrac{S_X^2}{S_Y^2}F_{\\alpha/2}(n-1,m-1)$（查表更方便！）。",
+      "back": "由 $\\dfrac{S_X^2/\\sigma_1^2}{S_Y^2/\\sigma_2^2}\\sim F(m-1,n-1)$ 解得：<br>$$\\left(\\frac{S_X^2}{S_Y^2}\\cdot\\frac{1}{F_{\\alpha/2}(m-1,n-1)},\\ \\frac{S_X^2}{S_Y^2}\\cdot\\frac{1}{F_{1-\\alpha/2}(m-1,n-1)}\\right)$$<br>利用倒数公式 $1/F_{1-\\alpha/2}(m-1,n-1)=F_{\\alpha/2}(n-1,m-1)$，右端点可改写为 $\\dfrac{S_X^2}{S_Y^2}F_{\\alpha/2}(n-1,m-1)$（查表更方便！）。",
       "tags": [
         "Ch7",
         "双总体方差比区间",
@@ -2951,7 +2951,7 @@
       "deck_label": "分布参数与必背公式",
       "stage": "07",
       "front": "<b>[Ch7 | 单侧置信限 & $(0\\text{-}1)$ 比例置信区间]</b><br>写出单正态均值 $\\mu$（$\\sigma$ 未知）的单侧置信下限，以及大样本下 $(0\\text{-}1)$ 分布比例 $p$ 的 $1-\\alpha$ 近似置信区间。",
-      "back": "1. <b>单侧置信下限</b>（把 $\\alpha/2$ 换为 $\\alpha$）：$\\underline{\\mu}=\\bar{X}-\\dfrac{S}{\\sqrt{n}}t_\\alpha(n-1)$（置信上限为 $\\bar{X}+\\frac{S}{\\sqrt{n}}t_\\alpha(n-1)$）；<br>2. <b>大样本比例 $p$ 近似区间</b>（记 $\\hat{p}=\\bar{X}$）：<br>$$\\left[\\hat{p}-z_{\\alpha/2}\\sqrt{\\frac{\\hat{p}(1-\\hat{p})}{n}},\\ \\hat{p}+z_{\\alpha/2}\\sqrt{\\frac{\\hat{p}(1-\\hat{p})}{n}}\\right]$$",
+      "back": "1. <b>单侧置信下限</b>（把 $\\alpha/2$ 换为 $\\alpha$）：$\\underline{\\mu}=\\bar{X}-\\dfrac{S}{\\sqrt{n}}t_\\alpha(n-1)$（置信上限为 $\\bar{X}+\\frac{S}{\\sqrt{n}}t_\\alpha(n-1)$）；<br>2. 浙大五版 P.170–171 式 (6.3)–(6.8)：$(0-1)$ 分布大样本 $n>50$ 时，$\\frac{n\\bar X-np}{\\sqrt{np(1-p)}}$ 近似服从 $N(0,1)$。保留分母中的 $p$，解 $ap^2+bp+c\\lt 0$。令 $a=n+z_{\\alpha/2}^2$，$b=-(2n\\bar X+z_{\\alpha/2}^2)$，$c=n\\bar X^2$。$p_1=\\frac{-b-\\sqrt{b^2-4ac}}{2a}$，$p_2=\\frac{-b+\\sqrt{b^2-4ac}}{2a}$。置信水平为 $1-\\alpha$ 的近似置信区间为 $(p_1,p_2)$。",
       "tags": [
         "Ch7",
         "单侧置信区间",
@@ -3002,8 +3002,8 @@
       "deck": "formulas",
       "deck_label": "分布参数与必背公式",
       "stage": "08",
-      "front": "<b>[Ch8 | 单正态均值 $t$ 检验（$\\sigma^2$ 未知）]</b><br>写出检验统计量 $T$ 及双侧、右侧、左侧检验的拒绝域（提纲例 10）。",
-      "back": "<b>检验统计量</b>：$T=\\dfrac{\\bar{X}-\\mu_0}{S/\\sqrt{n}}\\sim t(n-1)$（$H_0$ 成立时）。<br>• <b>双侧</b>（$H_1:\\mu\\ne\\mu_0$）：$W=\\{|T|\\ge t_{\\alpha/2}(n-1)\\}$；<br>• <b>右侧</b>（$H_1:\\mu>\\mu_0$）：$W=\\{T\\ge t_\\alpha(n-1)\\}$；<br>• <b>左侧</b>（$H_1:\\mu&lt;\\mu_0$）：$W=\\{T\\le -t_\\alpha(n-1)\\}$。",
+      "front": "<b>[Ch8 | 单正态均值 $t$ 检验（$\\sigma^2$ 未知）]</b><br>写出检验统计量 $t$ 及双侧、右侧、左侧检验的拒绝域（提纲例 10）。",
+      "back": "<b>检验统计量</b>：$t=\\dfrac{\\bar{X}-\\mu_0}{S/\\sqrt{n}}\\sim t(n-1)$（$H_0$ 成立时）。<br>• <b>双侧</b>（$H_1:\\mu\\ne\\mu_0$）：$W=\\{|t|\\ge t_{\\alpha/2}(n-1)\\}$；<br>• <b>右侧</b>（$H_1:\\mu>\\mu_0$）：$W=\\{t\\ge t_\\alpha(n-1)\\}$；<br>• <b>左侧</b>（$H_1:\\mu&lt;\\mu_0$）：$W=\\{t\\le -t_\\alpha(n-1)\\}$。",
       "tags": [
         "Ch8",
         "t检验",
@@ -3055,7 +3055,7 @@
       "deck_label": "分布参数与必背公式",
       "stage": "08",
       "front": "<b>[Ch8 | 双正态均值差 $Z$ / $t$ 检验]</b><br>写出检验 $H_0:\\mu_1-\\mu_2=\\delta$（常取 $\\delta=0$）时，方差已知与方差未知相等的两个检验统计量及双侧拒绝域。",
-      "back": "1. <b>$\\sigma_1^2,\\sigma_2^2$ 已知</b>：$Z=\\dfrac{(\\bar{X}-\\bar{Y})-\\delta}{\\sqrt{\\sigma_1^2/m+\\sigma_2^2/n}}$，双侧 $W=\\{|Z|\\ge z_{\\alpha/2}\\}$；<br>2. <b>$\\sigma_1^2=\\sigma_2^2$ 未知</b>：$T=\\dfrac{(\\bar{X}-\\bar{Y})-\\delta}{S_w\\sqrt{\\frac{1}{m}+\\frac{1}{n}}}\\sim t(m+n-2)$，双侧 $W=\\{|T|\\ge t_{\\alpha/2}(m+n-2)\\}$。",
+      "back": "1. <b>$\\sigma_1^2,\\sigma_2^2$ 已知</b>：$Z=\\dfrac{(\\bar{X}-\\bar{Y})-\\delta}{\\sqrt{\\sigma_1^2/m+\\sigma_2^2/n}}$，双侧 $W=\\{|Z|\\ge z_{\\alpha/2}\\}$；<br>2. <b>$\\sigma_1^2=\\sigma_2^2$ 未知</b>：$t=\\dfrac{(\\bar{X}-\\bar{Y})-\\delta}{S_W\\sqrt{\\frac{1}{m}+\\frac{1}{n}}}\\sim t(m+n-2)$，双侧 $W=\\{|t|\\ge t_{\\alpha/2}(m+n-2)\\}$。",
       "tags": [
         "Ch8",
         "双总体均值检验",
@@ -3107,7 +3107,7 @@
       "deck_label": "分布参数与必背公式",
       "stage": "08",
       "front": "<b>[Ch8 | Pearson $\\chi^2$ 拟合优度检验公式]</b><br>写出 Pearson $\\chi^2$ 分布拟合检验的统计量计算公式、自由度与拒绝域（提纲例 11）。",
-      "back": "• <b>检验统计量</b>（$f_i$ 为第 $i$ 组实测频数，$np_i$ 为理论频数）：<br>$$K = \\sum_{i=1}^k \\frac{(f_i - n\\hat{p}_i)^2}{n\\hat{p}_i} = \\sum_{i=1}^k \\frac{f_i^2}{n\\hat{p}_i} - n \\ \\dot{\\sim}\\ \\chi^2(k-1-r)$$<br>• <b>拒绝域（恒为右侧）</b>：$W = \\{K \\ge \\chi^2_\\alpha(k-1-r)\\}$，其中 $r$ 为未知参数 MLE 个数。",
+      "back": "浙大五版 P.203 式 (6.3) 中，概率已知时 $\\chi^2=\\sum_{i=1}^k\\frac{n}{p_i}(\\frac{f_i}{n}-p_i)^2=\\sum_{i=1}^k\\frac{f_i^2}{np_i}-n$，自由度为 $k-1$。估计 $r$ 个参数时，按 P.206 式 (6.5) 把 $p_i$ 换为 $\\hat p_i$，自由度为 $k-r-1$。<br>• <b>检验统计量</b>（$f_i$ 为第 $i$ 组实测频数，$np_i$ 为理论频数）：<br>$$\\chi^2 = \\sum_{i=1}^k \\frac{(f_i - n\\hat{p}_i)^2}{n\\hat{p}_i} = \\sum_{i=1}^k \\frac{f_i^2}{n\\hat{p}_i} - n \\ \\dot{\\sim}\\ \\chi^2(k-1-r)$$<br>• <b>拒绝域（恒为右侧）</b>：$W = \\{\\chi^2 \\ge \\chi^2_\\alpha(k-1-r)\\}$，其中 $r$ 为未知参数 MLE 个数。",
       "tags": [
         "Ch8",
         "Pearson卡方检验",

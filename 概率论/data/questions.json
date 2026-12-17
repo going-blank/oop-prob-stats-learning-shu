@@ -641,9 +641,9 @@
         {
           "kind": "textbook",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 154,
-          "printed_page": 139,
-          "label": "浙大 P.139 · §6.3 抽样分布"
+          "page": 160,
+          "printed_page": 145,
+          "label": "浙大 P.145 · §6.3 样本均值（3.19）"
         }
       ],
       "visualizer_id": "v_clt_lln",
@@ -3004,7 +3004,7 @@
       "answer_key": null,
       "hint1": "注意样本容量 $n=9$，故 $t$ 检验和 $\\chi^2$ 检验的自由度均为 $n-1=8$。",
       "hint2": "第 (1) 问总体方差未知，用双边 $t$ 检验；第 (2) 问要求 $\\sigma^2\\le 0.02^2$，用右侧 $\\chi^2$ 检验。",
-      "explanation_html": "<p>已知 $n=9,\\ \\bar{x}=0.998,\\ s=0.032$，自由度 $n-1=8$。</p><p><b>(1) 均值检验</b>：原假设 $H_0:\\mu=1$，备择假设 $H_1:\\mu\\neq 1$。因总体方差未知，采用双边 $t$ 检验，拒绝域为 $|T|>t_{0.025}(8)=2.306$。计算观测值：</p>$$|t|=\\left|\\frac{\\bar{x}-\\mu_0}{s/\\sqrt{n}}\\right|=\\left|\\frac{0.998-1}{0.032/3}\\right|=0.1875 &lt; 2.306$$<p>未落入拒绝域，接受 $H_0$，故就平均重量而言，机器工作正常。</p><p><b>(2) 方差检验</b>：原假设 $H_0:\\sigma^2\\le 0.02^2$，备择假设 $H_1:\\sigma^2>0.02^2$。采用单边右侧 $\\chi^2$ 检验，拒绝域为 $\\chi^2\\ge \\chi^2_{0.05}(8)=15.057$。计算观测值：</p>$$\\chi^2=\\frac{(n-1)s^2}{\\sigma_0^2}=\\frac{8\\times 0.032^2}{0.02^2}=20.48 > 15.057$$<p>落入拒绝域，拒绝 $H_0$，故就方差而言，机器工作不正常。</p><p><b>(3) 综合结论</b>：只要有一项指标检验未通过，就不能认为设备正常工作，因此设备处于<b>不正常工作状态</b>。</p>",
+      "explanation_html": "<p>本题附表的标准正态上分位点 $u_\\alpha$，教材记作 $z_\\alpha$。</p><p>已知 $n=9,\\ \\bar{x}=0.998,\\ s=0.032$，自由度 $n-1=8$。</p><p><b>(1) 均值检验</b>：原假设 $H_0:\\mu=1$，备择假设 $H_1:\\mu\\neq 1$。因总体方差未知，采用双边 $t$ 检验，拒绝域为 $|T|>t_{0.025}(8)=2.306$。计算观测值：</p>$$|t|=\\left|\\frac{\\bar{x}-\\mu_0}{s/\\sqrt{n}}\\right|=\\left|\\frac{0.998-1}{0.032/3}\\right|=0.1875 &lt; 2.306$$<p>未落入拒绝域，接受 $H_0$，故就平均重量而言，机器工作正常。</p><p><b>(2) 方差检验</b>：原假设 $H_0:\\sigma^2\\le 0.02^2$，备择假设 $H_1:\\sigma^2>0.02^2$。采用单边右侧 $\\chi^2$ 检验，拒绝域为 $\\chi^2\\ge \\chi^2_{0.05}(8)=15.057$。计算观测值：</p>$$\\chi^2=\\frac{(n-1)s^2}{\\sigma_0^2}=\\frac{8\\times 0.032^2}{0.02^2}=20.48 > 15.057$$<p>落入拒绝域，拒绝 $H_0$，故就方差而言，机器工作不正常。</p><p><b>(3) 综合结论</b>：只要有一项指标检验未通过，就不能认为设备正常工作，因此设备处于<b>不正常工作状态</b>。</p>",
       "refs": [
         {
           "kind": "exam",
@@ -3475,9 +3475,9 @@
         {
           "kind": "textbook",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 154,
-          "printed_page": 139,
-          "label": "浙大 P.139 · §6.3 抽样分布"
+          "page": 161,
+          "printed_page": 146,
+          "label": "浙大 P.146 · §6.3 正态总体定理2–4"
         }
       ],
       "visualizer_id": "v_stat_tables",
@@ -3664,9 +3664,9 @@
       "answer": "① 8",
       "answer_html": "<p>$8$</p>",
       "answer_key": null,
-      "hint1": "方差已知时，均值的 $1-\\alpha$ 双侧置信区间长度为 $L = 2 u_{\\alpha/2}\\frac{\\sigma}{\\sqrt{n}}$，其中 $u_{0.025}=1.96$。",
+      "hint1": "方差已知时，均值的 $1-\\alpha$ 双侧置信区间长度为 $L = 2 z_{\\alpha/2}\\frac{\\sigma}{\\sqrt{n}}$，其中 $z_{0.025}=1.96$。",
       "hint2": "解不等式 $2\\times 1.96 \\times \\frac{3}{\\sqrt{n}} \\le 4.2$ 并向上取整。",
-      "explanation_html": "<p>已知 $\\sigma=3$，$1-\\alpha=0.95 \\Rightarrow u_{0.025}=1.96$。置信区间长度 $L = 2 u_{0.025}\\frac{\\sigma}{\\sqrt{n}} = \\frac{2\\times 1.96 \\times 3}{\\sqrt{n}} = \\frac{11.76}{\\sqrt{n}} \\le 4.2$，解得 $\\sqrt{n}\\ge \\frac{11.76}{4.2}=2.8$，故 $n\\ge 2.8^2=7.84$。因 $n$ 为正整数，故样本容量至少为 $8$。</p>",
+      "explanation_html": "<p>已知 $\\sigma=3$，$1-\\alpha=0.95 \\Rightarrow z_{0.025}=1.96$。置信区间长度 $L = 2 z_{0.025}\\frac{\\sigma}{\\sqrt{n}} = \\frac{2\\times 1.96 \\times 3}{\\sqrt{n}} = \\frac{11.76}{\\sqrt{n}} \\le 4.2$，解得 $\\sqrt{n}\\ge \\frac{11.76}{4.2}=2.8$，故 $n\\ge 2.8^2=7.84$。因 $n$ 为正整数，故样本容量至少为 $8$。</p>",
       "refs": [
         {
           "kind": "exam",
@@ -3988,9 +3988,9 @@
         {
           "kind": "textbook",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 154,
-          "printed_page": 139,
-          "label": "浙大 P.139 · §6.3 抽样分布"
+          "page": 160,
+          "printed_page": 145,
+          "label": "浙大 P.145 · §6.3 F 分位点（3.18）"
         }
       ],
       "visualizer_id": "v_stat_tables",
@@ -4066,9 +4066,9 @@
         {
           "kind": "textbook",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 146,
-          "printed_page": 131,
-          "label": "浙大 P.131 · §6.1 随机样本"
+          "page": 154,
+          "printed_page": 139,
+          "label": "浙大 P.139 · §6.3 统计量定义"
         }
       ],
       "visualizer_id": null,
@@ -4145,9 +4145,9 @@
         {
           "kind": "textbook",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 138,
-          "printed_page": 123,
-          "label": "浙大 P.123 · §5.2 中心极限定理"
+          "page": 140,
+          "printed_page": 125,
+          "label": "浙大 P.125 · §5.2 定理3"
         }
       ],
       "visualizer_id": "v_clt_lln",
@@ -5278,9 +5278,9 @@
         {
           "kind": "textbook",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 136,
-          "printed_page": 121,
-          "label": "浙大 P.121 · §5.1 大数定律"
+          "page": 121,
+          "printed_page": 106,
+          "label": "浙大 P.106 · §4.2 切比雪夫不等式"
         }
       ],
       "visualizer_id": "v_clt_lln",
@@ -5348,9 +5348,9 @@
         {
           "kind": "textbook",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 154,
-          "printed_page": 139,
-          "label": "浙大 P.139 · §6.3 抽样分布"
+          "page": 156,
+          "printed_page": 141,
+          "label": "浙大 P.141 · §6.3 χ² 分布定义"
         }
       ],
       "visualizer_id": "v_stat_tables",
@@ -5667,9 +5667,9 @@
         {
           "kind": "textbook",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 138,
-          "printed_page": 123,
-          "label": "浙大 P.123 · §5.2 中心极限定理"
+          "page": 140,
+          "printed_page": 125,
+          "label": "浙大 P.125 · §5.2 定理3"
         }
       ],
       "visualizer_id": "v_clt_lln",
@@ -6199,11 +6199,11 @@
           "points": 2
         },
         {
-          "step": "识别 σ=0.15 已知，选用 Z 枢轴量与双侧临界值 u_{0.025}=1.960（避开 t 干扰项）",
+          "step": "识别 σ=0.15 已知，选用 Z 枢轴量与双侧临界值 z_{0.025}=1.960（避开 t 干扰项）",
           "points": 3
         },
         {
-          "step": "计算误差限 u_{0.025}·σ/√n = 1.960×0.15/3 = 0.098",
+          "step": "计算误差限 z_{0.025}·σ/√n = 1.960×0.15/3 = 0.098",
           "points": 2
         },
         {
@@ -6215,8 +6215,8 @@
       "answer_html": "<p>$\\mu$ 的 $95\\%$ 双侧置信区间为 $[14.802,\\ 14.998]$。</p>",
       "answer_key": null,
       "hint1": "看清条件：$X\\sim N(\\mu, 0.15^2)$ 说明总体标准差 $\\sigma=0.15$ 是已知的！不要被附注中的 $t$ 分位点迷惑。",
-      "hint2": "代入方差已知时的双侧置信区间公式 $\\left[\\bar{x}-u_{\\alpha/2}\\frac{\\sigma}{\\sqrt{n}},\\ \\bar{x}+u_{\\alpha/2}\\frac{\\sigma}{\\sqrt{n}}\\right]$。",
-      "explanation_html": "<p><strong>解：</strong>已知 $\\sigma=0.15,\\ n=9,\\ 1-\\alpha=0.95$，故应采用标准正态分位点 $u_{0.025}=1.960$。</p><p>1. 计算样本均值：$$\\bar{x}=\\frac{14.6+14.7+15.1+14.9+14.8+15.0+15.1+15.2+14.7}{9}=\\frac{134.1}{9}=14.9.$$</p><p>2. 计算半宽（误差限）：$$u_{0.025}\\frac{\\sigma}{\\sqrt{n}} = 1.960\\times\\frac{0.15}{\\sqrt{9}} = 1.960\\times 0.05 = 0.098.$$</p><p>3. 因此，置信度为 $95\\%$ 时 $\\mu$ 的双侧置信区间为：$[14.9-0.098,\\ 14.9+0.098] = [14.802,\\ 14.998]$。</p>",
+      "hint2": "代入方差已知时的双侧置信区间公式 $\\left[\\bar{x}-z_{\\alpha/2}\\frac{\\sigma}{\\sqrt{n}},\\ \\bar{x}+z_{\\alpha/2}\\frac{\\sigma}{\\sqrt{n}}\\right]$。",
+      "explanation_html": "<p>本题附表的标准正态上分位点 $u_\\alpha$，教材记作 $z_\\alpha$。</p><p><strong>解：</strong>已知 $\\sigma=0.15,\\ n=9,\\ 1-\\alpha=0.95$，故应采用标准正态分位点 $z_{0.025}=1.960$。</p><p>1. 计算样本均值：$$\\bar{x}=\\frac{14.6+14.7+15.1+14.9+14.8+15.0+15.1+15.2+14.7}{9}=\\frac{134.1}{9}=14.9.$$</p><p>2. 计算半宽（误差限）：$$z_{0.025}\\frac{\\sigma}{\\sqrt{n}} = 1.960\\times\\frac{0.15}{\\sqrt{9}} = 1.960\\times 0.05 = 0.098.$$</p><p>3. 因此，置信度为 $95\\%$ 时 $\\mu$ 的双侧置信区间为：$[14.9-0.098,\\ 14.9+0.098] = [14.802,\\ 14.998]$。</p>",
       "refs": [
         {
           "kind": "exam",
@@ -6291,7 +6291,7 @@
       "answer_key": null,
       "hint1": "原假设设为“合格”：$H_0:\\mu\\ge 1000$，备择假设 $H_1:\\mu<1000$（左单侧检验）；且 $\\sigma^2$ 未知应使用 $t$ 检验。",
       "hint2": "注意自由度为 $n-1=24$，单侧检验取 $t_{0.05}(24)=1.7109$，拒绝域为 $t < -1.7109$。",
-      "explanation_html": "<p><strong>解：</strong></p><p>1. 提出假设：$H_0: \\mu \\ge 1000$（合格），$H_1: \\mu &lt; 1000$（不合格），此为左单侧检验。</p><p>2. 选取检验统计量：因 $\\sigma^2$ 未知，采用 $t$ 检验统计量 $t=\\frac{\\bar{X}-\\mu_0}{S/\\sqrt{n}}\\sim t(n-1)$（在 $\\mu=\\mu_0=1000$ 下）。显著性水平 $\\alpha=0.05$ 时的拒绝域为：$$t &lt; -t_{0.05}(24) = -1.7109.$$</p><p>3. 代入数据计算：$n=25,\\ \\bar{x}=960,\\ s=100$，得 $$t = \\frac{960 - 1000}{100/\\sqrt{25}} = \\frac{-40}{20} = -2.0.$$</p><p>4. 结论：因为 $t=-2.0 &lt; -1.7109$，落入拒绝域，故在 $\\alpha=0.05$ 水平下拒绝原假设 $H_0$，判断该批元器件质量不合格。</p>",
+      "explanation_html": "<p>本题附表的标准正态上分位点 $u_\\alpha$，教材记作 $z_\\alpha$。</p><p><strong>解：</strong></p><p>1. 提出假设：$H_0: \\mu \\ge 1000$（合格），$H_1: \\mu &lt; 1000$（不合格），此为左单侧检验。</p><p>2. 选取检验统计量：因 $\\sigma^2$ 未知，采用 $t$ 检验统计量 $t=\\frac{\\bar{X}-\\mu_0}{S/\\sqrt{n}}\\sim t(n-1)$（在 $\\mu=\\mu_0=1000$ 下）。显著性水平 $\\alpha=0.05$ 时的拒绝域为：$$t &lt; -t_{0.05}(24) = -1.7109.$$</p><p>3. 代入数据计算：$n=25,\\ \\bar{x}=960,\\ s=100$，得 $$t = \\frac{960 - 1000}{100/\\sqrt{25}} = \\frac{-40}{20} = -2.0.$$</p><p>4. 结论：因为 $t=-2.0 &lt; -1.7109$，落入拒绝域，故在 $\\alpha=0.05$ 水平下拒绝原假设 $H_0$，判断该批元器件质量不合格。</p>",
       "refs": [
         {
           "kind": "exam",
@@ -7212,11 +7212,11 @@
         },
         {
           "type": "textbook",
-          "label": "浙大 P.139 · 教材 第六章 §3 抽样分布",
+          "label": "浙大 P.146 · §6.3 正态总体定理2–4",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 154,
+          "page": 161,
           "kind": "textbook",
-          "printed_page": 139
+          "printed_page": 146
         }
       ],
       "visualizer_id": "v_stat_tables",
@@ -7354,11 +7354,11 @@
         },
         {
           "type": "textbook",
-          "label": "浙大 P.121 · 教材 第五章 §1 大数定律",
+          "label": "浙大 P.122 · §5.1 依概率收敛与伯努利大数定律",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 136,
+          "page": 137,
           "kind": "textbook",
-          "printed_page": 121
+          "printed_page": 122
         }
       ],
       "visualizer_id": "v_clt_lln",
@@ -7430,11 +7430,11 @@
         },
         {
           "type": "textbook",
-          "label": "浙大 P.121 · 教材 第五章 §1 大数定律（切比雪夫不等式）",
+          "label": "浙大 P.106 · §4.2 切比雪夫不等式",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 136,
+          "page": 121,
           "kind": "textbook",
-          "printed_page": 121
+          "printed_page": 106
         }
       ],
       "visualizer_id": "v_clt_lln",
@@ -7724,11 +7724,11 @@
         },
         {
           "type": "textbook",
-          "label": "浙大 P.139 · 教材 第六章 §3 抽样分布",
+          "label": "浙大 P.145 · §6.3 样本均值（3.19）",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 154,
+          "page": 160,
           "kind": "textbook",
-          "printed_page": 139
+          "printed_page": 145
         }
       ],
       "visualizer_id": "v_distributions",
@@ -8345,11 +8345,11 @@
         },
         {
           "type": "textbook",
-          "label": "浙大 P.139 · 教材 第六章 §3 抽样分布",
+          "label": "浙大 P.143 · §6.3 t 分布定义（3.8）",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 154,
+          "page": 158,
           "kind": "textbook",
-          "printed_page": 139
+          "printed_page": 143
         }
       ],
       "visualizer_id": "v_stat_tables",
@@ -8860,11 +8860,11 @@
         },
         {
           "type": "textbook",
-          "label": "浙大 P.139 · 教材 第六章 §3 抽样分布",
+          "label": "浙大 P.144 · §6.3 F 分布定义（3.14）",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 154,
+          "page": 159,
           "kind": "textbook",
-          "printed_page": 139
+          "printed_page": 144
         }
       ],
       "visualizer_id": "v_stat_tables",
@@ -9002,11 +9002,11 @@
         },
         {
           "type": "textbook",
-          "label": "浙大 P.121 · 教材 第五章 §1 大数定律",
+          "label": "浙大 P.122 · §5.1 依概率收敛与伯努利大数定律",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 136,
+          "page": 137,
           "kind": "textbook",
-          "printed_page": 121
+          "printed_page": 122
         }
       ],
       "visualizer_id": "v_clt_lln",
@@ -9078,11 +9078,11 @@
         },
         {
           "type": "textbook",
-          "label": "浙大 P.121 · 教材 第五章 §1 大数定律（切比雪夫不等式）",
+          "label": "浙大 P.106 · §4.2 切比雪夫不等式",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 136,
+          "page": 121,
           "kind": "textbook",
-          "printed_page": 121
+          "printed_page": 106
         }
       ],
       "visualizer_id": "v_clt_lln",
@@ -9823,9 +9823,9 @@
         {
           "kind": "textbook",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 157,
-          "label": "浙大 P.142 · 第六章 §3 抽样分布",
-          "printed_page": 142
+          "page": 159,
+          "label": "浙大 P.144 · §6.3 F 分布定义（3.14）",
+          "printed_page": 144
         }
       ],
       "visualizer_id": "v_stat_tables",
@@ -10369,9 +10369,9 @@
         {
           "kind": "textbook",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 138,
-          "label": "浙大 P.123 · 第五章 §2 中心极限定理",
-          "printed_page": 123
+          "page": 140,
+          "label": "浙大 P.125 · §5.2 定理3",
+          "printed_page": 125
         }
       ],
       "visualizer_id": "v_clt_lln",
@@ -10528,9 +10528,9 @@
         {
           "kind": "textbook",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 156,
-          "label": "浙大 P.141 · 第六章 §3 抽样分布",
-          "printed_page": 141
+          "page": 159,
+          "label": "浙大 P.144 · §6.3 t 分位点（3.12）",
+          "printed_page": 144
         }
       ],
       "visualizer_id": "v_stat_tables",
@@ -10888,11 +10888,11 @@
           "points": 3
         },
         {
-          "step": "识别方差 $\\sigma^2=200^2$ 已知，选取检验统计量 $U=\\dfrac{\\bar{X}-1500}{200/\\sqrt{25}}\\sim N(0,1)$（$H_0$ 边界下）。",
+          "step": "识别方差 $\\sigma^2=200^2$ 已知，选取检验统计量 $Z=\\dfrac{\\bar{X}-1500}{200/\\sqrt{25}}\\sim N(0,1)$（$H_0$ 边界下）。",
           "points": 3
         },
         {
-          "step": "写出拒绝域 $W=\\{u\\ge u_{0.05}=1.645\\}$，并代入样本算得观测值 $u=\\dfrac{1575-1500}{200/5}=1.875$。",
+          "step": "写出拒绝域 $W=\\{z\\ge z_{0.05}=1.645\\}$，并代入样本算得观测值 $z=\\dfrac{1575-1500}{200/5}=1.875$。",
           "points": 4
         },
         {
@@ -10900,12 +10900,12 @@
           "points": 2
         }
       ],
-      "answer": "检验假设 $H_0:\\mu\\le 1500,\\ H_1:\\mu>1500$；检验统计量观测值 $u=1.875>u_{0.05}=1.645$，拒绝 $H_0$，认为新工艺有效提高了产品寿命。",
-      "answer_html": "<p>检验假设 $H_0:\\mu\\le 1500,\\ H_1:\\mu>1500$；检验统计量观测值 $u=1.875>u_{0.05}=1.645$，<strong>拒绝 $H_0$</strong>，认为新工艺有效提高了产品平均寿命。</p>",
+      "answer": "检验假设 $H_0:\\mu\\le 1500,\\ H_1:\\mu>1500$；检验统计量观测值 $z=1.875>z_{0.05}=1.645$，拒绝 $H_0$，认为新工艺有效提高了产品寿命。",
+      "answer_html": "<p>检验假设 $H_0:\\mu\\le 1500,\\ H_1:\\mu>1500$；检验统计量观测值 $z=1.875>z_{0.05}=1.645$，<strong>拒绝 $H_0$</strong>，认为新工艺有效提高了产品平均寿命。</p>",
       "answer_key": null,
-      "hint1": "题目直接给出总体方差 $\\sigma^2=200^2$ 已知，因此应使用 $U$（$Z$）检验而非 $t$ 检验（附注中的 $t$ 分位数是干扰项）。",
-      "hint2": "“是否有效提高了寿命”对应右边检验 $H_1:\\mu>1500$，临界值取单侧分位点 $u_{0.05}=1.645$。",
-      "explanation_html": "<p>（注：原卷中“置信水平为 $\\alpha=0.05$”实指<strong>显著性水平</strong> $\\alpha=0.05$。）</p><ol><li><strong>提出假设：</strong>要检验新工艺是否显著提高均值，设 $$H_0:\\mu\\le 1500,\\qquad H_1:\\mu>1500.$$</li><li><strong>选取检验统计量：</strong>总体方差 $\\sigma^2=200^2$ 已知，在 $H_0$ 边界 $\\mu=1500$ 成立时，$$U=\\frac{\\bar{X}-\\mu_0}{\\sigma/\\sqrt{n}}=\\frac{\\bar{X}-1500}{200/\\sqrt{25}}\\sim N(0,1).$$</li><li><strong>确定拒绝域：</strong>在 $\\alpha=0.05$ 下，右边检验的拒绝域为 $u\\ge u_{0.05}=1.645$。</li><li><strong>计算与决策：</strong>代入 $\\bar{x}=1575,\\ n=25$，得 $$u=\\frac{1575-1500}{200/5}=\\frac{75}{40}=1.875.$$ 因为 $u=1.875>1.645$（$p\\approx 0.0304&lt;0.05$），落入拒绝域，故<strong>拒绝 $H_0$</strong>，可以认为新工艺有效提高了产品寿命。</li></ol>",
+      "hint1": "题目直接给出总体方差 $\\sigma^2=200^2$ 已知，因此应使用 $Z$检验而非 $t$ 检验（附注中的 $t$ 分位数是干扰项）。",
+      "hint2": "“是否有效提高了寿命”对应右边检验 $H_1:\\mu>1500$，临界值取单侧分位点 $z_{0.05}=1.645$。",
+      "explanation_html": "<p>本题附表的标准正态上分位点 $u_\\alpha$，教材记作 $z_\\alpha$。</p><p>（注：原卷中“置信水平为 $\\alpha=0.05$”实指<strong>显著性水平</strong> $\\alpha=0.05$。）</p><ol><li><strong>提出假设：</strong>要检验新工艺是否显著提高均值，设 $$H_0:\\mu\\le 1500,\\qquad H_1:\\mu>1500.$$</li><li><strong>选取检验统计量：</strong>总体方差 $\\sigma^2=200^2$ 已知，在 $H_0$ 边界 $\\mu=1500$ 成立时，$$Z=\\frac{\\bar{X}-\\mu_0}{\\sigma/\\sqrt{n}}=\\frac{\\bar{X}-1500}{200/\\sqrt{25}}\\sim N(0,1).$$</li><li><strong>确定拒绝域：</strong>在 $\\alpha=0.05$ 下，右边检验的拒绝域为 $z\\ge z_{0.05}=1.645$。</li><li><strong>计算与决策：</strong>代入 $\\bar{x}=1575,\\ n=25$，得 $$z=\\frac{1575-1500}{200/5}=\\frac{75}{40}=1.875.$$ 因为 $z=1.875>1.645$（$p\\approx 0.0304&lt;0.05$），落入拒绝域，故<strong>拒绝 $H_0$</strong>，可以认为新工艺有效提高了产品寿命。</li></ol>",
       "refs": [
         {
           "kind": "exam_pdf",
@@ -11156,9 +11156,9 @@
         {
           "kind": "textbook",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 156,
-          "label": "浙大 P.141 · 第六章 §3 抽样分布",
-          "printed_page": 141
+          "page": 158,
+          "label": "浙大 P.143 · §6.3 t 分布定义（3.8）",
+          "printed_page": 143
         }
       ],
       "visualizer_id": "v_stat_tables",
@@ -11906,9 +11906,9 @@
         {
           "kind": "textbook",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 157,
-          "label": "浙大 P.142 · 第六章 §3 抽样分布",
-          "printed_page": 142
+          "page": 159,
+          "label": "浙大 P.144 · §6.3 F 分布定义（3.14）",
+          "printed_page": 144
         }
       ],
       "visualizer_id": "v_stat_tables",
@@ -12336,11 +12336,11 @@
           "points": 3
         },
         {
-          "step": "方差 $\\sigma^2=10^2$ 已知，选取检验统计量 $U=\\dfrac{\\bar{X}-32}{10/\\sqrt{100}}\\sim N(0,1)$。",
+          "step": "方差 $\\sigma^2=10^2$ 已知，选取检验统计量 $Z=\\dfrac{\\bar{X}-32}{10/\\sqrt{100}}\\sim N(0,1)$。",
           "points": 3
         },
         {
-          "step": "确定右边拒绝域 $u\\ge u_{0.05}=1.645$，算得观测值 $u=\\dfrac{34.25-32}{1}=2.25$。",
+          "step": "确定右边拒绝域 $z\\ge z_{0.05}=1.645$，算得观测值 $z=\\dfrac{34.25-32}{1}=2.25$。",
           "points": 4
         },
         {
@@ -12348,12 +12348,12 @@
           "points": 2
         }
       ],
-      "answer": "检验假设 $H_0:\\mu\\le 32,\\ H_1:\\mu>32$；检验统计量观测值 $u=2.25>u_{0.05}=1.645$，拒绝 $H_0$，可以认为今年家庭平均月耗电量提高了。",
-      "answer_html": "<p>检验假设 $H_0:\\mu\\le 32,\\ H_1:\\mu>32$；检验统计量观测值 $u=2.25>u_{0.05}=1.645$，<strong>拒绝 $H_0$</strong>，可以认为今年家庭平均月耗电量提高了。</p>",
+      "answer": "检验假设 $H_0:\\mu\\le 32,\\ H_1:\\mu>32$；检验统计量观测值 $z=2.25>z_{0.05}=1.645$，拒绝 $H_0$，可以认为今年家庭平均月耗电量提高了。",
+      "answer_html": "<p>检验假设 $H_0:\\mu\\le 32,\\ H_1:\\mu>32$；检验统计量观测值 $z=2.25>z_{0.05}=1.645$，<strong>拒绝 $H_0$</strong>，可以认为今年家庭平均月耗电量提高了。</p>",
       "answer_key": null,
-      "hint1": "“假设方差不变”说明 $\\sigma^2=10^2$ 已知，用标准正态 $U$（$Z$）检验。",
-      "hint2": "“是否有提高”是右边检验，比较 $u$ 与单侧临界值 $u_{0.05}=1.645$。",
-      "explanation_html": "<ol><li><strong>提出假设：</strong>设今年家庭平均月耗电量为 $\\mu$，则 $$H_0:\\mu\\le 32,\\qquad H_1:\\mu>32.$$</li><li><strong>选取检验统计量：</strong>已知方差不变（$\\sigma^2=10^2$），在 $H_0$ 边界 $\\mu=32$ 下，$$U=\\frac{\\bar{X}-32}{10/\\sqrt{100}}\\sim N(0,1).$$</li><li><strong>确定拒绝域：</strong>在显著性水平 $\\alpha=0.05$ 下，拒绝域为 $u\\ge u_{0.05}=1.645$。</li><li><strong>计算与判断：</strong>代入 $\\bar{x}=34.25,\\ n=100$，得 $$u=\\frac{34.25-32}{10/10}=2.25.$$ 因 $2.25>1.645$（$p\\approx 0.0122&lt;0.05$），落入拒绝域，故<strong>拒绝 $H_0$</strong>，可以认为今年该市家庭平均月耗电量提高了。</li></ol>",
+      "hint1": "“假设方差不变”说明 $\\sigma^2=10^2$ 已知，用标准正态 $Z$检验。",
+      "hint2": "“是否有提高”是右边检验，比较 $z$ 与单侧临界值 $z_{0.05}=1.645$。",
+      "explanation_html": "<p>本题附表的标准正态上分位点 $u_\\alpha$，教材记作 $z_\\alpha$。</p><ol><li><strong>提出假设：</strong>设今年家庭平均月耗电量为 $\\mu$，则 $$H_0:\\mu\\le 32,\\qquad H_1:\\mu>32.$$</li><li><strong>选取检验统计量：</strong>已知方差不变（$\\sigma^2=10^2$），在 $H_0$ 边界 $\\mu=32$ 下，$$Z=\\frac{\\bar{X}-32}{10/\\sqrt{100}}\\sim N(0,1).$$</li><li><strong>确定拒绝域：</strong>在显著性水平 $\\alpha=0.05$ 下，拒绝域为 $z\\ge z_{0.05}=1.645$。</li><li><strong>计算与判断：</strong>代入 $\\bar{x}=34.25,\\ n=100$，得 $$z=\\frac{34.25-32}{10/10}=2.25.$$ 因 $2.25>1.645$（$p\\approx 0.0122&lt;0.05$），落入拒绝域，故<strong>拒绝 $H_0$</strong>，可以认为今年该市家庭平均月耗电量提高了。</li></ol>",
       "refs": [
         {
           "kind": "exam_pdf",
@@ -12538,9 +12538,9 @@
         {
           "kind": "textbook",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 160,
-          "printed_page": 145,
-          "label": "浙大 P.145 · §6.3 抽样分布"
+          "page": 161,
+          "printed_page": 146,
+          "label": "浙大 P.146 · §6.3 正态总体定理2–4"
         }
       ],
       "visualizer_id": "v_stat_tables",
@@ -12991,9 +12991,9 @@
         {
           "kind": "textbook",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 154,
-          "printed_page": 139,
-          "label": "浙大 P.139 · §6.3 抽样分布"
+          "page": 156,
+          "printed_page": 141,
+          "label": "浙大 P.141 · §6.3 χ² 分布定义"
         }
       ],
       "visualizer_id": "v_stat_tables",
@@ -13232,9 +13232,9 @@
         {
           "kind": "textbook",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 156,
-          "printed_page": 141,
-          "label": "浙大 P.141 · §6.3 抽样分布"
+          "page": 161,
+          "printed_page": 146,
+          "label": "浙大 P.146 · §6.3 正态总体定理2–4"
         }
       ],
       "visualizer_id": "v_stat_tables",
@@ -13709,7 +13709,7 @@
       "answer_key": null,
       "hint1": "注意总体方差未知：第（1）问用双侧 $t$ 检验（自由度 $n-1=8$）；第（2）问“要求 $\\sigma^2 \\le 0.02^2$”是右侧 $\\chi^2$ 检验！",
       "hint2": "分位数查自由度 $n-1 = 8$：第（1）问用 $t_{0.025}(8) = 2.306$；第（2）问单侧用 $\\chi^2_{0.05}(8) = 15.057$。",
-      "explanation_html": "<p><strong>解：</strong>已知 $n = 9$，$\\bar{x} = 0.998$，$s = 0.032$，$\\alpha = 0.05$。</p><p>（1）提出双侧假设：$H_0: \\mu = 1$，$H_1: \\mu \\neq 1$。由于方差未知，采用 $t$ 检验，拒绝域为 $|t| = \\left|\\frac{\\bar{x} - 1}{s / \\sqrt{9}}\\right| \\ge t_{0.025}(8) = 2.306$。计算观测值：$$|t| = \\left|\\frac{0.998 - 1}{0.032 / 3}\\right| = 0.1875 &lt; 2.306,$$ 未落入拒绝域，接受 $H_0$，即就平均重量而言，机器设备处于正常工作状态。</p><p>（2）提出单侧假设：$H_0: \\sigma^2 \\le 0.02^2$，$H_1: \\sigma^2 > 0.02^2$。采用 $\\chi^2$ 检验，拒绝域为 $\\chi^2 = \\frac{(n-1)s^2}{\\sigma_0^2} \\ge \\chi^2_{0.05}(8) = 15.057$。计算观测值：$$\\chi^2 = \\frac{8 \\times 0.032^2}{0.02^2} = 20.48 > 15.057,$$ 落入拒绝域，拒绝 $H_0$，即就方差而言，机器设备工作不正常。</p>",
+      "explanation_html": "<p>本题附表的标准正态上分位点 $u_\\alpha$，教材记作 $z_\\alpha$。</p><p><strong>解：</strong>已知 $n = 9$，$\\bar{x} = 0.998$，$s = 0.032$，$\\alpha = 0.05$。</p><p>（1）提出双侧假设：$H_0: \\mu = 1$，$H_1: \\mu \\neq 1$。由于方差未知，采用 $t$ 检验，拒绝域为 $|t| = \\left|\\frac{\\bar{x} - 1}{s / \\sqrt{9}}\\right| \\ge t_{0.025}(8) = 2.306$。计算观测值：$$|t| = \\left|\\frac{0.998 - 1}{0.032 / 3}\\right| = 0.1875 &lt; 2.306,$$ 未落入拒绝域，接受 $H_0$，即就平均重量而言，机器设备处于正常工作状态。</p><p>（2）提出单侧假设：$H_0: \\sigma^2 \\le 0.02^2$，$H_1: \\sigma^2 > 0.02^2$。采用 $\\chi^2$ 检验，拒绝域为 $\\chi^2 = \\frac{(n-1)s^2}{\\sigma_0^2} \\ge \\chi^2_{0.05}(8) = 15.057$。计算观测值：$$\\chi^2 = \\frac{8 \\times 0.032^2}{0.02^2} = 20.48 > 15.057,$$ 落入拒绝域，拒绝 $H_0$，即就方差而言，机器设备工作不正常。</p>",
       "refs": [
         {
           "kind": "exam",
@@ -14120,8 +14120,8 @@
       "answer": "对",
       "answer_html": "<p>对（T）</p>",
       "answer_key": "T",
-      "hint1": "写出正态均值置信区间的半宽公式（如 $\\Delta = \\frac{\\sigma}{\\sqrt{n}} u_{\\alpha/2}$），观察 $\\alpha$ 与 $n$ 的变化方向。",
-      "hint2": "提高置信度 $1-\\alpha$ 会使分位数 $u_{\\alpha/2}$ 增大；要保证半宽 $\\Delta$ 不增大（不降低精度），分母 $\\sqrt{n}$ 必须增大。",
+      "hint1": "写出正态均值置信区间的半宽公式（如 $\\Delta = \\frac{\\sigma}{\\sqrt{n}} z_{\\alpha/2}$），观察 $\\alpha$ 与 $n$ 的变化方向。",
+      "hint2": "提高置信度 $1-\\alpha$ 会使分位数 $z_{\\alpha/2}$ 增大；要保证半宽 $\\Delta$ 不增大（不降低精度），分母 $\\sqrt{n}$ 必须增大。",
       "explanation_html": "<p><strong>解析：</strong>在样本容量 $n$ 固定时，提高置信度 $1-\\alpha$ 会导致置信区间变宽（精度降低）。要想同时提高置信度又不降低精度（区间半宽不增），唯一办法是加大样本容量 $n$。故<strong>对</strong>。</p>",
       "refs": [
         {
@@ -14742,9 +14742,9 @@
         {
           "kind": "textbook",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 158,
-          "printed_page": 143,
-          "label": "浙大 P.143 · §6.3 抽样分布"
+          "page": 160,
+          "printed_page": 145,
+          "label": "浙大 P.145 · §6.3 F 分位点（3.18）"
         }
       ],
       "visualizer_id": "v_stat_tables",
@@ -15094,11 +15094,11 @@
         "假设检验"
       ],
       "subtopics": [
-        "方差已知单正态总体均值右侧 U 检验"
+        "方差已知单正态总体均值右侧 Z 检验"
       ],
       "importance": "high",
       "cluster_id": "hypo_mean_z",
-      "cluster_label": "方差已知正态均值单侧 U 检验",
+      "cluster_label": "方差已知正态均值单侧 Z 检验",
       "needs_table": true,
       "stem_html": "<p>设某种产品的寿命 $X \\sim N(\\mu, 200^2)$。以往的统计数据显示，旧工艺下生产的产品寿命的均值不超过 $1500$ 小时。现在，改进了生产工艺。为弄清新工艺是否有效提高了产品的寿命，做了样本容量为 $25$ 的抽样，得到的样本均值的观测值为 $\\bar{x} = 1575$ 小时。由此抽样结果，你对此新工艺可作出什么样的判断？给出相应的参数假设检验问题，并在置信水平（注：原卷表述如此，实指显著性水平）为 $\\alpha = 0.05$ 时，对你的假设作出判断。<br>（附注：$u_{0.05}=1.645$，$u_{0.025}=1.960$，$t_{0.05}(25)=1.7081$，$t_{0.05}(24)=1.7109$，$t_{0.025}(25)=2.0595$，$t_{0.025}(24)=2.0639$）</p>",
       "options": [],
@@ -15109,11 +15109,11 @@
           "points": 3
         },
         {
-          "step": "识别方差已知，选用 $U$ 检验并写出拒绝域 $u \\ge u_{0.05} = 1.645$",
+          "step": "识别方差已知，选用 $Z$ 检验并写出拒绝域 $z \\ge z_{0.05} = 1.645$",
           "points": 3
         },
         {
-          "step": "代入数据正确算出检验统计量观测值 $u = 1.875$",
+          "step": "代入数据正确算出检验统计量观测值 $z = 1.875$",
           "points": 2
         },
         {
@@ -15121,12 +15121,12 @@
           "points": 2
         }
       ],
-      "answer": "u = 1.875 > u_{0.05} = 1.645，拒绝 H_0，认为新工艺有效提高了产品平均寿命",
-      "answer_html": "<p>$H_0: \\mu \\le 1500$，$H_1: \\mu > 1500$；采用 $U$ 检验，$u = 1.875 > u_{0.05} = 1.645$，拒绝 $H_0$，认为新工艺有效提高了产品寿命。</p>",
+      "answer": "z = 1.875 > z_{0.05} = 1.645，拒绝 H_0，认为新工艺有效提高了产品平均寿命",
+      "answer_html": "<p>$H_0: \\mu \\le 1500$，$H_1: \\mu > 1500$；采用 $Z$ 检验，$z = 1.875 > z_{0.05} = 1.645$，拒绝 $H_0$，认为新工艺有效提高了产品寿命。</p>",
       "answer_key": null,
-      "hint1": "总体方差 $\\sigma^2 = 200^2$ 是已知的，应该选 $U$（$Z$）检验还是 $t$ 检验？“是否有效提高”对应单侧还是双侧检验？",
-      "hint2": "原假设 $H_0: \\mu \\le 1500$，备择假设 $H_1: \\mu > 1500$；拒绝域为 $u = \\frac{\\bar{x} - 1500}{200 / \\sqrt{25}} \\ge u_{0.05} = 1.645$。",
-      "explanation_html": "<p><strong>解：</strong>已知总体方差 $\\sigma^2 = 200^2$（$\\sigma = 200$），$n = 25$，$\\bar{x} = 1575$，$\\alpha = 0.05$。</p><p>（1）<strong>提出假设：</strong>$H_0: \\mu \\le 1500$，$H_1: \\mu > 1500$（右侧检验）。</p><p>（2）<strong>检验统计量与拒绝域：</strong>因方差已知，选用 $U$ 统计量 $U = \\frac{\\bar{X} - 1500}{\\sigma / \\sqrt{n}}$，在 $H_0$ 边界 $\\mu = 1500$ 下服从 $N(0, 1)$。拒绝域为 $u \\ge u_{0.05} = 1.645$。</p><p>（3）<strong>计算与决策：</strong>观测值 $$u = \\frac{1575 - 1500}{200 / \\sqrt{25}} = \\frac{75}{40} = 1.875 > 1.645,$$ 落入拒绝域，故在显著性水平 $\\alpha = 0.05$ 下拒绝 $H_0$，认为新工艺有效提高了产品的平均寿命。</p>",
+      "hint1": "总体方差 $\\sigma^2 = 200^2$ 是已知的，应该选 $Z$检验还是 $t$ 检验？“是否有效提高”对应单侧还是双侧检验？",
+      "hint2": "原假设 $H_0: \\mu \\le 1500$，备择假设 $H_1: \\mu > 1500$；拒绝域为 $z = \\frac{\\bar{x} - 1500}{200 / \\sqrt{25}} \\ge z_{0.05} = 1.645$。",
+      "explanation_html": "<p>本题附表的标准正态上分位点 $u_\\alpha$，教材记作 $z_\\alpha$。</p><p><strong>解：</strong>已知总体方差 $\\sigma^2 = 200^2$（$\\sigma = 200$），$n = 25$，$\\bar{x} = 1575$，$\\alpha = 0.05$。</p><p>（1）<strong>提出假设：</strong>$H_0: \\mu \\le 1500$，$H_1: \\mu > 1500$（右侧检验）。</p><p>（2）<strong>检验统计量与拒绝域：</strong>因方差已知，选用 $Z$ 统计量 $Z = \\frac{\\bar{X} - 1500}{\\sigma / \\sqrt{n}}$，在 $H_0$ 边界 $\\mu = 1500$ 下服从 $N(0, 1)$。拒绝域为 $z \\ge z_{0.05} = 1.645$。</p><p>（3）<strong>计算与决策：</strong>观测值 $$z = \\frac{1575 - 1500}{200 / \\sqrt{25}} = \\frac{75}{40} = 1.875 > 1.645,$$ 落入拒绝域，故在显著性水平 $\\alpha = 0.05$ 下拒绝 $H_0$，认为新工艺有效提高了产品的平均寿命。</p>",
       "refs": [
         {
           "kind": "exam",
@@ -15804,9 +15804,9 @@
         {
           "kind": "textbook",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 154,
-          "printed_page": 139,
-          "label": "浙大 P.139 · §6.3 抽样分布"
+          "page": 160,
+          "printed_page": 145,
+          "label": "浙大 P.145 · §6.3 样本均值（3.19）"
         }
       ],
       "visualizer_id": null,
@@ -16419,9 +16419,9 @@
         {
           "kind": "textbook",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 140,
-          "printed_page": 125,
-          "label": "浙大 P.125 · §5.2 中心极限定理"
+          "page": 138,
+          "printed_page": 123,
+          "label": "浙大 P.123 · §5.2 定理1"
         }
       ],
       "visualizer_id": "v_clt_lln",
@@ -17245,9 +17245,9 @@
         {
           "kind": "textbook",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 140,
-          "printed_page": 125,
-          "label": "浙大 P.125 · §5.2 中心极限定理"
+          "page": 138,
+          "printed_page": 123,
+          "label": "浙大 P.123 · §5.2 定理1"
         }
       ],
       "visualizer_id": "v_clt_lln",
@@ -17326,16 +17326,16 @@
         {
           "kind": "textbook",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 155,
-          "printed_page": 140,
-          "label": "浙大 P.140 · §6.3 抽样分布"
+          "page": 158,
+          "printed_page": 143,
+          "label": "浙大 P.143 · §6.3 t 分布定义（3.8）"
         },
         {
           "kind": "textbook",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 160,
-          "printed_page": 145,
-          "label": "浙大 P.145 · §6.3 抽样分布"
+          "page": 156,
+          "printed_page": 141,
+          "label": "浙大 P.141 · §6.3 χ² 分布定义（3.1）"
         }
       ],
       "visualizer_id": "v_stat_tables",
@@ -17962,9 +17962,9 @@
         {
           "kind": "textbook",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 146,
-          "printed_page": 131,
-          "label": "浙大 P.131 · §6.1 随机样本"
+          "page": 154,
+          "printed_page": 139,
+          "label": "浙大 P.139 · §6.3 统计量定义"
         }
       ],
       "visualizer_id": null,
@@ -18713,9 +18713,9 @@
         {
           "kind": "textbook",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 136,
-          "printed_page": 121,
-          "label": "浙大 P.121 · §5.1 大数定律"
+          "page": 137,
+          "printed_page": 122,
+          "label": "浙大 P.122 · §5.1 依概率收敛与伯努利大数定律"
         }
       ],
       "visualizer_id": "v_clt_lln",
@@ -20889,9 +20889,9 @@
         {
           "kind": "textbook",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 159,
-          "printed_page": 144,
-          "label": "浙大 P.144 · §6.3 抽样分布"
+          "page": 161,
+          "printed_page": 146,
+          "label": "浙大 P.146 · §6.3 正态总体定理2–4"
         }
       ],
       "visualizer_id": "v_stat_tables",
@@ -22325,9 +22325,9 @@
         {
           "kind": "textbook",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 159,
-          "printed_page": 144,
-          "label": "浙大 P.144 · §6.3 抽样分布"
+          "page": 161,
+          "printed_page": 146,
+          "label": "浙大 P.146 · §6.3 正态总体定理2–4"
         }
       ],
       "visualizer_id": null,
@@ -22396,7 +22396,7 @@
       "answer_key": "C",
       "hint1": "先由无偏性得 $a+b=1$，再求 $D(aS_1^2+(1-a)S_2^2)$ 的最小值。",
       "hint2": "由 $\\frac{(n_i-1)S_i^2}{\\sigma^2}\\sim\\chi^2(n_i-1)$ 知 $D(S_i^2)=\\frac{2\\sigma^4}{n_i-1}$。",
-      "explanation_html": "<p>无偏性要求 $a+b=1$。因 $D(S_1^2)=\\dfrac{2\\sigma^4}{n_1-1}$、$D(S_2^2)=\\dfrac{2\\sigma^4}{n_2-1}$ 且独立，故：</p><p>$$D(aS_1^2+(1-a)S_2^2)=2\\sigma^4\\left(\\dfrac{a^2}{n_1-1}+\\dfrac{(1-a)^2}{n_2-1}\\right)。$$</p><p>对 $a$ 求导令为 0，得 $\\dfrac{a}{n_1-1}=\\dfrac{1-a}{n_2-1}\\implies a=\\dfrac{n_1-1}{n_1+n_2-2},\\; b=\\dfrac{n_2-1}{n_1+n_2-2}$，即合并样本方差 $S_w^2$。故选 <strong>C</strong>。</p>",
+      "explanation_html": "<p>无偏性要求 $a+b=1$。因 $D(S_1^2)=\\dfrac{2\\sigma^4}{n_1-1}$、$D(S_2^2)=\\dfrac{2\\sigma^4}{n_2-1}$ 且独立，故：</p><p>$$D(aS_1^2+(1-a)S_2^2)=2\\sigma^4\\left(\\dfrac{a^2}{n_1-1}+\\dfrac{(1-a)^2}{n_2-1}\\right)。$$</p><p>对 $a$ 求导令为 0，得 $\\dfrac{a}{n_1-1}=\\dfrac{1-a}{n_2-1}\\implies a=\\dfrac{n_1-1}{n_1+n_2-2},\\; b=\\dfrac{n_2-1}{n_1+n_2-2}$，即合并样本方差 $S_W^2$。故选 <strong>C</strong>。</p>",
       "refs": [
         {
           "kind": "exam",
@@ -22630,9 +22630,9 @@
       "answer": "正确 (√)",
       "answer_html": "正确（$\\checkmark$）",
       "answer_key": "T",
-      "hint1": "将频率写成 $f_n = S_n / n$，其中 $S_n \\sim B(n, p)$。",
+      "hint1": "将频率写成 $f_n = S_n / n$，其中 $S_n \\sim b(n, p)$。",
       "hint2": "分子分母同乘 $n$ 即得标准棣莫弗-拉普拉斯中心极限定理形式 $\\frac{S_n-np}{\\sqrt{np(1-p)}}$。",
-      "explanation_html": "<p><strong>正确（√）</strong>。记 $n$ 次独立重复试验中事件 $A$ 发生次数为 $S_n\\sim B(n,p)$，则 $f_n=S_n/n$，于是 $\\dfrac{f_n-p}{\\sqrt{p(1-p)/n}}=\\dfrac{S_n-np}{\\sqrt{np(1-p)}}$，由棣莫弗-拉普拉斯中心极限定理，其极限分布为标准正态分布 $N(0,1)$。</p>",
+      "explanation_html": "<p><strong>正确（√）</strong>。记 $n$ 次独立重复试验中事件 $A$ 发生次数为 $S_n\\sim b(n,p)$，则 $f_n=S_n/n$，于是 $\\dfrac{f_n-p}{\\sqrt{p(1-p)/n}}=\\dfrac{S_n-np}{\\sqrt{np(1-p)}}$，由棣莫弗-拉普拉斯中心极限定理，其极限分布为标准正态分布 $N(0,1)$。</p>",
       "refs": [
         {
           "kind": "exam",
@@ -23549,9 +23549,9 @@
         {
           "kind": "textbook",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 154,
-          "printed_page": 139,
-          "label": "浙大 P.139 · §6.3 抽样分布"
+          "page": 159,
+          "printed_page": 144,
+          "label": "浙大 P.144 · §6.3 F 分布定义（3.14）"
         }
       ],
       "visualizer_id": "v_stat_tables",
@@ -23720,9 +23720,9 @@
         {
           "kind": "textbook",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 159,
-          "printed_page": 144,
-          "label": "浙大 P.144 · §6.3 抽样分布"
+          "page": 161,
+          "printed_page": 146,
+          "label": "浙大 P.146 · §6.3 正态总体定理2–4"
         }
       ],
       "visualizer_id": null,
@@ -23845,9 +23845,9 @@
         {
           "kind": "textbook",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 157,
-          "printed_page": 142,
-          "label": "浙大 P.142 · §6.3 抽样分布"
+          "page": 159,
+          "printed_page": 144,
+          "label": "浙大 P.144 · §6.3 F 分布定义（3.14）"
         }
       ],
       "visualizer_id": "v_stat_tables",
@@ -24161,9 +24161,9 @@
         {
           "kind": "textbook",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 154,
-          "printed_page": 139,
-          "label": "浙大 P.139 · §6.3 抽样分布"
+          "page": 156,
+          "printed_page": 141,
+          "label": "浙大 P.141 · §6.3 χ² 分布定义"
         }
       ],
       "visualizer_id": null,
@@ -24715,7 +24715,7 @@
       "answer_key": null,
       "hint1": "先利用 $\\bar{X}\\sim N(\\mu, 1/n)$ 把 $P(|\\bar{X}|<c)$ 写成标准正态分布函数 $\\Phi$ 的差。",
       "hint2": "将其视为 $\\mu\\ge 0$ 的函数 $g(\\mu)$ 求导，利用标准正态密度 $\\varphi(t)$ 为偶函数且在 $t>0$ 上单调递减的性质证 $g'(\\mu)\\le 0$。",
-      "explanation_html": "<p><strong>证明：</strong>若 $c\\le 0$，则 $P(|\\bar{X}|&lt;c)=0\\le\\alpha$ 显然成立。以下设 $c>0$。</p><p>因 $X_1,\\dots,X_n\\stackrel{\\text{i.i.d.}}{\\sim}N(\\mu,1)$，故 $\\bar{X}\\sim N(\\mu, 1/n)$，即 $\\sqrt{n}(\\bar{X}-\\mu)\\sim N(0,1)$。于是对任意 $\\mu\\ge 0$，记：</p><p>$$g(\\mu)=P(|\\bar{X}|&lt;c)=P(-c&lt;\\bar{X}&lt;c)=\\Phi\\big(\\sqrt{n}(c-\\mu)\\big)-\\Phi\\big(\\sqrt{n}(-c-\\mu)\\big)。$$</p><p>对 $\\mu$ 求导，并利用标准正态密度函数 $\\varphi(t)=\\frac{1}{\\sqrt{2\\pi}}e^{-t^2/2}$ 的偶函数性质 $\\varphi(-t)=\\varphi(t)$：</p><p>$$g'(\\mu)=-\\sqrt{n}\\varphi\\big(\\sqrt{n}(c-\\mu)\\big)+\\sqrt{n}\\varphi\\big(\\sqrt{n}(-c-\\mu)\\big)=\\sqrt{n}\\Big[\\varphi\\big(\\sqrt{n}(c+\\mu)\\big)-\\varphi\\big(\\sqrt{n}|c-\\mu|\\big)\\Big]。$$</p><p>因为 $c>0$ 且 $\\mu\\ge 0$，所以 $c+\\mu\\ge |c-\\mu|$，又 $\\varphi(t)$ 在 $[0,+\\infty)$ 上单调递减，故 $\\varphi(\\sqrt{n}(c+\\mu))\\le \\varphi(\\sqrt{n}|c-\\mu|)$，即 $g'(\\mu)\\le 0$ 对一切 $\\mu\\ge 0$ 成立。</p><p>因此 $g(\\mu)$ 在 $[0,+\\infty)$ 上单调不增，从而对任意 $\\mu\\ge 0$ 有：</p><p>$$P(|\\bar{X}|&lt;c)=g(\\mu)\\le g(0)=\\Phi(\\sqrt{n}c)-\\Phi(-\\sqrt{n}c)=2\\Phi(\\sqrt{n}c)-1。$$</p><p>又已知 $c\\le\\dfrac{u_{\\frac{1+\\alpha}{2}}}{\\sqrt{n}}$（其中下侧分位点满足 $\\Phi(u_{\\frac{1+\\alpha}{2}})=\\dfrac{1+\\alpha}{2}$），即 $\\sqrt{n}c\\le u_{\\frac{1+\\alpha}{2}}$，由 $\\Phi$ 单调递增得：</p><p>$$P(|\\bar{X}|&lt;c)\\le 2\\Phi\\left(u_{\\frac{1+\\alpha}{2}}\\right)-1=2\\cdot\\dfrac{1+\\alpha}{2}-1=\\alpha。 \\quad \\square$$</p>",
+      "explanation_html": "<p><strong>证明：</strong>若 $c\\le 0$，则 $P(|\\bar{X}|&lt;c)=0\\le\\alpha$ 显然成立。以下设 $c>0$。</p><p>因 $X_1,\\dots,X_n\\stackrel{\\text{i.i.d.}}{\\sim}N(\\mu,1)$，故 $\\bar{X}\\sim N(\\mu, 1/n)$，即 $\\sqrt{n}(\\bar{X}-\\mu)\\sim N(0,1)$。于是对任意 $\\mu\\ge 0$，记：</p><p>$$g(\\mu)=P(|\\bar{X}|&lt;c)=P(-c&lt;\\bar{X}&lt;c)=\\Phi\\big(\\sqrt{n}(c-\\mu)\\big)-\\Phi\\big(\\sqrt{n}(-c-\\mu)\\big)。$$</p><p>对 $\\mu$ 求导，并利用标准正态密度函数 $\\varphi(t)=\\frac{1}{\\sqrt{2\\pi}}e^{-t^2/2}$ 的偶函数性质 $\\varphi(-t)=\\varphi(t)$：</p><p>$$g'(\\mu)=-\\sqrt{n}\\varphi\\big(\\sqrt{n}(c-\\mu)\\big)+\\sqrt{n}\\varphi\\big(\\sqrt{n}(-c-\\mu)\\big)=\\sqrt{n}\\Big[\\varphi\\big(\\sqrt{n}(c+\\mu)\\big)-\\varphi\\big(\\sqrt{n}|c-\\mu|\\big)\\Big]。$$</p><p>因为 $c>0$ 且 $\\mu\\ge 0$，所以 $c+\\mu\\ge |c-\\mu|$，又 $\\varphi(t)$ 在 $[0,+\\infty)$ 上单调递减，故 $\\varphi(\\sqrt{n}(c+\\mu))\\le \\varphi(\\sqrt{n}|c-\\mu|)$，即 $g'(\\mu)\\le 0$ 对一切 $\\mu\\ge 0$ 成立。</p><p>因此 $g(\\mu)$ 在 $[0,+\\infty)$ 上单调不增，从而对任意 $\\mu\\ge 0$ 有：</p><p>$$P(|\\bar{X}|&lt;c)=g(\\mu)\\le g(0)=\\Phi(\\sqrt{n}c)-\\Phi(-\\sqrt{n}c)=2\\Phi(\\sqrt{n}c)-1。$$</p><p>又已知 $c\\le\\dfrac{u_{\\frac{1+\\alpha}{2}}}{\\sqrt{n}}$（题中用下侧分位点，按教材上分位点记号 $u_{(1+\\alpha)/2}=z_{(1-\\alpha)/2}$，故有 $\\Phi(u_{\\frac{1+\\alpha}{2}})=\\dfrac{1+\\alpha}{2}$），即 $\\sqrt{n}c\\le u_{\\frac{1+\\alpha}{2}}$，由 $\\Phi$ 单调递增得：</p><p>$$P(|\\bar{X}|&lt;c)\\le 2\\Phi\\left(u_{\\frac{1+\\alpha}{2}}\\right)-1=2\\cdot\\dfrac{1+\\alpha}{2}-1=\\alpha。 \\quad \\square$$</p>",
       "refs": [
         {
           "kind": "exam",
@@ -24733,9 +24733,9 @@
         {
           "kind": "textbook",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 159,
-          "printed_page": 144,
-          "label": "浙大 P.144 · §6.3 抽样分布"
+          "page": 161,
+          "printed_page": 146,
+          "label": "浙大 P.146 · §6.3 正态总体定理2–4"
         }
       ],
       "visualizer_id": "v_distributions",
@@ -25170,11 +25170,11 @@
           "points": 2
         },
         {
-          "step": "正确计算合并样本方差 $S_w^2 = \\frac{(m-1)s_1^2+(n-1)s_2^2}{m+n-2} = 0.04875$（$S_w\\approx 0.2208$）",
+          "step": "正确计算合并样本方差 $S_W^2 = \\frac{(m-1)s_1^2+(n-1)s_2^2}{m+n-2} = 0.04875$（$S_W\\approx 0.2208$）",
           "points": 3
         },
         {
-          "step": "代入两样本 $t$ 统计量算出 $T_0 = \\frac{20.15-19.95}{S_w\\sqrt{1/10+1/8}} \\approx 1.9096$",
+          "step": "代入两样本 $t$ 统计量算出 $T_0 = \\frac{20.15-19.95}{S_W\\sqrt{1/10+1/8}} \\approx 1.9096$",
           "points": 3
         },
         {
@@ -25183,11 +25183,11 @@
         }
       ],
       "answer": "Sw² = 0.04875，T = 1.9096 < t_0.025(16) = 2.1199，接受 H0，认为无显著差异。",
-      "answer_html": "<p>合并方差 $S_w^2=0.04875$，检验统计量 $|T_0|\\approx 1.9096 &lt; t_{0.025}(16)=2.1199$，故<strong>接受 $H_0$</strong>，认为两台机床的平均直径无显著差异。</p>",
+      "answer_html": "<p>合并方差 $S_W^2=0.04875$，检验统计量 $|T_0|\\approx 1.9096 &lt; t_{0.025}(16)=2.1199$，故<strong>接受 $H_0$</strong>，认为两台机床的平均直径无显著差异。</p>",
       "answer_key": null,
-      "hint1": "两总体方差未知但相等时，用加权合并样本方差 $S_w^2=\\frac{(m-1)S_1^2+(n-1)S_2^2}{m+n-2}$，自由度为 $m+n-2$。",
+      "hint1": "两总体方差未知但相等时，用加权合并样本方差 $S_W^2=\\frac{(m-1)S_1^2+(n-1)S_2^2}{m+n-2}$，自由度为 $m+n-2$。",
       "hint2": "“是否存在显著差异”是双侧检验，临界值查 $t_{\\alpha/2}(m+n-2)=t_{0.025}(16)$。",
-      "explanation_html": "<p><strong>第 1 步（设假设）：</strong>$H_0: \\mu_1=\\mu_2,\\ H_1: \\mu_1\\ne\\mu_2$。</p><p><strong>第 2 步（算合并方差 $S_w^2$）：</strong>自由度 $m+n-2=10+8-2=16$，$$S_w^2 = \\frac{(10-1)\\times 0.04 + (8-1)\\times 0.06}{16} = \\frac{0.36+0.42}{16} = 0.04875, \\quad S_w = \\sqrt{0.04875}\\approx 0.2208$$</p><p><strong>第 3 步（算 $t$ 统计量）：</strong>$$T_0 = \\frac{\\bar{x}-\\bar{y}}{S_w\\sqrt{\\frac{1}{m}+\\frac{1}{n}}} = \\frac{20.15-19.95}{0.220794\\times\\sqrt{\\frac{1}{10}+\\frac{1}{8}}} = \\frac{0.20}{0.220794\\times 0.474342} \\approx 1.9096$$</p><p><strong>第 4 步（拒绝域与决策）：</strong>双侧拒绝域为 $|T|\\ge t_{0.025}(16)=2.1199$。因 $|T_0|=1.9096 &lt; 2.1199$，<strong>接受 $H_0$</strong>，认为两台机床加工轴件的平均直径无显著差异。</p>",
+      "explanation_html": "<p><strong>第 1 步（设假设）：</strong>$H_0: \\mu_1=\\mu_2,\\ H_1: \\mu_1\\ne\\mu_2$。</p><p><strong>第 2 步（算合并方差 $S_W^2$）：</strong>自由度 $m+n-2=10+8-2=16$，$$S_W^2 = \\frac{(10-1)\\times 0.04 + (8-1)\\times 0.06}{16} = \\frac{0.36+0.42}{16} = 0.04875, \\quad S_W = \\sqrt{0.04875}\\approx 0.2208$$</p><p><strong>第 3 步（算 $t$ 统计量）：</strong>$$T_0 = \\frac{\\bar{x}-\\bar{y}}{S_W\\sqrt{\\frac{1}{m}+\\frac{1}{n}}} = \\frac{20.15-19.95}{0.220794\\times\\sqrt{\\frac{1}{10}+\\frac{1}{8}}} = \\frac{0.20}{0.220794\\times 0.474342} \\approx 1.9096$$</p><p><strong>第 4 步（拒绝域与决策）：</strong>双侧拒绝域为 $|T|\\ge t_{0.025}(16)=2.1199$。因 $|T_0|=1.9096 &lt; 2.1199$，<strong>接受 $H_0$</strong>，认为两台机床加工轴件的平均直径无显著差异。</p>",
       "refs": [
         {
           "kind": "guide",
@@ -25241,11 +25241,11 @@
       "blanks": [],
       "rubric_steps": [
         {
-          "step": "选用枢轴量 $T=\\frac{(\\bar{X}-\\bar{Y})-(\\mu_1-\\mu_2)}{S_w\\sqrt{1/m+1/n}}\\sim t(m+n-2)$",
+          "step": "选用枢轴量 $T=\\frac{(\\bar{X}-\\bar{Y})-(\\mu_1-\\mu_2)}{S_W\\sqrt{1/m+1/n}}\\sim t(m+n-2)$",
           "points": 2
         },
         {
-          "step": "算出合并方差 $S_w^2 = \\frac{11\\times 1.40+11\\times 1.60}{22}=1.50$ 及标准误 $S_w\\sqrt{\\frac{1}{12}+\\frac{1}{12}}=0.5$",
+          "step": "算出合并方差 $S_W^2 = \\frac{11\\times 1.40+11\\times 1.60}{22}=1.50$ 及标准误 $S_W\\sqrt{\\frac{1}{12}+\\frac{1}{12}}=0.5$",
           "points": 3
         },
         {
@@ -25260,9 +25260,9 @@
       "answer": "[0.4631, 2.5369]（小时）",
       "answer_html": "<p>$\\mu_1-\\mu_2$ 的 $0.95$ 置信区间为 $[0.4631,\\ 2.5369]$（小时）。</p>",
       "answer_key": null,
-      "hint1": "两样本量相等且方差未知相等时，$S_w^2$ 恰好为 $s_1^2$ 与 $s_2^2$ 的算术平均，自由度为 $12+12-2=22$。",
-      "hint2": "置信区间公式为 $(\\bar{x}-\\bar{y}) \\pm t_{\\alpha/2}(m+n-2)\\cdot S_w\\sqrt{\\frac{1}{m}+\\frac{1}{n}}$。",
-      "explanation_html": "<p><strong>第 1 步（选枢轴量）：</strong>因 $\\sigma_1^2=\\sigma_2^2=\\sigma^2$ 未知，取枢轴量 $$T = \\frac{(\\bar{X}-\\bar{Y})-(\\mu_1-\\mu_2)}{S_w\\sqrt{\\frac{1}{m}+\\frac{1}{n}}} \\sim t(m+n-2) = t(22)$$</p><p><strong>第 2 步（算 $S_w^2$ 与标准误）：</strong>$$S_w^2 = \\frac{11\\times 1.40 + 11\\times 1.60}{22} = 1.50, \\quad S_w\\sqrt{\\frac{1}{12}+\\frac{1}{12}} = \\sqrt{1.50\\times\\frac{1}{6}} = \\sqrt{0.25} = 0.5$$</p><p><strong>第 3 步（求置信区间）：</strong>查表得 $t_{0.025}(22)=2.0739$，半宽为 $0.5\\times 2.0739 = 1.0369$。又 $\\bar{x}-\\bar{y}=18.6-17.1=1.5$，故置信度为 $0.95$ 的双侧置信区间为 $$[1.5 - 1.0369,\\ 1.5 + 1.0369] = [0.4631,\\ 2.5369]$$（因区间完全在 $0$ 右侧，也等价说明在 $\\alpha=0.05$ 下配方 A 续航显著长于配方 B。）</p>",
+      "hint1": "两样本量相等且方差未知相等时，$S_W^2$ 恰好为 $s_1^2$ 与 $s_2^2$ 的算术平均，自由度为 $12+12-2=22$。",
+      "hint2": "置信区间公式为 $(\\bar{x}-\\bar{y}) \\pm t_{\\alpha/2}(m+n-2)\\cdot S_W\\sqrt{\\frac{1}{m}+\\frac{1}{n}}$。",
+      "explanation_html": "<p><strong>第 1 步（选枢轴量）：</strong>因 $\\sigma_1^2=\\sigma_2^2=\\sigma^2$ 未知，取枢轴量 $$T = \\frac{(\\bar{X}-\\bar{Y})-(\\mu_1-\\mu_2)}{S_W\\sqrt{\\frac{1}{m}+\\frac{1}{n}}} \\sim t(m+n-2) = t(22)$$</p><p><strong>第 2 步（算 $S_W^2$ 与标准误）：</strong>$$S_W^2 = \\frac{11\\times 1.40 + 11\\times 1.60}{22} = 1.50, \\quad S_W\\sqrt{\\frac{1}{12}+\\frac{1}{12}} = \\sqrt{1.50\\times\\frac{1}{6}} = \\sqrt{0.25} = 0.5$$</p><p><strong>第 3 步（求置信区间）：</strong>查表得 $t_{0.025}(22)=2.0739$，半宽为 $0.5\\times 2.0739 = 1.0369$。又 $\\bar{x}-\\bar{y}=18.6-17.1=1.5$，故置信度为 $0.95$ 的双侧置信区间为 $$[1.5 - 1.0369,\\ 1.5 + 1.0369] = [0.4631,\\ 2.5369]$$（因区间完全在 $0$ 右侧，也等价说明在 $\\alpha=0.05$ 下配方 A 续航显著长于配方 B。）</p>",
       "refs": [
         {
           "kind": "guide",
@@ -25604,28 +25604,28 @@
       "blanks": [],
       "rubric_steps": [
         {
-          "step": "算出样本合格率 $\\hat{p}=\\bar{x}=\\frac{360}{400}=0.90$",
+          "step": "算出 $\\bar x=360/400=0.90$",
           "points": 2
         },
         {
-          "step": "由中心极限定理写出大样本近似枢轴量 $\\frac{\\hat{p}-p}{\\sqrt{p(1-p)/n}}\\stackrel{\\text{近似}}{\\sim} N(0,1)$",
+          "step": "按 P.171 式 (6.3)，$\\frac{n\\bar X-np}{\\sqrt{np(1-p)}}$ 近似服从 $N(0,1)$。",
           "points": 3
         },
         {
-          "step": "用 $\\hat{p}$ 替换标准误算得 $\\sqrt{\\frac{0.9\\times 0.1}{400}}=0.015$ 及半宽 $1.96\\times 0.015=0.0294$",
+          "step": "代入 $z_{0.025}=1.96$，得 $403.8416p^2-723.8416p+324\\lt 0$",
           "points": 3
         },
         {
-          "step": "给出近似置信区间 $[0.8706,\\ 0.9294]$（或按浙大教材二次不等式精确法得 $[0.8667,\\ 0.9257]$）",
+          "step": "求两根，写出近似置信区间 $(0.8667,\\ 0.9257)$",
           "points": 2
         }
       ],
-      "answer": "常用近似法：[0.8706, 0.9294]；浙大教材二次不等式精确法：[0.8667, 0.9257]",
-      "answer_html": "<p>常用大样本近似置信区间为 $[0.8706,\\ 0.9294]$（若按浙大五版 §7.6 二次不等式精确求解，则为 $[0.8667,\\ 0.9257]$）。</p>",
+      "answer": "(0.8667, 0.9257)",
+      "answer_html": "<p>合格率的近似置信区间为 $(0.8667,\\ 0.9257)$。</p>",
       "answer_key": null,
-      "hint1": "样本量 $n=400$ 较大，由 De Moivre-Laplace 中心极限定理可得 $\\frac{\\hat{p}-p}{\\sqrt{p(1-p)/n}}$ 近似服从 $N(0,1)$。",
-      "hint2": "考场常用简捷法直接将分母中的 $p$ 替换为 $\\hat{p}$；浙大教材还给出了保留 $p$ 解一元二次不等式的精确法。",
-      "explanation_html": "<p><strong>方法一（大样本简捷替换法，最常用）：</strong>样本合格率 $\\hat{p}=\\frac{360}{400}=0.90$。由中心极限定理，$\\frac{\\hat{p}-p}{\\sqrt{\\hat{p}(1-\\hat{p})/n}}\\stackrel{\\text{近似}}{\\sim} N(0,1)$。计算标准误：$$\\sqrt{\\frac{\\hat{p}(1-\\hat{p})}{n}} = \\sqrt{\\frac{0.9\\times 0.1}{400}} = \\frac{0.3}{20} = 0.015$$ 查表 $z_{0.025}=1.9600$，半宽为 $1.96\\times 0.015 = 0.0294$，故 $0.95$ 置信区间为 $$[0.90 - 0.0294,\\ 0.90 + 0.0294] = [0.8706,\\ 0.9294]$$</p><p><strong>方法二（浙大五版 §7.6 二次不等式精确法 / Wilson 区间）：</strong>直接解不等式 $(n+z^2)p^2 - (2n\\hat{p}+z^2)p + n\\hat{p}^2 \\le 0$，代入 $n=400,\\ \\hat{p}=0.9,\\ z=1.96$，解得 $[0.8667,\\ 0.9257]$。两种写法在考试中均给满分。</p>",
+      "hint1": "按 P.171 式 (6.3)，$\\frac{n\\bar X-np}{\\sqrt{np(1-p)}}$ 近似服从 $N(0,1)$。",
+      "hint2": "令 $a=n+z_{\\alpha/2}^2$，$b=-(2n\\bar X+z_{\\alpha/2}^2)$，$c=n\\bar X^2$。解 $ap^2+bp+c\\lt 0$。",
+      "explanation_html": "<p>浙大五版 P.170–171 式 (6.3)–(6.8)：$(0-1)$ 分布大样本 $n>50$ 时，$\\frac{n\\bar X-np}{\\sqrt{np(1-p)}}$ 近似服从 $N(0,1)$。保留分母中的 $p$，解 $ap^2+bp+c\\lt 0$。令 $a=n+z_{\\alpha/2}^2$，$b=-(2n\\bar X+z_{\\alpha/2}^2)$，$c=n\\bar X^2$。$p_1=\\frac{-b-\\sqrt{b^2-4ac}}{2a}$，$p_2=\\frac{-b+\\sqrt{b^2-4ac}}{2a}$。置信水平为 $1-\\alpha$ 的近似置信区间为 $(p_1,p_2)$。</p><p>代入 $\\bar x=360/400=0.90$、$z_{0.025}=1.96$，得到 $$403.8416p^2-723.8416p+324\\lt 0.$$ 两根约为 $0.866689$ 和 $0.925701$，故近似置信区间为 $(0.8667,\\ 0.9257)$。</p>",
       "refs": [
         {
           "kind": "guide",
@@ -25636,9 +25636,9 @@
         {
           "kind": "textbook",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 185,
-          "printed_page": 170,
-          "label": "浙大 P.170 · §7.6 (0-1)分布参数的区间估计"
+          "page": 186,
+          "printed_page": 171,
+          "label": "浙大 P.171 · §7.6 式 (6.3)–(6.8)"
         }
       ],
       "visualizer_id": "v_ci_hypo"

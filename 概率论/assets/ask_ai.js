@@ -277,11 +277,12 @@ function scheduleEvaluation(delayMs = DEBOUNCE_MS) {
 
 function buildPrompt(selection, withContext) {
   const text = selection?.text || '';
+  const convention = '请按浙大《概率论与数理统计》第五版的符号和参数解释，题设记号不同时先说明对应关系。';
   const context = selection?.context || '';
   if (withContext && context) {
-    return `我在复习${COURSE_CONFIG.askAiCourseName}（当前位置：${context}）。请用简洁通俗的中文解释下面这段内容或推导公式，并指出常见易错点：\n\n「${text}」`;
+    return `${convention}我在复习${COURSE_CONFIG.askAiCourseName}（当前位置：${context}）。请用简洁通俗的中文解释下面这段内容或推导公式，并指出常见易错点：\n\n「${text}」`;
   }
-  return `请用简洁通俗的中文解释下面这段${COURSE_CONFIG.askAiCourseName}内容，并指出常见易错点：\n\n「${text}」`;
+  return `${convention}请用简洁通俗的中文解释下面这段${COURSE_CONFIG.askAiCourseName}内容，并指出常见易错点：\n\n「${text}」`;
 }
 
 function fallbackCopyText(text) {

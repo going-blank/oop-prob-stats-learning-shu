@@ -161,7 +161,7 @@ function mountDistributions(container) {
     // params
     n: 20, p: 0.3,
     lam: 4,
-    expLam: 1,
+    expTheta: 1,
     mu: 0, sigma: 1,
     df: 5,
     d1: 5, d2: 10,
@@ -227,12 +227,12 @@ function mountDistributions(container) {
     } else {
       let pdfFn, cdfFn;
       if (d === 'exp') {
-        xMin = 0; xMax = Math.max(5, 6 / st.expLam);
-        pdfFn = (x) => S.expPdf(x, st.expLam);
-        cdfFn = (x) => S.expCdf(x, st.expLam);
-        exStr = `1/\\lambda = ${fmt(1 / st.expLam, 3)}`;
-        dxStr = `1/\\lambda^2 = ${fmt(1 / (st.expLam * st.expLam), 3)}`;
-        formulaStr = `f(x)=${fmt(st.expLam, 2)}e^{-${fmt(st.expLam, 2)}x}\\ (x>0)`;
+        xMin = 0; xMax = Math.max(5, 6 * st.expTheta);
+        pdfFn = (x) => S.expPdf(x, 1 / st.expTheta);
+        cdfFn = (x) => S.expCdf(x, 1 / st.expTheta);
+        exStr = `\\theta = ${fmt(st.expTheta, 3)}`;
+        dxStr = `\\theta^2 = ${fmt(st.expTheta * st.expTheta, 3)}`;
+        formulaStr = `f(x)=\\frac{1}{\\theta}e^{-x/\\theta}\\ (x>0)`;
       } else if (d === 'norm') {
         xMin = st.mu - 4 * st.sigma; xMax = st.mu + 4 * st.sigma;
         pdfFn = (x) => S.normPdf((x - st.mu) / st.sigma) / st.sigma;
@@ -253,14 +253,14 @@ function mountDistributions(container) {
         cdfFn = (x) => S.tCdf(x, st.df);
         exStr = st.df > 1 ? '0' : '\\text{不存在}';
         dxStr = st.df > 2 ? `\\frac{n}{n-2}=${fmt(st.df / (st.df - 2), 3)}` : '\\text{不存在}';
-        formulaStr = `X \\sim t(${st.df})`;
+        formulaStr = `t=\\frac{X}{\\sqrt{Y/n}}\\sim t(${st.df})`;
       } else {
         xMin = 0; xMax = 6;
         pdfFn = (x) => S.fPdf(x, st.d1, st.d2);
         cdfFn = (x) => S.fCdf(x, st.d1, st.d2);
         exStr = st.d2 > 2 ? `\\frac{n_2}{n_2-2}=${fmt(st.d2 / (st.d2 - 2), 3)}` : '\\text{不存在}';
         dxStr = st.d2 > 4 ? fmt((2 * st.d2 * st.d2 * (st.d1 + st.d2 - 2)) / (st.d1 * (st.d2 - 2) ** 2 * (st.d2 - 4)), 3) : '\\text{不存在}';
-        formulaStr = `X \\sim F(${st.d1}, ${st.d2})`;
+        formulaStr = `F=\\frac{U/n_1}{V/n_2}\\sim F(${st.d1}, ${st.d2})`;
       }
 
       const lo = Math.min(st.a, st.b);
@@ -308,7 +308,7 @@ function mountDistributions(container) {
         <div class="viz-slider-row"><label><span>试验次数 $n$</span><span>${st.n}</span></label><input type="range" min="2" max="40" step="1" value="${st.n}" data-p="n"></div>
         <div class="viz-slider-row"><label><span>成功概率 $p$</span><span>${fmt(st.p, 2)}</span></label><input type="range" min="0.05" max="0.95" step="0.05" value="${st.p}" data-p="p"></div>`;
       if (d === 'pois') return `<div class="viz-slider-row"><label><span>强度参数 $\\lambda$</span><span>${fmt(st.lam, 1)}</span></label><input type="range" min="0.5" max="15" step="0.5" value="${st.lam}" data-p="lam"></div>`;
-      if (d === 'exp') return `<div class="viz-slider-row"><label><span>率参数 $\\lambda$</span><span>${fmt(st.expLam, 2)}</span></label><input type="range" min="0.2" max="3" step="0.1" value="${st.expLam}" data-p="expLam"></div>`;
+      if (d === 'exp') return `<div class="viz-slider-row"><label><span>尺度参数 $\\theta$</span><span>${fmt(st.expTheta, 2)}</span></label><input type="range" min="0.2" max="3" step="0.1" value="${st.expTheta}" data-p="expTheta"></div>`;
       if (d === 'norm') return `
         <div class="viz-slider-row"><label><span>均值 $\\mu$</span><span>${fmt(st.mu, 1)}</span></label><input type="range" min="-3" max="3" step="0.5" value="${st.mu}" data-p="mu"></div>
         <div class="viz-slider-row"><label><span>标准差 $\\sigma$</span><span>${fmt(st.sigma, 1)}</span></label><input type="range" min="0.5" max="3" step="0.1" value="${st.sigma}" data-p="sigma"></div>`;
@@ -319,7 +319,7 @@ function mountDistributions(container) {
     })();
 
     const distTabs = [
-      ['binom', 'B(n,p)'], ['pois', 'P(λ)'], ['exp', 'E(λ)'], ['norm', 'N(μ,σ²)'],
+      ['binom', 'b(n,p)'], ['pois', 'π(λ)'], ['exp', '指数(θ)'], ['norm', 'N(μ,σ²)'],
       ['chi2', 'χ²(n)'], ['t', 't(n)'], ['f', 'F(n₁,n₂)'],
     ];
     container.innerHTML = `
@@ -466,8 +466,8 @@ function mountCltLln(container) {
   }
   function parentStats(parent) {
     if (parent === 'unif') return { mu: 0.5, sigma: Math.sqrt(1 / 12), name: 'U(0,1)' };
-    if (parent === 'exp') return { mu: 1.0, sigma: 1.0, name: 'E(1)' };
-    return { mu: 0.2, sigma: 0.4, name: 'B(1, 0.2)' };
+    if (parent === 'exp') return { mu: 1.0, sigma: 1.0, name: '指数 θ=1' };
+    return { mu: 0.2, sigma: 0.4, name: 'b(1, 0.2)' };
   }
   function resample(count = 500) {
     const arr = [];
@@ -544,8 +544,8 @@ function mountCltLln(container) {
     container.innerHTML = `
       <div class="chip-rail" style="margin-bottom:10px;">
         <button type="button" class="chip-btn ${st.parent === 'unif' ? 'active' : ''}" data-cp="unif">均匀 U(0,1)</button>
-        <button type="button" class="chip-btn ${st.parent === 'exp' ? 'active' : ''}" data-cp="exp">指数 E(1)（右偏）</button>
-        <button type="button" class="chip-btn ${st.parent === 'bern' ? 'active' : ''}" data-cp="bern">两点 B(1,0.2)（强偏）</button>
+        <button type="button" class="chip-btn ${st.parent === 'exp' ? 'active' : ''}" data-cp="exp">指数 θ=1（右偏）</button>
+        <button type="button" class="chip-btn ${st.parent === 'bern' ? 'active' : ''}" data-cp="bern">两点 b(1,0.2)（强偏）</button>
         <button type="button" class="btn btn-primary" style="margin-left:auto;" data-credraw>重新抽样 500 组</button>
       </div>
       <div class="chip-rail" style="margin-bottom:10px;">
