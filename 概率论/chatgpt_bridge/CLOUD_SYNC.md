@@ -4,12 +4,14 @@
 
 ## 部署记录
 
+2026-12-17 更新原 GAS 部署至版本 3。教材检索词命中时直接返回对应公式、条件和印刷页。未命中时沿用普通全文检索。Worker 与学习进度协议未变。
+
 | 项目 | 记录 |
 | --- | --- |
 | MCP | https://prob-study-bridge.study-hub-7b92dc.workers.dev/mcp |
 | Worker | prob-study-bridge，生效版本 3bb1d62b-dc4b-4d8c-8ac9-dda940321989 |
 | D1 | prob-study-auth，绑定 DB，仅存一次性授权码标识和过期时间 |
-| GAS | [概率论学习助手 · ProbStatBridge](https://script.google.com/d/1BxUzo4EVpqzSLiezSXUcxy11lUwVuv5xnbVDFSA1EDemI0gXgkZESyeI/edit)，部署版本 2 |
+| GAS | [概率论学习助手 · ProbStatBridge](https://script.google.com/d/1BxUzo4EVpqzSLiezSXUcxy11lUwVuv5xnbVDFSA1EDemI0gXgkZESyeI/edit)，部署版本 3 |
 | Drive | [大二下期末考试/同步内容/概率论](https://drive.google.com/drive/folders/165wG59CIcJBL5BXdfAnOPWoKedUM6zBD)，启动检查固定 ID、父目录链和我的云端硬盘根目录，重名数据目录或设备文件拒绝处理 |
 | 本机 | %LOCALAPPDATA%\ProbStatBridge，clasp 3.4.1、Wrangler 4.173.1、独立部署副本和 Windows DPAPI 加密配置 |
 

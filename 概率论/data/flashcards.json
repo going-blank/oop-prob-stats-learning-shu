@@ -449,7 +449,7 @@
       "deck_label": "概念与定理辨析",
       "stage": "02",
       "front": "<b>[特征辨析 | 无记忆性]</b><br>哪些常见分布具有“无记忆性”？写出无记忆性的数学表达式，并说明它在寿命/排队题中的直观含义。",
-      "back": "<b>仅有两种常见分布具有无记忆性：</b><br>1. <b>连续型：指数分布（参数 $\\theta$）</b>：$P(X>s+t\\mid X>s)=P(X>t)\\ (s,t>0)$；<br>2. <b>离散型：几何分布 $Ge(p)$</b>：$P(X>m+n\\mid X>m)=P(X>n)\\ (m,n\\in\\mathbb{N}^+)$。<br><i>直观含义：元件已正常工作 $s$ 小时后，再继续工作超过 $t$ 小时的概率与全新元件完全相同（“不老化”）。</i>",
+      "back": "<b>仅有两种常见分布具有无记忆性：</b><br>1. <b>连续型：指数分布（参数 $\\theta$）</b>：$P(X>s+t\\mid X>s)=P(X>t)\\ (s,t>0)$；<br>2. <b>离散型：几何分布 $G(p)$</b>：$P(X>m+n\\mid X>m)=P(X>n)\\ (m,n\\in\\mathbb{N}^+)$。<br><i>直观含义：元件已正常工作 $s$ 小时后，再继续工作超过 $t$ 小时的概率与全新元件完全相同（“不老化”）。</i>",
       "tags": [
         "Ch2",
         "无记忆性",
@@ -476,7 +476,7 @@
       "deck_label": "概念与定理辨析",
       "stage": "02",
       "front": "<b>[定理辨析 | 泊松定理（泊松逼近）]</b><br>二项分布 $b(n,p)$ 何时可以用泊松分布 $\\pi(\\lambda)$ 近似计算？参数 $\\lambda$ 如何取值？",
-      "back": "<b>适用条件</b>：当试验次数 $n$ 很大（一般 $n\\ge 20$）、单次成功概率 $p$ 很小（一般 $p\\le 0.05$）且乘积 $np=\\lambda$ 大小适中时，有：<br>$$C_n^k p^k (1-p)^{n-k} \\approx \\frac{\\lambda^k e^{-\\lambda}}{k!},\\quad \\lambda = np$$<br><i>典型场景：大批量产品中的极低次品率抽检、大量用户同时并发请求等。</i>",
+      "back": "<b>适用条件</b>：当试验次数 $n$ 很大（一般 $n\\ge 20$）、单次成功概率 $p$ 很小（一般 $p\\le 0.05$）且乘积 $np=\\lambda$ 大小适中时，有：<br>$$\\binom{n}{k} p^k (1-p)^{n-k} \\approx \\frac{\\lambda^k e^{-\\lambda}}{k!},\\quad \\lambda = np$$<br><i>典型场景：大批量产品中的极低次品率抽检、大量用户同时并发请求等。</i>",
       "tags": [
         "Ch2",
         "泊松定理",
@@ -485,9 +485,9 @@
       "ref": {
         "kind": "textbook",
         "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-        "page": 51,
-        "printed_page": 36,
-        "label": "浙大 P.36 · §2.2 泊松定理"
+        "page": 52,
+        "printed_page": 37,
+        "label": "浙大 P.37 · §2.2 泊松定理"
       },
       "slide_ref": {
         "kind": "guide",
@@ -615,9 +615,9 @@
       "ref": {
         "kind": "textbook",
         "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-        "page": 86,
-        "printed_page": 71,
-        "label": "浙大 P.71 · §3.3 条件分布"
+        "page": 87,
+        "printed_page": 72,
+        "label": "浙大 P.72 · §3.3 条件密度"
       },
       "slide_ref": {
         "kind": "guide",
@@ -719,9 +719,9 @@
       "ref": {
         "kind": "textbook",
         "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-        "page": 94,
-        "printed_page": 79,
-        "label": "浙大 P.79 · §3.5 正态线性组合"
+        "page": 129,
+        "printed_page": 114,
+        "label": "浙大 P.114 · §4.4 正态变量的线性组合"
       },
       "slide_ref": {
         "kind": "guide",
@@ -824,9 +824,9 @@
       "ref": {
         "kind": "textbook",
         "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-        "page": 125,
-        "printed_page": 110,
-        "label": "浙大 P.110 · §4.3 相关系数性质"
+        "page": 124,
+        "printed_page": 109,
+        "label": "浙大 P.109 · §4.3 相关系数的取值范围"
       },
       "slide_ref": {
         "kind": "guide",
@@ -1188,9 +1188,9 @@
       "ref": {
         "kind": "textbook",
         "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-        "page": 155,
-        "printed_page": 140,
-        "label": "浙大 P.140 · §6.3 常用统计量"
+        "page": 154,
+        "printed_page": 139,
+        "label": "浙大 P.139 · §6.3 样本方差"
       },
       "slide_ref": {
         "kind": "guide",
@@ -1318,9 +1318,9 @@
       "ref": {
         "kind": "textbook",
         "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-        "page": 175,
-        "printed_page": 160,
-        "label": "浙大 P.160 · §7.3 无偏性"
+        "page": 176,
+        "printed_page": 161,
+        "label": "浙大 P.161 · §7.3 无偏性"
       },
       "slide_ref": {
         "kind": "guide",
@@ -1335,7 +1335,7 @@
       "deck_label": "概念与定理辨析",
       "stage": "07",
       "front": "<b>[概念辨析 | 有效性的比较前提]</b><br>若两个估计量满足 $D(\\hat{\\theta}_1) &lt; D(\\hat{\\theta}_2)$，就能说 $\\hat{\\theta}_1$ 比 $\\hat{\\theta}_2$ 更有效吗？",
-      "back": "<b>不能！必须先验证两者都是 $\\theta$ 的无偏估计！</b><br>反例：常数估计量 $\\hat{\\theta}_1\\equiv 0$ 的方差 $D(\\hat{\\theta}_1)=0$ 最小，但它是严重有偏的，毫无意义。<br><i>此外，提纲例 9：对线性无偏估计 $\\sum a_i X_i$（$\\sum a_i=1$），由柯西不等式知 $a_i=\\frac{1}{n}$（即 $\\bar{X}$）方差最小、最有效。</i>",
+      "back": "浙大五版 P.162：设两者都是 $\\theta$ 的无偏估计量。若对每个 $\\theta\\in\\Theta$ 都有 $D(\\hat{\\theta}_1)\\le D(\\hat{\\theta}_2)$，且至少对一个 $\\theta$ 严格小于，则称 $\\hat{\\theta}_1$ 较 $\\hat{\\theta}_2$ 有效。<br>反例：常数估计量 $\\hat{\\theta}_1\\equiv 0$ 的方差 $D(\\hat{\\theta}_1)=0$ 最小，但它是在参数不恒为零的模型中不满足无偏性。<br><i>此外，提纲例 9：对线性无偏估计 $\\sum a_i X_i$（$\\sum a_i=1$），由柯西不等式知 $a_i=\\frac{1}{n}$（即 $\\bar{X}$）方差最小、最有效。</i>",
       "tags": [
         "Ch7",
         "有效性",
@@ -1344,9 +1344,9 @@
       "ref": {
         "kind": "textbook",
         "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-        "page": 176,
-        "printed_page": 161,
-        "label": "浙大 P.161 · §7.3 有效性"
+        "page": 177,
+        "printed_page": 162,
+        "label": "浙大 P.162 · §7.3 有效性"
       },
       "slide_ref": {
         "kind": "guide",
@@ -1682,9 +1682,9 @@
       "ref": {
         "kind": "textbook",
         "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-        "page": 217,
-        "printed_page": 202,
-        "label": "浙大 P.202 · §8.6 分布拟合检验"
+        "page": 221,
+        "printed_page": 206,
+        "label": "浙大 P.206 · §8.6 拟合检验与自由度"
       },
       "slide_ref": {
         "kind": "guide",
@@ -1786,9 +1786,9 @@
       "ref": {
         "kind": "textbook",
         "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-        "page": 34,
-        "printed_page": 19,
-        "label": "浙大 P.19 · §1.5 贝叶斯公式"
+        "page": 33,
+        "printed_page": 18,
+        "label": "浙大 P.18 · §1.5 贝叶斯公式 (5.7)"
       },
       "slide_ref": {
         "kind": "guide",
@@ -1803,7 +1803,7 @@
       "deck_label": "分布参数与必背公式",
       "stage": "01",
       "front": "<b>[Ch1 | 必背公式]</b><br>在 $n$ 重独立重复伯努利试验中，每次试验事件 $A$ 发生的概率为 $p\\ (0&lt;p&lt;1)$，写出事件 $A$ 恰发生 $k$ 次的概率公式。",
-      "back": "<b>伯努利概型（二项概率公式）：</b><br>$$P_n(k)=C_n^k\\,p^k(1-p)^{n-k},\\quad k=0,1,2,\\dots,n$$<br><i>典型变体：“至少发生一次”概率为 $1-(1-p)^n$；“第 $k$ 次首次成功”概率为 $(1-p)^{k-1}p$。</i>",
+      "back": "<b>伯努利概型（二项概率公式）：</b><br>$$P_n(k)=\\binom{n}{k}\\,p^k(1-p)^{n-k},\\quad k=0,1,2,\\dots,n$$<br><i>典型变体：“至少发生一次”概率为 $1-(1-p)^n$；“第 $k$ 次首次成功”概率为 $(1-p)^{k-1}p$。</i>",
       "tags": [
         "Ch1",
         "伯努利概型",
@@ -1812,9 +1812,9 @@
       "ref": {
         "kind": "textbook",
         "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-        "page": 38,
-        "printed_page": 23,
-        "label": "浙大 P.23 · §1.6 伯努利概型"
+        "page": 49,
+        "printed_page": 34,
+        "label": "浙大 P.34 · §2.2 二项分布律"
       },
       "slide_ref": {
         "kind": "guide",
@@ -1855,7 +1855,7 @@
       "deck_label": "分布参数与必背公式",
       "stage": "02",
       "front": "<b>[八大分布 ② | 二项分布 $b(n,p)$]</b><br>写出二项分布 $X\\sim b(n,p)$ 的分布律、$E(X)$、$D(X)$ 及 $E(X^2)$。",
-      "back": "• <b>分布律</b>：$P(X=k)=C_n^k p^k(1-p)^{n-k}\\ (k=0,1,\\dots,n)$；<br>• <b>期望</b>：$E(X)=np$；<br>• <b>方差</b>：$D(X)=np(1-p)$；<br>• <b>二阶原点矩</b>：$E(X^2)=D(X)+(E(X))^2=np(1-p)+n^2p^2$。",
+      "back": "• <b>分布律</b>：$P(X=k)=\\binom{n}{k} p^k(1-p)^{n-k}\\ (k=0,1,\\dots,n)$；<br>• <b>期望</b>：$E(X)=np$；<br>• <b>方差</b>：$D(X)=np(1-p)$；<br>• <b>二阶原点矩</b>：$E(X^2)=D(X)+(E(X))^2=np(1-p)+n^2p^2$。",
       "tags": [
         "Ch2",
         "二项分布",
@@ -1906,7 +1906,7 @@
       "deck": "formulas",
       "deck_label": "分布参数与必背公式",
       "stage": "02",
-      "front": "<b>[八大分布 ④ | 几何分布 $Ge(p)$]</b><br>设 $X$ 表示伯努利试验中“首次成功所需的试验次数”，写出几何分布 $X\\sim Ge(p)$ 的分布律、$E(X)$、$D(X)$ 及无记忆性。",
+      "front": "<b>[八大分布 ④ | 几何分布 $G(p)$]</b><br>设 $X$ 表示伯努利试验中“首次成功所需的试验次数”，写出几何分布 $X\\sim G(p)$ 的分布律、$E(X)$、$D(X)$ 及无记忆性。",
       "back": "• <b>分布律</b>：$P(X=k)=(1-p)^{k-1}p\\ (k=1,2,3,\\dots)$；<br>• <b>期望</b>：$E(X)=\\dfrac{1}{p}$；<br>• <b>方差</b>：$D(X)=\\dfrac{1-p}{p^2}$；<br>• <b>无记忆性</b>：$P(X>m+n\\mid X>m)=P(X>n)=(1-p)^n$。",
       "tags": [
         "Ch2",
@@ -1933,7 +1933,7 @@
       "deck_label": "分布参数与必背公式",
       "stage": "02",
       "front": "<b>[八大分布 ⑤ | 超几何分布 $H(N,M,n)$]</b><br>$N$ 件产品含 $M$ 件次品，<b>不放回</b>任取 $n$ 件，记 $X$ 为取到的次品数。写出 $X$ 的分布律、$E(X)$ 与 $D(X)$。",
-      "back": "• <b>分布律</b>：$P(X=k)=\\dfrac{C_M^k C_{N-M}^{n-k}}{C_N^n}$，$k=\\max(0,n-N+M),\\dots,\\min(n,M)$；<br>• <b>期望</b>：$E(X)=n\\cdot\\dfrac{M}{N}$（与放回抽样相同！）；<br>• <b>方差</b>：$D(X)=n\\cdot\\dfrac{M}{N}\\left(1-\\dfrac{M}{N}\\right)\\cdot\\dfrac{N-n}{N-1}$。",
+      "back": "• <b>分布律</b>：$P(X=k)=\\dfrac{\\binom{M}{k} \\binom{N-M}{n-k}}{\\binom{N}{n}}$，$k=\\max(0,n-N+M),\\dots,\\min(n,M)$；<br>• <b>期望</b>：$E(X)=n\\cdot\\dfrac{M}{N}$（与放回抽样相同！）；<br>• <b>方差</b>：$D(X)=n\\cdot\\dfrac{M}{N}\\left(1-\\dfrac{M}{N}\\right)\\cdot\\dfrac{N-n}{N-1}$。",
       "tags": [
         "Ch2",
         "超几何分布",
@@ -2899,7 +2899,7 @@
       "deck_label": "分布参数与必背公式",
       "stage": "07",
       "front": "<b>[Ch7 | 双正态均值差 $\\mu_1-\\mu_2$ 置信区间]</b><br>写出置信度 $1-\\alpha$ 下，双正态总体均值差 $\\mu_1-\\mu_2$ 的双侧置信区间（方差已知 & 方差未知相等）。",
-      "back": "1. <b>$\\sigma_1^2,\\sigma_2^2$ 已知</b>：<br>$$(\\bar{X}-\\bar{Y})\\pm z_{\\alpha/2}\\sqrt{\\frac{\\sigma_1^2}{m}+\\frac{\\sigma_2^2}{n}}$$<br>2. <b>$\\sigma_1^2=\\sigma_2^2$ 未知</b>：<br>$$(\\bar{X}-\\bar{Y})\\pm t_{\\alpha/2}(m+n-2)\\,S_W\\sqrt{\\frac{1}{m}+\\frac{1}{n}}$$<br>其中 $S_W^2=\\dfrac{(m-1)S_X^2+(n-1)S_Y^2}{m+n-2}$。",
+      "back": "两组独立正态样本的容量分别为 $n_1,n_2$。<br>1. <b>$\\sigma_1^2,\\sigma_2^2$ 已知</b>：<br>$$(\\bar{X}-\\bar{Y})\\pm z_{\\alpha/2}\\sqrt{\\frac{\\sigma_1^2}{n_1}+\\frac{\\sigma_2^2}{n_2}}$$<br>2. <b>$\\sigma_1^2=\\sigma_2^2$ 未知</b>：<br>$$(\\bar{X}-\\bar{Y})\\pm t_{\\alpha/2}(n_1+n_2-2)\\,S_W\\sqrt{\\frac{1}{n_1}+\\frac{1}{n_2}}$$<br>其中 $S_W^2=\\dfrac{(n_1-1)S_1^2+(n_2-1)S_2^2}{n_1+n_2-2}$。",
       "tags": [
         "Ch7",
         "双总体均值差区间",
@@ -2925,7 +2925,7 @@
       "deck_label": "分布参数与必背公式",
       "stage": "07",
       "front": "<b>[Ch7 | 双正态方差比 $\\sigma_1^2/\\sigma_2^2$ 置信区间]</b><br>写出 $\\mu_1,\\mu_2$ 未知时，置信度 $1-\\alpha$ 下双正态总体方差比 $\\dfrac{\\sigma_1^2}{\\sigma_2^2}$ 的双侧置信区间。",
-      "back": "由 $\\dfrac{S_X^2/\\sigma_1^2}{S_Y^2/\\sigma_2^2}\\sim F(m-1,n-1)$ 解得：<br>$$\\left(\\frac{S_X^2}{S_Y^2}\\cdot\\frac{1}{F_{\\alpha/2}(m-1,n-1)},\\ \\frac{S_X^2}{S_Y^2}\\cdot\\frac{1}{F_{1-\\alpha/2}(m-1,n-1)}\\right)$$<br>利用倒数公式 $1/F_{1-\\alpha/2}(m-1,n-1)=F_{\\alpha/2}(n-1,m-1)$，右端点可改写为 $\\dfrac{S_X^2}{S_Y^2}F_{\\alpha/2}(n-1,m-1)$（查表更方便！）。",
+      "back": "两组独立正态样本的容量分别为 $n_1,n_2$。<br>由 $\\dfrac{S_1^2/\\sigma_1^2}{S_2^2/\\sigma_2^2}\\sim F(n_1-1,n_2-1)$ 解得：<br>$$\\left(\\frac{S_1^2}{S_2^2}\\cdot\\frac{1}{F_{\\alpha/2}(n_1-1,n_2-1)},\\ \\frac{S_1^2}{S_2^2}\\cdot\\frac{1}{F_{1-\\alpha/2}(n_1-1,n_2-1)}\\right)$$<br>利用倒数公式 $1/F_{1-\\alpha/2}(n_1-1,n_2-1)=F_{\\alpha/2}(n_2-1,n_1-1)$，右端点可改写为 $\\dfrac{S_1^2}{S_2^2}F_{\\alpha/2}(n_2-1,n_1-1)$（查表更方便！）。",
       "tags": [
         "Ch7",
         "双总体方差比区间",
@@ -2934,9 +2934,9 @@
       "ref": {
         "kind": "textbook",
         "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-        "page": 184,
-        "printed_page": 169,
-        "label": "浙大 P.169 · §7.5 方差比区间估计"
+        "page": 185,
+        "printed_page": 170,
+        "label": "浙大 P.170 · §7.5 方差比区间 (5.16)"
       },
       "slide_ref": {
         "kind": "guide",
@@ -3038,9 +3038,9 @@
       "ref": {
         "kind": "textbook",
         "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-        "page": 206,
-        "printed_page": 191,
-        "label": "浙大 P.191 · §8.3 正态总体方差检验"
+        "page": 208,
+        "printed_page": 193,
+        "label": "浙大 P.193 · 表8-1 正态总体均值与方差的假设检验"
       },
       "slide_ref": {
         "kind": "guide",
@@ -3055,7 +3055,7 @@
       "deck_label": "分布参数与必背公式",
       "stage": "08",
       "front": "<b>[Ch8 | 双正态均值差 $Z$ / $t$ 检验]</b><br>写出检验 $H_0:\\mu_1-\\mu_2=\\delta$（常取 $\\delta=0$）时，方差已知与方差未知相等的两个检验统计量及双侧拒绝域。",
-      "back": "1. <b>$\\sigma_1^2,\\sigma_2^2$ 已知</b>：$Z=\\dfrac{(\\bar{X}-\\bar{Y})-\\delta}{\\sqrt{\\sigma_1^2/m+\\sigma_2^2/n}}$，双侧 $W=\\{|Z|\\ge z_{\\alpha/2}\\}$；<br>2. <b>$\\sigma_1^2=\\sigma_2^2$ 未知</b>：$t=\\dfrac{(\\bar{X}-\\bar{Y})-\\delta}{S_W\\sqrt{\\frac{1}{m}+\\frac{1}{n}}}\\sim t(m+n-2)$，双侧 $W=\\{|t|\\ge t_{\\alpha/2}(m+n-2)\\}$。",
+      "back": "两组独立正态样本的容量分别为 $n_1,n_2$。<br>1. <b>$\\sigma_1^2,\\sigma_2^2$ 已知</b>：$Z=\\dfrac{(\\bar{X}-\\bar{Y})-\\delta}{\\sqrt{\\sigma_1^2/n_1+\\sigma_2^2/n_2}}$，双侧 $W=\\{|Z|\\ge z_{\\alpha/2}\\}$；<br>2. <b>$\\sigma_1^2=\\sigma_2^2$ 未知</b>：$t=\\dfrac{(\\bar{X}-\\bar{Y})-\\delta}{S_W\\sqrt{\\frac{1}{n_1}+\\frac{1}{n_2}}}\\sim t(n_1+n_2-2)$，双侧 $W=\\{|t|\\ge t_{\\alpha/2}(n_1+n_2-2)\\}$。",
       "tags": [
         "Ch8",
         "双总体均值检验",
@@ -3064,9 +3064,9 @@
       "ref": {
         "kind": "textbook",
         "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-        "page": 203,
-        "printed_page": 188,
-        "label": "浙大 P.188 · §8.2 两正态总体均值检验"
+        "page": 208,
+        "printed_page": 193,
+        "label": "浙大 P.193 · 表8-1 双总体均值检验"
       },
       "slide_ref": {
         "kind": "guide",
@@ -3081,7 +3081,7 @@
       "deck_label": "分布参数与必背公式",
       "stage": "08",
       "front": "<b>[Ch8 | 双正态方差齐性 $F$ 检验]</b><br>写出 $\\mu_1,\\mu_2$ 未知时检验 $H_0:\\sigma_1^2=\\sigma_2^2$ 的统计量及双侧、右侧、左侧拒绝域。",
-      "back": "<b>检验统计量</b>：$F=\\dfrac{S_X^2}{S_Y^2}\\sim F(m-1,n-1)$（$H_0$ 成立时）。<br>• <b>双侧</b>：$W=\\{F\\le F_{1-\\alpha/2}(m-1,n-1)\\ \\text{或}\\ F\\ge F_{\\alpha/2}(m-1,n-1)\\}$；<br>• <b>右侧</b>（$H_1:\\sigma_1^2>\\sigma_2^2$）：$W=\\{F\\ge F_\\alpha(m-1,n-1)\\}$；<br>• <b>左侧</b>（$H_1:\\sigma_1^2&lt;\\sigma_2^2$）：$W=\\{F\\le F_{1-\\alpha}(m-1,n-1)\\}$。",
+      "back": "两组独立正态样本的容量分别为 $n_1,n_2$。<br><b>检验统计量</b>：$F=\\dfrac{S_1^2}{S_2^2}\\sim F(n_1-1,n_2-1)$（$H_0$ 成立时）。<br>• <b>双侧</b>：$W=\\{F\\le F_{1-\\alpha/2}(n_1-1,n_2-1)\\ \\text{或}\\ F\\ge F_{\\alpha/2}(n_1-1,n_2-1)\\}$；<br>• <b>右侧</b>（$H_1:\\sigma_1^2>\\sigma_2^2$）：$W=\\{F\\ge F_\\alpha(n_1-1,n_2-1)\\}$；<br>• <b>左侧</b>（$H_1:\\sigma_1^2&lt;\\sigma_2^2$）：$W=\\{F\\le F_{1-\\alpha}(n_1-1,n_2-1)\\}$。",
       "tags": [
         "Ch8",
         "方差齐性F检验",
@@ -3090,9 +3090,9 @@
       "ref": {
         "kind": "textbook",
         "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-        "page": 207,
-        "printed_page": 192,
-        "label": "浙大 P.192 · §8.3 两总体方差F检验"
+        "page": 208,
+        "printed_page": 193,
+        "label": "浙大 P.193 · 表8-1 两总体方差检验"
       },
       "slide_ref": {
         "kind": "guide",

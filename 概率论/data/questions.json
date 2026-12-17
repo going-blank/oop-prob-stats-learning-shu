@@ -261,8 +261,8 @@
       "answer_html": "<p>① $\\frac{1}{8}$；② $\\frac{1}{14}$</p>",
       "answer_key": null,
       "hint1": "先算袋中总球数为 $4+3+1=8$，区分每次抽取是否相互独立。",
-      "hint2": "有放回时每次抽到红球概率恒为 $\\frac{4}{8}=\\frac{1}{2}$；无放回时使用超几何/组合公式 $\\frac{C_4^3}{C_8^3}$。",
-      "explanation_html": "<p>袋中共有 $4+3+1=8$ 个球。</p><p>① <b>有放回抽样</b>：每次抽到红球的概率均为 $\\frac{4}{8}=\\frac{1}{2}$ 且三次抽取相互独立，故三次全为红球的概率为 $\\left(\\frac{1}{2}\\right)^3 = \\frac{1}{8}$。</p><p>② <b>无放回抽样</b>：从 $8$ 个球中任取 $3$ 个共有 $C_8^3=56$ 种等可能结果，其中 $3$ 个皆为红球有 $C_4^3=4$ 种，故概率为 $\\frac{C_4^3}{C_8^3}=\\frac{4}{56}=\\frac{1}{14}$。</p>",
+      "hint2": "有放回时每次抽到红球概率恒为 $\\frac{4}{8}=\\frac{1}{2}$；无放回时使用超几何/组合公式 $\\frac{\\binom{4}{3}}{\\binom{8}{3}}$。",
+      "explanation_html": "<p>袋中共有 $4+3+1=8$ 个球。</p><p>① <b>有放回抽样</b>：每次抽到红球的概率均为 $\\frac{4}{8}=\\frac{1}{2}$ 且三次抽取相互独立，故三次全为红球的概率为 $\\left(\\frac{1}{2}\\right)^3 = \\frac{1}{8}$。</p><p>② <b>无放回抽样</b>：从 $8$ 个球中任取 $3$ 个共有 $\\binom{8}{3}=56$ 种等可能结果，其中 $3$ 个皆为红球有 $\\binom{4}{3}=4$ 种，故概率为 $\\frac{\\binom{4}{3}}{\\binom{8}{3}}=\\frac{4}{56}=\\frac{1}{14}$。</p>",
       "refs": [
         {
           "kind": "exam",
@@ -531,9 +531,9 @@
       "answer": "① 2；② 1",
       "answer_html": "<p>① $2$；② $1$</p>",
       "answer_key": null,
-      "hint1": "识别 $X$ 服从参数 $\\lambda=2$ 的指数分布，其数学期望为 $1/\\lambda$。",
+      "hint1": "对照教材 P.45 式 (4.7)，$1/\\theta=2$，因此 $E(X)=\\theta=1/2$。",
       "hint2": "若 $Y=aX+b$（$a\\neq 0$），则 $\\rho_{XY}=\\operatorname{sgn}(a)$。",
-      "explanation_html": "<p>① 由密度函数 $f(x)=2e^{-2x}\\ (x>0)$ 知 $X\\sim E(2)$，故 $E(X)=\\frac{1}{2}$。于是 $E(Y)=E(2X+1)=2E(X)+1=2\\times\\frac{1}{2}+1=2$。</p><p>② 因 $Y=2X+1$ 是 $X$ 的严格线性函数且斜率 $2>0$，故 $X$ 与 $Y$ 完全正线性相关，$\\rho_{XY}=1$。</p>",
+      "explanation_html": "<p>① 由密度函数 $f(x)=2e^{-2x}\\ (x>0)$ 知 $X$ 服从尺度参数为 $1/2$ 的指数分布，故 $E(X)=\\frac{1}{2}$。于是 $E(Y)=E(2X+1)=2E(X)+1=2\\times\\frac{1}{2}+1=2$。</p><p>② 因 $Y=2X+1$ 是 $X$ 的严格线性函数且斜率 $2>0$，故 $X$ 与 $Y$ 完全正线性相关，$\\rho_{XY}=1$。</p>",
       "refs": [
         {
           "kind": "exam",
@@ -1692,9 +1692,9 @@
       "answer": "(1) 矩估计：t0_hat = Tbar - sqrt(B2), beta_hat = 1/sqrt(B2)；(2) MLE：t0_hat = min(T1,...,Tn), beta_hat = (Tbar - t0_hat)^(-1)",
       "answer_html": "<p>(1) 矩估计量：$\\hat{t}_0=\\bar{T}-\\sqrt{B_2}$，$\\hat{\\beta}=\\frac{1}{\\sqrt{B_2}}$（其中 $B_2=\\frac{1}{n}\\sum_{i=1}^n (T_i-\\bar{T})^2$）；</p><p>(2) 极大似然估计量：$\\hat{t}_0=\\min(T_1,\\cdots,T_n)$，$\\hat{\\beta}=(\\bar{T}-\\hat{t}_0)^{-1}=\\left(\\frac{1}{n}\\sum_{i=1}^n T_i - \\hat{t}_0\\right)^{-1}$。</p>",
       "answer_key": null,
-      "hint1": "令 $U=T-t_0\\sim E(\\beta)$ 可一眼看出 $E(T)=t_0+\\frac{1}{\\beta}$ 与 $D(T)=\\frac{1}{\\beta^2}$。",
+      "hint1": "令 $U=T-t_0$ 服从尺度参数为 $1/\\beta$ 的指数分布 可一眼看出 $E(T)=t_0+\\frac{1}{\\beta}$ 与 $D(T)=\\frac{1}{\\beta^2}$。",
       "hint2": "求极大似然估计时，$t_0$ 出现在支集边界 $t\\ge t_0$ 中，不能对 $t_0$ 求导，需直接利用 $L(t_0,\\beta)$ 关于 $t_0$ 的单调性！",
-      "explanation_html": "<p><b>(1) 矩估计量</b>：令 $U=T-t_0$，则 $U\\sim E(\\beta)$，故</p>$$E(T)=\\int_{t_0}^{+\\infty} t\\beta e^{-\\beta(t-t_0)}\\,dt = t_0+\\frac{1}{\\beta},\\qquad D(T)=D(U)=\\frac{1}{\\beta^2}$$<p>（亦即 $E(T^2)=\\frac{1}{\\beta^2}+\\left(t_0+\\frac{1}{\\beta}\\right)^2$）。记样本均值 $\\bar{T}=\\frac{1}{n}\\sum_{i=1}^n T_i$，样本二阶中心矩 $B_2=\\frac{1}{n}\\sum_{i=1}^n (T_i-\\bar{T})^2$，令样本矩等于总体矩：</p>$$\\begin{cases}t_0+\\frac{1}{\\beta}=\\bar{T}\\\\ \\frac{1}{\\beta^2}=B_2\\end{cases}\\implies \\hat{\\beta}=\\frac{1}{\\sqrt{B_2}},\\quad \\hat{t}_0=\\bar{T}-\\sqrt{B_2}$$<p><b>(2) 极大似然估计量</b>：似然函数为</p>$$L(t_0,\\beta)=\\prod_{i=1}^n f(t_i;t_0,\\beta)=\\begin{cases}\\beta^n \\exp\\left(-\\beta\\sum_{i=1}^n t_i + n\\beta t_0\\right), & t_0\\le \\min(t_1,\\cdots,t_n)\\\\ 0, & t_0>\\min(t_1,\\cdots,t_n)\\end{cases}$$<p>由于 $\\beta>0$，对任意固定 $\\beta$，$L(t_0,\\beta)$ 关于 $t_0$ 在 $(-\\infty, \\min(t_1,\\cdots,t_n)]$ 上严格单调递增，故取极大值点 $\\hat{t}_0=\\min(t_1,\\cdots,t_n)$。</p><p>将 $\\hat{t}_0$ 代入对数似然函数：$l(\\hat{t}_0,\\beta)=n\\ln\\beta - \\beta\\sum_{i=1}^n (t_i-\\hat{t}_0)$，对 $\\beta$ 求导置零：</p>$$\\frac{\\partial l}{\\partial \\beta}=\\frac{n}{\\beta}-\\sum_{i=1}^n (t_i-\\hat{t}_0)=0 \\implies \\hat{\\beta}=\\left(\\frac{1}{n}\\sum_{i=1}^n (t_i-\\hat{t}_0)\\right)^{-1}=(\\bar{t}-\\hat{t}_0)^{-1}$$<p>且二阶导 $-\\frac{n}{\\beta^2}&lt;0$ 确为极大值。故极大似然估计量为 $\\hat{t}_0=\\min(T_1,\\cdots,T_n)$，$\\hat{\\beta}=(\\bar{T}-\\hat{t}_0)^{-1}$。</p>",
+      "explanation_html": "<p><b>(1) 矩估计量</b>：令 $U=T-t_0$，则 $U$ 服从尺度参数为 $1/\\beta$ 的指数分布，故</p>$$E(T)=\\int_{t_0}^{+\\infty} t\\beta e^{-\\beta(t-t_0)}\\,dt = t_0+\\frac{1}{\\beta},\\qquad D(T)=D(U)=\\frac{1}{\\beta^2}$$<p>（亦即 $E(T^2)=\\frac{1}{\\beta^2}+\\left(t_0+\\frac{1}{\\beta}\\right)^2$）。记样本均值 $\\bar{T}=\\frac{1}{n}\\sum_{i=1}^n T_i$，样本二阶中心矩 $B_2=\\frac{1}{n}\\sum_{i=1}^n (T_i-\\bar{T})^2$，令样本矩等于总体矩：</p>$$\\begin{cases}t_0+\\frac{1}{\\beta}=\\bar{T}\\\\ \\frac{1}{\\beta^2}=B_2\\end{cases}\\implies \\hat{\\beta}=\\frac{1}{\\sqrt{B_2}},\\quad \\hat{t}_0=\\bar{T}-\\sqrt{B_2}$$<p><b>(2) 极大似然估计量</b>：似然函数为</p>$$L(t_0,\\beta)=\\prod_{i=1}^n f(t_i;t_0,\\beta)=\\begin{cases}\\beta^n \\exp\\left(-\\beta\\sum_{i=1}^n t_i + n\\beta t_0\\right), & t_0\\le \\min(t_1,\\cdots,t_n)\\\\ 0, & t_0>\\min(t_1,\\cdots,t_n)\\end{cases}$$<p>由于 $\\beta>0$，对任意固定 $\\beta$，$L(t_0,\\beta)$ 关于 $t_0$ 在 $(-\\infty, \\min(t_1,\\cdots,t_n)]$ 上严格单调递增，故取极大值点 $\\hat{t}_0=\\min(t_1,\\cdots,t_n)$。</p><p>将 $\\hat{t}_0$ 代入对数似然函数：$l(\\hat{t}_0,\\beta)=n\\ln\\beta - \\beta\\sum_{i=1}^n (t_i-\\hat{t}_0)$，对 $\\beta$ 求导置零：</p>$$\\frac{\\partial l}{\\partial \\beta}=\\frac{n}{\\beta}-\\sum_{i=1}^n (t_i-\\hat{t}_0)=0 \\implies \\hat{\\beta}=\\left(\\frac{1}{n}\\sum_{i=1}^n (t_i-\\hat{t}_0)\\right)^{-1}=(\\bar{t}-\\hat{t}_0)^{-1}$$<p>且二阶导 $-\\frac{n}{\\beta^2}&lt;0$ 确为极大值。故极大似然估计量为 $\\hat{t}_0=\\min(T_1,\\cdots,T_n)$，$\\hat{\\beta}=(\\bar{T}-\\hat{t}_0)^{-1}$。</p>",
       "refs": [
         {
           "kind": "exam",
@@ -1772,12 +1772,12 @@
           "points": 3
         }
       ],
-      "answer": "(1) K=31.74 < 36.4150，接受 H0，不能认为变动超标；(2) [0.9713, 1.1287]",
-      "answer_html": "<p>(1) 检验统计量 $K=31.74&lt;\\chi^2_{0.05}(24)=36.4150$，接受 $H_0$，即在 $\\alpha=0.05$ 水平下不能认为变动超标；</p><p>(2) $90\\%$ 置信区间为 $[0.9713,\\ 1.1287]$。</p>",
+      "answer": "(1) χ²=31.74 < 36.4150，接受 H0，不能认为变动超标；(2) [0.9713, 1.1287]",
+      "answer_html": "<p>(1) 检验统计量 $\\chi^2=31.74&lt;\\chi^2_{0.05}(24)=36.4150$，接受 $H_0$，即在 $\\alpha=0.05$ 水平下不能认为变动超标；</p><p>(2) $90\\%$ 置信区间为 $[0.9713,\\ 1.1287]$。</p>",
       "answer_key": null,
       "hint1": "第 (1) 问问“能否认为超标”，把“超标”（$\\sigma>0.2$）放在备择假设 $H_1$，做右侧 $\\chi^2$ 检验，自由度为 $n-1=24$。",
       "hint2": "第 (2) 问总体方差未知，$90\\%$ 双侧置信区间对应 $\\alpha=0.10,\\ \\alpha/2=0.05$，应查 $t_{0.05}(24)$。",
-      "explanation_html": "<p>已知 $n=25,\\ \\bar{x}=1.05,\\ s=0.23$。</p><p><b>(1)</b> 检验假设：$H_0:\\sigma\\le 0.2,\\ H_1:\\sigma>0.2$（单侧右检验）。选用卡方检验统计量：</p>$$K=\\frac{(n-1)s^2}{\\sigma_0^2}=\\frac{24\\times 0.23^2}{0.2^2}=\\frac{24\\times 0.0529}{0.04}=31.74$$<p>在 $\\alpha=0.05$ 下，查表得临界值 $\\chi^2_{0.05}(24)=36.4150$。因 $K=31.74&lt;36.4150$，未落入拒绝域，故接受 $H_0$，即在 $\\alpha=0.05$ 显著性水平下，<b>不能认为每包中食品添加剂含量变动超标</b>。</p><p><b>(2)</b> 总体方差 $\\sigma^2$ 未知，由 $1-\\alpha=0.90\\Rightarrow \\alpha/2=0.05$，查表得 $t_{0.05}(24)=1.7109$。均值的 $90\\%$ 置信区间为：</p>$$\\left[\\bar{x}-\\frac{s}{\\sqrt{n}}t_{0.05}(24),\\ \\bar{x}+\\frac{s}{\\sqrt{n}}t_{0.05}(24)\\right]=\\left[1.05-\\frac{0.23}{5}\\times 1.7109,\\ 1.05+\\frac{0.23}{5}\\times 1.7109\\right]=[0.9713,\\ 1.1287]$$",
+      "explanation_html": "<p>已知 $n=25,\\ \\bar{x}=1.05,\\ s=0.23$。</p><p><b>(1)</b> 检验假设：$H_0:\\sigma\\le 0.2,\\ H_1:\\sigma>0.2$（单侧右检验）。选用卡方检验统计量：</p>$$\\chi^2=\\frac{(n-1)s^2}{\\sigma_0^2}=\\frac{24\\times 0.23^2}{0.2^2}=\\frac{24\\times 0.0529}{0.04}=31.74$$<p>在 $\\alpha=0.05$ 下，查表得临界值 $\\chi^2_{0.05}(24)=36.4150$。因 $\\chi^2=31.74&lt;36.4150$，未落入拒绝域，故接受 $H_0$，即在 $\\alpha=0.05$ 显著性水平下，<b>不能认为每包中食品添加剂含量变动超标</b>。</p><p><b>(2)</b> 总体方差 $\\sigma^2$ 未知，由 $1-\\alpha=0.90\\Rightarrow \\alpha/2=0.05$，查表得 $t_{0.05}(24)=1.7109$。均值的 $90\\%$ 置信区间为：</p>$$\\left[\\bar{x}-\\frac{s}{\\sqrt{n}}t_{0.05}(24),\\ \\bar{x}+\\frac{s}{\\sqrt{n}}t_{0.05}(24)\\right]=\\left[1.05-\\frac{0.23}{5}\\times 1.7109,\\ 1.05+\\frac{0.23}{5}\\times 1.7109\\right]=[0.9713,\\ 1.1287]$$",
       "refs": [
         {
           "kind": "exam",
@@ -3004,7 +3004,7 @@
       "answer_key": null,
       "hint1": "注意样本容量 $n=9$，故 $t$ 检验和 $\\chi^2$ 检验的自由度均为 $n-1=8$。",
       "hint2": "第 (1) 问总体方差未知，用双边 $t$ 检验；第 (2) 问要求 $\\sigma^2\\le 0.02^2$，用右侧 $\\chi^2$ 检验。",
-      "explanation_html": "<p>本题附表的标准正态上分位点 $u_\\alpha$，教材记作 $z_\\alpha$。</p><p>已知 $n=9,\\ \\bar{x}=0.998,\\ s=0.032$，自由度 $n-1=8$。</p><p><b>(1) 均值检验</b>：原假设 $H_0:\\mu=1$，备择假设 $H_1:\\mu\\neq 1$。因总体方差未知，采用双边 $t$ 检验，拒绝域为 $|T|>t_{0.025}(8)=2.306$。计算观测值：</p>$$|t|=\\left|\\frac{\\bar{x}-\\mu_0}{s/\\sqrt{n}}\\right|=\\left|\\frac{0.998-1}{0.032/3}\\right|=0.1875 &lt; 2.306$$<p>未落入拒绝域，接受 $H_0$，故就平均重量而言，机器工作正常。</p><p><b>(2) 方差检验</b>：原假设 $H_0:\\sigma^2\\le 0.02^2$，备择假设 $H_1:\\sigma^2>0.02^2$。采用单边右侧 $\\chi^2$ 检验，拒绝域为 $\\chi^2\\ge \\chi^2_{0.05}(8)=15.057$。计算观测值：</p>$$\\chi^2=\\frac{(n-1)s^2}{\\sigma_0^2}=\\frac{8\\times 0.032^2}{0.02^2}=20.48 > 15.057$$<p>落入拒绝域，拒绝 $H_0$，故就方差而言，机器工作不正常。</p><p><b>(3) 综合结论</b>：只要有一项指标检验未通过，就不能认为设备正常工作，因此设备处于<b>不正常工作状态</b>。</p>",
+      "explanation_html": "<p>本题附表的标准正态上分位点 $u_\\alpha$，教材记作 $z_\\alpha$。</p><p>已知 $n=9,\\ \\bar{x}=0.998,\\ s=0.032$，自由度 $n-1=8$。</p><p><b>(1) 均值检验</b>：原假设 $H_0:\\mu=1$，备择假设 $H_1:\\mu\\neq 1$。因总体方差未知，采用双边 $t$ 检验，拒绝域为 $|t|>t_{0.025}(8)=2.306$。计算观测值：</p>$$|t|=\\left|\\frac{\\bar{x}-\\mu_0}{s/\\sqrt{n}}\\right|=\\left|\\frac{0.998-1}{0.032/3}\\right|=0.1875 &lt; 2.306$$<p>未落入拒绝域，接受 $H_0$，故就平均重量而言，机器工作正常。</p><p><b>(2) 方差检验</b>：原假设 $H_0:\\sigma^2\\le 0.02^2$，备择假设 $H_1:\\sigma^2>0.02^2$。采用单边右侧 $\\chi^2$ 检验，拒绝域为 $\\chi^2\\ge \\chi^2_{0.05}(8)=15.057$。计算观测值：</p>$$\\chi^2=\\frac{(n-1)s^2}{\\sigma_0^2}=\\frac{8\\times 0.032^2}{0.02^2}=20.48 > 15.057$$<p>落入拒绝域，拒绝 $H_0$，故就方差而言，机器工作不正常。</p><p><b>(3) 综合结论</b>：只要有一项指标检验未通过，就不能认为设备正常工作，因此设备处于<b>不正常工作状态</b>。</p>",
       "refs": [
         {
           "kind": "exam",
@@ -3015,9 +3015,9 @@
         {
           "kind": "textbook",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 206,
-          "printed_page": 191,
-          "label": "浙大 P.191 · §8.2 正态总体均值的假设检验 · §8.3 正态总体方差的假设检验"
+          "page": 208,
+          "printed_page": 193,
+          "label": "浙大 P.193 · 表8-1 正态总体均值与方差的假设检验"
         }
       ],
       "visualizer_id": "v_ci_hypo",
@@ -4469,9 +4469,9 @@
         {
           "kind": "textbook",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 206,
-          "printed_page": 191,
-          "label": "浙大 P.191 · §8.3 正态总体方差的假设检验"
+          "page": 208,
+          "printed_page": 193,
+          "label": "浙大 P.193 · 表8-1 正态总体均值与方差的假设检验"
         }
       ],
       "visualizer_id": "v_ci_hypo",
@@ -7257,22 +7257,31 @@
       "blanks": [
         {
           "label": "①",
-          "display": "$\\frac{1}{\\bar{x}}$",
+          "display": "$\\bar x$（教材尺度约定）；$1/\\bar x$（若以 $\\lambda$ 表示率）。",
           "numeric": null,
           "tol": 0,
           "accept_exprs": [
+            "xbar",
             "1/xbar"
           ],
-          "symbolic_aliases": []
+          "symbolic_aliases": [
+            "\\bar{x}",
+            "\\bar x",
+            "x̄",
+            "1/\\bar{x}",
+            "1/\\bar x",
+            "1/x̄",
+            "\\frac{1}{\\bar{x}}"
+          ]
         }
       ],
       "rubric_steps": [],
-      "answer": "$\\frac{1}{\\bar{x}}$",
-      "answer_html": "<p>$\\frac{1}{\\bar{x}}$</p>",
+      "answer": "$\\bar x$（教材尺度约定）；$1/\\bar x$（若以 $\\lambda$ 表示率）。",
+      "answer_html": "<p>$\\bar x$（教材尺度约定）；$1/\\bar x$（若以 $\\lambda$ 表示率）。</p>",
       "answer_key": null,
-      "hint1": "先写出参数为 $\\lambda$ 的指数分布的数学期望 $E(X)$。",
-      "hint2": "令总体一阶矩 $E(X)=\\frac{1}{\\lambda}$ 等于样本均值 $\\bar{x}$。",
-      "explanation_html": "<p>参数为 $\\lambda(\\lambda&gt;0)$ 的指数分布满足 $E(X)=\\frac{1}{\\lambda}$。令 $\\frac{1}{\\lambda}=\\bar{x}$，解得 $\\lambda$ 的矩估计量为 $\\hat{\\lambda}=\\frac{1}{\\bar{x}}$。</p>",
+      "hint1": "原题未给密度，先说明指数分布参数的约定。教材 P.45 式 (4.7) 用尺度参数。",
+      "hint2": "把总体均值与 $\\bar x$ 相等列成矩方程。尺度参数是均值，率参数是均值的倒数。",
+      "explanation_html": "<p>原题只给参数名，未指定密度，暂无官方答案。按浙大五版 P.45 式 (4.7)，把尺度 $\\theta$ 改记为 $\\lambda$，则正半轴上的密度为 $f(x)=\\frac1\\lambda e^{-x/\\lambda}$。由 P.152 矩估计法，令 $E(X)=\\lambda=\\bar x$，得 $\\hat\\lambda=\\bar x$。</p><p>若课程另约定正半轴上的密度为 $f(x)=\\lambda e^{-\\lambda x}$，此时 $\\lambda$ 是率，$E(X)=1/\\lambda$，得 $\\hat\\lambda=1/\\bar x$。作答时写明采用的密度。</p>",
       "refs": [
         {
           "type": "exam",
@@ -7282,11 +7291,19 @@
         },
         {
           "type": "textbook",
-          "label": "浙大 P.151 · 教材 第七章 §1 点估计",
+          "label": "浙大 P.152 · 矩估计法",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 166,
+          "page": 167,
           "kind": "textbook",
-          "printed_page": 151
+          "printed_page": 152
+        },
+        {
+          "type": "textbook",
+          "label": "浙大 P.45 · 指数分布式 (4.7)",
+          "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+          "page": 60,
+          "kind": "textbook",
+          "printed_page": 45
         }
       ],
       "visualizer_id": null,
@@ -8335,7 +8352,7 @@
       "answer_key": "B",
       "hint1": "将 $T$ 改写为标准正态与卡方变量除以自由度再开方的比值形式。",
       "hint2": "$\\frac{X-\\mu}{\\sigma}\\sim N(0,1)$，$T=\\frac{(X-\\mu)/\\sigma}{\\sqrt{Y/n}}$。",
-      "explanation_html": "<p>因为 $U=\\frac{X-\\mu}{\\sigma}\\sim N(0,1)$ 与 $Y\\sim \\chi^2(n)$ 相互独立，故 $T=\\frac{U}{\\sqrt{Y/n}}\\sim t(n)$，选 <strong>B</strong>。</p>",
+      "explanation_html": "<p>教材 P.143 式 (3.8) 的 $X$ 是标准正态变量。本题的 $X$ 要先标准化，$(X-\\mu)/\\sigma$ 才对应定义中的分子。</p><p>因为 $U=\\frac{X-\\mu}{\\sigma}\\sim N(0,1)$ 与 $Y\\sim \\chi^2(n)$ 相互独立，故 $T=\\frac{U}{\\sqrt{Y/n}}\\sim t(n)$，选 <strong>B</strong>。</p>",
       "refs": [
         {
           "type": "exam",
@@ -8905,22 +8922,31 @@
       "blanks": [
         {
           "label": "①",
-          "display": "$\\frac{1}{\\bar{x}}$",
+          "display": "$\\bar x$（教材尺度约定）；$1/\\bar x$（若以 $\\lambda$ 表示率）。",
           "numeric": null,
           "tol": 0,
           "accept_exprs": [
+            "xbar",
             "1/xbar"
           ],
-          "symbolic_aliases": []
+          "symbolic_aliases": [
+            "\\bar{x}",
+            "\\bar x",
+            "x̄",
+            "1/\\bar{x}",
+            "1/\\bar x",
+            "1/x̄",
+            "\\frac{1}{\\bar{x}}"
+          ]
         }
       ],
       "rubric_steps": [],
-      "answer": "$\\frac{1}{\\bar{x}}$",
-      "answer_html": "<p>$\\frac{1}{\\bar{x}}$</p>",
+      "answer": "$\\bar x$（教材尺度约定）；$1/\\bar x$（若以 $\\lambda$ 表示率）。",
+      "answer_html": "<p>$\\bar x$（教材尺度约定）；$1/\\bar x$（若以 $\\lambda$ 表示率）。</p>",
       "answer_key": null,
-      "hint1": "利用指数分布的期望公式 $E(X)=\\frac{1}{\\lambda}$。",
-      "hint2": "令 $\\frac{1}{\\lambda}=\\bar{x}$，解得 $\\hat{\\lambda}=\\frac{1}{\\bar{x}}$。",
-      "explanation_html": "<p>因为总体 $E(X)=\\frac{1}{\\lambda}$，令总体一阶矩等于样本均值 $\\bar{x}$，得 $\\lambda$ 的矩估计量为 $\\hat{\\lambda}=\\frac{1}{\\bar{x}}$。</p>",
+      "hint1": "原题未给密度，先说明指数分布参数的约定。教材 P.45 式 (4.7) 用尺度参数。",
+      "hint2": "把总体均值与 $\\bar x$ 相等列成矩方程。尺度参数是均值，率参数是均值的倒数。",
+      "explanation_html": "<p>原题只给参数名，未指定密度，暂无官方答案。按浙大五版 P.45 式 (4.7)，把尺度 $\\theta$ 改记为 $\\lambda$，则正半轴上的密度为 $f(x)=\\frac1\\lambda e^{-x/\\lambda}$。由 P.152 矩估计法，令 $E(X)=\\lambda=\\bar x$，得 $\\hat\\lambda=\\bar x$。</p><p>若课程另约定正半轴上的密度为 $f(x)=\\lambda e^{-\\lambda x}$，此时 $\\lambda$ 是率，$E(X)=1/\\lambda$，得 $\\hat\\lambda=1/\\bar x$。作答时写明采用的密度。</p>",
       "refs": [
         {
           "type": "exam",
@@ -8930,11 +8956,19 @@
         },
         {
           "type": "textbook",
-          "label": "浙大 P.151 · 教材 第七章 §1 点估计",
+          "label": "浙大 P.152 · 矩估计法",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 166,
+          "page": 167,
           "kind": "textbook",
-          "printed_page": 151
+          "printed_page": 152
+        },
+        {
+          "type": "textbook",
+          "label": "浙大 P.45 · 指数分布式 (4.7)",
+          "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
+          "page": 60,
+          "kind": "textbook",
+          "printed_page": 45
         }
       ],
       "visualizer_id": null,
@@ -10044,8 +10078,8 @@
       "answer_html": "<p>$\\left(\\bar{X}-\\dfrac{S}{\\sqrt{n}}t_{\\alpha/2}(n-1),\\ \\bar{X}+\\dfrac{S}{\\sqrt{n}}t_{\\alpha/2}(n-1)\\right)$</p>",
       "answer_key": null,
       "hint1": "方差 $\\sigma^2$ 未知时，用样本标准差 $S$ 替代 $\\sigma$，枢轴量服从什么分布？",
-      "hint2": "枢轴量 $T=\\dfrac{\\bar{X}-\\mu}{S/\\sqrt{n}}\\sim t(n-1)$，取双侧分位点 $t_{\\alpha/2}(n-1)$。",
-      "explanation_html": "<p>正态总体方差 $\\sigma^2$ 未知时，选取枢轴量 $$T=\\frac{\\bar{X}-\\mu}{S/\\sqrt{n}}\\sim t(n-1).$$ 由 $P\\left\\{|T|&lt;t_{\\alpha/2}(n-1)\\right\\}=1-\\alpha$ 解出 $\\mu$，得置信度为 $1-\\alpha$ 的双侧置信区间为 $$\\left(\\bar{X}-\\frac{S}{\\sqrt{n}}t_{\\alpha/2}(n-1),\\ \\bar{X}+\\frac{S}{\\sqrt{n}}t_{\\alpha/2}(n-1)\\right).$$</p>",
+      "hint2": "枢轴量 $t=\\dfrac{\\bar{X}-\\mu}{S/\\sqrt{n}}\\sim t(n-1)$，取双侧分位点 $t_{\\alpha/2}(n-1)$。",
+      "explanation_html": "<p>正态总体方差 $\\sigma^2$ 未知时，选取枢轴量 $$t=\\frac{\\bar{X}-\\mu}{S/\\sqrt{n}}\\sim t(n-1).$$ 由 $P\\left\\{|t|&lt;t_{\\alpha/2}(n-1)\\right\\}=1-\\alpha$ 解出 $\\mu$，得置信度为 $1-\\alpha$ 的双侧置信区间为 $$\\left(\\bar{X}-\\frac{S}{\\sqrt{n}}t_{\\alpha/2}(n-1),\\ \\bar{X}+\\frac{S}{\\sqrt{n}}t_{\\alpha/2}(n-1)\\right).$$</p>",
       "refs": [
         {
           "kind": "exam_pdf",
@@ -11145,7 +11179,7 @@
       "answer_key": "B",
       "hint1": "把 $T$ 改写为标准正态与卡方除以自由度开根号之比。",
       "hint2": "$Z=\\dfrac{X-\\mu}{\\sigma}\\sim N(0,1)$，$Y\\sim\\chi^2(n)$ 且独立，自由度看 $Y$ 的自由度 $n$。",
-      "explanation_html": "<p>令 $Z=\\dfrac{X-\\mu}{\\sigma}\\sim N(0,1)$，且 $Z$ 与 $Y\\sim\\chi^2(n)$ 相互独立。则 $$T=\\frac{X-\\mu}{\\sigma\\sqrt{Y}}\\sqrt{n}=\\frac{Z}{\\sqrt{Y/n}}\\sim t(n).$$ 故选 <strong>B</strong>。</p>",
+      "explanation_html": "<p>教材 P.143 式 (3.8) 的 $X$ 是标准正态变量。本题的 $X$ 要先标准化，$(X-\\mu)/\\sigma$ 才对应定义中的分子。</p><p>令 $Z=\\dfrac{X-\\mu}{\\sigma}\\sim N(0,1)$，且 $Z$ 与 $Y\\sim\\chi^2(n)$ 相互独立。则 $$T=\\frac{X-\\mu}{\\sigma\\sqrt{Y}}\\sqrt{n}=\\frac{Z}{\\sqrt{Y/n}}\\sim t(n).$$ 故选 <strong>B</strong>。</p>",
       "refs": [
         {
           "kind": "exam_pdf",
@@ -11964,9 +11998,9 @@
       "answer": "$\\left(\\bar{X}-\\dfrac{S}{\\sqrt{n}}t_{\\alpha/2}(n-1),\\ \\bar{X}+\\dfrac{S}{\\sqrt{n}}t_{\\alpha/2}(n-1)\\right)$",
       "answer_html": "<p>$\\left(\\bar{X}-\\dfrac{S}{\\sqrt{n}}t_{\\alpha/2}(n-1),\\ \\bar{X}+\\dfrac{S}{\\sqrt{n}}t_{\\alpha/2}(n-1)\\right)$</p>",
       "answer_key": null,
-      "hint1": "方差未知时用 $t$ 枢轴量 $T=\\dfrac{\\bar{X}-\\mu}{S/\\sqrt{n}}\\sim t(n-1)$。",
+      "hint1": "方差未知时用 $t$ 枢轴量 $t=\\dfrac{\\bar{X}-\\mu}{S/\\sqrt{n}}\\sim t(n-1)$。",
       "hint2": "双侧分位点为 $t_{\\alpha/2}(n-1)$，自由度是 $n-1$。",
-      "explanation_html": "<p>选取枢轴量 $T=\\dfrac{\\bar{X}-\\mu}{S/\\sqrt{n}}\\sim t(n-1)$，由 $P\\{|T|&lt;t_{\\alpha/2}(n-1)\\}=1-\\alpha$ 解出 $\\mu$ 的置信区间为 $$\\left(\\bar{X}-\\frac{S}{\\sqrt{n}}t_{\\alpha/2}(n-1),\\ \\bar{X}+\\frac{S}{\\sqrt{n}}t_{\\alpha/2}(n-1)\\right).$$</p>",
+      "explanation_html": "<p>选取枢轴量 $t=\\dfrac{\\bar{X}-\\mu}{S/\\sqrt{n}}\\sim t(n-1)$，由 $P\\{|t|&lt;t_{\\alpha/2}(n-1)\\}=1-\\alpha$ 解出 $\\mu$ 的置信区间为 $$\\left(\\bar{X}-\\frac{S}{\\sqrt{n}}t_{\\alpha/2}(n-1),\\ \\bar{X}+\\frac{S}{\\sqrt{n}}t_{\\alpha/2}(n-1)\\right).$$</p>",
       "refs": [
         {
           "kind": "exam_pdf",
@@ -13727,9 +13761,9 @@
         {
           "kind": "textbook",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 206,
-          "printed_page": 191,
-          "label": "浙大 P.191 · §8.3 正态总体方差的假设检验"
+          "page": 208,
+          "printed_page": 193,
+          "label": "浙大 P.193 · 表8-1 正态总体均值与方差的假设检验"
         }
       ],
       "visualizer_id": "v_ci_hypo",
@@ -15442,8 +15476,8 @@
       "answer_html": "<p>第1空：$\\frac{12}{25}$（或 $0.48$）；第2空：$\\frac{3}{5}$（或 $0.6$）。</p>",
       "answer_key": null,
       "hint1": "区分“有放回”与“无放回”，注意“黑白各一个”包含先黑后白与先白后黑两种顺序。",
-      "hint2": "有放回用二项乘法 $C_2^1\\cdot\\frac{3}{5}\\cdot\\frac{2}{5}$；无放回用超几何组合 $\\frac{C_3^1 C_2^1}{C_5^2}$。",
-      "explanation_html": "<p><strong>解析：</strong></p><p>1. 有放回地取两次，两次相互独立，黑白各一包含“先黑后白”和“先白后黑”两种情形，概率为 $C_2^1 \\cdot \\frac{3}{5} \\cdot \\frac{2}{5} = \\frac{12}{25}$。</p><p>2. 无放回地取两次，相当于一次任取 $2$ 球，概率为 $\\frac{C_3^1 C_2^1}{C_5^2} = \\frac{6}{10} = \\frac{3}{5}$。</p>",
+      "hint2": "有放回用二项乘法 $\\binom{2}{1}\\cdot\\frac{3}{5}\\cdot\\frac{2}{5}$；无放回用超几何组合 $\\frac{\\binom{3}{1} \\binom{2}{1}}{\\binom{5}{2}}$。",
+      "explanation_html": "<p><strong>解析：</strong></p><p>1. 有放回地取两次，两次相互独立，黑白各一包含“先黑后白”和“先白后黑”两种情形，概率为 $\\binom{2}{1} \\cdot \\frac{3}{5} \\cdot \\frac{2}{5} = \\frac{12}{25}$。</p><p>2. 无放回地取两次，相当于一次任取 $2$ 球，概率为 $\\frac{\\binom{3}{1} \\binom{2}{1}}{\\binom{5}{2}} = \\frac{6}{10} = \\frac{3}{5}$。</p>",
       "refs": [
         {
           "kind": "exam",
@@ -15526,7 +15560,7 @@
       "answer_key": null,
       "hint1": "回想分布函数的定义 $F(x)=P\\{X\\le x\\}$，以及二项分布 $X$ 的取值范围 $\\{0,1,\\dots,n\\}$。",
       "hint2": "$F(1)=P\\{X=0\\}+P\\{X=1\\}$，$F(n)-F(n-1)=P\\{n-1<X\\le n\\}=P\\{X=n\\}$。",
-      "explanation_html": "<p><strong>解析：</strong></p><p>因 $X \\sim b(n,p)$，分布律为 $P\\{X=k\\} = C_n^k p^k (1-p)^{n-k}\\ (k=0,1,\\dots,n)$。</p><p>1. $F(1) = P\\{X \\le 1\\} = P\\{X=0\\} + P\\{X=1\\} = (1-p)^n + np(1-p)^{n-1}$。</p><p>2. $F(n) - F(n-1) = P\\{n-1 &lt; X \\le n\\} = P\\{X=n\\} = p^n$。</p>",
+      "explanation_html": "<p><strong>解析：</strong></p><p>因 $X \\sim b(n,p)$，分布律为 $P\\{X=k\\} = \\binom{n}{k} p^k (1-p)^{n-k}\\ (k=0,1,\\dots,n)$。</p><p>1. $F(1) = P\\{X \\le 1\\} = P\\{X=0\\} + P\\{X=1\\} = (1-p)^n + np(1-p)^{n-1}$。</p><p>2. $F(n) - F(n-1) = P\\{n-1 &lt; X \\le n\\} = P\\{X=n\\} = p^n$。</p>",
       "refs": [
         {
           "kind": "exam",
@@ -16893,12 +16927,12 @@
           "points": 3
         }
       ],
-      "answer": "1) $T \\approx 1.087 < t_{0.05}(24)=1.7109$，接受 $H_0$，不能认为均值显著超标；2) $[0.1867, 0.3028]$",
-      "answer_html": "<p>1. 检验统计量 $T = 1.087 &lt; t_{0.05}(24) = 1.7109$，接受 $H_0$，即<strong>不能认为</strong>总体均值显著超标；</p><p>2. 标准差 $\\sigma$ 的 $90\\%$ 置信区间为 $[0.1867,\\ 0.3028]$。</p>",
+      "answer": "1) $t \\approx 1.087 < t_{0.05}(24)=1.7109$，接受 $H_0$，不能认为均值显著超标；2) $[0.1867, 0.3028]$",
+      "answer_html": "<p>1. 检验统计量 $t = 1.087 &lt; t_{0.05}(24) = 1.7109$，接受 $H_0$，即<strong>不能认为</strong>总体均值显著超标；</p><p>2. 标准差 $\\sigma$ 的 $90\\%$ 置信区间为 $[0.1867,\\ 0.3028]$。</p>",
       "answer_key": null,
       "hint1": "第1问问“是否超标”（即 $>1$），应设单侧右侧检验，自由度为 $n-1=24$；第2问注意求的是<strong>标准差</strong> $\\sigma$ 而非方差 $\\sigma^2$，最后要开方！",
       "hint2": "单侧 $t$ 检验查 $t_\\alpha(n-1)=t_{0.05}(24)$；$90\\%$ 置信度即 $\\alpha=0.10$，$\\alpha/2=0.05$，查 $\\chi^2_{0.05}(24)$ 与 $\\chi^2_{0.95}(24)$。",
-      "explanation_html": "<p><strong>解析：</strong></p><p>1. 设 $H_0: \\mu \\le 1,\\ H_1: \\mu > 1$（右侧检验）。方差未知，采用 $t$ 检验统计量：</p><p>$$T = \\frac{\\bar{x} - 1}{s/\\sqrt{n}} = \\frac{1.05 - 1}{0.23}\\times 5 \\approx 1.087$$</p><p>查表得临界值 $t_{0.05}(24) = 1.7109$。因 $T = 1.087 &lt; 1.7109$，未落入拒绝域，故接受 $H_0$，在该组样本观测值下不能认为总体均值显著超标。</p><p>2. 置信度 $1-\\alpha=0.90 \\implies \\alpha/2=0.05$，自由度 $n-1=24$，查表得 $\\chi^2_{0.05}(24)=36.4150$，$\\chi^2_{0.95}(24)=13.8484$。标准差 $\\sigma$ 的 $90\\%$ 置信区间为：</p><p>$$\\left[s\\sqrt{\\frac{n-1}{\\chi^2_{0.05}(24)}},\\ s\\sqrt{\\frac{n-1}{\\chi^2_{0.95}(24)}}\\right] = \\left[0.23\\sqrt{\\frac{24}{36.4150}},\\ 0.23\\sqrt{\\frac{24}{13.8484}}\\right] = [0.1867,\\ 0.3028]$$</p>",
+      "explanation_html": "<p><strong>解析：</strong></p><p>1. 设 $H_0: \\mu \\le 1,\\ H_1: \\mu > 1$（右侧检验）。方差未知，采用 $t$ 检验统计量：</p><p>$$t = \\frac{\\bar{x} - 1}{s/\\sqrt{n}} = \\frac{1.05 - 1}{0.23}\\times 5 \\approx 1.087$$</p><p>查表得临界值 $t_{0.05}(24) = 1.7109$。因 $t = 1.087 &lt; 1.7109$，未落入拒绝域，故接受 $H_0$，在该组样本观测值下不能认为总体均值显著超标。</p><p>2. 置信度 $1-\\alpha=0.90 \\implies \\alpha/2=0.05$，自由度 $n-1=24$，查表得 $\\chi^2_{0.05}(24)=36.4150$，$\\chi^2_{0.95}(24)=13.8484$。标准差 $\\sigma$ 的 $90\\%$ 置信区间为：</p><p>$$\\left[s\\sqrt{\\frac{n-1}{\\chi^2_{0.05}(24)}},\\ s\\sqrt{\\frac{n-1}{\\chi^2_{0.95}(24)}}\\right] = \\left[0.23\\sqrt{\\frac{24}{36.4150}},\\ 0.23\\sqrt{\\frac{24}{13.8484}}\\right] = [0.1867,\\ 0.3028]$$</p>",
       "refs": [
         {
           "kind": "exam",
@@ -16985,8 +17019,8 @@
       "answer_html": "<p>第1空：$\\frac{3}{5}$（或 $0.6$）；第2空：$\\frac{12}{25}$（或 $0.48$）。</p>",
       "answer_key": null,
       "hint1": "注意本题第1空先问“无放回”，第2空再问“有放回”，不要写反顺序。",
-      "hint2": "无放回：$\\frac{C_3^1 C_2^1}{C_5^2}$；有放回：$C_2^1\\cdot\\frac{3}{5}\\cdot\\frac{2}{5}$。",
-      "explanation_html": "<p><strong>解析：</strong></p><p>1. 无放回取两次，概率为 $\\frac{C_3^1 C_2^1}{C_5^2} = \\frac{6}{10} = \\frac{3}{5}$。</p><p>2. 有放回取两次，黑白各一包含两种顺序，概率为 $2 \\times \\frac{3}{5} \\times \\frac{2}{5} = \\frac{12}{25}$。</p>",
+      "hint2": "无放回：$\\frac{\\binom{3}{1} \\binom{2}{1}}{\\binom{5}{2}}$；有放回：$\\binom{2}{1}\\cdot\\frac{3}{5}\\cdot\\frac{2}{5}$。",
+      "explanation_html": "<p><strong>解析：</strong></p><p>1. 无放回取两次，概率为 $\\frac{\\binom{3}{1} \\binom{2}{1}}{\\binom{5}{2}} = \\frac{6}{10} = \\frac{3}{5}$。</p><p>2. 有放回取两次，黑白各一包含两种顺序，概率为 $2 \\times \\frac{3}{5} \\times \\frac{2}{5} = \\frac{12}{25}$。</p>",
       "refs": [
         {
           "kind": "exam",
@@ -18106,7 +18140,7 @@
       "answer_key": null,
       "hint1": "关键细节：第一次取出的新笔“使用后放回”就变成了旧笔！因此盒中剩余新笔数会随第一次结果而变化。",
       "hint2": "第一次取 $i$ 支新笔后，盒中剩余 $(3-i)$ 支新笔和 $(2+i)$ 支旧笔，再套用全概率与贝叶斯公式。",
-      "explanation_html": "<p><strong>解析：</strong></p><p>设 $A_i$ 表示“第一次取出的两支笔中恰有 $i$ 支新笔”（$i=0,1,2$），$B$ 表示“第二次取出的两支笔中只有一支是新的”。</p><p>$$P(A_0) = \\frac{C_2^2}{C_5^2} = \\frac{1}{10},\\quad P(A_1) = \\frac{C_3^1 C_2^1}{C_5^2} = \\frac{6}{10},\\quad P(A_2) = \\frac{C_3^2}{C_5^2} = \\frac{3}{10}$$</p><p>新笔使用后变为旧笔，故放回后盒中剩余 $(3-i)$ 支新笔、$(2+i)$ 支旧笔，于是：</p><p>$$P(B|A_0) = \\frac{C_3^1 C_2^1}{C_5^2} = \\frac{6}{10},\\quad P(B|A_1) = \\frac{C_2^1 C_3^1}{C_5^2} = \\frac{6}{10},\\quad P(B|A_2) = \\frac{C_1^1 C_4^1}{C_5^2} = \\frac{4}{10}$$</p><p>1. 由全概率公式：$P(B) = \\frac{1}{10}\\cdot\\frac{6}{10} + \\frac{6}{10}\\cdot\\frac{6}{10} + \\frac{3}{10}\\cdot\\frac{4}{10} = \\frac{54}{100} = \\frac{27}{50} = 0.54$。</p><p>2. 由贝叶斯公式：$P(A_2|B) = \\frac{P(A_2)P(B|A_2)}{P(B)} = \\frac{12/100}{54/100} = \\frac{2}{9}$。</p>",
+      "explanation_html": "<p><strong>解析：</strong></p><p>设 $A_i$ 表示“第一次取出的两支笔中恰有 $i$ 支新笔”（$i=0,1,2$），$B$ 表示“第二次取出的两支笔中只有一支是新的”。</p><p>$$P(A_0) = \\frac{\\binom{2}{2}}{\\binom{5}{2}} = \\frac{1}{10},\\quad P(A_1) = \\frac{\\binom{3}{1} \\binom{2}{1}}{\\binom{5}{2}} = \\frac{6}{10},\\quad P(A_2) = \\frac{\\binom{3}{2}}{\\binom{5}{2}} = \\frac{3}{10}$$</p><p>新笔使用后变为旧笔，故放回后盒中剩余 $(3-i)$ 支新笔、$(2+i)$ 支旧笔，于是：</p><p>$$P(B|A_0) = \\frac{\\binom{3}{1} \\binom{2}{1}}{\\binom{5}{2}} = \\frac{6}{10},\\quad P(B|A_1) = \\frac{\\binom{2}{1} \\binom{3}{1}}{\\binom{5}{2}} = \\frac{6}{10},\\quad P(B|A_2) = \\frac{\\binom{1}{1} \\binom{4}{1}}{\\binom{5}{2}} = \\frac{4}{10}$$</p><p>1. 由全概率公式：$P(B) = \\frac{1}{10}\\cdot\\frac{6}{10} + \\frac{6}{10}\\cdot\\frac{6}{10} + \\frac{3}{10}\\cdot\\frac{4}{10} = \\frac{54}{100} = \\frac{27}{50} = 0.54$。</p><p>2. 由贝叶斯公式：$P(A_2|B) = \\frac{P(A_2)P(B|A_2)}{P(B)} = \\frac{12/100}{54/100} = \\frac{2}{9}$。</p>",
       "refs": [
         {
           "kind": "exam",
@@ -18433,12 +18467,12 @@
           "points": 2
         }
       ],
-      "answer": "1) $[2.3259, 4.0716]$；2) $|T| \\approx 0.5521 < t_{0.025}(99)=1.9842$，接受 $H_0$，可以认为总体期望等于 $1$",
-      "answer_html": "<p>1. 总体方差 $\\sigma^2$ 的 $95\\%$ 置信区间为 $[2.3259,\\ 4.0716]$；</p><p>2. 检验统计量 $|T| = 0.5521 &lt; t_{0.025}(99) = 1.9842$，接受 $H_0$，即<strong>可以认为</strong>该总体的期望等于 $1$。</p>",
+      "answer": "1) $[2.3259, 4.0716]$；2) $|t| \\approx 0.5521 < t_{0.025}(99)=1.9842$，接受 $H_0$，可以认为总体期望等于 $1$",
+      "answer_html": "<p>1. 总体方差 $\\sigma^2$ 的 $95\\%$ 置信区间为 $[2.3259,\\ 4.0716]$；</p><p>2. 检验统计量 $|t| = 0.5521 &lt; t_{0.025}(99) = 1.9842$，接受 $H_0$，即<strong>可以认为</strong>该总体的期望等于 $1$。</p>",
       "answer_key": null,
       "hint1": "本题 $n=100$，自由度为 $n-1=99$（切勿误查 $100$）；第1问求的是方差 $\\sigma^2$（无需开方）；第2问问“是否等于 $1$”，是双侧检验！",
       "hint2": "$(n-1)s^2 = 99 \\times 1.7370^2 \\approx 298.6997$；双侧 $t$ 检验查 $t_{\\alpha/2}(99)=t_{0.025}(99)=1.9842$。",
-      "explanation_html": "<p><strong>解析：</strong></p><p>1. 置信度 $1-\\alpha=0.95 \\implies \\alpha/2=0.025$，自由度 $n-1=99$。查附表得 $\\chi^2_{0.025}(99)=128.4220$，$\\chi^2_{0.975}(99)=73.3611$。计算 $(n-1)s^2 = 99 \\times 1.7370^2 \\approx 298.6997$，故 $\\sigma^2$ 的 $95\\%$ 置信区间为：</p><p>$$\\left[\\frac{(n-1)s^2}{\\chi^2_{0.025}(99)},\\ \\frac{(n-1)s^2}{\\chi^2_{0.975}(99)}\\right] = \\left[\\frac{298.6997}{128.4220},\\ \\frac{298.6997}{73.3611}\\right] = [2.3259,\\ 4.0716]$$</p><p>2. 提出双侧检验假设 $H_0: \\mu = 1,\\ H_1: \\mu \\neq 1$。方差未知，采用 $t$ 检验统计量：</p><p>$$T = \\frac{\\bar{x} - 1}{s/\\sqrt{n}} = \\frac{1.0959 - 1}{1.7370 / 10} = \\frac{0.959}{1.7370} \\approx 0.5521$$</p><p>查表得双侧临界值 $t_{0.025}(99) = 1.9842$。因 $|T| = 0.5521 &lt; 1.9842$，未落入拒绝域，故接受 $H_0$，在 $\\alpha=0.05$ 水平下可以认为该总体的期望等于 $1$。</p>",
+      "explanation_html": "<p><strong>解析：</strong></p><p>1. 置信度 $1-\\alpha=0.95 \\implies \\alpha/2=0.025$，自由度 $n-1=99$。查附表得 $\\chi^2_{0.025}(99)=128.4220$，$\\chi^2_{0.975}(99)=73.3611$。计算 $(n-1)s^2 = 99 \\times 1.7370^2 \\approx 298.6997$，故 $\\sigma^2$ 的 $95\\%$ 置信区间为：</p><p>$$\\left[\\frac{(n-1)s^2}{\\chi^2_{0.025}(99)},\\ \\frac{(n-1)s^2}{\\chi^2_{0.975}(99)}\\right] = \\left[\\frac{298.6997}{128.4220},\\ \\frac{298.6997}{73.3611}\\right] = [2.3259,\\ 4.0716]$$</p><p>2. 提出双侧检验假设 $H_0: \\mu = 1,\\ H_1: \\mu \\neq 1$。方差未知，采用 $t$ 检验统计量：</p><p>$$t = \\frac{\\bar{x} - 1}{s/\\sqrt{n}} = \\frac{1.0959 - 1}{1.7370 / 10} = \\frac{0.959}{1.7370} \\approx 0.5521$$</p><p>查表得双侧临界值 $t_{0.025}(99) = 1.9842$。因 $|t| = 0.5521 &lt; 1.9842$，未落入拒绝域，故接受 $H_0$，在 $\\alpha=0.05$ 水平下可以认为该总体的期望等于 $1$。</p>",
       "refs": [
         {
           "kind": "exam",
@@ -20270,9 +20304,9 @@
       "answer": "$\\frac{1}{8}$（即 $0.125$）",
       "answer_html": "<p>$\\frac{1}{8}$（即 $0.125$）</p>",
       "answer_key": null,
-      "hint1": "识别 $X_1\\sim E(2)$、$X_2\\sim E(4)$，其期望分别为参数倒数 $\\frac{1}{2}$ 与 $\\frac{1}{4}$。",
+      "hint1": "识别 $X_1$ 服从尺度参数为 $1/2$ 的指数分布、$X_2$ 服从尺度参数为 $1/4$ 的指数分布，其期望分别为 $\\frac{1}{2}$ 与 $\\frac{1}{4}$。",
       "hint2": "由独立性直接拆分为 $E(X_1X_2)=E(X_1)E(X_2)$。",
-      "explanation_html": "<p>由密度函数知 $X_1\\sim E(2)$、$X_2\\sim E(4)$，故 $E(X_1)=\\frac{1}{2}$，$E(X_2)=\\frac{1}{4}$。因 $X_1,X_2$ 相互独立，有 $E(X_1X_2)=E(X_1)E(X_2)=\\frac{1}{2}\\times\\frac{1}{4}=\\frac{1}{8}=0.125$。</p>",
+      "explanation_html": "<p>由密度函数知 $X_1$ 服从尺度参数为 $1/2$ 的指数分布、$X_2$ 服从尺度参数为 $1/4$ 的指数分布，故 $E(X_1)=\\frac{1}{2}$，$E(X_2)=\\frac{1}{4}$。因 $X_1,X_2$ 相互独立，有 $E(X_1X_2)=E(X_1)E(X_2)=\\frac{1}{2}\\times\\frac{1}{4}=\\frac{1}{8}=0.125$。</p>",
       "refs": [
         {
           "kind": "exam",
@@ -21401,8 +21435,8 @@
       "answer_html": "<p>（1）$c=2$；</p><p>（2）$f_X(x)=\\begin{cases}e^{-x}, & x\\ge 0\\\\ 0, & x&lt;0\\end{cases}$，$f_Y(y)=\\begin{cases}2e^{-2y}, & y\\ge 0\\\\ 0, & y&lt;0\\end{cases}$，$X$ 与 $Y$ 相互独立；</p><p>（3）$E(Z)=2$，$f_Z(z)=\\begin{cases}ze^{-z}, & z\\ge 0\\\\ 0, & z&lt;0\\end{cases}$。</p>",
       "answer_key": null,
       "hint1": "$e^{-(x+2y)}=e^{-x}\\cdot e^{-2y}$ 已经因子分解，定常数与求边缘密度可分离变量快速完成。",
-      "hint2": "求 $Z=X+2Y$ 的密度时，既可用分布函数法对三角形区域 $\\{x\\ge 0,y\\ge 0,x+2y\\le z\\}$ 积分再求导，也可先看出 $2Y\\sim E(1)$ 与 $X\\sim E(1)$ 独立，直接用卷积得 $ze^{-z}$。",
-      "explanation_html": "<p><strong>解：</strong></p><p>（1）由归一性：$1=\\int_0^{+\\infty}\\int_0^{+\\infty}ce^{-x}e^{-2y}\\,dx\\,dy=c\\cdot 1\\cdot\\frac{1}{2}=\\frac{c}{2}$，解得 $c=2$。</p><p>（2）当 $x\\ge 0$ 时，$f_X(x)=\\int_0^{+\\infty}2e^{-x-2y}\\,dy=e^{-x}$；当 $x&lt;0$ 时，$f_X(x)=0$。即 $X\\sim E(1)$。</p><p>当 $y\\ge 0$ 时，$f_Y(y)=\\int_0^{+\\infty}2e^{-x-2y}\\,dx=2e^{-2y}$；当 $y&lt;0$ 时，$f_Y(y)=0$。即 $Y\\sim E(2)$。</p><p>对所有 $(x,y)\\in\\mathbb{R}^2$ 均有 $f(x,y)=f_X(x)f_Y(y)$，故 $X$ 与 $Y$ 相互独立。</p><p>（3）$E(X)=1$，$E(Y)=\\frac{1}{2}$，故 $E(Z)=E(X)+2E(Y)=1+2\\times\\frac{1}{2}=2$。</p><p>求 $Z=X+2Y$ 的分布函数：当 $z&lt;0$ 时，$F_Z(z)=0$；当 $z\\ge 0$ 时，</p><p>$$F_Z(z)=\\iint_{x+2y\\le z}f(x,y)\\,dx\\,dy=\\int_0^{z/2}2e^{-2y}\\left(\\int_0^{z-2y}e^{-x}\\,dx\\right)dy=\\int_0^{z/2}2e^{-2y}(1-e^{-z+2y})\\,dy=1-e^{-z}-ze^{-z}$$</p><p>对 $z$ 求导得概率密度函数：</p><p>$$f_Z(z)=F'_Z(z)=\\begin{cases}ze^{-z}, & z\\ge 0\\\\ 0, & z&lt;0\\end{cases}$$</p>",
+      "hint2": "求 $Z=X+2Y$ 的密度时，既可用分布函数法对三角形区域 $\\{x\\ge 0,y\\ge 0,x+2y\\le z\\}$ 积分再求导，也可先看出 $2Y$ 与 $X$ 独立且均服从尺度参数为 $1$ 的指数分布，直接用卷积得 $ze^{-z}$。",
+      "explanation_html": "<p><strong>解：</strong></p><p>（1）由归一性：$1=\\int_0^{+\\infty}\\int_0^{+\\infty}ce^{-x}e^{-2y}\\,dx\\,dy=c\\cdot 1\\cdot\\frac{1}{2}=\\frac{c}{2}$，解得 $c=2$。</p><p>（2）当 $x\\ge 0$ 时，$f_X(x)=\\int_0^{+\\infty}2e^{-x-2y}\\,dy=e^{-x}$；当 $x&lt;0$ 时，$f_X(x)=0$。即 $X$ 服从尺度参数为 $1$ 的指数分布。</p><p>当 $y\\ge 0$ 时，$f_Y(y)=\\int_0^{+\\infty}2e^{-x-2y}\\,dx=2e^{-2y}$；当 $y&lt;0$ 时，$f_Y(y)=0$。即 $Y$ 服从尺度参数为 $1/2$ 的指数分布。</p><p>对所有 $(x,y)\\in\\mathbb{R}^2$ 均有 $f(x,y)=f_X(x)f_Y(y)$，故 $X$ 与 $Y$ 相互独立。</p><p>（3）$E(X)=1$，$E(Y)=\\frac{1}{2}$，故 $E(Z)=E(X)+2E(Y)=1+2\\times\\frac{1}{2}=2$。</p><p>求 $Z=X+2Y$ 的分布函数：当 $z&lt;0$ 时，$F_Z(z)=0$；当 $z\\ge 0$ 时，</p><p>$$F_Z(z)=\\iint_{x+2y\\le z}f(x,y)\\,dx\\,dy=\\int_0^{z/2}2e^{-2y}\\left(\\int_0^{z-2y}e^{-x}\\,dx\\right)dy=\\int_0^{z/2}2e^{-2y}(1-e^{-z+2y})\\,dy=1-e^{-z}-ze^{-z}$$</p><p>对 $z$ 求导得概率密度函数：</p><p>$$f_Z(z)=F'_Z(z)=\\begin{cases}ze^{-z}, & z\\ge 0\\\\ 0, & z&lt;0\\end{cases}$$</p>",
       "refs": [
         {
           "kind": "exam",
@@ -21565,9 +21599,9 @@
         {
           "kind": "textbook",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 206,
-          "printed_page": 191,
-          "label": "浙大 P.191 · §7.5 均值区间估计 & §8.3 方差假设检验"
+          "page": 208,
+          "printed_page": 193,
+          "label": "浙大 P.193 · 表8-1 正态总体均值与方差的假设检验"
         }
       ],
       "visualizer_id": "v_ci_hypo",
@@ -21775,7 +21809,7 @@
       "answer_key": null,
       "hint1": "最小值大于 $y$ 等价于 $X_1>y$ 且 $X_2>y$。",
       "hint2": "利用独立性：$F_Y(y)=1-P(X_1>y)P(X_2>y)=1-[1-F_1(y)][1-F_2(y)]$。",
-      "explanation_html": "<p>当 $y\\le 0$ 时，$F_Y(y)=0$；当 $y>0$ 时，因 $X_1\\sim E(3)$、$X_2\\sim E(2)$ 且相互独立，故：</p><p>$$F_Y(y)=1-P(X_1>y)P(X_2>y)=1-e^{-3y}\\cdot e^{-2y}=1-e^{-5y}。$$</p><p>即 $Y\\sim E(5)$。</p>",
+      "explanation_html": "<p>当 $y\\le 0$ 时，$F_Y(y)=0$；当 $y>0$ 时，因 $X_1$ 服从尺度参数为 $1/3$ 的指数分布、$X_2$ 服从尺度参数为 $1/2$ 的指数分布 且相互独立，故：</p><p>$$F_Y(y)=1-P(X_1>y)P(X_2>y)=1-e^{-3y}\\cdot e^{-2y}=1-e^{-5y}。$$</p><p>即 $Y$ 服从尺度参数为 $1/5$ 的指数分布。</p>",
       "refs": [
         {
           "kind": "exam",
@@ -24482,9 +24516,9 @@
         {
           "kind": "textbook",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 206,
-          "printed_page": 191,
-          "label": "浙大 P.191 · §8.3 正态总体方差的假设检验"
+          "page": 208,
+          "printed_page": 193,
+          "label": "浙大 P.193 · 表8-1 正态总体均值与方差的假设检验"
         }
       ],
       "visualizer_id": "v_ci_hypo",
@@ -24623,16 +24657,16 @@
           "points": 3
         },
         {
-          "step": "推导出 $X_{(1)}-\\mu\\sim E(n/\\theta)$，算得 $E(\\hat{\\theta}_L)=\\frac{n-1}{n}\\theta\\ne\\theta$ 并判定有偏",
+          "step": "推导出 $X_{(1)}-\\mu$ 服从尺度参数为 $\\theta/n$ 的指数分布，算得 $E(\\hat{\\theta}_L)=\\frac{n-1}{n}\\theta\\ne\\theta$ 并判定有偏",
           "points": 5
         }
       ],
       "answer": "(1) \\hat{\\theta}_M = \\sqrt{(1/n)\\sum(X_i-\\bar{X})^2}, \\hat{\\mu}_M = \\bar{X}-\\hat{\\theta}_M; (2) \\hat{\\mu}_L = X_{(1)}, \\hat{\\theta}_L = \\bar{X}-X_{(1)}; (3) E(\\hat{\\theta}_L)=((n-1)/n)\\theta != \\theta，有偏",
       "answer_html": "(1) $\\hat{\\theta}_M=\\sqrt{\\dfrac{1}{n}\\sum_{i=1}^n(X_i-\\bar{X})^2}$，$\\hat{\\mu}_M=\\bar{X}-\\hat{\\theta}_M$；(2) $\\hat{\\mu}_L=X_{(1)}=\\min_{1\\le i\\le n}X_i$，$\\hat{\\theta}_L=\\bar{X}-X_{(1)}$；(3) $E(\\hat{\\theta}_L)=\\dfrac{n-1}{n}\\theta\\ne\\theta$，故 $\\hat{\\theta}_L$ 是<strong>有偏估计</strong>",
       "answer_key": null,
-      "hint1": "令 $Y=X-\\mu\\sim E(1/\\theta)$，立得 $E(X)=\\mu+\\theta,\\; D(X)=\\theta^2$。",
-      "hint2": "求 $\\mu$ 的 MLE 不能求导！由支集约束 $\\mu\\le X_{(1)}$ 及似然函数关于 $\\mu$ 单调递增，知 $\\hat{\\mu}_L=X_{(1)}$；且 $X_{(1)}-\\mu\\sim E(n/\\theta)$。",
-      "explanation_html": "<p><strong>（1）矩估计：</strong>令 $Y=X-\\mu$，则 $Y$ 服从参数为 $1/\\theta$ 的指数分布，故 $E(X)=\\mu+\\theta$，$D(X)=\\theta^2$。令样本一阶原点矩和二阶中心矩分别等于总体均值与方差：</p><p>$$\\mu+\\theta=\\bar{X}, \\quad \\theta^2=B_2=\\dfrac{1}{n}\\sum_{i=1}^n(X_i-\\bar{X})^2，$$</p><p>解得 $\\hat{\\theta}_M=\\sqrt{\\dfrac{1}{n}\\sum_{i=1}^n(X_i-\\bar{X})^2}$，$\\hat{\\mu}_M=\\bar{X}-\\hat{\\theta}_M$。</p><p><strong>（2）最大似然估计：</strong>似然函数为</p><p>$$L(\\theta,\\mu)=\\theta^{-n}\\exp\\left(-\\dfrac{1}{\\theta}\\sum_{i=1}^n(x_i-\\mu)\\right)\\cdot\\mathbf{1}_{\\{\\mu\\le x_{(1)}\\}}，$$</p><p>其中 $x_{(1)}=\\min_{1\\le i\\le n}x_i$。对固定 $\\theta>0$，$L(\\theta,\\mu)$ 关于 $\\mu$ 严格递增，故在边界取最大得 $\\hat{\\mu}_L=X_{(1)}$。代入后对 $\\theta$ 求对数似然导数并令为 0：</p><p>$$\\dfrac{\\partial\\ln L}{\\partial\\theta}=-\\dfrac{n}{\\theta}+\\dfrac{1}{\\theta^2}\\sum_{i=1}^n(X_i-X_{(1)})=0 \\implies \\hat{\\theta}_L=\\dfrac{1}{n}\\sum_{i=1}^n(X_i-X_{(1)})=\\bar{X}-X_{(1)}。$$</p><p><strong>（3）考察 $\\hat{\\theta}_L$ 的无偏性：</strong>对 $t>\\mu$，$P(X_{(1)}>t)=[P(X>t)]^n=e^{-\\frac{n(t-\\mu)}{\\theta}}$，即 $X_{(1)}-\\mu\\sim E(n/\\theta)$，故 $E(X_{(1)})=\\mu+\\dfrac{\\theta}{n}$。于是：</p><p>$$E(\\hat{\\theta}_L)=E(\\bar{X})-E(X_{(1)})=(\\mu+\\theta)-\\left(\\mu+\\dfrac{\\theta}{n}\\right)=\\dfrac{n-1}{n}\\theta\\ne\\theta，$$</p><p>因此 $\\hat{\\theta}_L$ 是 $\\theta$ 的<strong>有偏估计</strong>（但为渐近无偏估计）。</p>",
+      "hint1": "令 $Y=X-\\mu$ 服从尺度参数为 $\\theta$ 的指数分布，立得 $E(X)=\\mu+\\theta,\\; D(X)=\\theta^2$。",
+      "hint2": "求 $\\mu$ 的 MLE 不能求导！由支集约束 $\\mu\\le X_{(1)}$ 及似然函数关于 $\\mu$ 单调递增，知 $\\hat{\\mu}_L=X_{(1)}$；且 $X_{(1)}-\\mu$ 服从尺度参数为 $\\theta/n$ 的指数分布。",
+      "explanation_html": "<p><strong>（1）矩估计：</strong>令 $Y=X-\\mu$，则 $Y$ 服从尺度参数为 $\\theta$ 的指数分布（率为 $1/\\theta$），故 $E(X)=\\mu+\\theta$，$D(X)=\\theta^2$。令样本一阶原点矩和二阶中心矩分别等于总体均值与方差：</p><p>$$\\mu+\\theta=\\bar{X}, \\quad \\theta^2=B_2=\\dfrac{1}{n}\\sum_{i=1}^n(X_i-\\bar{X})^2，$$</p><p>解得 $\\hat{\\theta}_M=\\sqrt{\\dfrac{1}{n}\\sum_{i=1}^n(X_i-\\bar{X})^2}$，$\\hat{\\mu}_M=\\bar{X}-\\hat{\\theta}_M$。</p><p><strong>（2）最大似然估计：</strong>似然函数为</p><p>$$L(\\theta,\\mu)=\\theta^{-n}\\exp\\left(-\\dfrac{1}{\\theta}\\sum_{i=1}^n(x_i-\\mu)\\right)\\cdot\\mathbf{1}_{\\{\\mu\\le x_{(1)}\\}}，$$</p><p>其中 $x_{(1)}=\\min_{1\\le i\\le n}x_i$。对固定 $\\theta>0$，$L(\\theta,\\mu)$ 关于 $\\mu$ 严格递增，故在边界取最大得 $\\hat{\\mu}_L=X_{(1)}$。代入后对 $\\theta$ 求对数似然导数并令为 0：</p><p>$$\\dfrac{\\partial\\ln L}{\\partial\\theta}=-\\dfrac{n}{\\theta}+\\dfrac{1}{\\theta^2}\\sum_{i=1}^n(X_i-X_{(1)})=0 \\implies \\hat{\\theta}_L=\\dfrac{1}{n}\\sum_{i=1}^n(X_i-X_{(1)})=\\bar{X}-X_{(1)}。$$</p><p><strong>（3）考察 $\\hat{\\theta}_L$ 的无偏性：</strong>对 $t>\\mu$，$P(X_{(1)}>t)=[P(X>t)]^n=e^{-\\frac{n(t-\\mu)}{\\theta}}$，即 $X_{(1)}-\\mu$ 服从尺度参数为 $\\theta/n$ 的指数分布，故 $E(X_{(1)})=\\mu+\\dfrac{\\theta}{n}$。于是：</p><p>$$E(\\hat{\\theta}_L)=E(\\bar{X})-E(X_{(1)})=(\\mu+\\theta)-\\left(\\mu+\\dfrac{\\theta}{n}\\right)=\\dfrac{n-1}{n}\\theta\\ne\\theta，$$</p><p>因此 $\\hat{\\theta}_L$ 是 $\\theta$ 的<strong>有偏估计</strong>（但为渐近无偏估计）。</p>",
       "refs": [
         {
           "kind": "exam",
@@ -25182,12 +25216,12 @@
           "points": 2
         }
       ],
-      "answer": "Sw² = 0.04875，T = 1.9096 < t_0.025(16) = 2.1199，接受 H0，认为无显著差异。",
-      "answer_html": "<p>合并方差 $S_W^2=0.04875$，检验统计量 $|T_0|\\approx 1.9096 &lt; t_{0.025}(16)=2.1199$，故<strong>接受 $H_0$</strong>，认为两台机床的平均直径无显著差异。</p>",
+      "answer": "Sw² = 0.04875，t = 1.9096 < t_0.025(16) = 2.1199，接受 H0，认为无显著差异。",
+      "answer_html": "<p>合并方差 $S_W^2=0.04875$，检验统计量 $|t_0|\\approx 1.9096 &lt; t_{0.025}(16)=2.1199$，故<strong>接受 $H_0$</strong>，认为两台机床的平均直径无显著差异。</p>",
       "answer_key": null,
       "hint1": "两总体方差未知但相等时，用加权合并样本方差 $S_W^2=\\frac{(m-1)S_1^2+(n-1)S_2^2}{m+n-2}$，自由度为 $m+n-2$。",
       "hint2": "“是否存在显著差异”是双侧检验，临界值查 $t_{\\alpha/2}(m+n-2)=t_{0.025}(16)$。",
-      "explanation_html": "<p><strong>第 1 步（设假设）：</strong>$H_0: \\mu_1=\\mu_2,\\ H_1: \\mu_1\\ne\\mu_2$。</p><p><strong>第 2 步（算合并方差 $S_W^2$）：</strong>自由度 $m+n-2=10+8-2=16$，$$S_W^2 = \\frac{(10-1)\\times 0.04 + (8-1)\\times 0.06}{16} = \\frac{0.36+0.42}{16} = 0.04875, \\quad S_W = \\sqrt{0.04875}\\approx 0.2208$$</p><p><strong>第 3 步（算 $t$ 统计量）：</strong>$$T_0 = \\frac{\\bar{x}-\\bar{y}}{S_W\\sqrt{\\frac{1}{m}+\\frac{1}{n}}} = \\frac{20.15-19.95}{0.220794\\times\\sqrt{\\frac{1}{10}+\\frac{1}{8}}} = \\frac{0.20}{0.220794\\times 0.474342} \\approx 1.9096$$</p><p><strong>第 4 步（拒绝域与决策）：</strong>双侧拒绝域为 $|T|\\ge t_{0.025}(16)=2.1199$。因 $|T_0|=1.9096 &lt; 2.1199$，<strong>接受 $H_0$</strong>，认为两台机床加工轴件的平均直径无显著差异。</p>",
+      "explanation_html": "<p><strong>第 1 步（设假设）：</strong>$H_0: \\mu_1=\\mu_2,\\ H_1: \\mu_1\\ne\\mu_2$。</p><p><strong>第 2 步（算合并方差 $S_W^2$）：</strong>自由度 $m+n-2=10+8-2=16$，$$S_W^2 = \\frac{(10-1)\\times 0.04 + (8-1)\\times 0.06}{16} = \\frac{0.36+0.42}{16} = 0.04875, \\quad S_W = \\sqrt{0.04875}\\approx 0.2208$$</p><p><strong>第 3 步（算 $t$ 统计量）：</strong>$$t_0 = \\frac{\\bar{x}-\\bar{y}}{S_W\\sqrt{\\frac{1}{m}+\\frac{1}{n}}} = \\frac{20.15-19.95}{0.220794\\times\\sqrt{\\frac{1}{10}+\\frac{1}{8}}} = \\frac{0.20}{0.220794\\times 0.474342} \\approx 1.9096$$</p><p><strong>第 4 步（拒绝域与决策）：</strong>双侧拒绝域为 $|t|\\ge t_{0.025}(16)=2.1199$。因 $|t_0|=1.9096 &lt; 2.1199$，<strong>接受 $H_0$</strong>，认为两台机床加工轴件的平均直径无显著差异。</p>",
       "refs": [
         {
           "kind": "guide",
@@ -25262,7 +25296,7 @@
       "answer_key": null,
       "hint1": "两样本量相等且方差未知相等时，$S_W^2$ 恰好为 $s_1^2$ 与 $s_2^2$ 的算术平均，自由度为 $12+12-2=22$。",
       "hint2": "置信区间公式为 $(\\bar{x}-\\bar{y}) \\pm t_{\\alpha/2}(m+n-2)\\cdot S_W\\sqrt{\\frac{1}{m}+\\frac{1}{n}}$。",
-      "explanation_html": "<p><strong>第 1 步（选枢轴量）：</strong>因 $\\sigma_1^2=\\sigma_2^2=\\sigma^2$ 未知，取枢轴量 $$T = \\frac{(\\bar{X}-\\bar{Y})-(\\mu_1-\\mu_2)}{S_W\\sqrt{\\frac{1}{m}+\\frac{1}{n}}} \\sim t(m+n-2) = t(22)$$</p><p><strong>第 2 步（算 $S_W^2$ 与标准误）：</strong>$$S_W^2 = \\frac{11\\times 1.40 + 11\\times 1.60}{22} = 1.50, \\quad S_W\\sqrt{\\frac{1}{12}+\\frac{1}{12}} = \\sqrt{1.50\\times\\frac{1}{6}} = \\sqrt{0.25} = 0.5$$</p><p><strong>第 3 步（求置信区间）：</strong>查表得 $t_{0.025}(22)=2.0739$，半宽为 $0.5\\times 2.0739 = 1.0369$。又 $\\bar{x}-\\bar{y}=18.6-17.1=1.5$，故置信度为 $0.95$ 的双侧置信区间为 $$[1.5 - 1.0369,\\ 1.5 + 1.0369] = [0.4631,\\ 2.5369]$$（因区间完全在 $0$ 右侧，也等价说明在 $\\alpha=0.05$ 下配方 A 续航显著长于配方 B。）</p>",
+      "explanation_html": "<p><strong>第 1 步（选枢轴量）：</strong>因 $\\sigma_1^2=\\sigma_2^2=\\sigma^2$ 未知，取枢轴量 $$t = \\frac{(\\bar{X}-\\bar{Y})-(\\mu_1-\\mu_2)}{S_W\\sqrt{\\frac{1}{m}+\\frac{1}{n}}} \\sim t(m+n-2) = t(22)$$</p><p><strong>第 2 步（算 $S_W^2$ 与标准误）：</strong>$$S_W^2 = \\frac{11\\times 1.40 + 11\\times 1.60}{22} = 1.50, \\quad S_W\\sqrt{\\frac{1}{12}+\\frac{1}{12}} = \\sqrt{1.50\\times\\frac{1}{6}} = \\sqrt{0.25} = 0.5$$</p><p><strong>第 3 步（求置信区间）：</strong>查表得 $t_{0.025}(22)=2.0739$，半宽为 $0.5\\times 2.0739 = 1.0369$。又 $\\bar{x}-\\bar{y}=18.6-17.1=1.5$，故置信度为 $0.95$ 的双侧置信区间为 $$[1.5 - 1.0369,\\ 1.5 + 1.0369] = [0.4631,\\ 2.5369]$$（因区间完全在 $0$ 右侧，也等价说明在 $\\alpha=0.05$ 下配方 A 续航显著长于配方 B。）</p>",
       "refs": [
         {
           "kind": "guide",
@@ -25479,7 +25513,7 @@
       "answer_key": null,
       "hint1": "单侧置信区间把全部 $\\alpha=0.05$ 放在一侧尾部，因此分位点取 $t_{\\alpha}(n-1)=t_{0.05}(15)$ 而非 $t_{\\alpha/2}$。",
       "hint2": "从 $P\\left\\{\\frac{\\bar{X}-\\mu}{S/\\sqrt{n}} \\le t_\\alpha(n-1)\\right\\} = 1-\\alpha$ 反解 $\\mu$ 的下界。",
-      "explanation_html": "<p><strong>第 1 步（选枢轴量）：</strong>方差未知，取 $T = \\frac{\\bar{X}-\\mu}{S/\\sqrt{n}} \\sim t(n-1) = t(15)$。</p><p><strong>第 2 步（列单侧概率式）：</strong>对单侧置信下限，令 $$P\\left\\{\\frac{\\bar{X}-\\mu}{S/\\sqrt{n}} \\le t_{0.05}(15)\\right\\} = 1 - 0.05 = 0.95$$ 等价于 $P\\left\\{\\mu \\ge \\bar{X} - \\frac{S}{\\sqrt{n}}t_{0.05}(15)\\right\\} = 0.95$。</p><p><strong>第 3 步（代入数值）：</strong>$$\\underline{\\mu} = 1250 - \\frac{40}{\\sqrt{16}}\\times 1.7531 = 1250 - 17.531 = 1232.47\\ \\text{MPa}$$ 即 $\\mu$ 的 $0.95$ 单侧置信下限为 $1232.47\\ \\text{MPa}$。</p>",
+      "explanation_html": "<p><strong>第 1 步（选枢轴量）：</strong>方差未知，取 $t = \\frac{\\bar{X}-\\mu}{S/\\sqrt{n}} \\sim t(n-1) = t(15)$。</p><p><strong>第 2 步（列单侧概率式）：</strong>对单侧置信下限，令 $$P\\left\\{\\frac{\\bar{X}-\\mu}{S/\\sqrt{n}} \\le t_{0.05}(15)\\right\\} = 1 - 0.05 = 0.95$$ 等价于 $P\\left\\{\\mu \\ge \\bar{X} - \\frac{S}{\\sqrt{n}}t_{0.05}(15)\\right\\} = 0.95$。</p><p><strong>第 3 步（代入数值）：</strong>$$\\underline{\\mu} = 1250 - \\frac{40}{\\sqrt{16}}\\times 1.7531 = 1250 - 17.531 = 1232.47\\ \\text{MPa}$$ 即 $\\mu$ 的 $0.95$ 单侧置信下限为 $1232.47\\ \\text{MPa}$。</p>",
       "refs": [
         {
           "kind": "guide",

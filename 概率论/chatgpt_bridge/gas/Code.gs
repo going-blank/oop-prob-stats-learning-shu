@@ -275,13 +275,28 @@ function materials(scope,read) {
   }
 }
 
+// Keep formulas intact. A single lesson may contain several unrelated definitions.
+function formulaKey(s) {
+  return s.toLowerCase().replace(/[\s$？?。]/g,'').replace(/\\chi\^?2|χ\^2/g,'χ²')
+    .replace(/^(?:请问|请解释|什么是)/,'').replace(/(?:的)?(?:定义|公式|是什么|怎么写)$/,'');
+}
+
 function search(p,read) {
   const words = p.query.toLowerCase().trim().split(/\s+/).slice(0,10);
+  const key = formulaKey(p.query);
   check(words[0]);
   const hits = [];
   for (const scope of new Set(p.scopes || scopes)) {
     for (const r of materials(scope,read)) {
       if (!matchesStage(r,p.stage)) continue;
+      if (scope==='curriculum' && key) {
+        const entry = (r.textbook_formulas || []).find(e=>e.terms.some(t=>formulaKey(t)===key));
+        if (entry) {
+          hits.push({scope,id:r.id,title:r.title,stage:r.stage,score:4*words.length+1,
+            excerpt:'浙大五版 P.'+entry.printed_page+' · '+entry.terms[0]+' '+entry.text});
+          continue;
+        }
+      }
       const title = String(r.title || r.front || r.stem || r.id).slice(0,100);
       const text = JSON.stringify(r), low = text.toLowerCase();
       let score = 0, start = text.length;

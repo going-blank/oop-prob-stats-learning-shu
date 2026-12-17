@@ -14,7 +14,7 @@ test('教材定义优先于真题，摘要包含公式及出处',()=>{
   ]) {
     const [hit]=search({query,limit:1},read);
     assert.equal(hit.id,id);
-    assert.ok(hit.excerpt.includes(JSON.stringify(fragment).slice(1,-1)),hit.excerpt);
+    assert.ok(hit.excerpt.includes(fragment),hit.excerpt);
   }
 });
 test('教材 P.171 例题及 SUPP-12 用同一二次不等式',()=>{
@@ -31,5 +31,47 @@ test('教材卡片的印刷页、标签和 PDF 页一致',()=>{
     assert.equal(ref.page,ref.printed_page+15,id);
     const page=ref.label.match(/P\.(\d+)/);
     if(page) assert.equal(Number(page[1]),ref.printed_page,id);
+  }
+});
+test('全部教材检索词均返回对应印刷页和完整公式，不跨章或覆盖指定资料类型',()=>{
+  const cache = new Map();
+  const load = key => {
+    if (!cache.has(key)) cache.set(key,read(key));
+    return cache.get(key);
+  };
+  const {stages}=load('curriculum');
+  for (const stage of stages) for (const lesson of stage.lessons) {
+    assert.ok(lesson.textbook_formulas.length);
+    for (const f of lesson.textbook_formulas) {
+      assert.ok(f.printed_page>=1 && f.printed_page<=220 && ![191,210].includes(f.printed_page));
+      for (const query of f.terms) {
+        const [hit]=search({query,limit:1},load);
+        assert.equal(hit?.id,lesson.id,query);
+        assert.equal(hit.excerpt,'浙大五版 P.'+f.printed_page+' · '+f.terms[0]+' '+f.text,query);
+      }
+    }
+  }
+  for (const [query,page] of [['t 分布的定义',143],['学生氏分布',143],['F分布',144],['卡方分布',141],['t 检验',187],['双样本 t 检验',193],['配对 t 检验',190],['比例置信区间',171]]) {
+    assert.ok(search({query},load)[0].excerpt.startsWith('浙大五版 P.'+page+' '),query);
+  }
+  assert.ok(search({query:'t分布',stage:'08'},load).every(x=>x.stage==='08'||x.stage===undefined));
+  assert.equal(search({query:'t分布',scopes:['questions']},load)[0].scope,'questions');
+});
+test('题号关联到有效的同章摘要，章节摘要有出处',()=>{
+  const {digests,question_map}=read('digests');
+  for (const d of digests) assert.match(d.one_liner,/P\.\d+/,d.id);
+  for (const q of read('questions').questions) {
+    assert.equal(digests.find(d=>d.id===question_map[q.id])?.stage,q.stage,q.id);
+  }
+  assert.equal(question_map['2022-2023-春-A-Q1-05'],'d_ch6_04');
+});
+test('未明示指数分布参数约定的两道原卷题，兼容尺度和率',()=>{
+  const app=readFileSync(new URL('../../assets/app.js',import.meta.url),'utf8');
+  const check=vm.runInNewContext(app.slice(app.indexOf('function normalizeMathExprInput('),app.indexOf('function getProbRubric('))+'\ncheckProbBlankMatch');
+  for (const paper of ['A','B']) {
+    const q=read('questions').questions.find(x=>x.id==='2015-2016-春-'+paper+'-Q2-06');
+    assert.equal(q.has_official_answer,false);
+    for(const input of ['xbar','1/xbar','\\bar{x}','1/\\bar{x}']) assert.equal(check(input,q.blanks[0]).status,'ok',input);
+    assert.equal(check('xbar+1',q.blanks[0]).status,'bad');
   }
 });

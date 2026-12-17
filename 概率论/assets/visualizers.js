@@ -193,7 +193,7 @@ function mountDistributions(container) {
       prob = Math.max(0, S.binomCdf(ib, st.n, st.p) - S.binomCdf(ia - 1, st.n, st.p));
       exStr = `np = ${fmt(st.n * st.p, 3)}`;
       dxStr = `np(1-p) = ${fmt(st.n * st.p * (1 - st.p), 3)}`;
-      formulaStr = `P(X=k)=C_{${st.n}}^k (${fmt(st.p, 2)})^k (${fmt(1 - st.p, 2)})^{${st.n}-k}`;
+      formulaStr = `P(X=k)=\\binom{${st.n}}{k} (${fmt(st.p, 2)})^k (${fmt(1 - st.p, 2)})^{${st.n}-k}`;
       const vals = Array.from({ length: st.n + 1 }, (_, k) =>
         st.mode === 'cdf' ? S.binomCdf(k, st.n, st.p) : S.binomPmf(k, st.n, st.p)
       );

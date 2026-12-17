@@ -1015,7 +1015,7 @@ function buildSearchCaches() {
           stageCode: st.code,
           stageIdx: sIdx,
           lesson: les,
-          norm: normalizeSearchCore(`${st.title || ''} ${les.id || ''} ${les.title || ''} ${les.summary || ''} ${topicText}`),
+          norm: normalizeSearchCore(`${st.title || ''} ${les.id || ''} ${les.title || ''} ${les.summary || ''} ${topicText} ${(les.textbook_formulas || []).map(f => f.terms.join(' ')).join(' ')}`),
         };
       })
     ),
@@ -1391,6 +1391,13 @@ function renderLessonCardHtml(stage, les, lidx) {
       <div style="flex-shrink:0;">${statusBadgeHtml}</div>
     </div>
     <div class="lesson-body">
+      ${les.textbook_formulas?.length ? `<details class="lesson-step-block">
+        <summary>浙大第五版 · 公式与原书页码（${les.textbook_formulas.length}）</summary>
+        ${les.textbook_formulas.map(f => `<p>${renderPdfChip({
+          file: app.data.toc?.pdf_file, page: f.printed_page + app.data.toc.page_offset,
+          printed_page: f.printed_page, label: f.terms[0] + ' · P.' + f.printed_page
+        })} ${renderInlineMd(f.text)}</p>`).join('')}
+      </details>` : ''}
       ${knowledgeHtml}
       ${exHtml}
       ${pitfallsHtml}

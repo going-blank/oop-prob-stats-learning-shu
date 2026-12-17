@@ -128,6 +128,7 @@
         {
           "id": "L01_01",
           "title": "01.1 样本空间、事件运算、概率性质与古典概型",
+          "textbook_note": "浙大五版 P.3、10 式 (4.1) 样本空间记作 $S$。若 $n$ 个基本事件等可能，事件 $A$ 含其中 $k$ 个，则 $P(A)=k/n$。",
           "textbook_sections": [
             {
               "section": "1.2",
@@ -302,12 +303,30 @@
             "2018-2019-冬-A-Q1-01",
             "2021-2022-冬-A-Q2-01",
             "2022-2023-春-A-Q1-01"
+          ],
+          "textbook_formulas": [
+            {
+              "terms": [
+                "样本空间",
+                "随机事件"
+              ],
+              "printed_page": 3,
+              "text": "全部样本点组成 $S$。事件 $A$ 是 $S$ 的子集，交事件可写作 $AB$。"
+            },
+            {
+              "terms": [
+                "古典概型",
+                "等可能概型"
+              ],
+              "printed_page": 10,
+              "text": "(4.1) 若 $n$ 个基本事件等可能，$A$ 含其中 $k$ 个，则 $P(A)=k/n$。"
+            }
           ]
         },
         {
           "id": "L01_02",
           "title": "01.2 条件概率、全概率公式、贝叶斯逆概与独立性",
-          "textbook_note": "浙大五版 P.24 (5.2) 条件概率 $P(B|A)=P(AB)/P(A)$，要求 $P(A)>0$。交事件记作 $AB$。",
+          "textbook_note": "浙大五版 P.24 (5.2) 条件概率 $P(B|A)=P(AB)/P(A)$，要求 $P(A)>0$。交事件记作 $AB$。 P.18 式 (5.6)–(5.7) 全概率公式和贝叶斯公式使用样本空间的划分 $B_1,\\ldots,B_n$，各 $P(B_i)>0$，求后验概率还需 $P(A)>0$。",
           "textbook_sections": [
             {
               "section": "1.5",
@@ -511,6 +530,42 @@
             "2019-2020-冬-A-Q3-01",
             "2020-2021-冬-A-Q4-02",
             "2022-2023-春-A-Q2-01"
+          ],
+          "textbook_formulas": [
+            {
+              "terms": [
+                "条件概率",
+                "乘法公式"
+              ],
+              "printed_page": 24,
+              "text": "(5.2)–(5.3) 当 $P(A)>0$ 时，$P(B|A)=P(AB)/P(A)$，故 $P(AB)=P(B|A)P(A)$。"
+            },
+            {
+              "terms": [
+                "全概率公式",
+                "全概率"
+              ],
+              "printed_page": 18,
+              "text": "(5.6) 设 $B_1,\\ldots,B_n$ 为 $S$ 的划分且各 $P(B_i)>0$，则 $P(A)=\\sum_{i=1}^nP(A|B_i)P(B_i)$。"
+            },
+            {
+              "terms": [
+                "贝叶斯公式",
+                "贝叶斯",
+                "贝叶斯定理"
+              ],
+              "printed_page": 18,
+              "text": "(5.7) 对正概率事件构成的划分及 $P(A)>0$，$P(B_i|A)=\\frac{P(A|B_i)P(B_i)}{\\sum_{j=1}^nP(A|B_j)P(B_j)}$。"
+            },
+            {
+              "terms": [
+                "事件独立性",
+                "事件独立",
+                "互斥与独立"
+              ],
+              "printed_page": 21,
+              "text": "$A,B$ 相互独立的条件是 $P(AB)=P(A)P(B)$。互斥指 $AB=\\varnothing$。"
+            }
           ]
         }
       ]
@@ -648,7 +703,7 @@
         {
           "id": "L02_01",
           "title": "02.1 离散型分布律、二项分布、泊松分布与分布函数",
-          "textbook_note": "浙大五版 P.35、37 二项分布记作 $b(n,p)$，泊松分布记作 $\\pi(\\lambda)$。",
+          "textbook_note": "浙大五版 P.35、37 二项分布记作 $b(n,p)$，泊松分布记作 $\\pi(\\lambda)$。 P.35 二项分布律为 $P\\{X=k\\}=\\binom{n}{k}p^kq^{n-k}$，$q=1-p$，$k=0,\\ldots,n$。习题中的 $C_n^k$ 表示同一个组合数。",
           "textbook_sections": [
             {
               "section": "2.2",
@@ -835,6 +890,31 @@
             "2012-2013-秋-A-Q2-03",
             "2015-2016-冬-A-Q2-03",
             "2018-2019-冬-A-Q2-02"
+          ],
+          "textbook_formulas": [
+            {
+              "terms": [
+                "分布函数",
+                "累积分布函数"
+              ],
+              "printed_page": 54,
+              "text": "$F(x)=P\\{X\\le x\\}$，若 $x_1<x_2$，则 $P\\{x_1<X\\le x_2\\}=F(x_2)-F(x_1)$。"
+            },
+            {
+              "terms": [
+                "二项分布"
+              ],
+              "printed_page": 35,
+              "text": "$X\\sim b(n,p)$，$P\\{X=k\\}=\\binom{n}{k}p^kq^{n-k}$，$q=1-p$，$k=0,1,\\ldots,n$。"
+            },
+            {
+              "terms": [
+                "泊松分布",
+                "泊松分布律"
+              ],
+              "printed_page": 37,
+              "text": "$X\\sim\\pi(\\lambda)$，$\\lambda>0$，$P\\{X=k\\}=\\frac{\\lambda^ke^{-\\lambda}}{k!}$，$k=0,1,\\ldots$。"
+            }
           ]
         },
         {
@@ -1020,11 +1100,56 @@
             "2016-2017-冬-A-Q3-04",
             "2019-2020-冬-A-Q1-06",
             "2020-2021-冬-A-Q2-02"
+          ],
+          "textbook_formulas": [
+            {
+              "terms": [
+                "均匀分布",
+                "一维均匀分布"
+              ],
+              "printed_page": 44,
+              "text": "(4.5) $X\\sim U(a,b)$，$a<x<b$ 时 $f(x)=1/(b-a)$，其他处为零。"
+            },
+            {
+              "terms": [
+                "指数分布",
+                "指数分布参数",
+                "指数分布密度"
+              ],
+              "printed_page": 45,
+              "text": "(4.7) 参数 $\\theta>0$。$x>0$ 时 $f(x)=\\frac1\\theta e^{-x/\\theta}$，其余为零。若题设采用率 $\\lambda$，则 $\\lambda=1/\\theta$。"
+            },
+            {
+              "terms": [
+                "无记忆性",
+                "指数分布无记忆性"
+              ],
+              "printed_page": 46,
+              "text": "(4.9) 指数分布满足 $P\\{X>s+t\\mid X>s\\}=P\\{X>t\\}$，$s,t>0$。"
+            },
+            {
+              "terms": [
+                "正态分布",
+                "正态分布密度"
+              ],
+              "printed_page": 46,
+              "text": "(4.10) $X\\sim N(\\mu,\\sigma^2)$，$\\sigma>0$，$f(x)=\\frac1{\\sqrt{2\\pi}\\sigma}\\exp[-\\frac{(x-\\mu)^2}{2\\sigma^2}]$。"
+            },
+            {
+              "terms": [
+                "标准正态分布",
+                "正态标准化",
+                "标准化"
+              ],
+              "printed_page": 48,
+              "text": "(4.15) $\\Phi(-x)=1-\\Phi(x)$。若 $X\\sim N(\\mu,\\sigma^2)$，则 $Z=\\frac{X-\\mu}{\\sigma}\\sim N(0,1)$。"
+            }
           ]
         },
         {
           "id": "L02_03",
           "title": "02.3 随机变量函数 $Y=g(X)$ 的分布与提纲例2",
+          "textbook_note": "浙大五版 P.52 式 (5.2) 设 $Y=g(X)$，$g$ 严格单调且导数处处同号非零，反函数为 $h$。在值域内部 $f_Y(y)=f_X[h(y)]|h^\\prime(y)|$，其余为零。非单调时先求分布函数。",
           "textbook_sections": [
             {
               "section": "2.5",
@@ -1143,6 +1268,17 @@
             "2016-2017-冬-A-Q4-02",
             "2016-2017-冬-B-Q3-02",
             "2021-2022-冬-A-Q1-04"
+          ],
+          "textbook_formulas": [
+            {
+              "terms": [
+                "随机变量函数的分布",
+                "反函数法",
+                "密度变换"
+              ],
+              "printed_page": 52,
+              "text": "(5.2) $Y=g(X)$，$g$ 可导且导数恒正或恒负，反函数为 $h$。值域内部 $f_Y(y)=f_X[h(y)]|h^\\prime(y)|$，其余为零。"
+            }
           ]
         }
       ]
@@ -1272,7 +1408,7 @@
       "lessons": [
         {
           "id": "L03_01",
-          "title": "03.1 联合分布、边缘分布与条件分布（含提纲例5）",
+          "title": "03.1 联合分布、边缘分布、条件分布与条件密度（提纲例5）",
           "textbook_note": "浙大五版 P.72 (3.4) 若 $f_Y(y)>0$，条件概率密度为 $f_{X|Y}(x|y)=f(x,y)/f_Y(y)$。",
           "textbook_sections": [
             {
@@ -1433,11 +1569,56 @@
             "2018-2019-冬-A-Q1-03",
             "SUPP-15",
             "SUPP-16"
+          ],
+          "textbook_formulas": [
+            {
+              "terms": [
+                "联合分布函数",
+                "二维分布函数",
+                "联合分布"
+              ],
+              "printed_page": 85,
+              "text": "$F(x,y)=P\\{X\\le x,Y\\le y\\}$。连续型情形可对联合密度在相应区域上积分。"
+            },
+            {
+              "terms": [
+                "边缘分布",
+                "边缘分布律"
+              ],
+              "printed_page": 66,
+              "text": "离散型联合分布律为 $p_{ij}$ 时，$p_{i\\cdot}=\\sum_jp_{ij}$，$p_{\\cdot j}=\\sum_ip_{ij}$。"
+            },
+            {
+              "terms": [
+                "条件密度",
+                "条件概率密度",
+                "连续型条件分布"
+              ],
+              "printed_page": 72,
+              "text": "(3.4) 当 $f_Y(y)>0$ 时，$f_{X|Y}(x|y)=\\frac{f(x,y)}{f_Y(y)}$。"
+            },
+            {
+              "terms": [
+                "边缘概率密度",
+                "边缘密度"
+              ],
+              "printed_page": 66,
+              "text": "(2.3)–(2.4) $f_X(x)=\\int_{-\\infty}^{+\\infty} f(x,y)\\,dy$，$f_Y(y)=\\int_{-\\infty}^{+\\infty} f(x,y)\\,dx$。"
+            },
+            {
+              "terms": [
+                "条件分布律",
+                "离散型条件分布"
+              ],
+              "printed_page": 70,
+              "text": "例1中按条件事件归一化。$P\\{X=x_i\\}>0$ 时，$P\\{Y=y_j\\mid X=x_i\\}=P\\{X=x_i,Y=y_j\\}/P\\{X=x_i\\}$。"
+            }
           ]
         },
         {
           "id": "L03_02",
           "title": "03.2 随机变量独立性判定、二维正态与提纲例4",
+          "textbook_note": "浙大五版 P.74 式 (4.2) 随机变量独立当且仅当对所有 $x,y$ 都有 $F(x,y)=F_X(x)F_Y(y)$。连续型情形可检验 $f(x,y)=f_X(x)f_Y(y)$ 是否几乎处处成立。",
           "textbook_sections": [
             {
               "section": "3.4",
@@ -1586,11 +1767,30 @@
             "2014-2015-冬-A-Q1-02",
             "2014-2015-冬-A-Q4-02",
             "2015-2016-冬-A-Q3-02"
+          ],
+          "textbook_formulas": [
+            {
+              "terms": [
+                "随机变量独立性",
+                "独立性判定"
+              ],
+              "printed_page": 74,
+              "text": "(4.2) 对所有 $x,y$，$F(x,y)=F_X(x)F_Y(y)$ 当且仅当 $X,Y$ 相互独立。"
+            },
+            {
+              "terms": [
+                "二维正态分布",
+                "二维正态"
+              ],
+              "printed_page": 68,
+              "text": "$(X,Y)\\sim N(\\mu_1,\\mu_2;\\sigma_1^2,\\sigma_2^2;\\rho)$ 时两个边缘分布均为正态分布，反过来一般不成立。"
+            }
           ]
         },
         {
           "id": "L03_03",
           "title": "03.3 和的卷积、极值 $\\max/\\min$ 分布与提纲例1(4)/例3",
+          "textbook_note": "浙大五版 P.78 式 (5.4) 独立连续型随机变量的和满足 $f_{X+Y}(z)=\\int_{-\\infty}^{+\\infty}f_X(x)f_Y(z-x)\\,dx$。P.83 式 (5.11)–(5.12) 分别给出独立变量最大值与最小值的分布函数。",
           "textbook_sections": [
             {
               "section": "3.5",
@@ -1761,6 +1961,26 @@
             "2019-2020-冬-A-Q2-07",
             "2019-2020-冬-A-Q2-08",
             "2022-2023-春-A-Q1-03"
+          ],
+          "textbook_formulas": [
+            {
+              "terms": [
+                "卷积公式",
+                "卷积",
+                "和的分布"
+              ],
+              "printed_page": 78,
+              "text": "(5.4) $X,Y$ 独立且均为连续型时，$f_{X+Y}(z)=\\int_{-\\infty}^{+\\infty}f_X(x)f_Y(z-x)\\,dx$。"
+            },
+            {
+              "terms": [
+                "极值分布",
+                "最大值分布",
+                "最小值分布"
+              ],
+              "printed_page": 83,
+              "text": "(5.11)–(5.12) 独立时 $F_{\\max}(z)=F_X(z)F_Y(z)$，$F_{\\min}(z)=1-[1-F_X(z)][1-F_Y(z)]$。"
+            }
           ]
         }
       ]
@@ -2049,11 +2269,30 @@
             "2016-2017-冬-A-Q2-02",
             "2017-2018-冬-B-Q2-03",
             "2020-2021-冬-A-Q1-02"
+          ],
+          "textbook_formulas": [
+            {
+              "terms": [
+                "数学期望",
+                "期望"
+              ],
+              "printed_page": 114,
+              "text": "期望记作 $E(X)$。若 $X$ 有密度 $f$ 且积分绝对收敛，则 $E[g(X)]=\\int_{-\\infty}^{+\\infty}g(x)f(x)\\,dx$。"
+            },
+            {
+              "terms": [
+                "方差",
+                "方差公式"
+              ],
+              "printed_page": 114,
+              "text": "若二阶矩有限，$D(X)=E\\{[X-E(X)]^2\\}=E(X^2)-[E(X)]^2$。"
+            }
           ]
         },
         {
           "id": "L04_02",
           "title": "04.2 协方差、相关系数、不相关辨析与提纲例4(3)",
+          "textbook_note": "浙大五版 P.108 式 (3.2) $\\mathrm{Cov}(X,Y)=E(XY)-E(X)E(Y)$。方差均有限且非零时，$\\rho_{XY}=\\mathrm{Cov}(X,Y)/\\sqrt{D(X)D(Y)}$。",
           "textbook_sections": [
             {
               "section": "4.3",
@@ -2203,6 +2442,34 @@
             "2018-2019-冬-A-Q2-04",
             "2019-2020-冬-A-Q3-04",
             "2020-2021-冬-A-Q3-05"
+          ],
+          "textbook_formulas": [
+            {
+              "terms": [
+                "协方差",
+                "协方差公式"
+              ],
+              "printed_page": 108,
+              "text": "(3.2) $\\mathrm{Cov}(X,Y)=E(XY)-E(X)E(Y)$，这里假定二阶矩有限。"
+            },
+            {
+              "terms": [
+                "相关系数",
+                "相关系数公式"
+              ],
+              "printed_page": 108,
+              "text": "若方差均有限且为正，$\\rho_{XY}=\\frac{\\mathrm{Cov}(X,Y)}{\\sqrt{D(X)}\\sqrt{D(Y)}}$。"
+            },
+            {
+              "terms": [
+                "分位点",
+                "分位数",
+                "上分位点",
+                "下分位点"
+              ],
+              "printed_page": 120,
+              "text": "对连续型变量，教材用 $P\\{X>x_\\alpha\\}=\\alpha$ 定义上分位点，用 $P\\{X\\le x_\\alpha\\}=\\alpha$ 定义下分位点。先看所用表的尾侧。"
+            }
           ]
         }
       ]
@@ -2267,6 +2534,7 @@
         {
           "id": "L05_01",
           "title": "05.1 切比雪夫不等式、依概率收敛与大数定律",
+          "textbook_note": "浙大五版 P.106 式 (2.9) 若 $E(X)=\\mu,D(X)=\\sigma^2$，对 $\\varepsilon>0$ 有 $P\\{|X-\\mu|\\ge\\varepsilon\\}\\le\\sigma^2/\\varepsilon^2$。依概率收敛和辛钦大数定律见 P.122。",
           "textbook_sections": [
             {
               "section": "5.1",
@@ -2410,6 +2678,39 @@
             "2016-2017-冬-B-Q1-04",
             "2019-2020-冬-A-Q1-03",
             "2020-2021-冬-A-Q3-04"
+          ],
+          "textbook_formulas": [
+            {
+              "terms": [
+                "切比雪夫不等式",
+                "切比雪夫"
+              ],
+              "printed_page": 106,
+              "text": "(2.9) 若 $E(X)=\\mu,D(X)=\\sigma^2$，对 $\\varepsilon>0$ 有 $P\\{|X-\\mu|\\ge\\varepsilon\\}\\le\\frac{\\sigma^2}{\\varepsilon^2}$。"
+            },
+            {
+              "terms": [
+                "依概率收敛"
+              ],
+              "printed_page": 122,
+              "text": "$Y_n\\xrightarrow{P}a$ 表示对任意 $\\varepsilon>0$，$\\lim_{n\\to\\infty}P\\{|Y_n-a|<\\varepsilon\\}=1$。"
+            },
+            {
+              "terms": [
+                "辛钦大数定律",
+                "大数定律",
+                "弱大数定律"
+              ],
+              "printed_page": 122,
+              "text": "若随机变量相互独立、同分布且期望 $\\mu$ 存在，则 $\\frac1n\\sum_{k=1}^n X_k\\xrightarrow{P}\\mu$。"
+            },
+            {
+              "terms": [
+                "伯努利大数定律"
+              ],
+              "printed_page": 122,
+              "text": "(1.2) 独立重复试验中，若每次事件 $A$ 发生的概率为 $p$，则频率 $f_A/n\\xrightarrow{P}p$。"
+            }
           ]
         },
         {
@@ -2535,6 +2836,24 @@
             "2017-2018-冬-A-Q3-04",
             "2018-2019-冬-A-Q3-04",
             "2022-2023-春-A-Q3-03"
+          ],
+          "textbook_formulas": [
+            {
+              "terms": [
+                "中心极限定理",
+                "独立同分布中心极限定理"
+              ],
+              "printed_page": 123,
+              "text": "(2.1) 独立同分布、均值 $\\mu$、方差 $0<\\sigma^2<\\infty$ 时，$Y_n=\\frac{\\sum_{k=1}^nX_k-n\\mu}{\\sqrt n\\,\\sigma}$ 满足 $\\lim_{n\\to\\infty}P\\{Y_n\\le x\\}=\\Phi(x)$。"
+            },
+            {
+              "terms": [
+                "棣莫弗拉普拉斯定理",
+                "二项分布正态近似"
+              ],
+              "printed_page": 125,
+              "text": "(2.5) 固定 $0<p<1$，$\\eta_n\\sim b(n,p)$，则 $\\lim_{n\\to\\infty}P\\{(\\eta_n-np)/\\sqrt{np(1-p)}\\le x\\}=\\Phi(x)$。"
+            }
           ]
         }
       ]
@@ -2636,8 +2955,8 @@
       "lessons": [
         {
           "id": "L06_01",
-          "title": "06.1 t分布、卡方分布、F分布的构造与统计量（提纲例7）",
-          "textbook_note": "浙大五版 P.143 (3.8) $t=\\frac{X}{\\sqrt{Y/n}}$，$X\\sim N(0,1)$、$Y\\sim\\chi^2(n)$ 且相互独立。令 $V=Y/n$ 才可写成 $X/\\sqrt V$。P.144 (3.14) 独立的 $U\\sim\\chi^2(n_1)$、$V\\sim\\chi^2(n_2)$ 构成 $F=\\frac{U/n_1}{V/n_2}$。",
+          "title": "06.1 t分布定义（学生氏分布）、卡方分布、F分布与样本方差（提纲例7）",
+          "textbook_note": "浙大五版 P.143 (3.8) $t=\\frac{X}{\\sqrt{Y/n}}$，$X\\sim N(0,1)$、$Y\\sim\\chi^2(n)$ 且相互独立。若令 $W=Y/n$，则 $t=X/\\sqrt W$。P.144 (3.14) 独立的 $U\\sim\\chi^2(n_1)$、$V\\sim\\chi^2(n_2)$ 构成 $F=\\frac{U/n_1}{V/n_2}$。 P.139 样本方差 $S^2=\\frac1{n-1}\\sum_{i=1}^n(X_i-\\bar X)^2$。P.140 经验分布函数 $F_n(x)=\\#\\{i:X_i\\le x\\}/n$。P.141 式 (3.1) 独立标准正态变量的平方和 $\\chi^2=\\sum_{i=1}^nX_i^2$ 服从自由度为 $n$ 的卡方分布。",
           "textbook_sections": [
             {
               "section": "6.1",
@@ -2786,11 +3105,106 @@
             "2015-2016-春-B-Q1-05",
             "2016-2017-冬-A-Q3-05",
             "2022-2023-春-A-Q1-05"
+          ],
+          "textbook_formulas": [
+            {
+              "terms": [
+                "统计量"
+              ],
+              "printed_page": 139,
+              "text": "样本的函数 $g(X_1,\\ldots,X_n)$ 中不含未知参数时，称这个函数为统计量。"
+            },
+            {
+              "terms": [
+                "样本方差",
+                "修正样本方差",
+                "样本标准差"
+              ],
+              "printed_page": 139,
+              "text": "样本容量 $n>1$，$S^2=\\frac1{n-1}\\sum_{i=1}^n(X_i-\\bar X)^2$，样本标准差 $S=\\sqrt{S^2}$。"
+            },
+            {
+              "terms": [
+                "样本均值",
+                "样本矩",
+                "样本原点矩",
+                "样本中心矩"
+              ],
+              "printed_page": 139,
+              "text": "$\\bar X=\\frac1n\\sum_{i=1}^n X_i$，$A_k=\\frac1n\\sum_{i=1}^n X_i^k$，$B_k=\\frac1n\\sum_{i=1}^n(X_i-\\bar X)^k$。"
+            },
+            {
+              "terms": [
+                "经验分布函数"
+              ],
+              "printed_page": 140,
+              "text": "$F_n(x)=\\frac{\\#\\{i:X_i\\le x\\}}{n}$，即样本中不超过 $x$ 的观测值所占比例。"
+            },
+            {
+              "terms": [
+                "卡方分布",
+                "χ²分布",
+                "χ2分布",
+                "chi2分布",
+                "卡方"
+              ],
+              "printed_page": 141,
+              "text": "(3.1) $X_1,\\ldots,X_n$ 相互独立且均服从 $N(0,1)$ 时，$\\chi^2=X_1^2+\\cdots+X_n^2\\sim\\chi^2(n)$。"
+            },
+            {
+              "terms": [
+                "t分布",
+                "学生氏分布",
+                "学生t分布",
+                "Student分布",
+                "Studentt分布",
+                "t(n)"
+              ],
+              "printed_page": 143,
+              "text": "(3.8) $X\\sim N(0,1)$、$Y\\sim\\chi^2(n)$ 且相互独立，$t=\\frac{X}{\\sqrt{Y/n}}\\sim t(n)$。若记 $W=Y/n$，则 $t=X/\\sqrt W$。"
+            },
+            {
+              "terms": [
+                "F分布",
+                "F分布构造"
+              ],
+              "printed_page": 144,
+              "text": "(3.14) $U\\sim\\chi^2(n_1)$、$V\\sim\\chi^2(n_2)$ 且相互独立，$F=\\frac{U/n_1}{V/n_2}\\sim F(n_1,n_2)$。"
+            },
+            {
+              "terms": [
+                "F分位点",
+                "F分布分位点",
+                "F分布倒数"
+              ],
+              "printed_page": 145,
+              "text": "(3.18) $F_{1-\\alpha}(n_1,n_2)=1/F_\\alpha(n_2,n_1)$。取倒数时要交换自由度。"
+            },
+            {
+              "terms": [
+                "卡方分布上分位点",
+                "卡方分位点",
+                "卡方分布分位点"
+              ],
+              "printed_page": 142,
+              "text": "(3.6) $P\\{\\chi^2>\\chi^2_\\alpha(n)\\}=\\alpha$。"
+            },
+            {
+              "terms": [
+                "t分位点",
+                "t分布分位点",
+                "t分布上分位点",
+                "t分布表"
+              ],
+              "printed_page": 144,
+              "text": "(3.11)–(3.12) $P\\{t>t_\\alpha(n)\\}=\\alpha$，由对称性得 $t_{1-\\alpha}(n)=-t_\\alpha(n)$，查附表4。"
+            }
           ]
         },
         {
           "id": "L06_02",
           "title": "06.2 正态总体 8 大抽样分布总表与 Fisher 定理",
+          "textbook_note": "浙大五版 P.146 式 (3.21)–(3.22) 正态总体样本的 $\\bar X$ 与 $S^2$ 独立，$(n-1)S^2/\\sigma^2\\sim\\chi^2(n-1)$，故 $(\\bar X-\\mu)/(S/\\sqrt n)\\sim t(n-1)$。双总体见 P.147 定理5。",
           "textbook_sections": [
             {
               "section": "6.3",
@@ -2997,6 +3411,27 @@
             "2017-2018-冬-A-Q1-03",
             "2020-2021-冬-A-Q2-05",
             "2021-2022-冬-A-Q2-04"
+          ],
+          "textbook_formulas": [
+            {
+              "terms": [
+                "正态总体抽样分布",
+                "抽样分布",
+                "样本均值分布",
+                "样本方差分布"
+              ],
+              "printed_page": 146,
+              "text": "(3.21)–(3.22) 正态总体下 $\\bar X$ 与 $S^2$ 独立，$(n-1)S^2/\\sigma^2\\sim\\chi^2(n-1)$，$(\\bar X-\\mu)/(S/\\sqrt n)\\sim t(n-1)$。"
+            },
+            {
+              "terms": [
+                "合并样本方差",
+                "合并方差",
+                "双样本t分布"
+              ],
+              "printed_page": 147,
+              "text": "定理5 两独立正态样本，总体方差相等时，$S_W^2=\\frac{(n_1-1)S_1^2+(n_2-1)S_2^2}{n_1+n_2-2}$。"
+            }
           ]
         }
       ]
@@ -3136,7 +3571,8 @@
       "lessons": [
         {
           "id": "L07_01",
-          "title": "07.1 矩估计法与最大似然估计（含边界型 MLE 与提纲例8）",
+          "title": "07.1 矩估计与最大似然估计（极大似然估计、边界型 MLE，提纲例8）",
+          "textbook_note": "浙大五版 P.152 矩估计用样本矩 $A_l$ 代替总体矩 $\\mu_l$。P.154 式 (1.2) 最大似然估计（极大似然估计）满足 $L(\\hat\\theta)=\\max_{\\theta\\in\\Theta}L(\\theta)$。先检查参数范围和支集，再判断最大值。 P.159–160 截尾样本：若寿命服从参数为 $\\theta$ 的指数分布，$n$ 件中有 $m>0$ 件失效，则 $\\hat\\theta=[\\sum_{i=1}^m t_i+(n-m)c]/m$，定数截尾取 $c=t_m$，定时截尾取 $c=t_0$。",
           "textbook_sections": [
             {
               "section": "7.1",
@@ -3279,12 +3715,41 @@
             "2022-2023-春-A-Q4-05",
             "SUPP-13",
             "SUPP-14"
+          ],
+          "textbook_formulas": [
+            {
+              "terms": [
+                "矩估计",
+                "矩估计法"
+              ],
+              "printed_page": 152,
+              "text": "令样本矩 $A_l=\\frac1n\\sum_{i=1}^n X_i^l$ 等于相应总体矩 $\\mu_l=E(X^l)$，解出未知参数。"
+            },
+            {
+              "terms": [
+                "最大似然估计",
+                "极大似然估计",
+                "最大似然估计法",
+                "MLE"
+              ],
+              "printed_page": 154,
+              "text": "(1.2) $L(\\hat\\theta)=\\max_{\\theta\\in\\Theta}L(\\theta)$。先确定参数范围和支集，再检查最大值是否存在及是否在边界取得。"
+            },
+            {
+              "terms": [
+                "截尾样本",
+                "定数截尾",
+                "定时截尾"
+              ],
+              "printed_page": 160,
+              "text": "指数寿命模型中 $n$ 件有 $m>0$ 件失效，$\\hat\\theta=(\\sum_{i=1}^m t_i+(n-m)c)/m$。定数截尾取 $c=t_m$，定时截尾取 $c=t_0$。"
+            }
           ]
         },
         {
           "id": "L07_02",
-          "title": "07.2 估计量评选标准与置信区间（含总体比例，提纲例9、10.1）",
-          "textbook_note": "浙大五版 P.171 (6.3)–(6.8) 大样本下，求 0–1 分布参数的置信区间时，保留分母 $\\sqrt{np(1-p)}$ 中的 $p$，解关于 $p$ 的二次不等式。",
+          "title": "07.2 无偏性、有效性、相合性与置信区间（含比例置信区间）",
+          "textbook_note": "浙大五版 P.171 (6.3)–(6.8) 大样本下，求 0–1 分布参数的置信区间时，保留分母 $\\sqrt{np(1-p)}$ 中的 $p$，解关于 $p$ 的二次不等式。 浙大五版 P.162：设两者都是 $\\theta$ 的无偏估计量。若对每个 $\\theta\\in\\Theta$ 都有 $D(\\hat{\\theta}_1)\\le D(\\hat{\\theta}_2)$，且至少对一个 $\\theta$ 严格小于，则称 $\\hat{\\theta}_1$ 较 $\\hat{\\theta}_2$ 有效。",
           "textbook_sections": [
             {
               "section": "7.3",
@@ -3483,6 +3948,66 @@
             "2021-2022-冬-A-Q4-05",
             "SUPP-10",
             "SUPP-18"
+          ],
+          "textbook_formulas": [
+            {
+              "terms": [
+                "无偏性",
+                "无偏估计"
+              ],
+              "printed_page": 161,
+              "text": "(3.1) 对每个 $\\theta\\in\\Theta$ 都有 $E(\\hat\\theta)=\\theta$，则称 $\\hat\\theta$ 为 $\\theta$ 的无偏估计量。"
+            },
+            {
+              "terms": [
+                "有效性",
+                "估计量的有效性"
+              ],
+              "printed_page": 162,
+              "text": "两个无偏估计量若对所有 $\\theta\\in\\Theta$ 满足 $D(\\hat\\theta_1)\\le D(\\hat\\theta_2)$，且至少对一个 $\\theta$ 严格小于，则前者较后者有效。"
+            },
+            {
+              "terms": [
+                "相合性",
+                "一致性"
+              ],
+              "printed_page": 162,
+              "text": "若对每个 $\\theta\\in\\Theta$，当 $n\\to\\infty$ 时 $\\hat\\theta_n\\xrightarrow{P}\\theta$，则称 $\\hat\\theta_n$ 为相合估计量。"
+            },
+            {
+              "terms": [
+                "均值置信区间",
+                "置信区间",
+                "区间估计"
+              ],
+              "printed_page": 166,
+              "text": "(5.1)、(5.4) 正态总体均值的双侧 $1-\\alpha$ 置信区间，方差已知用 $(\\bar X\\pm\\frac{\\sigma}{\\sqrt n}z_{\\alpha/2})$，未知用 $(\\bar X\\pm\\frac S{\\sqrt n}t_{\\alpha/2}(n-1))$。"
+            },
+            {
+              "terms": [
+                "方差置信区间",
+                "方差的置信区间"
+              ],
+              "printed_page": 167,
+              "text": "(5.7) 正态总体均值未知时，方差的双侧区间为 $\\left(\\frac{(n-1)S^2}{\\chi^2_{\\alpha/2}(n-1)},\\frac{(n-1)S^2}{\\chi^2_{1-\\alpha/2}(n-1)}\\right)$。"
+            },
+            {
+              "terms": [
+                "比例置信区间",
+                "总体比例置信区间",
+                "0-1分布参数的区间估计"
+              ],
+              "printed_page": 171,
+              "text": "(6.3)–(6.8) 大样本下保留分母中的 $p$，解 $(n\\bar X-np)^2<z_{\\alpha/2}^2np(1-p)$，以两根为近似区间端点。"
+            },
+            {
+              "terms": [
+                "单侧置信区间",
+                "置信下限"
+              ],
+              "printed_page": 172,
+              "text": "(7.4) 正态总体方差未知时，均值的单侧置信下限为 $\\bar X-\\frac{S}{\\sqrt n}t_\\alpha(n-1)$。"
+            }
           ]
         }
       ]
@@ -3514,9 +4039,9 @@
         {
           "kind": "textbook",
           "file": "pdfs/textbook/概率论与数理统计_浙大五版_前8章及附表.pdf",
-          "page": 206,
-          "printed_page": 191,
-          "label": "浙大 P.191 · §8.3 正态总体方差检验(缺页已补注)"
+          "page": 208,
+          "printed_page": 193,
+          "label": "浙大 P.193 · 表8-1 正态总体均值与方差的假设检验"
         },
         {
           "kind": "textbook",
@@ -3582,8 +4107,8 @@
       "lessons": [
         {
           "id": "L08_01",
-          "title": "08.1 假设检验 5 步法、两类错误与均值 $Z/t$ 检验（提纲例10.2）",
-          "textbook_note": "浙大五版 P.187 (2.1) 正态总体方差未知，双侧检验 $H_0:\\mu=\\mu_0$ 在 $|t|=|(\\bar X-\\mu_0)/(S/\\sqrt n)|\\ge t_{\\alpha/2}(n-1)$ 时拒绝原假设。",
+          "title": "08.1 假设检验、拒绝域、两类错误与均值检验（含配对 t 检验）",
+          "textbook_note": "浙大五版 P.187 (2.1) 正态总体方差未知，双侧检验 $H_0:\\mu=\\mu_0$ 在 $|t|=|(\\bar X-\\mu_0)/(S/\\sqrt n)|\\ge t_{\\alpha/2}(n-1)$ 时拒绝原假设。 P.190 成对数据（配对 t 检验）先作差 $D_i=X_i-Y_i$，对正态差值样本检验 $\\mu_D=0$，统计量为 $t=\\bar D/(S_D/\\sqrt n)$。P.198–199 正态均值检验的样本容量选取见式 (5.3)、(5.5)、(5.7)。P.211–212 的 p 值法中，双侧 t 检验的 $p=2P\\{t\\ge |t_0|\\}$，$p\\le\\alpha$ 时拒绝原假设。",
           "textbook_sections": [
             {
               "section": "8.1",
@@ -3693,7 +4218,7 @@
               "hooks": [
                 {
                   "q": "双正态总体均值差 $H_0:\\mu_1=\\mu_2$ 怎么选统计量？",
-                  "a": "方差已知用 $Z=\\frac{\\bar{X}-\\bar{Y}}{\\sqrt{\\sigma_1^2/m+\\sigma_2^2/n}}$；方差未知但相等用两样本 $t$ 检验 $t=\\frac{\\bar{X}-\\bar{Y}}{S_W\\sqrt{1/m+1/n}}\\sim t(m+n-2)$（见 L06_02 总表）。"
+                  "a": "独立正态样本检验 $H_0:\\mu_1-\\mu_2=\\delta$ 时，方差已知用 $Z=\\frac{(\\bar{X}-\\bar{Y})-\\delta}{\\sqrt{\\sigma_1^2/n_1+\\sigma_2^2/n_2}}$；方差未知但相等用两样本 $t$ 检验 $t=\\frac{(\\bar{X}-\\bar{Y})-\\delta}{S_W\\sqrt{1/n_1+1/n_2}}\\sim t(n_1+n_2-2)$（见 L06_02 总表）。"
                 }
               ],
               "book_guide": {
@@ -3787,17 +4312,70 @@
             "2018-2019-冬-A-Q3-05",
             "SUPP-05",
             "SUPP-06"
+          ],
+          "textbook_formulas": [
+            {
+              "terms": [
+                "Z检验",
+                "单样本Z检验"
+              ],
+              "printed_page": 193,
+              "text": "表8-1 正态总体方差已知，检验 $H_0:\\mu=\\mu_0$ 用 $Z=\\frac{\\bar X-\\mu_0}{\\sigma/\\sqrt n}$。双侧拒绝域为 $|Z|\\ge z_{\\alpha/2}$。"
+            },
+            {
+              "terms": [
+                "t检验",
+                "单样本t检验",
+                "单总体t检验"
+              ],
+              "printed_page": 187,
+              "text": "(2.1) 正态总体方差未知，检验 $H_0:\\mu=\\mu_0$ 用 $t=\\frac{\\bar X-\\mu_0}{S/\\sqrt n}$，双侧拒绝域为 $|t|\\ge t_{\\alpha/2}(n-1)$。"
+            },
+            {
+              "terms": [
+                "双样本t检验",
+                "两样本t检验"
+              ],
+              "printed_page": 193,
+              "text": "表8-1 独立正态样本、方差相等且未知，检验 $H_0:\\mu_1-\\mu_2=\\delta$ 用 $t=\\frac{(\\bar X-\\bar Y)-\\delta}{S_W\\sqrt{1/n_1+1/n_2}}\\sim t(n_1+n_2-2)$。"
+            },
+            {
+              "terms": [
+                "配对t检验",
+                "成对数据",
+                "配对检验"
+              ],
+              "printed_page": 190,
+              "text": "令 $D_i=X_i-Y_i$，差值独立同正态分布。在 $H_0:\\mu_D=0$ 下，$t=\\bar D/(S_D/\\sqrt n)\\sim t(n-1)$。"
+            },
+            {
+              "terms": [
+                "样本容量的选取",
+                "检验样本量"
+              ],
+              "printed_page": 198,
+              "text": "(5.3) 已知方差的单侧正态均值检验，偏移量 $\\delta>0$ 时要求第二类错误概率不超过 $\\beta$，取 $\\sqrt n\\ge(z_\\alpha+z_\\beta)\\sigma/\\delta$。双侧近似见 P.199。"
+            },
+            {
+              "terms": [
+                "p值",
+                "p值法"
+              ],
+              "printed_page": 211,
+              "text": "p 值是由观测值确定的、使原假设可被拒绝的最小显著性水平。P.212 双侧 t 检验取 $p=2P\\{t\\ge|t_0|\\}$，$p\\le\\alpha$ 时拒绝原假设。"
+            }
           ]
         },
         {
           "id": "L08_02",
           "title": "08.2 方差 $\\chi^2/F$ 检验（补缺页）与 Pearson $\\chi^2$ 拟合检验（提纲例11）",
+          "textbook_note": "浙大五版 P.193 表8-1 正态总体均值未知时，在 $H_0:\\sigma^2=\\sigma_0^2$ 下，$\\chi^2=(n-1)S^2/\\sigma_0^2\\sim\\chi^2(n-1)$。两独立正态总体方差相等时 $F=S_1^2/S_2^2\\sim F(n_1-1,n_2-1)$。分布拟合检验见 P.203、206。",
           "textbook_sections": [
             {
               "section": "8.3",
-              "title": "正态总体方差的假设检验（注：P.191缺页，本节补全）",
-              "page": 206,
-              "printed_page": 191
+              "title": "正态总体方差的假设检验（表8-1，P.191 扫描缺页）",
+              "page": 208,
+              "printed_page": 193
             },
             {
               "section": "8.6",
@@ -3816,7 +4394,7 @@
                   "title": "单总体 $\\chi^2$ 检验与双总体 $F$ 检验总表",
                   "text": "方差检验的分布非对称，所以双侧检验的左右临界值**不能加负号**，必须分别查 $\\chi^2_{1-\\alpha/2}$ 与 $\\chi^2_{\\alpha/2}$（或 $F_{1-\\alpha/2}$ 与 $F_{\\alpha/2}$）！",
                   "formula_title": "单总体方差与双总体方差比检验统计量",
-                  "formula": "$$\\text{单总体}(\\mu\\text{未知}):\\ \\chi^2=\\frac{(n-1)S^2}{\\sigma_0^2}\\sim\\chi^2(n-1);\\qquad \\text{双总体}(\\mu_1,\\mu_2\\text{未知}):\\ F=\\frac{S_X^2}{S_Y^2}\\sim F(m-1,n-1)$$",
+                  "formula": "$$\\text{单总体}(\\mu\\text{未知}):\\ \\chi^2=\\frac{(n-1)S^2}{\\sigma_0^2}\\sim\\chi^2(n-1);\\qquad \\text{双总体}(\\mu_1,\\mu_2\\text{未知}):\\ F=\\frac{S_1^2}{S_2^2}\\sim F(n_1-1,n_2-1)$$",
                   "table": {
                     "headers": [
                       "检验问题",
@@ -3835,10 +4413,10 @@
                       ],
                       [
                         "双总体 $H_0:\\sigma_1^2=\\sigma_2^2$",
-                        "$F=\\frac{S_X^2}{S_Y^2}$",
+                        "$F=\\frac{S_1^2}{S_2^2}$",
                         "$F\\le F_{1-\\alpha/2}$ 或 $\\ge F_{\\alpha/2}$",
-                        "$F\\ge F_\\alpha(m-1,n-1)$",
-                        "$F\\le F_{1-\\alpha}(m-1,n-1)$"
+                        "$F\\ge F_\\alpha(n_1-1,n_2-1)$",
+                        "$F\\le F_{1-\\alpha}(n_1-1,n_2-1)$"
                       ]
                     ]
                   },
@@ -3967,6 +4545,36 @@
             "SUPP-03",
             "SUPP-04",
             "SUPP-08"
+          ],
+          "textbook_formulas": [
+            {
+              "terms": [
+                "方差检验",
+                "卡方检验",
+                "单总体方差检验"
+              ],
+              "printed_page": 193,
+              "text": "表8-1 正态总体均值未知，在 $H_0:\\sigma^2=\\sigma_0^2$ 下 $\\chi^2=(n-1)S^2/\\sigma_0^2\\sim\\chi^2(n-1)$。"
+            },
+            {
+              "terms": [
+                "F检验",
+                "方差齐性检验",
+                "双总体方差检验"
+              ],
+              "printed_page": 193,
+              "text": "表8-1 两独立正态样本，均值未知，在 $H_0:\\sigma_1^2=\\sigma_2^2$ 下 $F=S_1^2/S_2^2\\sim F(n_1-1,n_2-1)$。"
+            },
+            {
+              "terms": [
+                "分布拟合检验",
+                "拟合检验",
+                "拟合优度检验",
+                "卡方拟合检验"
+              ],
+              "printed_page": 206,
+              "text": "(6.5) 分为 $k$ 组、估计 $r$ 个参数时，$\\chi^2=\\sum_{i=1}^k\\frac{f_i^2}{n\\hat p_i}-n$ 在原假设下近似服从 $\\chi^2(k-r-1)$。已知各组概率见 P.203。"
+            }
           ]
         }
       ]

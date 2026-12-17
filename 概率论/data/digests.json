@@ -6,7 +6,7 @@
       "title": "事件关系、集合运算与德摩根律",
       "stage": "01",
       "visualizer_id": "v_bayes_tree",
-      "one_liner": "随机事件本质是样本空间 $S$ 的子集；熟练用交、并、差、对立与德摩根律把文字描述翻译成集合表达式。",
+      "one_liner": "教材 P.2–4。随机事件本质是样本空间 $S$ 的子集；熟练用交、并、差、对立与德摩根律把文字描述翻译成集合表达式。",
       "rules": [
         "差事件等价转化：$A - B = A\\bar{B} = A - AB$，注意一般不等于 $P(A)-P(B)$（仅当 $B \\subset A$ 时相等）。",
         "德摩根律（对偶律）：$\\overline{A \\cup B} = \\bar{A}\\bar{B}$，$\\overline{A \\cap B} = \\bar{A} \\cup \\bar{B}$；「至少一个未发生」即 $\\bar{A}\\cup\\bar{B}\\cup\\bar{C} = \\overline{ABC}$。",
@@ -25,7 +25,7 @@
       "title": "概率公理、加减法公式与零概率辨析",
       "stage": "01",
       "visualizer_id": "v_bayes_tree",
-      "one_liner": "概率满足非负性、规范性与可列可加性；广义加法公式去重交集，且 $P(A)=0$ 绝不等价于 $A=\\emptyset$。",
+      "one_liner": "教材 P.5–9。概率满足非负性、规范性与可列可加性；广义加法公式去重交集，且 $P(A)=0$ 绝不等价于 $A=\\emptyset$。",
       "rules": [
         "两事件加法：$P(A\\cup B)=P(A)+P(B)-P(AB)$；三事件容斥：$P(A\\cup B\\cup C)=\\sum P(A_i)-\\sum P(A_iA_j)+P(ABC)$。",
         "减法与单调性：$P(A-B)=P(A)-P(AB)$；若 $B\\subset A$，则 $P(A-B)=P(A)-P(B)$ 且 $P(B)\\le P(A)$。",
@@ -45,17 +45,17 @@
       "title": "古典概型、摸球抽样与伯努利概型",
       "stage": "01",
       "visualizer_id": "v_bayes_tree",
-      "one_liner": "古典概型要求样本空间有限且等可能；摸球区分有放回与无放回，独立重复试验用伯努利公式直接算。",
+      "one_liner": "教材 P.10、34–35。古典概型要求样本空间有限且等可能；摸球区分有放回与无放回，独立重复试验用伯努利公式直接算。",
       "rules": [
-        "无放回抽样（超几何模型）：$N$ 件产品含 $M$ 件次品，任取 $n$ 件恰有 $k$ 件次品的概率为 $\\frac{C_M^k C_{N-M}^{n-k}}{C_N^n}$。",
+        "无放回抽样（超几何模型）：$N$ 件产品含 $M$ 件次品，任取 $n$ 件恰有 $k$ 件次品的概率为 $\\frac{\\binom{M}{k} \\binom{N-M}{n-k}}{\\binom{N}{n}}$。",
         "抽签原理（对称性）：不放回逐个抽取时，第 $k$ 次抽到红球的无条件概率恒等于第 1 次抽到红球的概率 $M/N$，与次序无关。",
-        "$n$ 重伯努利试验：每次独立且成功概率为 $p$，恰成功 $k$ 次的概率为 $P_n(k)=C_n^k p^k (1-p)^{n-k}$。"
+        "$n$ 重伯努利试验：每次独立且成功概率为 $p$，恰成功 $k$ 次的概率为 $P_n(k)=\\binom{n}{k} p^k (1-p)^{n-k}$。"
       ],
-      "core_formula": "$$P(A)=\\frac{|A|}{|S|}, \\quad P_n(k)=C_n^k p^k (1-p)^{n-k} \\; (k=0,1,\\dots,n)$$",
-      "deep_principle": "古典概型计数必须保证分子与分母采用同一种样本空间口径（要么都按有序排列 $A_n^k$，要么都按无序组合 $C_n^k$）；生日问题等「至少两人相同」优先转求对立事件「全部不同」。",
+      "core_formula": "$$P(A)=\\frac{k}{n}, \\quad P_n(j)=\\binom{n}{j} p^j (1-p)^{n-j} \\; (j=0,1,\\dots,n)$$",
+      "deep_principle": "古典概型计数必须保证分子与分母采用同一种样本空间口径（要么都按有序排列 $A_n^k$，要么都按无序组合 $\\binom{n}{k}$）；生日问题等「至少两人相同」优先转求对立事件「全部不同」。",
       "good_vs_bad": {
         "good": "求 $n$ 个人中至少两人生日相同的概率，先算全不同的概率 $\\frac{A_{365}^n}{365^n}$，再用 $1$ 减去它。",
-        "bad": "分母用无序组合 $C_N^n$，分子却把先后顺序算成排列 $A_M^k$，导致分子大于分母或结果失真。",
+        "bad": "分母用无序组合 $\\binom{N}{n}$，分子却把先后顺序算成排列 $A_M^k$，导致分子大于分母或结果失真。",
         "why": "古典概型要求每个基本事件等可能，分子和分母的计数粒度（有序或无序）必须严格一致。"
       }
     },
@@ -64,14 +64,14 @@
       "title": "条件概率、乘法公式与独立性辨析",
       "stage": "01",
       "visualizer_id": "v_bayes_tree",
-      "one_liner": "条件概率是在缩小的样本空间 $B$ 上重新归一化；独立性是概率乘积关系 $P(AB)=P(A)P(B)$，与互斥本质不同。",
+      "one_liner": "教材 P.24 式 (5.2)。当 $P(A)>0$ 时，在事件 $A$ 已发生的条件下，$B$ 的条件概率为 $P(B|A)=P(AB)/P(A)$。",
       "rules": [
-        "条件概率与乘法公式：当 $P(B)>0$ 时，$P(A|B)=\\frac{P(AB)}{P(B)}$，且 $P(\\cdot|B)$ 满足概率的一切公理（如 $P(\\bar{A}|B)=1-P(A|B)$）。",
+        "固定条件事件 $A$ 且 $P(A)>0$，则 $P(\\cdot|A)$ 满足概率公理，例如 $P(\\bar B|A)=1-P(B|A)$。",
         "独立 vs 互斥（必考辨析）：若 $P(A)>0, P(B)>0$，则「独立」与「互斥」不可兼得——独立必相容（$P(AB)>0$），互斥必不独立（$P(AB)=0\\ne P(A)P(B)$）。",
         "对立保持独立性：$A,B$ 独立 $\\iff$ $A,\\bar{B}$ 独立 $\\iff$ $\\bar{A},B$ 独立 $\\iff$ $\\bar{A},\\bar{B}$ 独立。",
         "零概率/必然事件特例：若 $P(A)=0$ 或 $P(A)=1$，则 $A$ 与任意事件 $B$ 均相互独立；三事件相互独立需同时满足两两独立及 $P(ABC)=P(A)P(B)P(C)$。"
       ],
-      "core_formula": "$$P(A|B)=\\frac{P(AB)}{P(B)}, \\quad A \\perp B \\iff P(AB)=P(A)P(B)$$",
+      "core_formula": "$$P(B|A)=\\frac{P(AB)}{P(A)}\\ (P(A)>0), \\quad A \\perp B \\iff P(AB)=P(A)P(B)$$",
       "deep_principle": "互斥描述的是集合是否相交（$AB=\\emptyset$），独立描述的是事件发生是否改变另一事件的概率（$P(A|B)=P(A)$）。二者分属集合层面与测度层面，切忌混淆。",
       "good_vs_bad": {
         "good": "证明 $A,B$ 独立 $\\implies A,\\bar{B}$ 独立：$P(A\\bar{B})=P(A)-P(AB)=P(A)-P(A)P(B)=P(A)(1-P(B))=P(A)P(\\bar{B})$。",
@@ -84,7 +84,7 @@
       "title": "全概率公式与贝叶斯逆概率",
       "stage": "01",
       "visualizer_id": "v_bayes_tree",
-      "one_liner": "全概率公式是「由因推果」的加权平均，贝叶斯公式是「执果索因」的后验概率更新，画概率树可秒解。",
+      "one_liner": "教材 P.18–19。全概率公式是「由因推果」的加权平均，贝叶斯公式是「执果索因」的后验概率更新，画概率树可秒解。",
       "rules": [
         "先找完备事件组 $B_1,\\dots,B_n$（两两互斥且 $\\bigcup B_i=S$，$P(B_i)>0$），再写出各分支的先验 $P(B_i)$ 与似然 $P(A|B_i)$。",
         "全概率公式：$P(A)=\\sum_{i=1}^n P(B_i)P(A|B_i)$，即把所有通向结果 $A$ 的树枝路径乘积相加。",
@@ -103,7 +103,7 @@
       "title": "分布函数性质、右连续性与跳跃点",
       "stage": "02",
       "visualizer_id": "v_distributions",
-      "one_liner": "分布函数 $F(x)=P(X\\le x)$ 对一切随机变量（离散、连续、混合）通用，单点概率等于该点处右极限减左极限的跳跃高度。",
+      "one_liner": "教材 P.38–41。分布函数 $F(x)=P(X\\le x)$ 对一切随机变量（离散、连续、混合）通用，单点概率等于该点处右极限减左极限的跳跃高度。",
       "rules": [
         "充要条件三条：① 单调不减；② 右连续 $F(x+0)=F(x)$；③ $F(-\\infty)=0, F(+\\infty)=1$。",
         "区间概率四公式（切记左闭右开习惯）：$P(a<X\\le b)=F(b)-F(a)$；$P(X=a)=F(a)-F(a-0)$；$P(a\\le X\\le b)=F(b)-F(a-0)$。",
@@ -122,7 +122,7 @@
       "title": "概率密度性质、归一性与 PDF↔CDF 互求",
       "stage": "02",
       "visualizer_id": "v_distributions",
-      "one_liner": "概率密度 $f(x)$ 不是概率值（可大于 $1$），其面积才是概率；满足非负性与归一性即可定待定常数。",
+      "one_liner": "教材 P.42–44。概率密度 $f(x)$ 不是概率值（可大于 $1$），其面积才是概率；满足非负性与归一性即可定待定常数。",
       "rules": [
         "密度充要条件：① $f(x)\\ge 0$；② $\\int_{-\\infty}^{+\\infty} f(x)\\,dx = 1$（常考高斯积分 $\\int_{-\\infty}^{+\\infty} e^{-x^2/2}dx=\\sqrt{2\\pi}$ 定常数）。",
         "由 $f(x)$ 求 $F(x)$：$F(x)=\\int_{-\\infty}^x f(t)\\,dt$，必须按 $f(t)$ 的分段区间逐段累加积分，确保端点处连续且 $F(+\\infty)=1$。",
@@ -141,13 +141,13 @@
       "title": "常见离散型分布（0-1、二项、泊松、几何）",
       "stage": "02",
       "visualizer_id": "v_distributions",
-      "one_liner": "离散型随机变量用分布律 $p_k=P(X=x_k)$ 刻画，满足 $p_k\\ge 0$ 与 $\\sum p_k=1$；牢记四大模型的场景与公式。",
+      "one_liner": "教材 P.32–37。离散型随机变量用分布律 $p_k=P(X=x_k)$ 刻画，满足 $p_k\\ge 0$ 与 $\\sum p_k=1$；牢记四大模型的场景与公式。",
       "rules": [
-        "二项分布 $X\\sim b(n,p)$：$P(X=k)=C_n^k p^k (1-p)^{n-k}$，$E(X)=np, D(X)=np(1-p)$；当 $p=1/2$ 时对称，常用对称性秒算 $P(X>Y)$。",
+        "二项分布 $X\\sim b(n,p)$：$P(X=k)=\\binom{n}{k} p^k (1-p)^{n-k}$，$E(X)=np, D(X)=np(1-p)$；当 $p=1/2$ 时对称，常用对称性秒算 $P(X>Y)$。",
         "泊松分布 $X\\sim \\pi(\\lambda)$：$P(X=k)=\\frac{\\lambda^k}{k!}e^{-\\lambda}\\;(k=0,1,2,\\dots)$，$E(X)=D(X)=\\lambda$（稀有事件计数模型，记住级数 $\\sum_{k=0}^\\infty \\frac{\\lambda^k}{k!}=e^\\lambda$）。",
         "几何分布 $X\\sim G(p)$：首次成功所需试验次数 $P(X=k)=(1-p)^{k-1}p\\;(k=1,2,\\dots)$，$E(X)=\\frac{1}{p}, D(X)=\\frac{1-p}{p^2}$，具有离散无记忆性。"
       ],
-      "core_formula": "$$b(n,p): C_n^k p^k q^{n-k}; \\quad \\pi(\\lambda): \\frac{\\lambda^k}{k!}e^{-\\lambda}; \\quad G(p): (1-p)^{k-1}p$$",
+      "core_formula": "$$b(n,p): \\binom{n}{k} p^k q^{n-k}; \\quad \\pi(\\lambda): \\frac{\\lambda^k}{k!}e^{-\\lambda}; \\quad G(p): (1-p)^{k-1}p$$",
       "deep_principle": "当 $n$ 很大、$p$ 很小且 $\\lambda=np$ 适中时，泊松定理给出 $b(n,p)\\approx \\pi(\\lambda)$；由分布律定待定常数时，往往利用几何级数 $\\sum_{k=0}^\\infty q^k = \\frac{1}{1-q}$ 或指数级数 $\\sum_{k=0}^\\infty \\frac{\\lambda^k}{k!}=e^\\lambda$ 归一。",
       "good_vs_bad": {
         "good": "求泊松分布 $P(X\\ge 1)$ 时直接取对立事件 $1-P(X=0)=1-e^{-\\lambda}$，一步出结果。",
@@ -160,7 +160,7 @@
       "title": "常见连续型分布（均匀、指数与正态标准化）",
       "stage": "02",
       "visualizer_id": "v_distributions",
-      "one_liner": "均匀看长度比，指数靠无记忆性，正态全靠标准化 $Z=\\frac{X-\\mu}{\\sigma}\\sim N(0,1)$ 查 $\\Phi(z)$ 表。",
+      "one_liner": "教材 P.44–49。均匀看长度比，指数靠无记忆性，正态全靠标准化 $Z=\\frac{X-\\mu}{\\sigma}\\sim N(0,1)$ 查 $\\Phi(z)$ 表。",
       "rules": [
         "均匀分布 $X\\sim U(a,b)$：$f(x)=\\frac{1}{b-a}\\;(a<x<b)$，落在子区间的概率等于长度之比；常结合二次方程判别式 $\\Delta\\ge 0$ 转化为区间概率。",
         "指数分布（教材第45–46页）：参数 $\\theta>0$。当 $x>0$ 时，$f(x)=\\frac1\\theta e^{-x/\\theta}$，$F(x)=1-e^{-x/\\theta}$；当 $x\\le0$ 时两者均为 $0$。对 $s,t>0$，$P(X>s+t\\mid X>s)=P(X>t)=e^{-t/\\theta}$。",
@@ -180,7 +180,7 @@
       "title": "一维随机变量函数 Y=g(X) 的分布",
       "stage": "02",
       "visualizer_id": "v_distributions",
-      "one_liner": "求 $Y=g(X)$ 的分布首选万能「分布函数法」：$F_Y(y)=P(g(X)\\le y)$；严格单调可导时可用公式法，务必先定 $y$ 的取值域！",
+      "one_liner": "教材 P.50–54。求 $Y=g(X)$ 的分布首选万能「分布函数法」：$F_Y(y)=P(g(X)\\le y)$；严格单调可导时可用公式法，务必先定 $y$ 的取值域！",
       "rules": [
         "万能分布函数法 3 步：① 确定 $Y$ 的值域；② 按 $y$ 的分段范围解不等式 $g(X)\\le y$ 化为 $X$ 的概率并用 $F_X$ 表示；③ 连续段对 $y$ 求导得 $f_Y(y)$。",
         "严格单调公式法：若 $y=g(x)$ 严格单调且反函数 $x=h(y)$ 可导，则 $f_Y(y)=f_X(h(y))|h'(y)|$（$y\\in(\\alpha,\\beta)$，其余为 $0$）。",
@@ -199,7 +199,7 @@
       "title": "二维联合分布函数、矩形非负性与离散联合表",
       "stage": "03",
       "visualizer_id": "v_joint_2d",
-      "one_liner": "二维分布函数 $F(x,y)=P(X\\le x, Y\\le y)$ 必须满足矩形概率非负性；二维离散题用联合分布表按行/列求和得边缘分布。",
+      "one_liner": "教材 P.61–65。二维分布函数 $F(x,y)=P(X\\le x, Y\\le y)$ 必须满足矩形概率非负性；二维离散题用联合分布表按行/列求和得边缘分布。",
       "rules": [
         "矩形概率容斥公式：$P(x_1<X\\le x_2, y_1<Y\\le y_2)=F(x_2,y_2)-F(x_2,y_1)-F(x_1,y_2)+F(x_1,y_1) \\ge 0$（判别合法二维 CDF 的杀手锏！）。",
         "边缘分布函数：$F_X(x)=F(x,+\\infty)$，$F_Y(y)=F(+\\infty,y)$；半无限区域 $P(X>a,Y>b)=1-F_X(a)-F_Y(b)+F(a,b)$。",
@@ -218,7 +218,7 @@
       "title": "二维连续型联合/边缘密度与非矩形区域积分",
       "stage": "03",
       "visualizer_id": "v_joint_2d",
-      "one_liner": "解二维连续型大题第一步永远是「画出支撑域 $D$」，再按切片投影定出边缘密度积分限与区域概率二重积分。",
+      "one_liner": "教材 P.65–69。解二维连续型大题第一步永远是「画出支撑域 $D$」，再按切片投影定出边缘密度积分限与区域概率二重积分。",
       "rules": [
         "归一性定常数：$\\iint_D f(x,y)\\,dxdy = 1$；二维均匀分布的密度恒为 $f(x,y)=1/S_D$（$S_D$ 为区域 $D$ 的面积）。",
         "求边缘密度：$f_X(x)=\\int_{-\\infty}^{+\\infty} f(x,y)\\,dy$（固定 $x$，作竖直线穿区域 $D$ 读出 $y$ 的上下限）；$f_Y(y)=\\int_{-\\infty}^{+\\infty} f(x,y)\\,dx$（固定 $y$，作水平线穿 $D$ 读出 $x$ 的左右限）。",
@@ -237,7 +237,7 @@
       "title": "二维条件密度、独立性秒判与 i.i.d. 对称性",
       "stage": "03",
       "visualizer_id": "v_joint_2d",
-      "one_liner": "条件密度就是「联合除以边缘」；非矩形支撑域直接秒判不独立；i.i.d. 比较 $P(X\\le Y)$ 须严分连续型与离散型！",
+      "one_liner": "教材 P.69–74。条件密度就是「联合除以边缘」；非矩形支撑域直接秒判不独立；i.i.d. 比较 $P(X\\le Y)$ 须严分连续型与离散型！",
       "rules": [
         "条件概率密度：当 $f_Y(y)>0$ 时，$f_{X|Y}(x|y)=\\frac{f(x,y)}{f_Y(y)}$，切记把支撑域关于 $x$ 的约束（随 $y$ 变化）写清楚！",
         "独立性充要与秒判：$X\\perp Y \\iff f(x,y)=f_X(x)f_Y(y)$（几乎处处）；若联合密度非零支撑域不是与坐标轴平行的矩形（如三角形、圆盘），必不独立！",
@@ -256,7 +256,7 @@
       "title": "二维正态分布与常见分布可加性",
       "stage": "03",
       "visualizer_id": "v_joint_2d",
-      "one_liner": "二维正态由 5 参数 $(\\mu_1,\\mu_2,\\sigma_1^2,\\sigma_2^2,\\rho)$ 唯一确定，边缘必正态但逆不成立；正态、泊松、二项（同 $p$）、卡方在独立下皆具可加性。",
+      "one_liner": "教材 P.67–68、74–76、114。二维正态由 5 参数 $(\\mu_1,\\mu_2,\\sigma_1^2,\\sigma_2^2,\\rho)$ 唯一确定，边缘必正态但逆不成立；正态、泊松、二项（同 $p$）、卡方在独立下皆具可加性。",
       "rules": [
         "二维正态性质：① 边缘分布 $X\\sim N(\\mu_1,\\sigma_1^2), Y\\sim N(\\mu_2,\\sigma_2^2)$ 与 $\\rho$ 无关；② 独立 $\\iff \\rho=0$；③ 任意非零线性组合 $aX+bY$ 仍服从正态分布。",
         "易错辨析：边缘都是正态分布，联合分布未必是二维正态分布；仅当 $X,Y$ 相互独立（或联合正态）时 $X+Y$ 才一定服从正态分布！",
@@ -275,7 +275,7 @@
       "title": "二维函数分布（卷积公式与极值 max/min）",
       "stage": "03",
       "visualizer_id": "v_joint_2d",
-      "one_liner": "和分布 $Z=X+Y$ 用卷积公式分段定限，独立极值 $M=\\max, N=\\min$ 用分布函数直接拆成乘积，指数分布最小值仍是指数分布！",
+      "one_liner": "教材 P.77–78、83。和分布 $Z=X+Y$ 用卷积公式分段定限，独立极值 $M=\\max, N=\\min$ 用分布函数直接拆成乘积，指数分布最小值仍是指数分布！",
       "rules": [
         "和分布卷积公式（$X\\perp Y$）：$f_Z(z)=\\int_{-\\infty}^{+\\infty} f_X(x)f_Y(z-x)\\,dx$；定限口诀：把 $x$ 的范围与 $z-x$ 的范围联立，按 $z$ 分段求交集。",
         "一般线性组合 $Z=aX+bY$：先用分布函数法 $F_Z(z)=\\iint_{ax+by\\le z} f(x,y)\\,dxdy$，画直线 $ax+by=z$ 扫过支撑域，再对 $z$ 求导。",
@@ -295,7 +295,7 @@
       "title": "数学期望、线性性与实际建模（报童/混检）",
       "stage": "04",
       "visualizer_id": "v_distributions",
-      "one_liner": "数学期望是概率加权平均，满足无条件线性性 $E(aX+bY)=aE(X)+bE(Y)$；求 $E[g(X)]$ 无需先求 $g(X)$ 的分布！",
+      "one_liner": "教材 P.91–101。数学期望是概率加权平均，满足无条件线性性 $E(aX+bY)=aE(X)+bE(Y)$；求 $E[g(X)]$ 无需先求 $g(X)$ 的分布！",
       "rules": [
         "函数期望捷径（无意识统计学家法则）：$E[g(X)]=\\sum g(x_k)p_k$ 或 $\\int_{-\\infty}^{+\\infty} g(x)f(x)\\,dx$，二维同理。",
         "线性性与独立乘积：$E(\\sum a_i X_i + b)=\\sum a_i E(X_i)+b$ 恒成立（无需独立！）；若 $X\\perp Y$，则 $E(XY)=E(X)E(Y)$。",
@@ -314,7 +314,7 @@
       "title": "方差性质、二阶矩公式与常见分布数字特征",
       "stage": "04",
       "visualizer_id": "v_distributions",
-      "one_liner": "方差衡量偏离均值的离散程度，计算必用 $D(X)=E(X^2)-[E(X)]^2$；熟背 8 大常见分布的 $E(X)$ 与 $D(X)$ 是考场提速关键。",
+      "one_liner": "教材 P.101–106。方差衡量偏离均值的离散程度，计算必用 $D(X)=E(X^2)-[E(X)]^2$；熟背 8 大常见分布的 $E(X)$ 与 $D(X)$ 是考场提速关键。",
       "rules": [
         "核心计算与转换：$D(X)=E(X^2)-[E(X)]^2$，反推二阶原点矩 $E(X^2)=D(X)+[E(X)]^2$（泊松/正态/卡方高频考法！）。",
         "缩放与平移：$D(aX+b)=a^2D(X)$，$D(c)=0$；常数平移不改变方差，系数提出来必须平方。",
@@ -333,7 +333,7 @@
       "title": "协方差、线性组合方差与相关系数",
       "stage": "04",
       "visualizer_id": "v_joint_2d",
-      "one_liner": "协方差 $\\mathrm{Cov}(X,Y)=E(XY)-E(X)E(Y)$ 刻画线性关联，线性组合方差切记加上交叉项 $2ab\\mathrm{Cov}(X,Y)$！",
+      "one_liner": "教材 P.108–110。协方差 $\\mathrm{Cov}(X,Y)=E(XY)-E(X)E(Y)$ 刻画线性关联，线性组合方差切记加上交叉项 $2ab\\mathrm{Cov}(X,Y)$！",
       "rules": [
         "协方差双线性性：$\\mathrm{Cov}(aX+b, cY+d)=ac\\mathrm{Cov}(X,Y)$，$\\mathrm{Cov}(X_1+X_2,Y)=\\mathrm{Cov}(X_1,Y)+\\mathrm{Cov}(X_2,Y)$，$\\mathrm{Cov}(X,X)=D(X)$。",
         "线性组合方差：$D(aX+bY)=a^2D(X)+b^2D(Y)+2ab\\mathrm{Cov}(X,Y)$，注意 $b$ 带符号（如 $D(X-Y)=D(X)+D(Y)-2\\mathrm{Cov}(X,Y)$）。",
@@ -352,7 +352,7 @@
       "title": "不相关与独立性辨析及经典反例",
       "stage": "04",
       "visualizer_id": "v_joint_2d",
-      "one_liner": "独立必不相关，但不相关未必独立！「不相关」只排除线性相关，完全可能存在 $Y=X^2$ 或圆域对称等强非线性依赖。",
+      "one_liner": "教材 P.109–111、114。二阶矩存在且方差均为正时，独立必不相关，但不相关未必独立！「不相关」只排除线性相关，完全可能存在 $Y=X^2$ 或圆域对称等强非线性依赖。",
       "rules": [
         "不相关的 4 个等价表述：$\\rho_{XY}=0 \\iff \\mathrm{Cov}(X,Y)=0 \\iff E(XY)=E(X)E(Y) \\iff D(X\\pm Y)=D(X)+D(Y)$。",
         "经典反例库：① $X\\sim U(-1,1)$ 或 $N(0,1)$ 偶对称分布，令 $Y=X^2$，则 $E(XY)=E(X^3)=0=E(X)E(Y)$（不相关），但 $Y$ 由 $X$ 完全决定（极不独立）；② 圆盘 $x^2+y^2\\le 1$ 均匀分布；③ 单位圆周 $(\\cos\\Theta,\\sin\\Theta)$。",
@@ -371,7 +371,7 @@
       "title": "二维正态数字特征与离散联合表综合",
       "stage": "04",
       "visualizer_id": "v_joint_2d",
-      "one_liner": "二维正态由期望、方差与 $\\rho$ 决定一切线性组合分布；二维离散表综合题按「补全表→边缘→$E(X),E(Y),E(XY)$→$\\mathrm{Cov},\\rho$」流水线求解。",
+      "one_liner": "教材 P.108、114。二维正态由期望、方差与 $\\rho$ 决定一切线性组合分布；二维离散表综合题按「补全表→边缘→$E(X),E(Y),E(XY)$→$\\mathrm{Cov},\\rho$」流水线求解。",
       "rules": [
         "二维正态线性组合独立判定：若 $(X,Y)$ 服从二维正态，则 $U=aX+bY$ 与 $V=cX+dY$ 仍联合正态，故 $U\\perp V \\iff \\mathrm{Cov}(U,V)=0$！",
         "离散联合表求 $E(XY)$：只需把 $x_i\\ne 0$ 且 $y_j\\ne 0$ 且 $p_{ij}>0$ 的非零格点 $x_i y_j p_{ij}$ 相加，省去大量含 $0$ 项。",
@@ -390,7 +390,7 @@
       "title": "切比雪夫不等式及其证明与应用",
       "stage": "05",
       "visualizer_id": "v_clt_lln",
-      "one_liner": "未知分布具体形式、仅知均值 $\\mu$ 与方差 $\\sigma^2$ 时，用切比雪夫不等式给出偏离均值的概率上界或落入区间的下界。",
+      "one_liner": "教材 P.106–107。未知分布具体形式、仅知均值 $\\mu$ 与方差 $\\sigma^2$ 时，用切比雪夫不等式给出偏离均值的概率上界或落入区间的下界。",
       "rules": [
         "两种等价形式：$P(|X-\\mu|\\ge \\varepsilon)\\le \\frac{\\sigma^2}{\\varepsilon^2}$ 与 $P(|X-\\mu|<\\varepsilon)\\ge 1-\\frac{\\sigma^2}{\\varepsilon^2}$（对任意 $\\varepsilon>0$ 成立）。",
         "样本均值特例：若 $X_1,\\dots,X_n$ i.i.d.，$E(X_i)=\\mu, D(X_i)=\\sigma^2$，则 $D(\\bar{X})=\\frac{\\sigma^2}{n}$，故 $P(|\\bar{X}-\\mu|<\\varepsilon)\\ge 1-\\frac{\\sigma^2}{n\\varepsilon^2}$。",
@@ -409,7 +409,7 @@
       "title": "依概率收敛的定义与判定性质",
       "stage": "05",
       "visualizer_id": "v_clt_lln",
-      "one_liner": "随机变量序列 $X_n \\xrightarrow{P} a$ 是指「落在 $a$ 的任意 $\\varepsilon$-邻域外的概率趋于 $0$」，常用切比雪夫判定法验证。",
+      "one_liner": "教材 P.122。随机变量序列 $X_n \\xrightarrow{P} a$ 是指「落在 $a$ 的任意 $\\varepsilon$-邻域外的概率趋于 $0$」，常用切比雪夫判定法验证。",
       "rules": [
         "严格定义：对任意 $\\varepsilon>0$，有 $\\lim_{n\\to\\infty} P(|X_n-a|<\\varepsilon)=1$（等价于 $\\lim_{n\\to\\infty} P(|X_n-a|\\ge\\varepsilon)=0$）。",
         "最实用充分条件：若 $\\lim_{n\\to\\infty} E(X_n)=a$ 且 $\\lim_{n\\to\\infty} D(X_n)=0$，则必有 $X_n \\xrightarrow{P} a$（证明相合估计量的核心工具！）。",
@@ -428,7 +428,7 @@
       "title": "三大数定律（伯努利、切比雪夫、辛钦）",
       "stage": "05",
       "visualizer_id": "v_clt_lln",
-      "one_liner": "大数定律揭示「大量随机变量的算术平均稳定于数学期望」：辛钦只需 i.i.d.+期望存在，切比雪夫允许不同分布但需方差一致有界。",
+      "one_liner": "教材 P.121–123。大数定律揭示「大量随机变量的算术平均稳定于数学期望」：辛钦只需 i.i.d.+期望存在，切比雪夫允许不同分布但需方差一致有界。",
       "rules": [
         "辛钦大数定律（最常用）：$X_1,X_2,\\dots$ i.i.d. 且 $E(X_i)=\\mu$ 存在（不要求方差存在！），则 $\\frac{1}{n}\\sum_{i=1}^n X_i \\xrightarrow{P} \\mu$。",
         "切比雪夫大数定律（补充）：$X_1,X_2,\\dots$ 两两独立（或相互独立），$E(X_i)=\\mu_i$ 且方差一致有界 $D(X_i)\\le C$，则 $\\frac{1}{n}\\sum X_i - \\frac{1}{n}\\sum \\mu_i \\xrightarrow{P} 0$。",
@@ -448,7 +448,7 @@
       "title": "独立同分布的中心极限定理（P.123 定理1）",
       "stage": "05",
       "visualizer_id": "v_clt_lln",
-      "one_liner": "无论单个变量服从何种分布，只要 i.i.d. 且均值 $\\mu$、方差 $\\sigma^2>0$ 有限，$n$ 充分大时其和与均值都近似服从正态分布！",
+      "one_liner": "教材 P.123–124。无论单个变量服从何种分布，只要 i.i.d. 且均值 $\\mu$、方差 $\\sigma^2>0$ 有限，$n$ 充分大时其和与均值都近似服从正态分布！",
       "rules": [
         "标准和形式：$\\sum_{i=1}^n X_i \\approx N(n\\mu,\\, n\\sigma^2)$，标准化变量 $Y_n=\\frac{\\sum_{i=1}^n X_i - n\\mu}{\\sqrt{n}\\sigma} \\xrightarrow{d} N(0,1)$。",
         "样本均值形式：$\\bar{X} \\approx N(\\mu,\\, \\sigma^2/n)$，标准化变量 $\\frac{\\bar{X}-\\mu}{\\sigma/\\sqrt{n}} \\xrightarrow{d} N(0,1)$。",
@@ -467,14 +467,14 @@
       "title": "棣莫弗-拉普拉斯定理（二项分布正态近似）",
       "stage": "05",
       "visualizer_id": "v_clt_lln",
-      "one_liner": "二项分布 $\\eta_n\\sim b(n,p)$ 是 $n$ 个 0-1 分布之和，当 $n$ 较大时直接用 $N(np, np(1-p))$ 近似，轻松应对大样本概率与样本量反求。",
+      "one_liner": "教材 P.125。二项分布 $\\eta_n\\sim b(n,p)$ 是 $n$ 个 0-1 分布之和，当 $n$ 较大时直接用 $N(np, np(1-p))$ 近似，轻松应对大样本概率与样本量反求。",
       "rules": [
         "核心标准化：$\\eta_n\\sim b(n,p) \\implies \\frac{\\eta_n - np}{\\sqrt{np(1-p)}} \\approx N(0,1)$（通常 $np\\ge 5$ 且 $n(1-p)\\ge 5$ 即可适用）。",
         "区间近似公式：$P(a\\le \\eta_n\\le b) \\approx \\Phi\\!\\left(\\frac{b-np}{\\sqrt{np(1-p)}}\\right) - \\Phi\\!\\left(\\frac{a-np}{\\sqrt{np(1-p)}}\\right)$（高校期末常规不强制 $\\pm 0.5$ 连续性修正，除非题干指明）。",
         "反求样本容量/备货量：已知 $P(X\\le m)\\ge 1-\\alpha$，令 $\\frac{m-np}{\\sqrt{np(1-p)}}\\ge z_\\alpha$，解出 $m$ 后向上取整。"
       ],
       "core_formula": "$$\\eta_n\\sim b(n,p),\\quad 0<p<1,\\quad\\lim_{n\\to\\infty}P\\left\\{\\frac{\\eta_n-np}{\\sqrt{np(1-p)}}\\le x\\right\\}=\\Phi(x)$$",
-      "deep_principle": "棣莫弗-拉普拉斯定理是 Lévy-Lindeberg 中心极限定理在 0-1 两点分布上的特例，巧妙避开了计算大组合数 $C_n^k$ 的溢出难题。",
+      "deep_principle": "棣莫弗-拉普拉斯定理是 Lévy-Lindeberg 中心极限定理在 0-1 两点分布上的特例，巧妙避开了计算大组合数 $\\binom{n}{k}$ 的溢出难题。",
       "good_vs_bad": {
         "good": "$400$ 次独立试验每次成功概率 $p=0.2$，先算 $np=80$，$\\sqrt{np(1-p)}=\\sqrt{64}=8$，再算 $P(64\\le \\eta_n\\le 96)\\approx \\Phi(2)-\\Phi(-2)=2\\Phi(2)-1$。",
         "bad": "算标准差时漏乘 $(1-p)$ 写成 $\\sqrt{np}$，或忘记开根号直接除以 $np(1-p)$。",
@@ -483,14 +483,15 @@
     },
     {
       "id": "d_ch6_01",
-      "title": "统计量定义与样本均值/方差的数字特征",
+      "title": "统计量、样本均值和样本方差",
       "stage": "06",
       "visualizer_id": "v_stat_tables",
-      "one_liner": "统计量是「绝对不含任何未知参数」的样本函数；无论总体是什么分布，只要均值 $\\mu$、方差 $\\sigma^2$ 存在，必有 $E(\\bar{X})=\\mu, D(\\bar{X})=\\frac{\\sigma^2}{n}, E(S^2)=\\sigma^2$。",
+      "one_liner": "教材 P.139–140、145–146。统计量是「绝对不含任何未知参数」的样本函数；无论总体是什么分布，只要均值 $\\mu$、方差 $\\sigma^2$ 存在，必有 $E(\\bar{X})=\\mu, D(\\bar{X})=\\frac{\\sigma^2}{n}, E(S^2)=\\sigma^2$。",
       "rules": [
         "统计量秒判铁律：检查表达式里出现的每个符号，凡是题目声明「未知」的总体参数（如未知 $\\mu,\\sigma^2,\\theta$）只要出现就不是统计量！若某参数「已知」（如已知 $\\mu=0$）则允许出现。",
         "修正样本方差：$S^2=\\frac{1}{n-1}\\sum_{i=1}^n (X_i-\\bar{X})^2 = \\frac{1}{n-1}\\left(\\sum_{i=1}^n X_i^2 - n\\bar{X}^2\\right)$（分母是 $n-1$ 才无偏！）。",
-        "通用数字特征（无需正态假设！）：$E(\\bar{X})=\\mu$，$D(\\bar{X})=\\frac{\\sigma^2}{n}$，$E(S^2)=\\sigma^2$，$E(A_2)=E(\\frac{1}{n}\\sum X_i^2)=\\mu^2+\\sigma^2$。"
+        "通用数字特征（无需正态假设！）：$E(\\bar{X})=\\mu$，$D(\\bar{X})=\\frac{\\sigma^2}{n}$，$E(S^2)=\\sigma^2$，$E(A_2)=E(\\frac{1}{n}\\sum X_i^2)=\\mu^2+\\sigma^2$。",
+        "P.139 样本方差 $S^2=\\frac1{n-1}\\sum_{i=1}^n(X_i-\\bar X)^2$。P.140 经验分布函数 $F_n(x)=\\#\\{i:X_i\\le x\\}/n$。"
       ],
       "core_formula": "$$E(\\bar{X})=\\mu, \\quad D(\\bar{X})=\\frac{\\sigma^2}{n}, \\quad S^2=\\frac{1}{n-1}\\sum_{i=1}^n(X_i-\\bar{X})^2, \\quad E(S^2)=\\sigma^2$$",
       "deep_principle": "因为 $\\sum_{i=1}^n (X_i-\\bar{X})=0$ 消耗了 $1$ 个自由度，$\\sum(X_i-\\bar{X})^2$ 的期望为 $(n-1)\\sigma^2$，故除以 $n-1$ 才得到总体方差 $\\sigma^2$ 的无偏估计 $S^2$。",
@@ -502,10 +503,10 @@
     },
     {
       "id": "d_ch6_02",
-      "title": "卡方分布 χ²(n) 的构造、自由度与数字特征",
+      "title": "卡方分布定义（χ²分布）、自由度与数字特征",
       "stage": "06",
       "visualizer_id": "v_stat_tables",
-      "one_liner": "$n$ 个相互独立的标准正态变量平方和服从 $\\chi^2(n)$；记住 $E=n, D=2n$、可加性，以及「独立正态线性组合标准化后再平方」的定系数套路。",
+      "one_liner": "教材 P.141–143。$n$ 个相互独立的标准正态变量平方和服从 $\\chi^2(n)$；记住 $E=n, D=2n$、可加性，以及「独立正态线性组合标准化后再平方」的定系数套路。",
       "rules": [
         "P.141 式（3.1）中，设 $X_1,\\dots,X_n$ 是来自总体 $N(0,1)$ 的样本，则 $\\chi^2=X_1^2+X_2^2+\\cdots+X_n^2\\sim\\chi^2(n)$。",
         "数字特征与可加性：若 $Y\\sim\\chi^2(n)$，则 $E(Y)=n, D(Y)=2n$；若 $Y_1\\sim\\chi^2(n_1)$ 与 $Y_2\\sim\\chi^2(n_2)$ 独立，则 $Y_1+Y_2\\sim\\chi^2(n_1+n_2)$。",
@@ -521,7 +522,7 @@
     },
     {
       "id": "d_ch6_03",
-      "title": "t 分布的构造、对称性与分位点性质",
+      "title": "t分布定义（t 分布、学生氏分布、Student 分布）、对称性与分位点",
       "stage": "06",
       "visualizer_id": "v_stat_tables",
       "one_liner": "原书 P.143 式（3.8）：设 $X\\sim N(0,1)$，$Y\\sim\\chi^2(n)$，且 $X,Y$ 相互独立，则 $t=\\frac{X}{\\sqrt{Y/n}}\\sim t(n)$。",
@@ -540,10 +541,10 @@
     },
     {
       "id": "d_ch6_04",
-      "title": "F 分布的构造、倒数性质与上分位点公式",
+      "title": "F分布定义（F 分布）、倒数性质与上分位点",
       "stage": "06",
       "visualizer_id": "v_stat_tables",
-      "one_liner": "$F(n_1,n_2)$ 是两个独立卡方各自除以自由度之比；倒数交换自由度，查不到下侧分位点时用倒数公式 $F_{1-\\alpha}(n_1,n_2)=\\frac{1}{F_\\alpha(n_2,n_1)}$！",
+      "one_liner": "教材 P.144–145。$F(n_1,n_2)$ 是两个独立卡方各自除以自由度之比；倒数交换自由度，查不到下侧分位点时用倒数公式 $F_{1-\\alpha}(n_1,n_2)=\\frac{1}{F_\\alpha(n_2,n_1)}$！",
       "rules": [
         "标准构造：若 $U\\sim\\chi^2(n_1)$，$V\\sim\\chi^2(n_2)$ 且 $U\\perp V$，则 $F=\\frac{U/n_1}{V/n_2}\\sim F(n_1,n_2)$（注意第一自由度在分子、第二自由度在分母，顺序不可颠倒！）。",
         "倒数与分位点公式：若 $F\\sim F(n_1,n_2)$，则 $\\frac{1}{F}\\sim F(n_2,n_1)$，由此推出必考下侧分位点公式 $F_{1-\\alpha}(n_1,n_2)=\\frac{1}{F_\\alpha(n_2,n_1)}$。",
@@ -562,7 +563,7 @@
       "title": "正态总体抽样分布定理（Fisher 定理）",
       "stage": "06",
       "visualizer_id": "v_stat_tables",
-      "one_liner": "正态总体下 $\\bar{X}$ 与 $S^2$ 相互独立，这是导出 $t$ 枢轴量与 $\\chi^2$ 枢轴量的全部基石（整个第 7、8 章的发动机）！",
+      "one_liner": "教材 P.146–147。正态总体下 $\\bar{X}$ 与 $S^2$ 相互独立，这是导出 $t$ 枢轴量与 $\\chi^2$ 枢轴量的全部基石（整个第 7、8 章的发动机）！",
       "rules": [
         "四大核心结论（$X_1,\\dots,X_n \\overset{\\text{i.i.d.}}{\\sim} N(\\mu,\\sigma^2)$）：① $\\bar{X}\\sim N(\\mu, \\sigma^2/n)$；② $\\frac{(n-1)S^2}{\\sigma^2}\\sim\\chi^2(n-1)$；③ $\\bar{X}$ 与 $S^2$ 相互独立；④ $\\frac{\\bar{X}-\\mu}{S/\\sqrt{n}}\\sim t(n-1)$。",
         "均值已知 vs 未知自由度对比：$\\frac{1}{\\sigma^2}\\sum_{i=1}^n (X_i-\\mu)^2 \\sim \\chi^2(n)$（自由度 $n$），把 $\\mu$ 换成 $\\bar{X}$ 后 $\\frac{1}{\\sigma^2}\\sum_{i=1}^n (X_i-\\bar{X})^2 = \\frac{(n-1)S^2}{\\sigma^2}\\sim\\chi^2(n-1)$（少 $1$ 个自由度！）。",
@@ -581,13 +582,14 @@
       "title": "矩估计与常规求导型最大似然估计",
       "stage": "07",
       "visualizer_id": "v_ci_hypo",
-      "one_liner": "矩估计令「总体矩 $=$ 样本矩」反解参数（一阶矩为 $0$ 时改用二阶矩）；常规 MLE 取对数求导令零，离散与连续通杀！",
+      "one_liner": "教材 P.152–155。P.152 矩估计用样本矩 $A_l$ 代替总体矩 $\\mu_l$。P.154 式 (1.2) 最大似然估计（极大似然估计）满足 $L(\\hat\\theta)=\\max_{\\theta\\in\\Theta}L(\\theta)$。先检查参数范围和支集，再判断最大值。",
       "rules": [
         "矩估计法：单参数解 $E(X)=\\bar{X}$；若总体关于 $0$ 对称导致 $E(X)=0$ 不含参数（如拉普拉斯/对称分布陷阱），立即改用二阶原点矩 $E(X^2)=A_2=\\frac{1}{n}\\sum X_i^2$！双参数联立 $E(X)=A_1, E(X^2)=A_2$。",
-        "常规 MLE 4 步：① 写似然函数 $L(\\theta)=\\prod_{i=1}^n f(x_i;\\theta)$（离散型用 $\\prod p(x_i;\\theta)$）；② 取对数 $\\ln L(\\theta)$；③ 求导 $\\frac{d\\ln L}{d\\theta}=0$；④ 解出 $\\hat{\\theta}_L$ 并换回大写样本 $X_i$。",
-        "高频模板：幂函数 $f(x;\\theta)=(\\theta+1)x^\\theta\\;(0<x<1)$ 的 MLE 为 $\\hat{\\theta}_L=-1-\\frac{n}{\\sum\\ln X_i}$；几何/指数/泊松/0-1 分布的矩估计与 MLE 往往重合（正态方差 MLE 为 $\\frac{1}{n}\\sum(X_i-\\bar{X})^2$，分母是 $n$！）。"
+        "常规 MLE 4 步：① 写似然函数 $L(\\theta)=\\prod_{i=1}^n f(x_i;\\theta)$（离散型用 $\\prod p(x_i;\\theta)$）；② 取对数 $\\ln L(\\theta)$；③ 求导 $\\frac{d\\ln L}{d\\theta}=0$；④ 解出 $\\hat{\\theta}_L$ 并换回大写样本 $X_i$。 驻点只给出候选值，须结合参数范围、边界和单调性确认取得最大值。",
+        "高频模板：幂函数 $f(x;\\theta)=(\\theta+1)x^\\theta\\;(0<x<1)$ 的 MLE 为 $\\hat{\\theta}_L=-1-\\frac{n}{\\sum\\ln X_i}$；几何/指数/泊松/0-1 分布的矩估计与 MLE 往往重合（正态方差 MLE 为 $\\frac{1}{n}\\sum(X_i-\\bar{X})^2$，分母是 $n$！）。",
+        "P.159–160 截尾样本：若寿命服从参数为 $\\theta$ 的指数分布，$n$ 件中有 $m>0$ 件失效，则 $\\hat\\theta=[\\sum_{i=1}^m t_i+(n-m)c]/m$，定数截尾取 $c=t_m$，定时截尾取 $c=t_0$。"
       ],
-      "core_formula": "$$E(X^k)=\\frac{1}{n}\\sum_{i=1}^n X_i^k \\;\\; (\\text{矩估计}), \\qquad \\frac{\\partial \\ln L(\\theta)}{\\partial \\theta}=0, \\; L(\\theta)=\\prod_{i=1}^n f(x_i;\\theta) \\;\\; (\\text{常规 MLE})$$",
+      "core_formula": "$$A_l=\\frac1n\\sum_{i=1}^nX_i^l,\\quad \\mu_l=E(X^l),\\quad L(\\hat\\theta)=\\max_{\\theta\\in\\Theta}L(\\theta)$$",
       "deep_principle": "矩估计用样本矩替代总体矩，计算简便且自动具有相合性（辛钦大数定律）；最大似然估计则最大化已观测样本出现的联合概率（密度），在大样本下渐近有效，并具有函数不变性（若 $\\hat{\\theta}$ 是 $\\theta$ 的 MLE，则 $g(\\hat{\\theta})$ 是 $g(\\theta)$ 的 MLE）。",
       "good_vs_bad": {
         "good": "对密度 $f(x;\\theta)=\\frac{1}{2\\theta}e^{-|x|/\\theta}\\;(-\\infty<x<+\\infty)$，发现 $E(X)=0$ 后立即算 $E(X^2)=2\\theta^2=A_2$ 得矩估计 $\\sqrt{\\frac{1}{2n}\\sum X_i^2}$，再对 $\\ln L=-n\\ln(2\\theta)-\\frac{1}{\\theta}\\sum|x_i|$ 求导得 MLE 为 $\\frac{1}{n}\\sum|X_i|$。",
@@ -600,7 +602,7 @@
       "title": "边界单调型最大似然估计（含支集边界参数）",
       "stage": "07",
       "visualizer_id": "v_ci_hypo",
-      "one_liner": "当密度定义域（支撑集）含未知参数 $\\theta$ 时，似然函数往往严格单调无驻点，必须按定义在可行域端点取次序统计量 $X_{(n)}$ 或 $X_{(1)}$！",
+      "one_liner": "教材 P.154–158。当密度定义域（支撑集）含未知参数 $\\theta$ 时，似然函数往往严格单调无驻点，必须按定义在可行域端点取次序统计量 $X_{(n)}$ 或 $X_{(1)}$！",
       "rules": [
         "上界型（如 $0<x<\\theta$，$U(0,\\theta)$ 或 $f(x;\\theta)=\\frac{2x}{\\theta^2}$）：先写指示条件 $\\theta \\ge \\max_i x_i = x_{(n)}$；因 $L(\\theta)\\propto \\theta^{-kn}$ 严格递减，故 $\\theta$ 越小 $L$ 越大，直接得 $\\hat{\\theta}_L = X_{(n)}$。",
         "下界型（如位移指数 $f(x;\\theta)=e^{-(x-\\theta)}\\;(x\\ge\\theta)$）：指示条件 $\\theta \\le \\min_i x_i = x_{(1)}$；因 $L(\\theta)=e^{-\\sum x_i + n\\theta}$ 严格递增，故 $\\theta$ 越大 $L$ 越大，直接得 $\\hat{\\theta}_L = X_{(1)}$。",
@@ -619,15 +621,15 @@
       "title": "估计量评选标准：无偏性、有效性、相合性与 C-R 下界",
       "stage": "07",
       "visualizer_id": "v_ci_hypo",
-      "one_liner": "无偏看期望 $E(\\hat{\\theta})=\\theta$，有效比方差（越小越有效），相合看 $\\hat{\\theta}_n\\xrightarrow{P}\\theta$，达到 C-R 下界即为最小方差无偏估计！",
+      "one_liner": "浙大五版 P.162：设两者都是 $\\theta$ 的无偏估计量。若对每个 $\\theta\\in\\Theta$ 都有 $D(\\hat{\\theta}_1)\\le D(\\hat{\\theta}_2)$，且至少对一个 $\\theta$ 严格小于，则称 $\\hat{\\theta}_1$ 较 $\\hat{\\theta}_2$ 有效。",
       "rules": [
-        "无偏性与函数陷阱：$E(\\hat{\\theta})=\\theta$；无偏估计一般不唯一，且非线性函数不保无偏性（由 Jensen 不等式，若 $E(S^2)=\\sigma^2$，则 $E(S)<\\sigma$，$S$ 不是 $\\sigma$ 的无偏估计！）。",
-        "有效性比较与线性优化：若 $\\hat{\\theta}_1,\\hat{\\theta}_2$ 皆无偏，且 $D(\\hat{\\theta}_1)\\le D(\\hat{\\theta}_2)$，则 $\\hat{\\theta}_1$ 更有效；求线性组合 $\\sum c_i X_i$ 的最小方差无偏估计时，约束 $\\sum c_i=1$ 下由柯西不等式得各系数反比于各自方差 $D(X_i)$（同方差时等权 $\\bar{X}$ 最优）。",
+        "无偏性与函数陷阱：$E(\\hat{\\theta})=\\theta$；无偏估计一般不唯一，且非线性函数不保无偏性（由 Jensen 不等式，若 $S$ 非常数且 $E(S^2)=\\sigma^2$，则 $E(S)<\\sigma$，$S$ 不是 $\\sigma$ 的无偏估计！）。",
+        "浙大五版 P.162：设两者都是 $\\theta$ 的无偏估计量。若对每个 $\\theta\\in\\Theta$ 都有 $D(\\hat{\\theta}_1)\\le D(\\hat{\\theta}_2)$，且至少对一个 $\\theta$ 严格小于，则称 $\\hat{\\theta}_1$ 较 $\\hat{\\theta}_2$ 有效。 独立同均值、方差为正时，在线性无偏估计量中取与方差成反比的权重可使方差最小。",
         "相合性（一致性）：$\\hat{\\theta}_n \\xrightarrow{P} \\theta$，最快捷判定法是验证 $\\lim E(\\hat{\\theta}_n)=\\theta$ 且 $\\lim D(\\hat{\\theta}_n)=0$（或直接用辛钦大数定律）。",
-        "C-R 下界（压轴证明）：任何无偏估计量满足 $D(\\hat{\\theta})\\ge \\frac{1}{n I(\\theta)}$，其中 Fisher 信息量 $I(\\theta)=E\\!\\left[\\left(\\frac{\\partial\\ln f(X;\\theta)}{\\partial\\theta}\\right)^2\\right] = -E\\!\\left[\\frac{\\partial^2\\ln f(X;\\theta)}{\\partial\\theta^2}\\right]$。"
+        "真题补充：在满足正则条件的独立同分布模型中，C-R 下界给出任一无偏估计量满足 $D(\\hat{\\theta})\\ge \\frac{1}{n I(\\theta)}$，其中 Fisher 信息量 $I(\\theta)=E\\!\\left[\\left(\\frac{\\partial\\ln f(X;\\theta)}{\\partial\\theta}\\right)^2\\right] = -E\\!\\left[\\frac{\\partial^2\\ln f(X;\\theta)}{\\partial\\theta^2}\\right]$。"
       ],
-      "core_formula": "$$E(\\hat{\\theta})=\\theta, \\quad D(\\hat{\\theta}_1) < D(\\hat{\\theta}_2), \\quad D(\\hat{\\theta}) \\ge \\frac{1}{n\\,I(\\theta)} = \\frac{1}{-n E\\!\\left[\\frac{\\partial^2\\ln f}{\\partial\\theta^2}\\right]}$$",
-      "deep_principle": "无偏性保证「平均不偏」，有效性保证「波动最小」，相合性保证「样本越多越准」；当且仅当 $\\hat{\\theta}$ 达到 C-R 下界时，不存在方差更小的无偏估计量（如正态总体下的 $\\bar{X}$ 与指数分布下的 $\\bar{X}$）。",
+      "core_formula": "$$E(\\hat\\theta)=\\theta,\\qquad D(\\hat\\theta_1)\\le D(\\hat\\theta_2),\\qquad \\hat\\theta_n\\xrightarrow{P}\\theta$$",
+      "deep_principle": "无偏性比较期望与真值，有效性比较无偏估计量的方差，相合性讨论样本容量增大时的收敛。补充：在满足正则条件时，达到 C-R 下界足以说明估计量在无偏估计量中方差最小，反过来一般不成立。",
       "good_vs_bad": {
         "good": "求 $\\hat{\\mu}=aX_1+bX_2+cX_3$（$X_i$ i.i.d.）的最小方差无偏估计：由无偏得 $a+b+c=1$，由均值不等式 $a^2+b^2+c^2\\ge \\frac{1}{3}(a+b+c)^2=\\frac{1}{3}$，当 $a=b=c=\\frac{1}{3}$ 取最小。",
         "bad": "因为 $E(S^2)=\\sigma^2$ 就误以为 $E(S)=\\sigma$；或比较有效性时未先验证两个估计量都无偏。",
@@ -639,7 +641,7 @@
       "title": "单正态总体均值与方差的双侧置信区间及样本量",
       "stage": "07",
       "visualizer_id": "v_ci_hypo",
-      "one_liner": "枢轴量法 3 步出区间：均值方差已知用 $Z$、未知用 $t$，方差均值未知用 $\\chi^2$；置信度越高区间越宽，加大 $n$ 才能兼顾精度与可靠度。",
+      "one_liner": "教材 P.166–168。枢轴量法 3 步出区间：均值方差已知用 $Z$、未知用 $t$，方差均值未知用 $\\chi^2$；置信度越高区间越宽，加大 $n$ 才能兼顾精度与可靠度。",
       "rules": [
         "均值 $\\mu$（$\\sigma^2$ 已知，$Z$ 区间）：$\\bar{X} \\pm \\frac{\\sigma}{\\sqrt{n}} z_{\\alpha/2}$；区间长度 $L=\\frac{2\\sigma}{\\sqrt{n}} z_{\\alpha/2}$，给定最大长度 $L_0$ 反求最小样本量 $n \\ge \\left(\\frac{2\\sigma z_{\\alpha/2}}{L_0}\\right)^2$（向上取整）。",
         "均值 $\\mu$（$\\sigma^2$ 未知，$t$ 区间）：$\\bar{X} \\pm \\frac{S}{\\sqrt{n}} t_{\\alpha/2}(n-1)$（注意自由度是 $n-1$，分位点下标是 $\\alpha/2$！）。",
@@ -659,7 +661,7 @@
       "title": "单侧置信区间、比例大样本区间与双总体区间",
       "stage": "07",
       "visualizer_id": "v_ci_hypo",
-      "one_liner": "单侧置信限把全部显著性 $\\alpha$ 放一端（不除以 $2$！）；比例区间用大样本正态近似，双总体均值差/方差比靠合并方差 $S_W^2$ 与 $F$ 枢轴量。",
+      "one_liner": "教材 P.168–173。单侧置信限把全部显著性 $\\alpha$ 放一端（不除以 $2$！）；比例区间用大样本正态近似，双总体均值差/方差比靠合并方差 $S_W^2$ 与 $F$ 枢轴量。",
       "rules": [
         "单侧置信限（$\\alpha$ 不除以 2！）：$\\mu$ 的置信下限 $\\bar{X}-\\frac{S}{\\sqrt{n}}t_\\alpha(n-1)$、上限 $\\bar{X}+\\frac{S}{\\sqrt{n}}t_\\alpha(n-1)$；$\\sigma^2$ 的置信上限 $\\frac{(n-1)S^2}{\\chi^2_{1-\\alpha}(n-1)}$、下限 $\\frac{(n-1)S^2}{\\chi^2_\\alpha(n-1)}$。",
         "浙大五版 P.170–171 式 (6.3)–(6.8)：$(0-1)$ 分布大样本 $n>50$ 时，$\\frac{n\\bar X-np}{\\sqrt{np(1-p)}}$ 近似服从 $N(0,1)$。保留分母中的 $p$，解 $ap^2+bp+c\\lt 0$。令 $a=n+z_{\\alpha/2}^2$，$b=-(2n\\bar X+z_{\\alpha/2}^2)$，$c=n\\bar X^2$。$p_1=\\frac{-b-\\sqrt{b^2-4ac}}{2a}$，$p_2=\\frac{-b+\\sqrt{b^2-4ac}}{2a}$。置信水平为 $1-\\alpha$ 的近似置信区间为 $(p_1,p_2)$。",
@@ -679,11 +681,12 @@
       "title": "假设检验基本原理、拒绝域与两类错误",
       "stage": "08",
       "visualizer_id": "v_ci_hypo",
-      "one_liner": "假设检验基于「小概率事件在一次试验中几乎不发生」的反证思想；控制第一类错误 $\\alpha$（弃真），但 $\\alpha+\\beta$ 一般不等于 $1$！",
+      "one_liner": "教材 P.181–185。假设检验基于「小概率事件在一次试验中几乎不发生」的反证思想；控制第一类错误 $\\alpha$（弃真），但 $\\alpha+\\beta$ 一般不等于 $1$！",
       "rules": [
         "两类错误口诀：第一类错误（弃真）$\\alpha=P(\\text{拒绝 } H_0 \\mid H_0 \\text{ 真})$；第二类错误（取伪）$\\beta=P(\\text{接受 } H_0 \\mid H_0 \\text{ 假})$。",
         "$\\alpha$ 与 $\\beta$ 的关系（高频坑点）：① $n$ 固定时，$\\alpha$ 与 $\\beta$ 此消彼长（缩小 $\\alpha$ 会增大 $\\beta$）；② $0<\\alpha+\\beta<1$ 并非必然成立（实际上 $0\\le\\alpha+\\beta\\le 2$，常见误区是误以为 $\\alpha+\\beta=1$！）；③ 要同时减小 $\\alpha$ 与 $\\beta$，唯一办法是增大样本容量 $n$。",
-        "单双边拒绝域方向：拒绝域永远顺着备择假设 $H_1$ 的不等号方向！$H_1:\\theta>\\theta_0$ 选右侧拒绝域，$H_1:\\theta<\\theta_0$ 选左侧拒绝域，$H_1:\\theta\\ne\\theta_0$ 选双侧拒绝域。"
+        "单双边拒绝域方向：拒绝域永远顺着备择假设 $H_1$ 的不等号方向！$H_1:\\theta>\\theta_0$ 选右侧拒绝域，$H_1:\\theta<\\theta_0$ 选左侧拒绝域，$H_1:\\theta\\ne\\theta_0$ 选双侧拒绝域。",
+        "P.190 成对数据（配对 t 检验）先作差 $D_i=X_i-Y_i$，对正态差值样本检验 $\\mu_D=0$，统计量为 $t=\\bar D/(S_D/\\sqrt n)$。P.198–199 正态均值检验的样本容量选取见式 (5.3)、(5.5)、(5.7)。P.211–212 的 p 值法中，双侧 t 检验的 $p=2P\\{t\\ge |t_0|\\}$，$p\\le\\alpha$ 时拒绝原假设。"
       ],
       "core_formula": "$$\\alpha = P(\\text{拒绝 } H_0 \\mid H_0\\text{ 真}), \\qquad \\beta = P(\\text{不拒绝 } H_0 \\mid H_1\\text{ 真})$$",
       "deep_principle": "显著性检验是「不对称」的保护机制：把不愿轻易推翻的现状或有等号的一方放在 $H_0$，严格限定弃真概率 $\\le\\alpha$；因此统计结论表述为「拒绝 $H_0$」或「没有充分理由拒绝 $H_0$」，而非绝对证明 $H_0$ 为真。",
@@ -698,7 +701,7 @@
       "title": "单正态总体均值的 Z 检验与 t 检验",
       "stage": "08",
       "visualizer_id": "v_ci_hypo",
-      "one_liner": "检验单个正态总体均值 $\\mu$：方差已知用 $Z(U)$ 检验，方差未知用 $t$ 检验；严格按「设假设→算统计量→定拒绝域→下结论」4 步作答！",
+      "one_liner": "教材 P.186–187、193。检验单个正态总体均值 $\\mu$：方差已知用 $Z(U)$ 检验，方差未知用 $t$ 检验；严格按「设假设→算统计量→定拒绝域→下结论」4 步作答！",
       "rules": [
         "$\\sigma^2$ 已知（$Z$ 检验）：$Z=\\frac{\\bar{X}-\\mu_0}{\\sigma/\\sqrt{n}}\\sim N(0,1)$；双侧 $|Z|\\ge z_{\\alpha/2}$，右侧 $Z\\ge z_\\alpha$，左侧 $Z\\le -z_\\alpha$。",
         "$\\sigma^2$ 未知（$t$ 检验）：$t=\\frac{\\bar{X}-\\mu_0}{S/\\sqrt{n}}\\sim t(n-1)$；双侧 $|t|\\ge t_{\\alpha/2}(n-1)$，右侧 $t\\ge t_\\alpha(n-1)$，左侧 $t\\le -t_\\alpha(n-1)$。",
@@ -717,7 +720,7 @@
       "title": "单正态总体方差的 χ² 检验与区间-检验综合",
       "stage": "08",
       "visualizer_id": "v_ci_hypo",
-      "one_liner": "检验单正态方差 $\\sigma^2$ 使用卡方统计量 $\\chi^2=\\frac{(n-1)S^2}{\\sigma_0^2}\\sim\\chi^2(n-1)$，切记 $\\chi^2$ 非对称，左右临界值须分别查表！",
+      "one_liner": "教材 P.192–193、195–196。检验单正态方差 $\\sigma^2$ 使用卡方统计量 $\\chi^2=\\frac{(n-1)S^2}{\\sigma_0^2}\\sim\\chi^2(n-1)$，切记 $\\chi^2$ 非对称，左右临界值须分别查表！",
       "rules": [
         "检验统计量（$\\mu$ 未知）：$\\chi^2=\\frac{(n-1)S^2}{\\sigma_0^2}\\sim\\chi^2(n-1)$；注意题干若给出样本标准差 $s$ 与要求标准差 $\\sigma_0$，务必先平方再代入！",
         "三种拒绝域：① 双侧 $H_1:\\sigma^2\\ne\\sigma_0^2$：$\\chi^2\\le\\chi^2_{1-\\alpha/2}(n-1)$ 或 $\\chi^2\\ge\\chi^2_{\\alpha/2}(n-1)$；② 右侧 $H_1:\\sigma^2>\\sigma_0^2$：$\\chi^2\\ge\\chi^2_\\alpha(n-1)$；③ 左侧 $H_1:\\sigma^2<\\sigma_0^2$：$\\chi^2\\le\\chi^2_{1-\\alpha}(n-1)$。",
@@ -736,13 +739,13 @@
       "title": "双正态总体均值差（Z/t）与方差比（F）检验",
       "stage": "08",
       "visualizer_id": "v_ci_hypo",
-      "one_liner": "两独立正态总体比较：均值差看方差是否已知/相等选 $Z$ 或合并 $t$ 检验，方差比用 $F=S_1^2/S_2^2$ 检验并善用倒数分位点公式！",
+      "one_liner": "教材 P.187–188、193。两独立正态总体检验 $H_0:\\mu_1-\\mu_2=\\delta$ 时，分子为 $(\\bar X-\\bar Y)-\\delta$。比较方差时另取 $H_0:\\sigma_1^2=\\sigma_2^2$。",
       "rules": [
-        "均值差 $Z$ 检验（$\\sigma_1^2,\\sigma_2^2$ 已知）：$Z=\\frac{\\bar{X}-\\bar{Y}}{\\sqrt{\\sigma_1^2/n_1 + \\sigma_2^2/n_2}}\\sim N(0,1)$。",
-        "均值差两样本 $t$ 检验（$\\sigma_1^2=\\sigma_2^2$ 未知）：$t=\\frac{\\bar{X}-\\bar{Y}}{S_W\\sqrt{\\frac{1}{n_1}+\\frac{1}{n_2}}}\\sim t(n_1+n_2-2)$，其中 $S_W^2=\\frac{(n_1-1)S_1^2+(n_2-1)S_2^2}{n_1+n_2-2}$。",
+        "均值差 $Z$ 检验（$\\sigma_1^2,\\sigma_2^2$ 已知）：$Z=\\frac{(\\bar{X}-\\bar{Y})-\\delta}{\\sqrt{\\sigma_1^2/n_1 + \\sigma_2^2/n_2}}\\sim N(0,1)$。",
+        "均值差两样本 $t$ 检验（$\\sigma_1^2=\\sigma_2^2$ 未知）：$t=\\frac{(\\bar{X}-\\bar{Y})-\\delta}{S_W\\sqrt{\\frac{1}{n_1}+\\frac{1}{n_2}}}\\sim t(n_1+n_2-2)$，其中 $S_W^2=\\frac{(n_1-1)S_1^2+(n_2-1)S_2^2}{n_1+n_2-2}$。",
         "方差比 $F$ 检验（$H_0:\\sigma_1^2=\\sigma_2^2$）：$F=\\frac{S_1^2}{S_2^2}\\sim F(n_1-1,n_2-1)$；双侧拒绝域 $F\\ge F_{\\alpha/2}(n_1-1,n_2-1)$ 或 $F\\le F_{1-\\alpha/2}(n_1-1,n_2-1)=\\frac{1}{F_{\\alpha/2}(n_2-1,n_1-1)}$。"
       ],
-      "core_formula": "$$t=\\frac{\\bar{X}-\\bar{Y}}{S_W\\sqrt{\\frac{1}{n_1}+\\frac{1}{n_2}}}\\sim t(n_1+n_2-2), \\qquad F=\\frac{S_1^2}{S_2^2}\\sim F(n_1-1,n_2-1)$$",
+      "core_formula": "$$t=\\frac{(\\bar{X}-\\bar{Y})-\\delta}{S_W\\sqrt{\\frac{1}{n_1}+\\frac{1}{n_2}}}\\sim t(n_1+n_2-2), \\qquad F=\\frac{S_1^2}{S_2^2}\\sim F(n_1-1,n_2-1)$$",
       "deep_principle": "实际统计流程中常先做方差齐性 $F$ 检验确认 $\\sigma_1^2=\\sigma_2^2$，再做两样本合并 $t$ 检验比较均值；双侧 $F$ 检验的小技巧是把较大的样本方差放分子，只需与对应自由度的上侧分位点 $F_{\\alpha/2}$ 比较一次即可。",
       "good_vs_bad": {
         "good": "两样本 $n_1=10, n_2=12$ 作 $F$ 检验，$s_1^2<s_2^2$ 时用 $F_{0.975}(9,11)=\\frac{1}{F_{0.025}(11,9)}$ 算出下临界值，准确判断 $F=s_1^2/s_2^2$ 是否落入左侧拒绝域。",
@@ -755,7 +758,7 @@
       "title": "分布拟合优度检验（Pearson χ² 检验）",
       "stage": "08",
       "visualizer_id": "v_stat_tables",
-      "one_liner": "检验总体是否服从某指定分布（泊松、正态、均匀等），用 Pearson $\\chi^2=\\sum \\frac{(f_i-n\\hat{p}_i)^2}{n\\hat{p}_i}$ 右侧检验，切记「理论频数 $<5$ 必须合并」且自由度减 $r+1$！",
+      "one_liner": "教材 P.203、206。若给定各组概率，$\\chi^2=\\sum_{i=1}^k\\frac{f_i^2}{np_i}-n$，自由度 $k-1$。由样本估计 $r$ 个参数时，用 $\\hat p_i$ 代替 $p_i$，自由度改为 $k-r-1$。",
       "rules": [
         "4 步流程：① 分成 $k$ 组并算理论概率 $\\hat{p}_i$（若含未知参数，先用样本极大似然估计出 $r$ 个参数）；② 算理论频数 $n\\hat{p}_i$；③ 检查合并：凡 $n\\hat{p}_i < 5$ 的尾部小组必须向邻组合并，合并后记新组数为 $k$；④ 算 $\\chi^2=\\sum_{i=1}^k \\frac{(f_i - n\\hat{p}_i)^2}{n\\hat{p}_i}$。",
         "自由度铁律：$df = k - r - 1$，其中 $k$ 是「合并后」的组数，$r$ 是从样本中估计的未知参数个数（分布完全已知 $r=0$；泊松估 $\\lambda$ 则 $r=1$；正态估 $\\mu,\\sigma^2$ 则 $r=2$）。",
@@ -993,7 +996,7 @@
     "2018-2019-冬-A-Q5-01": "d_ch2_02",
     "2018-2019-冬-A-Q6-01": "d_ch3_03",
     "2018-2019-冬-A-Q7-01": "d_ch7_01",
-    "2018-2019-冬-A-Q8-01": "d_ch8_03",
+    "2018-2019-冬-A-Q8-01": "d_ch8_02",
     "2018-2019-冬-B-Q1-01": "d_ch1_03",
     "2018-2019-冬-B-Q1-02": "d_ch1_04",
     "2018-2019-冬-B-Q1-03": "d_ch2_03",
@@ -1013,7 +1016,7 @@
     "2018-2019-冬-B-Q5-01": "d_ch2_05",
     "2018-2019-冬-B-Q6-01": "d_ch3_03",
     "2018-2019-冬-B-Q7-01": "d_ch7_01",
-    "2018-2019-冬-B-Q8-01": "d_ch8_03",
+    "2018-2019-冬-B-Q8-01": "d_ch8_02",
     "2019-2020-冬-A-Q1-01": "d_ch1_04",
     "2019-2020-冬-A-Q1-02": "d_ch3_03",
     "2019-2020-冬-A-Q1-03": "d_ch5_03",
@@ -1081,7 +1084,7 @@
     "2022-2023-春-A-Q1-02": "d_ch4_02",
     "2022-2023-春-A-Q1-03": "d_ch3_04",
     "2022-2023-春-A-Q1-04": "d_ch4_05",
-    "2022-2023-春-A-Q1-05": "d_ch6_02",
+    "2022-2023-春-A-Q1-05": "d_ch6_04",
     "2022-2023-春-A-Q2-01": "d_ch1_04",
     "2022-2023-春-A-Q2-02": "d_ch1_04",
     "2022-2023-春-A-Q2-03": "d_ch6_05",
